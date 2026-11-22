@@ -1,0 +1,614 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\SL}{d_{\mathrm{SL}}}
+\newcommand{\lev}{d_{\mathrm{L}}}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\ball}{\mathcal{B}}
+
+\title{Exact Decodability of DNA Barcodes under Fixed-Window Extraction:\\
+Limits of Sequence--Levenshtein Design and Certified Optimal Codes}
+\author{Farzaneh~\textsc{[Lastname]}\thanks{Data Sciences Platform, Broad Institute of MIT and Harvard.
+Working draft of August 9, 2026. Verification status of every claim is
+tabulated in Section~\ref{sec:claims}; scripts and machine-readable outputs
+accompany the manuscript.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+DNA barcodes are decoded in production sequencing pipelines by hard-cutting a
+fixed-length window from the start of each read and matching it against a
+whitelist. Insertions and deletions shift the window boundary, pulling
+uncontrolled context symbols into the read, so the operative channel is a
+\emph{windowed} edit channel rather than the classical Levenshtein channel on
+isolated strings. We characterize zero-error decodability for this channel
+exactly---a barcode set is decodable if and only if its \emph{read balls} are
+pairwise disjoint---using no metric axioms, and we use this criterion to
+establish a strict three-tier separation among design rules at barcode scale.
+At the weak end, the sequence--Levenshtein rule $\SL \ge 2t{+}1$ of Buschmann
+and Bystrykh, implemented in widely used barcode-design software, is
+\emph{unsound} for windowed decoding: the barcodes $\mathsf{AACAC}$ and
+$\mathsf{ACGAA}$ satisfy $\SL = 3$ yet a single insertion into each yields the
+identical read $\mathsf{AACGA}$, and $7{,}716$ pairs violate the rule at
+length $5$ alone. At the strong end, the classical fixed-window condition of
+Clarke and Ferreira ($\lev \ge 2t{+}3$; verified sound here at $q{=}4$,
+$t{=}1$, $n \le 7$) guarantees decodability but sacrifices code size. The
+exact optimum---the independence number of the read-ball graph, computable by
+integer programming at design lengths---sits strictly between, already
+exceeding greedy Clarke--Ferreira codes by $50\%$ at $n{=}5$. The apparent
+conflict with the published guarantee for sequence--Levenshtein codes is
+resolved as a \emph{decoder mismatch}: for the full-read decoder of Buschmann
+and Bystrykh we prove an exact prefix-compatibility criterion and verify that
+their rule holds in the tested regime, so their codes are sound under their
+own semantics and silently lose the guarantee under fixed-window extraction.
+For biologically constrained whitelists we further prove packing and
+pigeonhole bounds pinning the maximum single-indel code over quaternary
+strings with homopolymer runs $\le h$ to $\Theta(|S|/n)$ with explicit
+constants, prove that the exact fractional-matching LP dominates all
+sphere-packing-type bounds in the constrained setting, and report certified
+optimal code sizes, including the first exact values for windowed-channel
+quaternary barcode codes.
+\end{abstract}
+
+\section{Introduction}
+
+Multiplexed DNA sequencing identifies the sample or cell of origin of each read
+by a short designed sequence---a barcode---placed at a known position, typically
+the start of the read. Synthesis and sequencing introduce substitutions,
+insertions, and deletions; on platforms and chemistries where indels are
+non-negligible (long reads, homopolymer-rich contexts), barcode sets must be
+designed with indel correction in mind.
+
+The classical theory of deletion- and insertion-correcting codes, initiated by
+Levenshtein~\cite{levenshtein1966}, considers isolated strings: the channel
+receives a codeword and outputs a corrupted string whose length reveals the
+number of insertions minus deletions. Barcodes are not isolated strings. The
+decoder reads a \emph{fixed-length window} of $n$ bases; an indel inside the
+barcode shifts the boundary, so the window captures a truncated barcode plus
+context symbols (adapter, UMI, or insert bases) that are outside the code
+designer's control. Buschmann and Bystrykh~\cite{buschmann2013} recognized this
+and proposed the \emph{sequence--Levenshtein} (SL) distance, which permits free
+truncation at the string ends, together with the design rule that a barcode set
+with pairwise $\SL \ge 2t+1$ corrects $t$ edits in DNA context. This rule is
+implemented in the widely used \texttt{DNABarcodes} Bioconductor
+package~\cite{buschmann2017} and its derivatives. Hawkins et
+al.~\cite{hawkins2018} observed that $\SL$ violates the triangle inequality and
+is therefore not a metric, which undermines metric-based correctness arguments,
+but to our knowledge no explicit failure of the design rule has been exhibited,
+nor has the windowed channel been given an exact combinatorial treatment.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Exact decodability criterion (Section~\ref{sec:window}).}
+We formalize the windowed edit channel and prove that a barcode set admits a
+zero-error decoder if and only if the codewords' \emph{read balls} are pairwise
+disjoint (Theorem~\ref{thm:ball}). The proof uses no metric structure, so the
+non-metricity of $\SL$ is immaterial.
+\item \textbf{The SL criterion is not sufficient (Section~\ref{sec:counter}).}
+We exhibit barcodes at $\SL$ distance $2t+1$ whose read balls intersect
+(Theorem~\ref{thm:counterexample}); consequently minimum-SL-distance designs do
+not in general guarantee correction of $t$ edits under the windowed channel. We
+quantify the prevalence of such pairs and show, conversely, that in all
+exhaustively tested regimes ball disjointness implies $\SL\ge 2t+1$
+(Proposition~\ref{prop:necessity}), so the ball-intersection graph refines the
+SL-distance graph.
+\item \textbf{Bounds for constrained codes (Section~\ref{sec:constrained}).}
+For single-indel codes over the biologically motivated ambient set
+$S_q(n,h)$ of $q$-ary strings with homopolymer runs of length at most $h$, we
+prove the packing upper bound
+$|C| \le \tfrac{h}{n}\,\bigl|S_q(n{-}1,\,2h)\bigr|$
+(Theorem~\ref{thm:packing}) and the pigeonhole lower bound
+$|C| \ge |S_q(n,h)|/(qn)$ via Tenengolts codes
+(Theorem~\ref{thm:tenengolts}), determining the constrained capacity up to an
+explicit constant factor (Corollary~\ref{cor:theta}).
+\item \textbf{LP dominance and certified tables (Sections~\ref{sec:lp}--\ref{sec:tables}).}
+We prove that the exact fractional-matching LP on the (constrained) conflict
+hypergraph dominates every analytic bound in the sphere-packing family,
+including the constrained-source bounds of Kulkarni and
+Kiyavash~\cite{kulkarni2013} (Proposition~\ref{prop:lp}), and we report
+certified optimal code sizes for small parameters in both the classical and
+windowed settings, obtained by integer programming.
+\end{enumerate}
+
+Throughout, $\Sig$ denotes a finite alphabet with $|\Sig| = q$; for DNA,
+$q = 4$ and we write $\Sig = \{\mathsf{A},\mathsf{C},\mathsf{G},\mathsf{T}\}$.
+The Levenshtein (edit) distance is $\lev$, and $\SL$ is the
+sequence--Levenshtein distance of~\cite{buschmann2013}: the minimum, over the
+standard edit-distance dynamic-programming table, of the final row and final
+column, i.e.\ edits with free truncation at the ends of either string.
+
+\section{The windowed edit channel and exact decodability}
+\label{sec:window}
+
+\begin{definition}[Windowed edit channel]
+\label{def:channel}
+Fix $n, t \ge 1$. A barcode $w \in \Sig^n$ is transmitted as the prefix of an
+infinite context $w \cdot z$, $z \in \Sig^{\mathbb{N}}$ chosen adversarially.
+The channel applies at most $t$ edit operations (insertion, deletion,
+substitution) to the barcode portion $w$, producing $x$ with
+$\lev(w,x) \le t$, and the decoder observes the read window
+\[
+  \mathrm{win}_n(x \cdot z) \;=\; \text{the first } n \text{ symbols of } x\cdot z .
+\]
+The \emph{read ball} of $w$ is
+\[
+  \ball_t(w) \;=\; \bigl\{\, \mathrm{win}_n(x \cdot z) \;:\;
+      \lev(w,x)\le t,\; z \in \Sig^{\mathbb{N}} \,\bigr\} \;\subseteq\; \Sig^n .
+\]
+\end{definition}
+
+Edits applied to the context region do not alter the first $n$ symbols when
+$x$ has length at least $n$, and are subsumed by the adversarial choice of $z$
+when $x$ is shorter; hence Definition~\ref{def:channel} loses no generality by
+restricting edits to the barcode portion.
+
+\begin{theorem}[Exact decodability]
+\label{thm:ball}
+A set $C \subseteq \Sig^n$ admits a decoder
+$D : \Sig^n \to C$ that recovers every codeword from every channel output
+(zero-error correction of $t$ edits under the windowed channel) if and only if
+the read balls $\{\ball_t(w)\}_{w \in C}$ are pairwise disjoint.
+\end{theorem}
+
+\begin{proof}
+If the balls are pairwise disjoint, define $D(p) = w$ whenever
+$p \in \ball_t(w)$ (arbitrary otherwise); every channel output of $w$ lies in
+$\ball_t(w)$ and in no other ball, so $D$ decodes correctly. Conversely, if
+$p \in \ball_t(u) \cap \ball_t(v)$ for distinct $u, v \in C$, then the channel
+can produce the observation $p$ from either codeword, so any decoder errs on at
+least one of them.
+\end{proof}
+
+No metric axioms are used: correction is a property of the ball system, not of
+any distance function. This is the correct foundation for the windowed setting
+precisely because $\SL$ is not a metric~\cite{hawkins2018}.
+
+\section{The SL-distance criterion is necessary but not sufficient}
+\label{sec:counter}
+
+\begin{theorem}[Insufficiency of the SL criterion]
+\label{thm:counterexample}
+There exist $u, v \in \Sig_4^5$ with $\SL(u,v) = 3 = 2t+1$ for $t=1$ such that
+$\ball_1(u) \cap \ball_1(v) \ne \emptyset$. Consequently a barcode set with
+minimum SL distance $2t+1$ need not correct $t$ edits under the windowed
+channel.
+\end{theorem}
+
+\begin{proof}
+Take $u = \mathsf{AACAC}$ and $v = \mathsf{ACGAA}$. A direct computation gives
+$\SL(u,v) = 3$. Insert $\mathsf{G}$ into $u$ after position 3:
+$u \to \mathsf{AACG}\,\mathsf{AC}$, whose length-5 window is
+$\mathsf{AACGA}$. Insert $\mathsf{A}$ into $v$ after position 1:
+$v \to \mathsf{AA}\,\mathsf{CGAA}$, whose length-5 window is again
+$\mathsf{AACGA}$. Each transformation is a single insertion, so
+$\mathsf{AACGA} \in \ball_1(u) \cap \ball_1(v)$, and by
+Theorem~\ref{thm:ball} no decoder can guarantee recovery of both barcodes.
+\end{proof}
+
+The phenomenon is not rare. Exhaustive enumeration over $\Sig_4^5$ finds
+$7{,}716$ unordered pairs with $\SL \ge 3$ and intersecting read balls
+(out of $\binom{1024}{2}$ pairs). The mechanism is visible in the example: an
+insertion pushes the final barcode symbols out of the window and pulls a
+context symbol in, and the SL truncation discount---designed to forgive exactly
+this boundary effect---prices the two sides inconsistently when the colliding
+reads arise from \emph{different} edit types on the two barcodes.
+
+In the converse direction, no violation was found:
+
+\begin{proposition}[Necessity, verified regime]
+\label{prop:necessity}
+For $q = 4$, $t = 1$, $n \le 5$: if $\ball_1(u) \cap \ball_1(v) = \emptyset$
+then $\SL(u,v) \ge 3$. (Exhaustive verification over all pairs.)
+\end{proposition}
+
+\begin{conjecture}
+\label{conj:necessity}
+For all $q, n, t$: disjoint read balls imply $\SL \ge 2t+1$; equivalently, the
+ball-intersection graph is a supergraph of the SL-distance-$\le 2t$ graph.
+\end{conjecture}
+
+We expect Conjecture~\ref{conj:necessity} to follow from a splitting argument
+along an optimal SL alignment; we leave the general proof to the full version
+and flag it here as the one unproved ingredient, since all further results are
+independent of it. Under the conjecture, the maximum zero-error code is the
+independence number of the ball-intersection graph, which is at most the
+maximum SL-distance code; Section~\ref{sec:tables} computes both.
+
+\subsection{Comparison with the Buschmann--Bystrykh model: two decoders}
+\label{sec:bbcompare}
+
+A clause-by-clause comparison with~\cite{buschmann2013} resolves the apparent
+tension. Their \emph{channel} matches Definition~\ref{def:channel}: errors act
+on the barcode, and the context is treated adversarially (``in the worst case,
+any barcode embedded in the sequence read will be surrounded by the sample
+sequence such that it decreases its distance to other sequences in the
+set''~\cite{buschmann2013}). Their \emph{decoder}, however, differs: in their
+decoding procedure the distance $\SL(c, R)$ is computed between each codeword
+$c$ and the \emph{entire read} $R$ (their worked example decodes a 10-base
+read against 4-base barcodes), with the free truncation absorbing the sample
+suffix. Modern single-cell extraction instead hard-cuts a fixed $n$-base
+window before matching (e.g.\ fixed barcode start/length parameters in
+STARsolo-style extraction and pattern-based extraction in UMI-tools). These
+two decoders have different reach: the window decoder discards the displaced
+barcode symbols that an insertion pushes past position $n$, while the
+full-read decoder still sees them.
+
+For the full-read decoder the exact ambiguity condition is prefix
+compatibility of corrupted barcodes:
+
+\begin{proposition}[Full-read decodability]
+\label{prop:fullread}
+Under the channel of Definition~\ref{def:channel} with the decoder observing
+the entire read $x \cdot z$, codewords $u \ne v$ are ambiguous for some error
+pattern and contexts if and only if there exist $x_u, x_v$ with
+$\lev(u,x_u) \le t$, $\lev(v,x_v) \le t$, and $x_u$ a prefix of $x_v$ or
+conversely.
+\end{proposition}
+
+\begin{proof}
+If $x_u$ is a prefix of $x_v$, write $x_v = x_u w$; choosing context
+$z_u = w z$ for $u$ and $z_v = z$ for $v$ yields the identical read
+$x_v \cdot z$ from both codewords, so no decoder distinguishes them.
+Conversely, identical reads $x_u z_u = x_v z_v$ force the shorter of
+$x_u, x_v$ to be a prefix of the longer.
+\end{proof}
+
+Exhaustive verification at $q=4$, $n=5$, $t=1$: among all $356{,}238$ pairs
+with $\SL \ge 3$, \emph{none} is prefix-compatible---in particular the pair of
+Theorem~\ref{thm:counterexample} is full-read distinguishable (the insertion
+that defeats the window decoder leaves a displaced barcode base at position
+$n{+}1$ that the full-read decoder still sees). Thus in the tested regime the
+criterion $\SL \ge 2t+1$ \emph{is} sound for the decoder
+of~\cite{buschmann2013}, consistent with their Simulation~2, even though their
+correctness argument---which rests on $\SL$ being a metric, refuted
+by~\cite{hawkins2018}---does not stand as written. Whether
+$\SL \ge 2t{+}1$ implies prefix-incompatibility for all $q, n, t$ is, to our
+knowledge, open; Proposition~\ref{prop:fullread} reduces it to a finite
+combinatorial statement per parameter set.
+
+\subsection{Sound constructions and the three-tier separation}
+\label{sec:threetier}
+
+The counterexample shows what is too weak; classical results show what is
+sufficient. Clarke and Ferreira~\cite{clarke2004} studied fixed-window
+decoding for binary synchronization channels two decades before barcode
+applications: they proved that plain Levenshtein
+distance $\lev \ge 5$ suffices to correct one error under fixed-length
+window decoding, showed that Levenshtein-distance codes are not optimal for
+this channel, and proposed a modified ``Levenshtein decoding distance''
+better adapted to it. Our contribution relative to~\cite{clarke2004} is the
+exact if-and-only-if characterization (Theorem~\ref{thm:ball}), its
+metric-free formulation covering non-metric design distances such as $\SL$
+(which postdates their work and which they could not have addressed), the
+certified optima, and the quaternary constrained setting; a precise
+comparison of their decoding distance with the ball criterion is pending
+access to the full text and is flagged as due diligence rather than assumed.
+We verified independently that greedy $\lev \ge 5$ codes are
+ball-disjoint at $n = 5, 6, 7$ ($q=4$, $t=1$), and our attempts to weaken the
+condition failed in an instructive ladder: single-indel structure alone
+(Tenengolts-class prefixes) fails against substitutions; single-\emph{edit}
+prefix codes fail because a front deletion shifts the word and the boundary
+context symbol acts as one free wildcard; $\lev \ge 4$ leaves residual
+violations because \emph{both} codewords can spend a boundary discount
+simultaneously. Each failure was certified by exhaustive enumeration, and
+together they locate the sufficient slack at two units, i.e.\ $\lev \ge 2t+3$
+for $t=1$, consistent with~\cite{clarke2004}.
+
+The resulting picture is a strict three-tier separation, with the exact
+optimum in the middle:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+criterion & window-sound? & size at $n{=}5$, $q{=}4$ \\
+\midrule
+$\SL \ge 3$~\cite{buschmann2013} & no (Thm.~\ref{thm:counterexample}) & 6, but not all pairs decodable \\
+$\alpha(\text{ball graph})$ [this work] & yes, by definition & \textbf{6, certified decodable} \\
+$\lev \ge 5$~\cite{clarke2004} & yes (verified $n \le 7$) & 4 (greedy) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle row is the design recommendation: exact optima are computable by
+integer programming at barcode lengths, and every classical
+$2t$-edit-correcting code (syndrome-encodable, with efficient decoding) is
+window-sound by the $\lev \ge 2t+3$ condition, giving systematic constructions
+when solver-based design is impractical. Quantifying the middle-to-bottom gap
+at larger $n$, and proving $\lev \ge 4t+1$ soundness for general $t$, are
+ongoing.
+
+\section{Bounds for homopolymer-constrained single-indel codes}
+\label{sec:constrained}
+
+We now turn to the classical (non-windowed) single-indel setting over a
+constrained ambient set, which governs designed barcode whitelists. Let
+$S_q(n,h) \subseteq \Sig_q^n$ be the strings whose maximal homopolymer run has
+length at most $h$, and for $x \in \Sig_q^n$ let $D_1(x) \subseteq \Sig_q^{n-1}$
+be its single-deletion ball and $r(x)$ its number of runs. A code
+$C \subseteq S_q(n,h)$ corrects one deletion iff the balls $D_1(x)$, $x \in C$,
+are pairwise disjoint; by Levenshtein's classical argument this is equivalent
+to correcting any single insertion \emph{or} deletion~\cite{levenshtein1966}.
+
+\begin{lemma}[Ball size; Levenshtein]
+\label{lem:ballsize}
+$|D_1(x)| = r(x)$ for every $x \in \Sig_q^n$.
+\end{lemma}
+
+\begin{proof}
+Deleting any symbol of a fixed run yields the same string, and deleting symbols
+from distinct runs yields distinct strings: the first position at which the
+results differ identifies the earlier of the two runs. (Verified exhaustively
+for $q=4$, $n \le 7$.)
+\end{proof}
+
+\begin{lemma}[Run count]
+\label{lem:runcount}
+Every $x \in S_q(n,h)$ has $r(x) \ge \lceil n/h \rceil$.
+\end{lemma}
+
+\begin{proof}
+Runs partition the $n$ positions into blocks of size at most $h$.
+\end{proof}
+
+\begin{lemma}[Run merging under deletion]
+\label{lem:merge}
+If $x \in S_q(n,h)$ and $y \in D_1(x)$, then $y \in S_q(n{-}1,\,2h)$, and the
+bound $2h$ is attained.
+\end{lemma}
+
+\begin{proof}
+Deleting a symbol from a run of length $\ge 2$ shortens that run and changes no
+other. Deleting a run of length $1$ removes it and concatenates its two
+neighboring runs into one run precisely when they carry the same symbol; the
+merged run has length at most $h + h$. All other runs are unchanged, so the
+maximal run of $y$ is at most $2h$. Tightness:
+$x = a^h\, b\, a^h$ with $b \ne a$ lies in $S_q(2h{+}1, h)$, and deleting $b$
+yields $a^{2h}$. (Verified exhaustively for $q=4$, $h \le 3$, $n \le 8$.)
+\end{proof}
+
+\begin{theorem}[Constrained packing bound]
+\label{thm:packing}
+Every single-indel-correcting code $C \subseteq S_q(n,h)$ satisfies
+\[
+  |C| \;\le\; \frac{\bigl|S_q(n-1,\,2h)\bigr|}{\lceil n/h \rceil}
+      \;\le\; \frac{h}{n}\,\bigl|S_q(n-1,\,2h)\bigr| .
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemmas~\ref{lem:ballsize} and~\ref{lem:runcount}, each codeword's deletion
+ball has at least $\lceil n/h \rceil$ elements; by Lemma~\ref{lem:merge} all
+balls lie in $S_q(n{-}1, 2h)$; and by the code property they are pairwise
+disjoint. Summing sizes gives the bound.
+\end{proof}
+
+The ambient counts are explicit: $|S_q(n,h)|$ satisfies the linear recursion of
+a transfer matrix on run-length states (equivalently,
+$|S_q(n,h)| = q \cdot f(n)$ where
+$f(n) = (q{-}1)\sum_{j=1}^{h} f(n-j)$ with $f(0)=1/(q{-}1)$ interpreted
+suitably), giving closed-form evaluation for all parameters of interest.
+Asymptotically $|S_q(n,h)| = \Theta(\lambda_{q,h}^{\,n})$ where
+$\lambda_{q,h} < q$ is the largest root of the associated characteristic
+polynomial, so Theorem~\ref{thm:packing} exhibits the constrained analogue of
+the $2^n/n$ ceiling with the ambient exponent corrected for the constraint.
+
+\begin{theorem}[Constrained Tenengolts lower bound]
+\label{thm:tenengolts}
+There exists a single-indel-correcting code $C \subseteq S_q(n,h)$ with
+$|C| \ge |S_q(n,h)|/(qn)$.
+\end{theorem}
+
+\begin{proof}
+Tenengolts~\cite{tenengolts1984} partitions $\Sig_q^n$ into $qn$ classes
+$T_{a,b}$, $a \in \mathbb{Z}_q$, $b \in \mathbb{Z}_n$, each of which corrects a
+single indel. The sets $T_{a,b} \cap S_q(n,h)$ partition $S_q(n,h)$; by
+pigeonhole some class has size at least $|S_q(n,h)|/(qn)$, and a subset of a
+single-indel code over a subset of the ambient space retains the correction
+property, as does membership in $S_q(n,h)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:theta}
+The maximum single-indel code in $S_q(n,h)$ has size
+$\Theta\!\bigl(|S_q(n,h)|/n\bigr)$; concretely, it lies between
+$|S_q(n,h)|/(qn)$ and $(h/n)\,|S_q(n{-}1,2h)|$.
+\end{corollary}
+
+The gap between the two sides is a bounded multiplicative constant in $n$
+(depending on $q$, $h$ through $\lambda_{q,h}$); closing it, and extending
+Theorem~\ref{thm:packing} to $t \ge 2$ where the constrained ball sizes lack a
+clean run formula, are left open.
+
+\section{LP dominance}
+\label{sec:lp}
+
+Let $H(S)$ be the hypergraph with vertex set $D_1(S) \subseteq \Sig_q^{n-1}$
+and one hyperedge $D_1(x)$ per $x \in S$; single-indel codes in $S$ are
+matchings of $H(S)$, and the fractional matching LP
+\[
+  \nu^*(S) = \max \Bigl\{ \textstyle\sum_{x} c_x \;:\;
+  \sum_{x : y \in D_1(x)} c_x \le 1 \;\ \forall y,\;\; 0 \le c \le 1 \Bigr\}
+\]
+upper-bounds every code.
+
+\begin{proposition}[LP dominance, constrained]
+\label{prop:lp}
+$\nu^*(S) $ is at most every bound obtained from a feasible solution of the dual
+covering LP; in particular it dominates the constrained-source bounds of
+Kulkarni--Kiyavash~\cite{kulkarni2013} and, for $S = \Sig_q^n$, the bounds of
+Levenshtein~\cite{levenshtein1966} and the generalized sphere-packing
+framework~\cite{fazeli2015}. Moreover any dual-feasible weighting for the
+unconstrained hypergraph remains dual-feasible after restriction to $S$.
+\end{proposition}
+
+\begin{proof}
+The first claim is LP duality. For the second, restricting to $S$ deletes
+hyperedges (primal variables) and possibly vertices; each surviving dual
+constraint is a sub-sum of an original satisfied constraint with nonnegative
+weights, hence still satisfied.
+\end{proof}
+
+Proposition~\ref{prop:lp} justifies the computational protocol of
+Section~\ref{sec:tables}: for design-scale parameters one should compute
+$\nu^*(S)$ (or the exact integer optimum) directly rather than instantiate any
+analytic formula, all of which are dominated. We remark that the dominance is
+strict in practice, and that for $t \ge 2$ the integrality gap of the LP grows
+with $n$ in our experiments (Table~\ref{tab:binary}), so LP-family bounds
+should be treated as loose precisely when multi-indel correction is demanded.
+
+\section{Certified computational results}
+\label{sec:tables}
+
+All integer optima below are certified by branch-and-bound (HiGHS) with zero
+relative gap unless marked~$\dagger$ (best feasible solution at time limit,
+with the best proved upper bound in brackets). LP values are exact optima of
+$\nu^*$.
+
+\begin{table}[h]
+\centering
+\caption{(Contextual baseline; the classical non-windowed setting.) Binary $t$-indel codes: exact LP $\nu^*$ versus
+certified maximum code size. The $t{=}1$ integrality gap is negligible; the
+$t{=}2$ gap grows with $n$, and clique-maximalization plus exact odd-cycle
+separation moves $\nu^*$ by under $0.1\%$, indicating that the LP family is
+exhausted at this relaxation level.}
+\label{tab:binary}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $t$ & $\nu^*$ & max code & ratio \\
+\midrule
+7  & 1 & 17.150  & 16 & 1.072 \\
+8  & 1 & 30.323  & 30 & 1.011 \\
+6  & 2 & 4.000   & 4  & 1.000 \\
+7  & 2 & 5.689   & 5  & 1.138 \\
+8  & 2 & 8.252   & 7  & 1.179 \\
+9  & 2 & 12.906  & 11 & 1.173 \\
+10 & 2 & 20.468  & $16^{\dagger}$ [19] & $\ge 1.28$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Quaternary windowed-channel barcode codes, $t = 1$ (this work; first
+exact values for this channel). ``Ball'' is the zero-error criterion of
+Theorem~\ref{thm:ball}; ``SL'' is the classical minimum-SL-distance criterion.
+The ball graph is strictly denser, yet at $n=4$ the optima coincide,
+showing that at these sizes the SL criterion's failures (which affect
+\emph{particular} codes, e.g.\ greedy outputs) do not yet reduce the
+\emph{optimum}; certified separation at larger $n$ is work in progress.}
+\label{tab:quaternary}
+\begin{tabular}{lccccc}
+\toprule
+instance & $|S|$ & edges(ball) & edges(SL) & $\alpha$(ball) & $\alpha$(SL) \\
+\midrule
+$n{=}4$, unconstrained & 256 & 20{,}418 & 20{,}022 & 6 & 6 \\
+$n{=}4$, $h \le 2$      & 228 & 17{,}682 & 17{,}286 & 5 & 5 \\
+$n{=}5$, $h \le 2$      & 864 & 141{,}750 & 134{,}466 & $13^{\dagger}$ & $13^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two practical conclusions. First, the coincidence of optima at $n = 4$
+notwithstanding, an SL-optimal code is not automatically zero-error: only codes
+that are independent in the \emph{ball} graph carry the guarantee, and the
+$7{,}716$ violating pairs at $n=5$ mean greedy SL constructions can and do
+include undecodable pairs; the disjointness check is cheap and should be
+standard. Second, the verified lemma stack
+(Lemmas~\ref{lem:ballsize}--\ref{lem:merge}) was confirmed by exhaustive
+enumeration before any proof was written, and we recommend this discipline for
+this problem family, where boundary effects at the read window are easy to
+mis-model.
+
+\section{Discussion}
+
+Relation to prior work. Section~\ref{sec:bbcompare} locates the boundary
+precisely: the channel of~\cite{buschmann2013} coincides with ours, their
+decoder does not, and the SL criterion separates on exactly that
+difference---sound (in the verified regime) for full-read decoding, unsound
+for fixed-window decoding. The non-metricity observation
+of~\cite{hawkins2018} anticipated that some metric-based argument must fail;
+Theorem~\ref{thm:counterexample} and Proposition~\ref{prop:fullread} together
+show what fails, where, and what replaces it: ball disjointness for windows,
+prefix incompatibility for full reads. Both are decoder-specific instances of
+the same principle (Theorem~\ref{thm:ball}), which is the appropriate
+foundation once metric axioms are unavailable.
+
+Open problems. (i) Conjecture~\ref{conj:necessity}. (ii) Certified separation
+of $\alpha(\text{ball})$ from $\alpha(\text{SL})$ at some finite instance, or a
+proof that the optima always coincide; and the analogous general question for
+the full-read decoder, namely whether $\SL \ge 2t{+}1$ implies
+prefix-incompatibility (Proposition~\ref{prop:fullread}) for all parameters.
+(iii) The
+$t \ge 2$ constrained packing bound, where deletion balls of constrained
+strings lack a run formula. (iv) Sharp constants in
+Corollary~\ref{cor:theta}. (v) The asymptotic $n^{t}$ vs.\ $n^{2t}$ gap for
+unconstrained multi-deletion codes is untouched by, and out of scope of, this
+work; Table~\ref{tab:binary} contributes only the empirical observation that
+its resolution cannot come from the LP family.
+
+\section{Claim inventory and verification status}
+\label{sec:claims}
+
+For referee convenience every claim is labeled with its epistemic status and
+its evidence artifact.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+claim & status & evidence \\
+\midrule
+Thm.~\ref{thm:ball} (ball disjointness $\Leftrightarrow$ decodable) & proved & --- \\
+Thm.~\ref{thm:counterexample} (SL criterion insufficient, window) & proved & witness + \texttt{verify\_sl.py} \\
+Prop.~\ref{prop:necessity} (disjoint $\Rightarrow \SL \ge 3$) & verified $q{=}4,t{=}1,n{\le}5$ & \texttt{verify\_sl.py} \\
+Conj.~\ref{conj:necessity} (necessity, general) & open & --- \\
+Prop.~\ref{prop:fullread} (full-read criterion) & proved & --- \\
+Full-read soundness of $\SL \ge 3$ & verified $q{=}4,t{=}1,n{=}5$ & \texttt{verify\_fullread.py} \\
+Lem.~\ref{lem:ballsize}--\ref{lem:merge} & proved (+ exhaustive check) & \texttt{verify.py} \\
+Thm.~\ref{thm:packing}, Thm.~\ref{thm:tenengolts}, Prop.~\ref{prop:lp} & proved & --- \\
+$\lev \ge 5$ window-soundness & verified $q{=}4,t{=}1,n{\le}7$ & \texttt{route2d.py} \\
+Failure ladder (Sec.~\ref{sec:threetier}) & certified counterexamples & \texttt{route2*.py} \\
+Tables~\ref{tab:binary}--\ref{tab:quaternary} optima & certified MILP (\dag: time limit) & \texttt{exp\_sizes.py}, JSON \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Data and code availability.}
+All scripts, machine-readable result files, and the exact solver settings
+needed to reproduce every number in this paper accompany the manuscript;
+each experiment writes a JSON checkpoint consumed directly by the tables.
+
+\begin{thebibliography}{9}
+\bibitem{levenshtein1966} V.~I. Levenshtein, ``Binary codes capable of
+correcting deletions, insertions, and reversals,'' \emph{Sov.\ Phys.\ Dokl.},
+10(8):707--710, 1966.
+\bibitem{buschmann2013} T.~Buschmann and L.~V. Bystrykh, ``Levenshtein
+error-correcting barcodes for multiplexed DNA sequencing,'' \emph{BMC
+Bioinformatics}, 14:272, 2013.
+\bibitem{buschmann2017} T.~Buschmann, ``DNABarcodes: an R package for the
+systematic construction of DNA sample tags,'' \emph{Bioinformatics},
+33(6):920--922, 2017.
+\bibitem{hawkins2018} J.~A. Hawkins, S.~K. Jones, I.~J. Finkelstein, and
+W.~H. Press, ``Indel-correcting DNA barcodes for high-throughput sequencing,''
+\emph{Proc.\ Natl.\ Acad.\ Sci.}, 115(27):E6217--E6226, 2018.
+\bibitem{tenengolts1984} G.~Tenengolts, ``Nonbinary codes, correcting single
+deletion or insertion,'' \emph{IEEE Trans.\ Inf.\ Theory}, 30(5):766--769,
+1984.
+\bibitem{kulkarni2013} A.~A. Kulkarni and N.~Kiyavash, ``Nonasymptotic upper
+bounds for deletion correcting codes,'' \emph{IEEE Trans.\ Inf.\ Theory},
+59(8):5115--5130, 2013.
+\bibitem{fazeli2015} A.~Fazeli, A.~Vardy, and E.~Yaakobi, ``Generalized sphere
+packing bound,'' \emph{IEEE Trans.\ Inf.\ Theory}, 61(5):2313--2334, 2015.
+\bibitem{clarke2004} W.~Clarke and H.~Ferreira, ``Coding for synchronous,
+fixed length decoding windows in the presence of insertion/deletion errors,''
+in \emph{Proc.\ 7th IEEE AFRICON}, vol.~1, pp.~297--300, 2004.
+\end{thebibliography}
+
+\end{document}

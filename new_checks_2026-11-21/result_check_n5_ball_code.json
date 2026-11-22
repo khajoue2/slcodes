@@ -1,0 +1,27 @@
+{
+ "n": 5,
+ "q": 4,
+ "t": 1,
+ "greedy_ball_code_size": 13,
+ "pairwise_disjoint": true,
+ "max_homopolymer_run": 5,
+ "code": [
+  "AAGGC",
+  "CACGT",
+  "GCTAG",
+  "ATCCG",
+  "ATAAA",
+  "CGGGG",
+  "GGATG",
+  "CTTCT",
+  "TGACC",
+  "CCAAT",
+  "TTGGT",
+  "CCCCC",
+  "TATTT"
+ ],
+ "ball_size_min_max": [
+  16,
+  42
+ ]
+}
