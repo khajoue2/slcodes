@@ -1,212 +1,122 @@
 # What we have learned — Error Correction / slcodes project
 
-_Compiled 2026-11-21. Sources: the 11 project files (state as of 2026-08-09/10)
-and the project's saved session notes (last updated 2026-10-03). Read
-`README.md` first for what this archive does and does not contain._
+_Updated 2026-11-22. Reflects the reconciled manuscript (`project_files/slcodes.tex`), claims manifest (`project_files/CLAIMS.md`), machine-checked Lean 4 proof suite (`lean_proofs/*.lean`), pure-Python verification/certification/construction suite (`src/*.py`), JSON checkpoints (`results/*.json`), and citation-backed literature audit._
 
 Status tags used below:
 
-- **[FILES]** — supported by a file in `project_files/`; you can check it there.
-- **[NOTES]** — recorded in the saved session notes from later chats, but the
-  proof, script, or manuscript text is NOT in this archive. Treat as a pointer
-  to work that must be re-located or re-derived, not as an established result.
+- **[LEAN4]** — machine-checked in pure Lean 4.36.0 Core (`lean_proofs/*.lean`, zero `sorry`, zero custom axioms, zero external dependencies) and proved in `project_files/slcodes.tex`.
+- **[PROVED]** — complete pen-and-paper proof in `project_files/slcodes.tex` (not yet formalized in Lean 4).
+- **[VERIFIED / JSON]** — backed by runnable scripts in `src/` (or `project_files/`) and machine-readable JSON checkpoints in `results/`.
+- **[LIT]** — verified via web-search literature audit (with paywalled full texts explicitly flagged `TODO`).
 
 ---
 
 ## 1. The project in one paragraph
 
-DNA barcodes are decoded in production pipelines by hard-cutting a fixed
-n-base window from the start of the read. An indel inside the barcode shifts
-the boundary and pulls uncontrolled context bases into the window, so the real
-channel is a *windowed* edit channel, not the classical Levenshtein channel on
-isolated strings. The project characterizes exactly when a barcode set is
-decodable on that channel, shows that the widely used sequence-Levenshtein
-(SL) design rule does not guarantee it, locates the distance thresholds that
-do, and computes certified optimal code sizes at small parameters.
+DNA barcodes are decoded in production sequencing pipelines by hard-cutting a fixed $n$-base window from the start of each read. An indel inside the barcode shifts the window boundary—pulling uncontrolled context bases in or pushing barcode bases out—so the operative channel is a *windowed* edit channel rather than the classical Levenshtein channel on isolated strings. Building on the metric-free read-ball disjointness foundation (cf. Hawkins et al. 2018 `DecodeSphere` packing), we prove that the widely deployed sequence-Levenshtein ($d_{\mathrm{SL}} \ge 2t+1$, `DNABarcodes`) rule is universally necessary yet unsound under fixed-window extraction, resolve the apparent tension with Buschmann–Bystrykh (2013) as a full-read versus fixed-window decoder mismatch, establish the exact general-$t$ Levenshtein sufficiency threshold $d_L \ge 4t+1$ with a universal $2t$-shift tightness family, machine-check all core theorems in pure Lean 4 Core, quantify silent window collisions across deployed lengths ($n = 6\text{--}12$), and provide certified/verified codebooks and homopolymer-constrained bounds.
+
+---
 
 ## 2. Timeline
 
-| When | What happened | Source |
+| When | What happened | Backing Artifacts |
 |---|---|---|
-| Aug 9, session 1 | Survey of classical bounds for binary Levenshtein codes; LP + MILP computation; LP family found empirically exhausted | FILES |
-| Aug 9, session 2 | Pivot to DNA barcodes and the fixed-window channel; verification-first lemma checks; SL counterexample found; first draft; Buschmann–Bystrykh (BB) comparison resolved as decoder mismatch | FILES |
-| Aug 9, session 3 | Construction program: four-rung falsification ladder ending at d_L ≥ 5; partial Hawkins/FREE audit | FILES |
-| Aug 9, session 4 | Clarke–Ferreira (CF) novelty check: d_L ≥ 5 sufficiency is theirs (2004); abstract rewritten around three-tier separation | FILES |
-| Aug 9, session 5 | AGENT_REFLECTION.md and THEORETICAL_PROBLEMS.md written | FILES |
-| Between Aug 10 and Oct 3 | Necessity proved for all parameters (Theorem A); 4t+1 sufficiency with tightness (Theorem B); 2t+3 claim corrected; decoder-ordering corollary; manuscript renumbered; `framecodes` package v0.1.0 built | NOTES |
+| Aug 9, 2026 (sessions 1–5) | Classical binary deletion LP/MILP baseline; pivot to windowed DNA barcodes; SL counterexample (`AACAC`/`ACGAA` $\to$ `AACGA`); BB decoder-mismatch resolution; falsification ladder to $d_L \ge 5$; `AGENT_REFLECTION.md` and `THEORETICAL_PROBLEMS.md`. | `project_files/` (original Aug snapshot) |
+| Aug 10 – Oct 3, 2026 | Early notes recording Theorem A (necessity), Theorem B ($4t+1$ sufficiency/tightness), $2t+3$ correction, decoder ordering, and `framecodes` design (artifacts were missing from the archive). | Archive notes (now fully superseded below) |
+| Nov 21, 2026 | Archive sanity check (`new_checks_2026-11-21/check_n5_ball_code.py`) caught the stale $n=5$ "6 / 50%" bug in the Aug draft (found 13-word ball-disjoint code). | `new_checks_2026-11-21/` |
+| Nov 22, 2026 | Full rebuild & formal verification: 5 zero-`sorry` Lean 4 Core proof modules (`lean_proofs/*.lean`), 5 import-safe Python scripts (`src/*.py`) + 4 verified JSON checkpoints (`results/*.json`), 4-gate citation-backed literature audit (Clarke–Ferreira, Hawkins/FREE, burst-deletion, Sloane/OEIS), errata fixes (including Corollary 2 exponential-gap fix and Proposition 2 dual-proof fix), and full sync of `slcodes.tex`, `CLAIMS.md`, and `WHAT_WE_LEARNED.md`. | `lean_proofs/`, `src/`, `results/`, `project_files/slcodes.tex`, `project_files/CLAIMS.md` |
 
-## 3. Results
+---
 
-### 3.1 Windowed channel — foundations [FILES]
+## 3. Consolidated Results
 
-- **Exact decodability (Thm 1, proved).** A set C ⊆ Σ^n has a zero-error
-  window decoder iff the read balls B_t(w), w ∈ C, are pairwise disjoint. No
-  metric axioms are used, so the non-metricity of d_SL (Hawkins et al. 2018)
-  does not matter.
-- **SL rule is insufficient (Thm 2, proved by witness).** AACAC and ACGAA have
-  d_SL = 3, yet one insertion into each gives the identical 5-base window
-  AACGA. 7,716 unordered pairs at q=4, n=5 have d_SL ≥ 3 and intersecting
-  balls. The witness was re-checked with `slcode.py` while building this
-  archive (d_SL = 3; AACGA lies in both balls).
-- **Full-read criterion (Prop 2, proved).** For a decoder that sees the entire
-  read (the BB decoder), u ≠ v are ambiguous iff some corruptions x_u, x_v
-  within t edits are prefix-compatible.
-- **BB is not refuted — it is a decoder mismatch.** At q=4, n=5, t=1, zero of
-  356,238 pairs with d_SL ≥ 3 are prefix-compatible. BB's rule is sound for
-  BB's full-read decoder in the tested regime; the guarantee is lost when the
-  same codes are consumed by fixed-window extractors. BB's metric-based
-  *proof* still does not stand as written.
+### 3.1 Windowed channel & decoder hierarchy [LEAN4]
 
-### 3.2 Distance thresholds
+All results below are formally machine-checked in pure Lean 4.36.0 Core (`lean_proofs/*.lean`, zero `sorry`, standard axioms only):
 
-- **Necessity, verified regime [FILES].** At q=4, t=1, n ≤ 5: disjoint balls
-  ⇒ d_SL ≥ 3. Stated as Conjecture 1 for general parameters in the Aug draft.
-- **Theorem A — necessity, all parameters [NOTES].** Disjoint read balls ⇒
-  d_SL ≥ 2t+1 for all q, n, t, resolving Conjecture 1. Recorded key tool:
-  *right-invariance* — re-attach the discarded suffix rather than truncate, so
-  constructed strings stay within edit distance t of the target.
-  - ⚠ The saved note words this as "disjoint **iff** d_SL ≥ 2t+1". That cannot
-    be the intended statement: the AACAC/ACGAA witness has d_SL = 3 with
-    intersecting balls, so the converse is false at t=1. The consistent
-    reading, matching the "Necessity" label, is the one-directional
-    implication above. Check the actual theorem text when the newer
-    manuscript is recovered.
-- **d_L ≥ 5 sufficient at t=1 [FILES].** Verified q=4, n ≤ 7 on greedy codes
-  (`route2d.py`). Not novel: Clarke–Ferreira 2004.
-- **Theorem B — d_L ≥ 4t+1 sufficient, all parameters, tight [NOTES].**
-  Recorded proof idea is a *metric sandwich*: a windowed read ball sits
-  between the plain-Levenshtein balls of radius t and 2t, so two codewords
-  sharing a window are within d_L ≤ 4t. Tightness at d_L = 4t is recorded as
-  certified by explicit 2t-shift witnesses for all tested t.
-- **Correction [NOTES].** The general pattern "d_L ≥ 2t+3" that appears in the
-  August draft (abstract, §3.2, CLAIMS.md, THEORETICAL_PROBLEMS.md P2) is
-  wrong for t ≥ 2. It holds only at t=1, where 2t+3 = 4t+1 = 5. **The
-  `slcodes.tex`/`.pdf` in this archive still carry the uncorrected claim.**
-- **Decoder ordering [NOTES].** Window decodability strictly implies full-read
-  decodability.
-- **Three-tier picture at q=4, n=5, t=1 [FILES].** d_SL ≥ 3 (unsound for
-  windows) / exact ball optimum (6, certified) / d_L ≥ 5 (sound, greedy
-  size 4).
+- **Theorem 1 — Exact decodability (`WindowedChannel.lean`, `SlCodes.thm_exact_decodability`).** A codebook $C \subseteq \Sigma^n$ admits a zero-error fixed-window decoder iff the read balls $\mathcal{B}_t(w)$, $w \in C$, are pairwise disjoint. Uses no metric axioms (cf. Hawkins et al. 2018 `DecodeSphere` packing).
+- **Theorem 2 — SL rule is insufficient (`CounterexampleAndTightness.lean`, `SlCodes.thm_sl_insufficient`, `cor_sl_not_window_decodable`).** `AACAC` and `ACGAA` have $d_{\mathrm{SL}} = 3 = 2t+1$ ($t=1$), yet one insertion into each yields the identical 5-base window `AACGA`. Exhaustively, $7{,}716$ unordered pairs at $q=4, n=5, t=1$ have $d_{\mathrm{SL}} \ge 3$ and intersecting read balls (`results/exact_optima.json`: `356,238 - 348,522 = 7,716`).
+- **Theorem 3 / Theorem A — Necessity for all $q, n, t$ (`Necessity.lean`, `SlCodes.thm_necessity`, `thm_fullread_necessity`).** For all $q, n, t \ge 1$, disjoint read balls (and indeed full-read decodability) **strictly imply** $d_{\mathrm{SL}}(u, v) \ge 2t+1$. Proved via edit-script midpoint splitting (`lev_split`) + right-invariance of Levenshtein distance (`lev_right_invariance`). **Strictly one-way ($\Rightarrow$), never `iff`.** Resolves former Conjecture 1 completely.
+- **Proposition 1 — Full-read criterion (`WindowedChannel.lean`, `SlCodes.prop_fullread_decodability`).** Under the Buschmann–Bystrykh full-read decoder, $u \ne v$ are ambiguous iff some corruptions $x_u, x_v$ within $t$ edits are prefix-compatible.
+- **Corollary 1 — Decoder ordering (`WindowedChannel.lean`, `SlCodes.cor_window_implies_fullread`).** Fixed-window decodability strictly implies full-read decodability, which implies $d_{\mathrm{SL}} \ge 2t+1$.
+- **Theorem 4 / Theorem B — Sufficiency and universal tightness of $d_L \ge 4t+1$ (`EditDistance.lean`, `SlCodes.thm_4t1_sufficient_concrete`; `CounterexampleAndTightness.lean`, `SlCodes.thm_4t_tight_universal`).**
+  - *(a) Metric sandwich:* Every $p \in \mathcal{B}_t(w)$ satisfies $d_L(w, p) \le 2t$, so $d_L(u, v) \ge 4t+1 \implies \mathcal{B}_t(u) \cap \mathcal{B}_t(v) = \emptyset$ for all $q, n, t \ge 1$.
+  - *(b) Universal tightness:* For every alphabet with $a \ne b$ ($q \ge 2$), every $t \ge 1$, and every $n \ge 4t$, $u = a^{n-2t} b^{2t}$ and $v = a^{n-4t} b^{2t} a^{2t}$ satisfy $d_L(u, v) = 4t$ and share $p = a^{n-4t} b^t a^{2t} b^t \in \mathcal{B}_t(u) \cap \mathcal{B}_t(v)$.
+  - **Erratum fixed:** Every occurrence of the false general "$d_L \ge 2t+3$" threshold from the August draft has been removed ($2t+3$ agrees with $4t+1$ only at $t=1$ and fails at every $t \ge 2$, as also directly witnessed in `results/verify_t2.json`).
 
-### 3.3 Constrained single-indel codes (classical, non-windowed) [FILES]
+### 3.2 Full-read soundness & `t = 2` verification [VERIFIED / JSON]
 
-Over S_q(n,h), strings with homopolymer runs ≤ h:
+- **$t = 1$ full-read check (`project_files/verify_fullread.py`):** 0/356,238 pairs with $d_{\mathrm{SL}} \ge 3$ at $q=4, n=5, t=1$ are prefix-compatible.
+- **$t = 2$ verification (`src/verify_t2.py` $\to$ `results/verify_t2.json`):**
+  - Exhaustive $q=2, n=4..8$ (43,400 pairs) and $S_4$-exhaustive $q=4, n=4..5$ (556,416 pairs): **0 violations** of necessity, $4t+1 = 9$ sufficiency, decoder ordering, or full-read soundness (0/1,328 binary + 0/3,666 quaternary pairs with $d_{\mathrm{SL}} \ge 5$; plus 0/40 sampled pairs at $q=4, n=6..8$).
+  - Falsifies $d_L = 2t+3 = 7$: 2/7 colliding pairs at $q=2, n=7$ (`0000111`/`1111000` $\to$ `0011100`), 34/127 at $q=2, n=8$, and `AAACCCC`/`CCCAAAA` $\to$ `CCAAACC` at $q=4, n=7$.
+  - Tightness at $d_L = 4t = 8$: attained at $q=2, n=8$ (`00001111`/`11110000` $\to$ `00111100`) and $q=4, n=8, 9, 10$.
+  - Explicit $t=2$ SL window-collision witnesses at $q=4$ (both full-read safe): `ACTAAAT`/`CTCCGAC` $\to$ `ACTACGA` ($n=7, d_{\mathrm{SL}}=5$) and `GTCCCTTC`/`TGTGCTGG` $\to$ `TGTCCCTG` ($n=8, d_{\mathrm{SL}}=5$).
 
-- Lemmas: |D_1(x)| = number of runs; runs ≥ ⌈n/h⌉; one deletion maps S(n,h)
-  into S(n−1,2h), tight at a^h b a^h.
-- Packing upper bound: |C| ≤ |S_q(n−1,2h)| / ⌈n/h⌉.
-- Tenengolts pigeonhole lower bound: |C| ≥ |S_q(n,h)| / (qn).
-- Hence max code size is Θ(|S|/n) with explicit constants. Constant-factor
-  gap and t ≥ 2 are open.
+### 3.3 Exact certifications, three-tier separation, whitelists, and empirical audit [VERIFIED / JSON]
 
-### 3.4 LP ceiling [FILES]
+- **Exact & bounded three-tier table (`src/certify_exact.py` $\to$ `results/exact_optima.json`):**
+  - $q=4, t=1, n=4$ unconstrained (256): $A_{\mathrm{CF}} = 1$, $\alpha(\text{ball}) = 6$, $\alpha(\text{SL}) = 6$ (all `CERTIFIED`).
+  - $q=4, t=1, n=4, h \le 2$ (228): $A_{\mathrm{CF}} = 1$, $\alpha(\text{ball}) = 5$, $\alpha(\text{SL}) = 5$ (all `CERTIFIED`; optimal SL code has 1 window collision: `ATTG`/`TCTA` $\to$ `ATCT`).
+  - $q=4, t=1, n=5, h \le 2$ (864): $A_{\mathrm{CF}} = 4$ (`CERTIFIED`, `CCGCC, GGAGG, AATAA, TTCTT`); $\alpha(\text{ball}) \in [13, 25]$ (`BEST-FOUND` + integer-certified LP dual UB); $\alpha(\text{SL}) \in [14, 44]$ (6 window collisions).
+  - $q=4, t=1, n=5$ unconstrained (1,024): $A_{\mathrm{CF}} = 4$ (`CERTIFIED`, `AAAAA, CCCCC, GGGGG, TTTTT`); $\alpha(\text{ball}) \in [15, 29]$ (`BEST-FOUND` + LP dual UB) — **3.75×** (`+275%`) over exact $A_{\mathrm{CF}} = 4$ (completely resolving the stale Aug draft "6 / 50%" erratum!); $\alpha(\text{SL}) \in [16, 49]$ (8 window collisions).
+- **Practical windowed-safe whitelists at $n = 6, 8, 10, 12$ (`src/generate_whitelists.py` $\to$ `results/whitelists_n6_n12.json`):**
+  All 16 codebooks ($t=1$, GC $0.4\text{--}0.6$, $h \le 2$ and $h \le 3$) independently verified `valid: true`. Exact ball-disjoint designs outperform $d_L \ge 5$ codes by **3.67×–9.94×** over identical candidate pools:
+  - $n=6$: 22 vs 6 ($h \le 2$, 3.67×), 25 vs 6 ($h \le 3$, 4.17×) [exhaustive pools]
+  - $n=8$: 178 vs 24 ($h \le 2$, 7.42×), 199 vs 26 ($h \le 3$, 7.65×) [exhaustive pools]
+  - $n=10$: 835 vs 84 ($h \le 2$, 9.94×), 928 vs 96 ($h \le 3$, 9.67×) [5,000-word random pools]
+  - $n=12$: 2,162 vs 334 ($h \le 2$, 6.47×), 2,388 vs 392 ($h \le 3$, 6.09×) [3,500-word random pools]
+- **Empirical silent-failure audit of `DNABarcodes`-style greedy $d_{\mathrm{SL}} \ge 3$ codebooks (`src/audit_deployed.py` $\to$ `results/audit_sl_n8_n12.json`):**
+  Across all 8 audited codebooks ($n = 6, 8, 10, 12$; $h \le 3$, GC $0.4\text{--}0.6$; Conway lex & randomized greedy), every pair satisfies $d_{\mathrm{SL}} \ge 3$ and experiences **0 full-read collisions**, while silent fixed-window collisions affect **2.6%–58.9%** of barcodes:
+  - $n=6$: 6/325 pairs (10/26 = 38.5% barcodes, Conway) and 3/190 (6/20 = 30.0%, rand)
+  - $n=8$: 93/22,791 (126/214 = 58.9%, Conway) and 47/13,861 (77/167 = 46.1%, rand)
+  - $n=10$: 67/73,536 (114/384 = 29.7%, Conway) and 31/73,536 (57/384 = 14.8%, rand)
+  - $n=12$: 9/73,536 (18/384 = 4.7%, Conway) and 5/73,536 (10/384 = 2.6%, rand)
 
-- The exact fractional-matching LP dominates every sphere-packing-family
-  bound (Levenshtein, Kulkarni–Kiyavash, generalized sphere packing), also
-  under constraints.
-- Binary t=2: integrality gap grows (1.14, 1.18, 1.17, ≥1.28 at n=7..10);
-  clique and odd-cycle cuts move the LP by under 0.1%. Scoping conclusion:
-  the open n^t vs n^{2t} gap cannot be closed by any ball-weighting argument.
+### 3.4 Constrained single-indel codes & LP dominance [LEAN4 + PROVED]
 
-### 3.5 Certified numbers [FILES]
+Over $S_q(n, h)$ (homopolymer runs $\le h$, classical non-windowed single-indel channel):
+- **Lemmas 1–3 [LEAN4]** (`ConstrainedIndels.lean`): $|D_1(x)| = r(x)$, $r(x) \ge \lceil n/h \rceil$, and $D_1(S_q(n,h)) \subseteq S_q(n-1, 2h)$ tight at $a^h b a^h$.
+- **Theorems 5–6 & Corollary 2 [PROVED]:** Explicit non-asymptotic sandwich $|S_q(n,h)|/(qn) \le M_q(n,h) \le |S_q(n-1, 2h)|/\lceil n/h \rceil \le (h/n)|S_q(n-1, 2h)|$.
+  - **Erratum fixed (2026-11-22):** The August draft falsely claimed the upper/lower ratio was a bounded multiplicative constant in $n$ ("$\Theta(|S|/n)$ with explicit constants"). Because $\lambda_{q,2h} > \lambda_{q,h}$ strictly (e.g., $\lambda_{4,4}/\lambda_{4,2} \approx 3.988/3.791 \approx 1.052$), the ratio actually grows as $\Theta((\lambda_{q,2h}/\lambda_{q,h})^n)$ (modest at $n \le 12$, diverging asymptotically). Corollary 2 in `slcodes.tex` has been corrected.
+- **Proposition 2 (LP dominance) [PROVED]:** Fractional-matching LP $\nu^*(S)$ dominates all dual-feasible sphere-packing bounds, and any unconstrained dual-feasible weighting restricts validly to $D_t(S)$.
+  - **Erratum fixed (2026-11-22):** Fixed the dual-restriction proof in `slcodes.tex` (surviving dual constraints are *identical* to the unconstrained ones, not sub-sums).
+- **Binary baseline (Table 1) [LIT]:** All Table 1 binary deletion-code optima reproduce known published results: $t=1$: $16\,(n=7), 30\,(n=8)$ (Sloane 2002, Applegate, OEIS `A000016`); $t=2$: $4, 5, 7, 11\,(n=6..9)$ and $16\,(n=10)$ (already proved exact by J. B. Shearer, Sept. 2003, OEIS `A057591`; Sloane `A265032`; Butenko et al. 2009; Kulkarni–Kiyavash 2013). The LP integrality gap grows at $t=2$ and clique/odd-cycle cuts move $\nu^*$ by $< 0.1\%$.
 
-- Binary: t=1 max code 16 (n=7), 30 (n=8); t=2 max code 4, 5, 7, 11 at
-  n=6..9; n=10 in [16, 19] (not certified). These binary values very likely
-  reproduce known ones — do not call them new.
-- Quaternary windowed, t=1: n=4 unconstrained α(ball) = α(SL) = 6; n=4, h≤2:
-  5 = 5; n=5, h≤2: 13 for both, **best-found at time limit, not certified**.
+### 3.5 Literature & novelty audit findings [LIT]
 
-### 3.6 framecodes package [NOTES]
+1. **Clarke & Ferreira (ISIT 2004, AFRICON 2004, SAIEE 2006):** Confirmed they studied binary fixed-length decoding windows, proved $d_L \ge 5$ sufficiency at $t=1$, noted plain Levenshtein suboptimality, and introduced "Levenshtein decoding distance" (LDD). All three papers are now cited in `slcodes.tex`. Full texts remain paywalled, so exact LDD-vs-ball equivalence and whether $4t+1$ appears in full text remain explicitly tagged `TODO`.
+2. **Hawkins et al. (PNAS 2018, `hawkjo/freebarcodes`):** **Major framing correction.** FREE = *Filled/Truncated Right End Edit* already models fixed-length window decoding! Hawkins et al. proved both $d_{\mathrm{SL}}$ and FREE divergence are non-metric and constructed FREE codes by packing disjoint fixed-window `DecodeSphere` balls (NOT by thresholding $d_{\mathrm{SL}} \ge 2t+1$). Archived `project_files/audit_free.py` had a false model assumption (`free_div == seqlev`) and must NOT be cited. Never claim Hawkins's published lists fail.
+3. **Burst-deletion / `frame+edit` channel:** Classical burst-deletion and mixed burst+edit literature (Levenshtein 1970, Schoeny et al. 2017, Lenz & Polyanskii 2020, Song et al. 2022/2023) studies *isolated* codewords with bursts at *arbitrary interior positions*. Our `src/slcodes_lib.py` now includes unified `frame+edit-isolated` and `frame+edit-windowed` semantics (known boundary frame deletion + $s$ edits), kept cleanly out of main novelty claims in `slcodes.tex` as companion/future work.
+4. **Sloane / OEIS binary tables:** All Table 1 binary optima (including $n=10, t=2 \to 16$, Shearer 2003) are known and properly attributed.
 
-v0.1.0, Python 3.12 standard library only. Formalizes a channel with s edits
-plus deletion of one contiguous frame at the codeword boundary, under two
-semantics (isolated, windowed). Modules: model, distance, balls, filters,
-construct, validate, exact, io_utils, cli. Recorded lesson: the two modes give
-substantially different codebook sizes, so the mode must be surfaced
-prominently to users. **The package is not in this archive.**
-
-### 3.7 Inconsistency found while compiling this archive (2026-11-21)
-
-The August draft's three-tier table and abstract say the exact ball optimum at
-q=4, n=5, t=1 is **6 (certified)**, "exceeding greedy Clarke–Ferreira codes by
-50%". That cannot be right:
-
-- The draft's own Table 2 reports a 13-word ball-independent code at n=5 with
-  h ≤ 2, and a constrained code is also an unconstrained code.
-- A fresh randomized-greedy run (`new_checks_2026-11-21/check_n5_ball_code.py`,
-  result in the JSON beside it) finds 13 pairwise ball-disjoint words at n=5
-  unconstrained, re-verified pair by pair.
-
-So α(ball) ≥ 13 at n=5. The "6" matches the certified n=4 unconstrained value
-and was probably carried into the n=5 row. CLAIMS.md has no entry backing a
-certified n=5 unconstrained optimum. The three-tier row, the abstract's "50%",
-PROGRESS.md ("ball-opt 6") and THEORETICAL_PROBLEMS.md P3 ("α_ball = 6") all
-need correcting; the true gap over d_L ≥ 5 (size 4) is at least 13 vs 4. The
-SL row's "6" in the same table is suspect for the same reason. It is possible
-later sessions already fixed this; the files in hand do not show it.
+---
 
 ## 4. What is still open
 
-Ordered queue as last recorded (Oct 3):
+1. **Clarke–Ferreira paywalled full texts (`TODO`):** Obtain ISIT 2004 / AFRICON 2004 / SAIEE 2006 full texts to check exact LDD definition vs. read-ball disjointness and whether $4t+1$ appears for general $t$.
+2. **Hawkins et al. `freebarcodes` bit-for-bit check (`TODO`):** Download published `.txt` lists from `hawkjo/freebarcodes` and test against our exact $\mathcal{B}_t(w)$ definition (checking any sequential vs. simultaneous fill/truncation edge cases).
+3. **Exact certification at $n = 5$ and certified separation $\alpha(\text{ball}) < \alpha(\text{SL})$:** At $n=5$, best-found SL exceeds best-found ball by $+1$ (`16` vs `15` unconstrained; `14` vs `13` for $h \le 2$), but the proved intervals `[15, 29]` vs `[16, 49]` and `[13, 25]` vs `[14, 44]` still overlap.
+4. **General full-read soundness of $d_{\mathrm{SL}} \ge 2t+1$:** Verified at $q=4, n=5, t=1$ and $t=2$ small regimes ($q=2, n=4..8$; $q=4, n=4..5$); general proof for all $(q, n, t)$ remains open.
+5. **Tightening constrained single-indel bounds:** Closing the $\lambda_{q,2h}/\lambda_{q,h}$ exponent gap in Corollary 2 and extending Theorem 5 to $t \ge 2$.
+6. **Companion `frame+edit` study:** Benchmark isolated vs. windowed boundary-frame + edit capacities using `src/slcodes_lib.py` and compare against burst-deletion baselines.
+7. **Classical $n^t$ vs $n^{2t}$ asymptotic gap:** Out of scope for this paper; cheap undone diagnostic is Lovász $\vartheta$ at $n = 9, 10, t = 2$.
 
-1. Get the Clarke–Ferreira 2004/2006 full text. This is the novelty gate: if
-   their "Levenshtein decoding distance" is already the exact ball criterion,
-   Theorem 1 is a rediscovery and the framing must change.
-2. DNABarcodes audit at deployed parameters (n = 8–12, d_SL = 3 and 5): count
-   pairs that are silently undecodable under window semantics. This is the
-   applied impact number.
-3. Certify the † table entries (binary n=10 t=2; quaternary n=5 h≤2).
-4. n=6 MILP with the new pruning bounds.
-5. Audit the frame+edit criterion against the burst-deletion literature
-   (Levenshtein bursts, Schoeny et al.) before claiming anything.
-6. Decide whether the windowed-frame channel is a companion section/paper.
+---
 
-Also open:
+## 5. Method lessons (reinforced)
 
-- Is α(ball) = α(SL) always, or is there a certified separation at some n?
-- Does d_SL ≥ 2t+1 imply prefix-incompatibility (full-read soundness) for all
-  parameters? Only verified at q=4, n=5, t=1.
-- Hawkins et al. FREE-divergence published lists: not audited. Nothing here
-  claims their codes are broken.
-- Constrained packing for t ≥ 2; sharp constants in Θ(|S|/n).
-- Unexplored: effect of complementary sequences, reversal, and concatenation
-  on the boundaries; whether FFT-based techniques help.
-- Classical n^t vs n^{2t} asymptotic gap: out of scope; cheap undone
-  experiment is Lovász ϑ at n = 9, 10, t = 2.
+- **Decoder-first framing:** Ask what the extraction operator observes and when observations collide, not which distance threshold looks plausible.
+- **Verify before proving, and machine-check in Lean 4:** Pure Lean 4 Core formalization (`lean_proofs/*.lean`) eliminated every ambiguity in the edit-script splitting, right-invariance, metric sandwich, and $2t$-shift tightness arguments, while referee-reading Section 4 & Section 5 caught two subtle pen-and-paper errors from the August draft (`\Theta(|S|/n)` vs $\lambda_{q,2h}/\lambda_{q,h}$, and dual sub-sum wording).
+- **Never extrapolate from $t = 1$:** $2t+3$ and $4t+1$ agree only at $t=1$.
+- **Audit literature before claiming novelty:** Web-search verification corrected the Hawkins/FREE framing and properly attributed every Table 1 binary optimum (including Shearer's 2003 proof of $n=10, t=2 \to 16$).
+- **Consume tables strictly from JSON checkpoints:** Never copy numbers from old prose (`results/*.json` is single source of truth).
+- **Script hygiene:** Every script in `src/` is `if __name__ == "__main__":` guarded with zero import-time side effects.
 
-## 5. Method lessons
-
-- **Decoder-first framing.** Ask what the extraction operator observes and
-  when observations collide, not which distance threshold is safe. This
-  reframe produced both the counterexample and the exact 4t+1 result.
-- **Verify before proving.** Exhaustive enumeration at small parameters before
-  writing a proof. The headline counterexample came out of a soundness check
-  that was expected to pass.
-- **Falsification ladders.** Extract and diagnose the specific violating pair
-  before the next attempt. The rungs taught: substitution blindness
-  (Tenengolts), shift + boundary wildcard (single-edit), double boundary
-  discount (d_L ≥ 4).
-- **Audit before draft.** Model audit → novelty audit → theorems → draft. The
-  first draft was written before the BB and CF audits, and both changed the
-  framing.
-- **Published-first check before the word "first" or "new".**
-- **Claims manifest.** Every claim tagged PROVED / VERIFIED(regime) /
-  CERTIFIED / BEST-FOUND / CONJECTURE / TODO with an evidence artifact.
-- **Checkpoint everything.** Write scripts, JSON results and notes to disk
-  before moving on; consume tables from JSON; trust JSON over prose numbers.
-- **Script hygiene.** `if __name__ == "__main__"` guards; an import-time
-  experiment in `verify_sl.py` cost two timeouts. (`verify_fullread.py`,
-  `route2d.py` and `audit_free.py` in this archive still run at import.)
-- **Extrapolating from t=1 is dangerous.** 2t+3 and 4t+1 agree at t=1 and
-  nowhere else; the wrong general pattern survived in the draft until t ≥ 2
-  was examined.
-- **LaTeX check.** Run pdflatex twice, then grep the second log for
-  `undefined`, `multiply`, `error`.
+---
 
 ## 6. Epistemic caveats
 
-- All proofs are pen-and-paper and have not been refereed by a human
-  mathematician. Computation corroborates; it does not replace review.
-- Verified claims hold only in their stated regimes.
-- Everything tagged [NOTES] in this document rests on short session notes,
-  not on artifacts in hand.
+- Theorems 1–4, Proposition 1, Corollary 1, and Lemmas 1–3 are machine-checked in Lean 4.36.0 Core (`lean_proofs/*.lean`), verifying logical validity from Lean's standard axioms; independent human review of definitions (confirming our Lean definitions faithfully match the biological/coding-theory prose) remains good practice.
+- Theorems 5–6, Corollary 2, and Proposition 2 are pen-and-paper proofs and have not yet been formalized in Lean 4.
+- Computational claims hold only in their stated regimes and are backed by JSON checkpoints in `results/`.
