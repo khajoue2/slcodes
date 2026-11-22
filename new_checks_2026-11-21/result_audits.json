@@ -1,0 +1,4552 @@
+{
+  "meta": {
+    "script": "new_checks_2026-11-21/audit_literature_and_barcodes.py",
+    "alphabet": "ACGT",
+    "bio_filter": "max homopolymer run h <= 2 and GC in [40%, 60%]",
+    "generated_at_epoch": 1795322312,
+    "elapsed_seconds": 317.2
+  },
+  "part1_hawkins_freediv_audit": [
+    {
+      "q": 2,
+      "n": 5,
+      "t": 1,
+      "num_words": 32,
+      "total_pairs": 496,
+      "B_t_asymmetric_pairs": 0,
+      "B_2t_asymmetric_pairs": 0,
+      "pairs_SL_ge_2t1": 89,
+      "pairs_SL_ge_2t1_with_ball_collision": 0,
+      "pairs_FreeDiv_ge_2t1": 89,
+      "pairs_FreeDiv_ge_2t1_with_ball_collision": 0,
+      "pairs_FreeDiv_le_2t_with_disjoint_balls": 0,
+      "pairs_where_SL_and_FreeDiv_disagree_on_2t1_threshold": 0,
+      "pairs_SL_ge_2t1_but_FreeDiv_le_2t": 0,
+      "pairs_SL_le_2t_but_FreeDiv_ge_2t1": 0,
+      "witness_FreeDiv_encode_sphere_failure": null,
+      "witness_FreeDiv_encode_sphere_conservative": null,
+      "witness_SL_ge_2t1_but_FreeDiv_le_2t": null,
+      "witness_SL_le_2t_but_FreeDiv_ge_2t1": null,
+      "headline_AACAC_ACGAA": null
+    },
+    {
+      "q": 2,
+      "n": 6,
+      "t": 1,
+      "num_words": 64,
+      "total_pairs": 2016,
+      "B_t_asymmetric_pairs": 0,
+      "B_2t_asymmetric_pairs": 0,
+      "pairs_SL_ge_2t1": 607,
+      "pairs_SL_ge_2t1_with_ball_collision": 4,
+      "pairs_FreeDiv_ge_2t1": 607,
+      "pairs_FreeDiv_ge_2t1_with_ball_collision": 4,
+      "pairs_FreeDiv_le_2t_with_disjoint_balls": 0,
+      "pairs_where_SL_and_FreeDiv_disagree_on_2t1_threshold": 0,
+      "pairs_SL_ge_2t1_but_FreeDiv_le_2t": 0,
+      "pairs_SL_le_2t_but_FreeDiv_ge_2t1": 0,
+      "witness_FreeDiv_encode_sphere_failure": {
+        "u": "AACACA",
+        "v": "CAAACC",
+        "d_L": 3,
+        "d_SL": 3,
+        "colliding_window": "CAACAC",
+        "note": "FreeDiv(u,v) >= 3 (v not in B_2(u)), yet colliding_window in B_1(u) & B_1(v)!"
+      },
+      "witness_FreeDiv_encode_sphere_conservative": null,
+      "witness_SL_ge_2t1_but_FreeDiv_le_2t": null,
+      "witness_SL_le_2t_but_FreeDiv_ge_2t1": null,
+      "headline_AACAC_ACGAA": null
+    },
+    {
+      "q": 2,
+      "n": 6,
+      "t": 2,
+      "num_words": 64,
+      "total_pairs": 2016,
+      "B_t_asymmetric_pairs": 0,
+      "B_2t_asymmetric_pairs": 0,
+      "pairs_SL_ge_2t1": 15,
+      "pairs_SL_ge_2t1_with_ball_collision": 0,
+      "pairs_FreeDiv_ge_2t1": 15,
+      "pairs_FreeDiv_ge_2t1_with_ball_collision": 0,
+      "pairs_FreeDiv_le_2t_with_disjoint_balls": 0,
+      "pairs_where_SL_and_FreeDiv_disagree_on_2t1_threshold": 0,
+      "pairs_SL_ge_2t1_but_FreeDiv_le_2t": 0,
+      "pairs_SL_le_2t_but_FreeDiv_ge_2t1": 0,
+      "witness_FreeDiv_encode_sphere_failure": null,
+      "witness_FreeDiv_encode_sphere_conservative": null,
+      "witness_SL_ge_2t1_but_FreeDiv_le_2t": null,
+      "witness_SL_le_2t_but_FreeDiv_ge_2t1": null,
+      "headline_AACAC_ACGAA": null
+    },
+    {
+      "q": 4,
+      "n": 4,
+      "t": 1,
+      "num_words": 256,
+      "total_pairs": 32640,
+      "B_t_asymmetric_pairs": 0,
+      "B_2t_asymmetric_pairs": 0,
+      "pairs_SL_ge_2t1": 12618,
+      "pairs_SL_ge_2t1_with_ball_collision": 396,
+      "pairs_FreeDiv_ge_2t1": 12618,
+      "pairs_FreeDiv_ge_2t1_with_ball_collision": 396,
+      "pairs_FreeDiv_le_2t_with_disjoint_balls": 0,
+      "pairs_where_SL_and_FreeDiv_disagree_on_2t1_threshold": 0,
+      "pairs_SL_ge_2t1_but_FreeDiv_le_2t": 0,
+      "pairs_SL_le_2t_but_FreeDiv_ge_2t1": 0,
+      "witness_FreeDiv_encode_sphere_failure": {
+        "u": "ACAC",
+        "v": "CGAA",
+        "d_L": 3,
+        "d_SL": 3,
+        "colliding_window": "ACGA",
+        "note": "FreeDiv(u,v) >= 3 (v not in B_2(u)), yet colliding_window in B_1(u) & B_1(v)!"
+      },
+      "witness_FreeDiv_encode_sphere_conservative": null,
+      "witness_SL_ge_2t1_but_FreeDiv_le_2t": null,
+      "witness_SL_le_2t_but_FreeDiv_ge_2t1": null,
+      "headline_AACAC_ACGAA": null
+    },
+    {
+      "q": 4,
+      "n": 5,
+      "t": 1,
+      "num_words": 1024,
+      "total_pairs": 523776,
+      "B_t_asymmetric_pairs": 0,
+      "B_2t_asymmetric_pairs": 0,
+      "pairs_SL_ge_2t1": 356238,
+      "pairs_SL_ge_2t1_with_ball_collision": 7716,
+      "pairs_FreeDiv_ge_2t1": 356238,
+      "pairs_FreeDiv_ge_2t1_with_ball_collision": 7716,
+      "pairs_FreeDiv_le_2t_with_disjoint_balls": 0,
+      "pairs_where_SL_and_FreeDiv_disagree_on_2t1_threshold": 0,
+      "pairs_SL_ge_2t1_but_FreeDiv_le_2t": 0,
+      "pairs_SL_le_2t_but_FreeDiv_ge_2t1": 0,
+      "witness_FreeDiv_encode_sphere_failure": {
+        "u": "AACAC",
+        "v": "ACGAA",
+        "d_L": 3,
+        "d_SL": 3,
+        "colliding_window": "AACGA",
+        "note": "FreeDiv(u,v) >= 3 (v not in B_2(u)), yet colliding_window in B_1(u) & B_1(v)!"
+      },
+      "witness_FreeDiv_encode_sphere_conservative": null,
+      "witness_SL_ge_2t1_but_FreeDiv_le_2t": null,
+      "witness_SL_le_2t_but_FreeDiv_ge_2t1": null,
+      "headline_AACAC_ACGAA": {
+        "u": "AACAC",
+        "v": "ACGAA",
+        "p": "AACGA",
+        "d_L_u_v": 3,
+        "d_SL_u_v": 3,
+        "p_in_B1_u": true,
+        "p_in_B1_v": true,
+        "v_in_B1_u": false,
+        "v_in_B2_u": false,
+        "FreeDiv_u_v_gt_2": true,
+        "triangle_ineq_violation": true
+      }
+    }
+  ],
+  "part2_dnabarcodes_greedy_audits": [
+    {
+      "n": 5,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 1024,
+      "full_space": true,
+      "ambient_space_size": 1024,
+      "target_cap": null,
+      "codebook_size": 13,
+      "total_pairs": 78,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 3,
+      "window_collision_pair_pct": 3.8462,
+      "affected_barcodes_window": 5,
+      "affected_barcode_pct": 38.46,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "ACGTA",
+          "v": "CGGTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ACGGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 3"
+            ],
+            "intermediate": "ACGGTA",
+            "window_step": "truncate ACGGTA to first 5 bases -> ACGGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "ACGGTG",
+            "window_step": "truncate ACGGTG to first 5 bases -> ACGGT"
+          }
+        },
+        {
+          "u": "CGGTG",
+          "v": "GGATA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGGAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "CGGATG",
+            "window_step": "truncate CGGATG to first 5 bases -> CGGAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CGGATA",
+            "window_step": "truncate CGGATA to first 5 bases -> CGGAT"
+          }
+        },
+        {
+          "u": "GCTTG",
+          "v": "TGTTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TGCTT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TGCTTG",
+            "window_step": "truncate TGCTTG to first 5 bases -> TGCTT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 3"
+            ],
+            "intermediate": "TGCTTC",
+            "window_step": "truncate TGCTTC to first 5 bases -> TGCTT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 5,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 1024,
+      "full_space": true,
+      "ambient_space_size": 1024,
+      "target_cap": null,
+      "codebook_size": 10,
+      "total_pairs": 45,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 5,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 592,
+      "full_space": true,
+      "ambient_space_size": 592,
+      "target_cap": null,
+      "codebook_size": 10,
+      "total_pairs": 45,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 4,
+      "window_collision_pair_pct": 8.8889,
+      "affected_barcodes_window": 7,
+      "affected_barcode_pct": 70.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAC",
+          "v": "ACGAA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACGA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 4"
+            ],
+            "intermediate": "AACGAC",
+            "window_step": "truncate AACGAC to first 5 bases -> AACGA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACGAA",
+            "window_step": "truncate AACGAA to first 5 bases -> AACGA"
+          }
+        },
+        {
+          "u": "ACTTC",
+          "v": "CGTTA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ACGTT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 3"
+            ],
+            "intermediate": "ACGTTC",
+            "window_step": "truncate ACGTTC to first 5 bases -> ACGTT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "ACGTTA",
+            "window_step": "truncate ACGTTA to first 5 bases -> ACGTT"
+          }
+        },
+        {
+          "u": "CATGC",
+          "v": "TCTGG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TCATG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TCATGC",
+            "window_step": "truncate TCATGC to first 5 bases -> TCATG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 3"
+            ],
+            "intermediate": "TCATGG",
+            "window_step": "truncate TCATGG to first 5 bases -> TCATG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 5,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 592,
+      "full_space": true,
+      "ambient_space_size": 592,
+      "target_cap": null,
+      "codebook_size": 8,
+      "total_pairs": 28,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 4096,
+      "full_space": true,
+      "ambient_space_size": 4096,
+      "target_cap": null,
+      "codebook_size": 36,
+      "total_pairs": 630,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 19,
+      "window_collision_pair_pct": 3.0159,
+      "affected_barcodes_window": 25,
+      "affected_barcode_pct": 69.44,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACGTA",
+          "v": "ACGGTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACGGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 4"
+            ],
+            "intermediate": "AACGGTA",
+            "window_step": "truncate AACGGTA to first 6 bases -> AACGGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACGGTG",
+            "window_step": "truncate AACGGTG to first 6 bases -> AACGGT"
+          }
+        },
+        {
+          "u": "AACGTA",
+          "v": "CAAGTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CAACGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CAACGTA",
+            "window_step": "truncate CAACGTA to first 6 bases -> CAACGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 4"
+            ],
+            "intermediate": "CAACGTC",
+            "window_step": "truncate CAACGTC to first 6 bases -> CAACGT"
+          }
+        },
+        {
+          "u": "ACGGTG",
+          "v": "AGGATA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ACGGAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 5"
+            ],
+            "intermediate": "ACGGATG",
+            "window_step": "truncate ACGGATG to first 6 bases -> ACGGAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 2"
+            ],
+            "intermediate": "ACGGATA",
+            "window_step": "truncate ACGGATA to first 6 bases -> ACGGAT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 4096,
+      "full_space": true,
+      "ambient_space_size": 4096,
+      "target_cap": null,
+      "codebook_size": 30,
+      "total_pairs": 435,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 6,
+      "window_collision_pair_pct": 1.3793,
+      "affected_barcodes_window": 11,
+      "affected_barcode_pct": 36.67,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "TGGGGC",
+          "v": "GGGTGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TGGGTG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 5"
+            ],
+            "intermediate": "TGGGTGC",
+            "window_step": "truncate TGGGTGC to first 6 bases -> TGGGTG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TGGGTGT",
+            "window_step": "truncate TGGGTGT to first 6 bases -> TGGGTG"
+          }
+        },
+        {
+          "u": "GAGTCA",
+          "v": "GGCTCC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GAGCTC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 4"
+            ],
+            "intermediate": "GAGCTCA",
+            "window_step": "truncate GAGCTCA to first 6 bases -> GAGCTC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 2"
+            ],
+            "intermediate": "GAGCTCC",
+            "window_step": "truncate GAGCTCC to first 6 bases -> GAGCTC"
+          }
+        },
+        {
+          "u": "ACAGCC",
+          "v": "TACGCT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TACAGC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TACAGCC",
+            "window_step": "truncate TACAGCC to first 6 bases -> TACAGC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "TACAGCT",
+            "window_step": "truncate TACAGCT to first 6 bases -> TACAGC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 1160,
+      "full_space": true,
+      "ambient_space_size": 1160,
+      "target_cap": null,
+      "codebook_size": 24,
+      "total_pairs": 276,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 5,
+      "window_collision_pair_pct": 1.8116,
+      "affected_barcodes_window": 10,
+      "affected_barcode_pct": 41.67,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACGGT",
+          "v": "ACTGGA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACTGG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 4"
+            ],
+            "intermediate": "AACTGGT",
+            "window_step": "truncate AACTGGT to first 6 bases -> AACTGG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACTGGA",
+            "window_step": "truncate AACTGGA to first 6 bases -> AACTGG"
+          }
+        },
+        {
+          "u": "ACAAGC",
+          "v": "CATAGG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ACATAG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 4"
+            ],
+            "intermediate": "ACATAGC",
+            "window_step": "truncate ACATAGC to first 6 bases -> ACATAG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "ACATAGG",
+            "window_step": "truncate ACATAGG to first 6 bases -> ACATAG"
+          }
+        },
+        {
+          "u": "AGAGTC",
+          "v": "GAAGTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGAAGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 3"
+            ],
+            "intermediate": "AGAAGTC",
+            "window_step": "truncate AGAAGTC to first 6 bases -> AGAAGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AGAAGTG",
+            "window_step": "truncate AGAAGTG to first 6 bases -> AGAAGT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 1160,
+      "full_space": true,
+      "ambient_space_size": 1160,
+      "target_cap": null,
+      "codebook_size": 20,
+      "total_pairs": 190,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 2,
+      "window_collision_pair_pct": 1.0526,
+      "affected_barcodes_window": 3,
+      "affected_barcode_pct": 15.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GTATCC",
+          "v": "GAGTCT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GTAGTC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 4"
+            ],
+            "intermediate": "GTAGTCC",
+            "window_step": "truncate GTAGTCC to first 6 bases -> GTAGTC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 2"
+            ],
+            "intermediate": "GTAGTCT",
+            "window_step": "truncate GTAGTCT to first 6 bases -> GTAGTC"
+          }
+        },
+        {
+          "u": "GTATCC",
+          "v": "GTCACA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GTCATC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 3"
+            ],
+            "intermediate": "GTCATCC",
+            "window_step": "truncate GTCATCC to first 6 bases -> GTCATC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 5"
+            ],
+            "intermediate": "GTCATCA",
+            "window_step": "truncate GTCATCA to first 6 bases -> GTCATC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 16384,
+      "full_space": true,
+      "ambient_space_size": 16384,
+      "target_cap": null,
+      "codebook_size": 112,
+      "total_pairs": 6216,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 49,
+      "window_collision_pair_pct": 0.7883,
+      "affected_barcodes_window": 68,
+      "affected_barcode_pct": 60.71,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AAACGTA",
+          "v": "AACGGTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AAACGGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 5"
+            ],
+            "intermediate": "AAACGGTA",
+            "window_step": "truncate AAACGGTA to first 7 bases -> AAACGGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AAACGGTG",
+            "window_step": "truncate AAACGGTG to first 7 bases -> AAACGGT"
+          }
+        },
+        {
+          "u": "AAACGTA",
+          "v": "ACAAGTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ACAACGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 2"
+            ],
+            "intermediate": "ACAACGTA",
+            "window_step": "truncate ACAACGTA to first 7 bases -> ACAACGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 5"
+            ],
+            "intermediate": "ACAACGTC",
+            "window_step": "truncate ACAACGTC to first 7 bases -> ACAACGT"
+          }
+        },
+        {
+          "u": "AACGGTG",
+          "v": "AAGGATA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACGGAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "AACGGATG",
+            "window_step": "truncate AACGGATG to first 7 bases -> AACGGAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 3"
+            ],
+            "intermediate": "AACGGATA",
+            "window_step": "truncate AACGGATA to first 7 bases -> AACGGAT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 16384,
+      "full_space": true,
+      "ambient_space_size": 16384,
+      "target_cap": null,
+      "codebook_size": 88,
+      "total_pairs": 3828,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 22,
+      "window_collision_pair_pct": 0.5747,
+      "affected_barcodes_window": 36,
+      "affected_barcode_pct": 40.91,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "TATGATT",
+          "v": "TTAGATG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TATAGAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "TATAGATT",
+            "window_step": "truncate TATAGATT to first 7 bases -> TATAGAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 2"
+            ],
+            "intermediate": "TATAGATG",
+            "window_step": "truncate TATAGATG to first 7 bases -> TATAGAT"
+          }
+        },
+        {
+          "u": "GGACGTG",
+          "v": "GACGATC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GGACGAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "GGACGATG",
+            "window_step": "truncate GGACGATG to first 7 bases -> GGACGAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 1"
+            ],
+            "intermediate": "GGACGATC",
+            "window_step": "truncate GGACGATC to first 7 bases -> GGACGAT"
+          }
+        },
+        {
+          "u": "AGCTAGC",
+          "v": "ACTAAGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGCTAAG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 5"
+            ],
+            "intermediate": "AGCTAAGC",
+            "window_step": "truncate AGCTAAGC to first 7 bases -> AGCTAAG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "AGCTAAGT",
+            "window_step": "truncate AGCTAAGT to first 7 bases -> AGCTAAG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 7568,
+      "full_space": true,
+      "ambient_space_size": 7568,
+      "target_cap": null,
+      "codebook_size": 76,
+      "total_pairs": 2850,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 35,
+      "window_collision_pair_pct": 1.2281,
+      "affected_barcodes_window": 53,
+      "affected_barcode_pct": 69.74,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACC",
+          "v": "ACACACT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACACAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 5"
+            ],
+            "intermediate": "AACACACC",
+            "window_step": "truncate AACACACC to first 7 bases -> AACACAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACACACT",
+            "window_step": "truncate AACACACT to first 7 bases -> AACACAC"
+          }
+        },
+        {
+          "u": "AACAGGT",
+          "v": "GAACGGA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GAACAGG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 1"
+            ],
+            "intermediate": "GAACAGGT",
+            "window_step": "truncate GAACAGGT to first 7 bases -> GAACAGG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 5"
+            ],
+            "intermediate": "GAACAGGA",
+            "window_step": "truncate GAACAGGA to first 7 bases -> GAACAGG"
+          }
+        },
+        {
+          "u": "AACCGCA",
+          "v": "ACCGTCT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACCGTC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 6"
+            ],
+            "intermediate": "AACCGTCA",
+            "window_step": "truncate AACCGTCA to first 7 bases -> AACCGTC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACCGTCT",
+            "window_step": "truncate AACCGTCT to first 7 bases -> AACCGTC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 7568,
+      "full_space": true,
+      "ambient_space_size": 7568,
+      "target_cap": null,
+      "codebook_size": 61,
+      "total_pairs": 1830,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 23,
+      "window_collision_pair_pct": 1.2568,
+      "affected_barcodes_window": 33,
+      "affected_barcode_pct": 54.1,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "ATCGACT",
+          "v": "CATCACA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CATCGAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CATCGACT",
+            "window_step": "truncate CATCGACT to first 7 bases -> CATCGAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 5"
+            ],
+            "intermediate": "CATCGACA",
+            "window_step": "truncate CATCGACA to first 7 bases -> CATCGAC"
+          }
+        },
+        {
+          "u": "ATCGACT",
+          "v": "ATTCGCG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ATTCGAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 2"
+            ],
+            "intermediate": "ATTCGACT",
+            "window_step": "truncate ATTCGACT to first 7 bases -> ATTCGAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "ATTCGACG",
+            "window_step": "truncate ATTCGACG to first 7 bases -> ATTCGAC"
+          }
+        },
+        {
+          "u": "CGGTTGT",
+          "v": "CGTTAGG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGGTTAG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "CGGTTAGT",
+            "window_step": "truncate CGGTTAGT to first 7 bases -> CGGTTAG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "CGGTTAGG",
+            "window_step": "truncate CGGTTAGG to first 7 bases -> CGGTTAG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 65536,
+      "target_cap": null,
+      "codebook_size": 293,
+      "total_pairs": 42778,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 134,
+      "window_collision_pair_pct": 0.3132,
+      "affected_barcodes_window": 171,
+      "affected_barcode_pct": 58.36,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AAAAAGGT",
+          "v": "AAAAGCGA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AAAAAGCG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 7"
+            ],
+            "intermediate": "AAAAAGCGT",
+            "window_step": "truncate AAAAAGCGT to first 8 bases -> AAAAAGCG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AAAAAGCGA",
+            "window_step": "truncate AAAAAGCGA to first 8 bases -> AAAAAGCG"
+          }
+        },
+        {
+          "u": "AAAACTTG",
+          "v": "AAACGTTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AAAACGTT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 6"
+            ],
+            "intermediate": "AAAACGTTG",
+            "window_step": "truncate AAAACGTTG to first 8 bases -> AAAACGTT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AAAACGTTC",
+            "window_step": "truncate AAAACGTTC to first 8 bases -> AAAACGTT"
+          }
+        },
+        {
+          "u": "AAAACTTG",
+          "v": "CAAAATTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CAAAACTT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CAAAACTTG",
+            "window_step": "truncate CAAAACTTG to first 8 bases -> CAAAACTT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "CAAAACTTC",
+            "window_step": "truncate CAAAACTTC to first 8 bases -> CAAAACTT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 65536,
+      "target_cap": null,
+      "codebook_size": 228,
+      "total_pairs": 25878,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 63,
+      "window_collision_pair_pct": 0.2435,
+      "affected_barcodes_window": 99,
+      "affected_barcode_pct": 43.42,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "TTCTACGG",
+          "v": "TTTCACGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TTTCTACG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TTTCTACGG",
+            "window_step": "truncate TTTCTACGG to first 8 bases -> TTTCTACG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 5"
+            ],
+            "intermediate": "TTTCTACGT",
+            "window_step": "truncate TTTCTACGT to first 8 bases -> TTTCTACG"
+          }
+        },
+        {
+          "u": "TTCTACGG",
+          "v": "TATCTAGA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TATCTACG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 2"
+            ],
+            "intermediate": "TATCTACGG",
+            "window_step": "truncate TATCTACGG to first 8 bases -> TATCTACG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 7"
+            ],
+            "intermediate": "TATCTACGA",
+            "window_step": "truncate TATCTACGA to first 8 bases -> TATCTACG"
+          }
+        },
+        {
+          "u": "CCGTTCAG",
+          "v": "CCTCTCAT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CCGTCTCA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 5"
+            ],
+            "intermediate": "CCGTCTCAG",
+            "window_step": "truncate CCGTCTCAG to first 8 bases -> CCGTCTCA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 3"
+            ],
+            "intermediate": "CCGTCTCAT",
+            "window_step": "truncate CCGTCTCAT to first 8 bases -> CCGTCTCA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 14696,
+      "full_space": true,
+      "ambient_space_size": 14696,
+      "target_cap": null,
+      "codebook_size": 193,
+      "total_pairs": 18528,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 93,
+      "window_collision_pair_pct": 0.5019,
+      "affected_barcodes_window": 124,
+      "affected_barcode_pct": 64.25,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACCG",
+          "v": "ACAACACC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACAACAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 7"
+            ],
+            "intermediate": "AACAACACG",
+            "window_step": "truncate AACAACACG to first 8 bases -> AACAACAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACAACACC",
+            "window_step": "truncate AACAACACC to first 8 bases -> AACAACAC"
+          }
+        },
+        {
+          "u": "AACCAGCT",
+          "v": "AACCGACA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACCGAGC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 5"
+            ],
+            "intermediate": "AACCGAGCT",
+            "window_step": "truncate AACCGAGCT to first 8 bases -> AACCGAGC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 7"
+            ],
+            "intermediate": "AACCGAGCA",
+            "window_step": "truncate AACCGAGCA to first 8 bases -> AACCGAGC"
+          }
+        },
+        {
+          "u": "AACGCCTA",
+          "v": "ACGCACTT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACGCACT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "AACGCACTA",
+            "window_step": "truncate AACGCACTA to first 8 bases -> AACGCACT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACGCACTT",
+            "window_step": "truncate AACGCACTT to first 8 bases -> AACGCACT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 14696,
+      "full_space": true,
+      "ambient_space_size": 14696,
+      "target_cap": null,
+      "codebook_size": 146,
+      "total_pairs": 10585,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 49,
+      "window_collision_pair_pct": 0.4629,
+      "affected_barcodes_window": 74,
+      "affected_barcode_pct": 50.68,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GGTATTGC",
+          "v": "AGGATTGG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGGTATTG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AGGTATTGC",
+            "window_step": "truncate AGGTATTGC to first 8 bases -> AGGTATTG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 4"
+            ],
+            "intermediate": "AGGTATTGG",
+            "window_step": "truncate AGGTATTGG to first 8 bases -> AGGTATTG"
+          }
+        },
+        {
+          "u": "GAATCTCG",
+          "v": "CGATCTCA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGAATCTC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CGAATCTCG",
+            "window_step": "truncate CGAATCTCG to first 8 bases -> CGAATCTC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 3"
+            ],
+            "intermediate": "CGAATCTCA",
+            "window_step": "truncate CGAATCTCA to first 8 bases -> CGAATCTC"
+          }
+        },
+        {
+          "u": "AGTACGCT",
+          "v": "GTACGACA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGTACGAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 7"
+            ],
+            "intermediate": "AGTACGACT",
+            "window_step": "truncate AGTACGACT to first 8 bases -> AGTACGAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AGTACGACA",
+            "window_step": "truncate AGTACGACA to first 8 bases -> AGTACGAC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 121,
+      "window_collision_pair_pct": 0.1645,
+      "affected_barcodes_window": 188,
+      "affected_barcode_pct": 48.96,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AAAAAGTGC",
+          "v": "AAAAGCTGG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AAAAAGCTG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 7"
+            ],
+            "intermediate": "AAAAAGCTGC",
+            "window_step": "truncate AAAAAGCTGC to first 9 bases -> AAAAAGCTG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AAAAAGCTGG",
+            "window_step": "truncate AAAAAGCTGG to first 9 bases -> AAAAAGCTG"
+          }
+        },
+        {
+          "u": "AAAAGCTGG",
+          "v": "CAAAACTGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CAAAAGCTG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CAAAAGCTGG",
+            "window_step": "truncate CAAAAGCTGG to first 9 bases -> CAAAAGCTG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 6"
+            ],
+            "intermediate": "CAAAAGCTGT",
+            "window_step": "truncate CAAAAGCTGT to first 9 bases -> CAAAAGCTG"
+          }
+        },
+        {
+          "u": "AAAATCAAG",
+          "v": "ACAAACAAT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ACAAATCAA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 2"
+            ],
+            "intermediate": "ACAAATCAAG",
+            "window_step": "truncate ACAAATCAAG to first 9 bases -> ACAAATCAA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 6"
+            ],
+            "intermediate": "ACAAATCAAT",
+            "window_step": "truncate ACAAATCAAT to first 9 bases -> ACAAATCAA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 58,
+      "window_collision_pair_pct": 0.0789,
+      "affected_barcodes_window": 103,
+      "affected_barcode_pct": 26.82,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GTCTGGCAA",
+          "v": "GGTTGGCAC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GGTCTGGCA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 1"
+            ],
+            "intermediate": "GGTCTGGCAA",
+            "window_step": "truncate GGTCTGGCAA to first 9 bases -> GGTCTGGCA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 4"
+            ],
+            "intermediate": "GGTCTGGCAC",
+            "window_step": "truncate GGTCTGGCAC to first 9 bases -> GGTCTGGCA"
+          }
+        },
+        {
+          "u": "TGTTAGTAT",
+          "v": "TGATTATAG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TGATTAGTA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 3"
+            ],
+            "intermediate": "TGATTAGTAT",
+            "window_step": "truncate TGATTAGTAT to first 9 bases -> TGATTAGTA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 7"
+            ],
+            "intermediate": "TGATTAGTAG",
+            "window_step": "truncate TGATTAGTAG to first 9 bases -> TGATTAGTA"
+          }
+        },
+        {
+          "u": "TTGAGATGG",
+          "v": "TTGGCATGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TTGAGCATG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "TTGAGCATGG",
+            "window_step": "truncate TTGAGCATGG to first 9 bases -> TTGAGCATG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "TTGAGCATGT",
+            "window_step": "truncate TTGAGCATGT to first 9 bases -> TTGAGCATG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 165,
+      "window_collision_pair_pct": 0.2244,
+      "affected_barcodes_window": 219,
+      "affected_barcode_pct": 57.03,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACCAG",
+          "v": "ACAAGCCAT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACAAGCCA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 6"
+            ],
+            "intermediate": "AACAAGCCAG",
+            "window_step": "truncate AACAAGCCAG to first 9 bases -> AACAAGCCA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACAAGCCAT",
+            "window_step": "truncate AACAAGCCAT to first 9 bases -> AACAAGCCA"
+          }
+        },
+        {
+          "u": "AACACAACG",
+          "v": "AGACCAACT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGACACAAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "AGACACAACG",
+            "window_step": "truncate AGACACAACG to first 9 bases -> AGACACAAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 5"
+            ],
+            "intermediate": "AGACACAACT",
+            "window_step": "truncate AGACACAACT to first 9 bases -> AGACACAAC"
+          }
+        },
+        {
+          "u": "AACAGAGGA",
+          "v": "AACGTAGGC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACAGTAGG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 6"
+            ],
+            "intermediate": "AACAGTAGGA",
+            "window_step": "truncate AACAGTAGGA to first 9 bases -> AACAGTAGG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "AACAGTAGGC",
+            "window_step": "truncate AACAGTAGGC to first 9 bases -> AACAGTAGG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 107,
+      "window_collision_pair_pct": 0.1455,
+      "affected_barcodes_window": 164,
+      "affected_barcode_pct": 42.71,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "TTGAGATGG",
+          "v": "TTGGCATGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TTGAGCATG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "TTGAGCATGG",
+            "window_step": "truncate TTGAGCATGG to first 9 bases -> TTGAGCATG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "TTGAGCATGT",
+            "window_step": "truncate TTGAGCATGT to first 9 bases -> TTGAGCATG"
+          }
+        },
+        {
+          "u": "TTGAGATGG",
+          "v": "CTTGAGTGA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CTTGAGATG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CTTGAGATGG",
+            "window_step": "truncate CTTGAGATGG to first 9 bases -> CTTGAGATG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 7"
+            ],
+            "intermediate": "CTTGAGATGA",
+            "window_step": "truncate CTTGAGATGA to first 9 bases -> CTTGAGATG"
+          }
+        },
+        {
+          "u": "CGTAGTTAG",
+          "v": "GCGTATTAC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GCGTAGTTA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 1"
+            ],
+            "intermediate": "GCGTAGTTAG",
+            "window_step": "truncate GCGTAGTTAG to first 9 bases -> GCGTAGTTA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 6"
+            ],
+            "intermediate": "GCGTAGTTAC",
+            "window_step": "truncate GCGTAGTTAC to first 9 bases -> GCGTAGTTA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 81,
+      "window_collision_pair_pct": 0.1102,
+      "affected_barcodes_window": 133,
+      "affected_barcode_pct": 34.64,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AAAAAAACAT",
+          "v": "AAAAAATAAG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AAAAAATACA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 7"
+            ],
+            "intermediate": "AAAAAATACAT",
+            "window_step": "truncate AAAAAATACAT to first 10 bases -> AAAAAATACA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 9"
+            ],
+            "intermediate": "AAAAAATACAG",
+            "window_step": "truncate AAAAAATACAG to first 10 bases -> AAAAAATACA"
+          }
+        },
+        {
+          "u": "AAAACACTAG",
+          "v": "AACAACACAC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACAACACTA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 3"
+            ],
+            "intermediate": "AACAACACTAG",
+            "window_step": "truncate AACAACACTAG to first 10 bases -> AACAACACTA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 9"
+            ],
+            "intermediate": "AACAACACTAC",
+            "window_step": "truncate AACAACACTAC to first 10 bases -> AACAACACTA"
+          }
+        },
+        {
+          "u": "AAAACAGGTT",
+          "v": "AAGAAAGGTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AAGAACAGGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 3"
+            ],
+            "intermediate": "AAGAACAGGTT",
+            "window_step": "truncate AAGAACAGGTT to first 10 bases -> AAGAACAGGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "AAGAACAGGTC",
+            "window_step": "truncate AAGAACAGGTC to first 10 bases -> AAGAACAGGT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 15,
+      "window_collision_pair_pct": 0.0204,
+      "affected_barcodes_window": 30,
+      "affected_barcode_pct": 7.81,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGATGTCGTC",
+          "v": "CATGTCTGTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGATGTCTGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 8"
+            ],
+            "intermediate": "CGATGTCTGTC",
+            "window_step": "truncate CGATGTCTGTC to first 10 bases -> CGATGTCTGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "CGATGTCTGTG",
+            "window_step": "truncate CGATGTCTGTG to first 10 bases -> CGATGTCTGT"
+          }
+        },
+        {
+          "u": "TGTTAGTATA",
+          "v": "TTTACGTATC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TGTTACGTAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "TGTTACGTATA",
+            "window_step": "truncate TGTTACGTATA to first 10 bases -> TGTTACGTAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "TGTTACGTATC",
+            "window_step": "truncate TGTTACGTATC to first 10 bases -> TGTTACGTAT"
+          }
+        },
+        {
+          "u": "TGTCGCTTAT",
+          "v": "GTCGGCTTAG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TGTCGGCTTA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 5"
+            ],
+            "intermediate": "TGTCGGCTTAT",
+            "window_step": "truncate TGTCGGCTTAT to first 10 bases -> TGTCGGCTTA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TGTCGGCTTAG",
+            "window_step": "truncate TGTCGGCTTAG to first 10 bases -> TGTCGGCTTA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 100,
+      "window_collision_pair_pct": 0.136,
+      "affected_barcodes_window": 153,
+      "affected_barcode_pct": 39.84,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACCTTG",
+          "v": "AACACTCTTC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACAACTCTT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 7"
+            ],
+            "intermediate": "AACAACTCTTG",
+            "window_step": "truncate AACAACTCTTG to first 10 bases -> AACAACTCTT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 4"
+            ],
+            "intermediate": "AACAACTCTTC",
+            "window_step": "truncate AACAACTCTTC to first 10 bases -> AACAACTCTT"
+          }
+        },
+        {
+          "u": "AACACCGATA",
+          "v": "ACATCCGATT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACATCCGAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 5"
+            ],
+            "intermediate": "AACATCCGATA",
+            "window_step": "truncate AACATCCGATA to first 10 bases -> AACATCCGAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACATCCGATT",
+            "window_step": "truncate AACATCCGATT to first 10 bases -> AACATCCGAT"
+          }
+        },
+        {
+          "u": "AACACGGCTC",
+          "v": "AACGAGGCTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACGACGGCT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 4"
+            ],
+            "intermediate": "AACGACGGCTC",
+            "window_step": "truncate AACGACGGCTC to first 10 bases -> AACGACGGCT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "AACGACGGCTG",
+            "window_step": "truncate AACGACGGCTG to first 10 bases -> AACGACGGCT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 1,
+      "min_d_SL_rule": 3,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 15000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 384,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 24,
+      "window_collision_pair_pct": 0.0326,
+      "affected_barcodes_window": 45,
+      "affected_barcode_pct": 11.72,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGATGTCGTC",
+          "v": "CATGTCTGTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGATGTCTGT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 8"
+            ],
+            "intermediate": "CGATGTCTGTC",
+            "window_step": "truncate CGATGTCTGTC to first 10 bases -> CGATGTCTGT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "CGATGTCTGTG",
+            "window_step": "truncate CGATGTCTGTG to first 10 bases -> CGATGTCTGT"
+          }
+        },
+        {
+          "u": "TGTCGCTTAT",
+          "v": "GTCGGCTTAG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TGTCGGCTTA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 5"
+            ],
+            "intermediate": "TGTCGGCTTAT",
+            "window_step": "truncate TGTCGGCTTAT to first 10 bases -> TGTCGGCTTA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TGTCGGCTTAG",
+            "window_step": "truncate TGTCGGCTTAG to first 10 bases -> TGTCGGCTTA"
+          }
+        },
+        {
+          "u": "GCTTCGACTT",
+          "v": "GGCTTCGATG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GGCTTCGACT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 1"
+            ],
+            "intermediate": "GGCTTCGACTT",
+            "window_step": "truncate GGCTTCGACTT to first 10 bases -> GGCTTCGACT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 9"
+            ],
+            "intermediate": "GGCTTCGACTG",
+            "window_step": "truncate GGCTTCGACTG to first 10 bases -> GGCTTCGACT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 5,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 1024,
+      "full_space": true,
+      "ambient_space_size": 1024,
+      "target_cap": null,
+      "codebook_size": 4,
+      "total_pairs": 6,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 5,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 1024,
+      "full_space": true,
+      "ambient_space_size": 1024,
+      "target_cap": null,
+      "codebook_size": 2,
+      "total_pairs": 1,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 4096,
+      "full_space": true,
+      "ambient_space_size": 4096,
+      "target_cap": null,
+      "codebook_size": 4,
+      "total_pairs": 6,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 4096,
+      "full_space": true,
+      "ambient_space_size": 4096,
+      "target_cap": null,
+      "codebook_size": 3,
+      "total_pairs": 3,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 1160,
+      "full_space": true,
+      "ambient_space_size": 1160,
+      "target_cap": null,
+      "codebook_size": 2,
+      "total_pairs": 1,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 6,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 1160,
+      "full_space": true,
+      "ambient_space_size": 1160,
+      "target_cap": null,
+      "codebook_size": 2,
+      "total_pairs": 1,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 0,
+      "window_collision_pair_pct": 0.0,
+      "affected_barcodes_window": 0,
+      "affected_barcode_pct": 0.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": true,
+      "fullread_safe": true,
+      "window_witnesses": [],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 16384,
+      "full_space": true,
+      "ambient_space_size": 16384,
+      "target_cap": null,
+      "codebook_size": 6,
+      "total_pairs": 15,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 1,
+      "window_collision_pair_pct": 6.6667,
+      "affected_barcodes_window": 2,
+      "affected_barcode_pct": 33.33,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CCAGTCA",
+          "v": "GCTTGCG",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "GCAGTGC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 1 (C->G)",
+              "ins G before pos 6"
+            ],
+            "intermediate": "GCAGTGCA",
+            "window_step": "truncate GCAGTGCA to first 7 bases -> GCAGTGC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (T->A)",
+              "ins G before pos 4"
+            ],
+            "intermediate": "GCAGTGCG",
+            "window_step": "truncate GCAGTGCG to first 7 bases -> GCAGTGC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 16384,
+      "full_space": true,
+      "ambient_space_size": 16384,
+      "target_cap": null,
+      "codebook_size": 5,
+      "total_pairs": 10,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 1,
+      "window_collision_pair_pct": 10.0,
+      "affected_barcodes_window": 2,
+      "affected_barcode_pct": 40.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "TGCTGAC",
+          "v": "CTTTTAT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "CTGCTTA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (G->T)",
+              "ins C before pos 1"
+            ],
+            "intermediate": "CTGCTTAC",
+            "window_step": "truncate CTGCTTAC to first 7 bases -> CTGCTTA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (T->C)",
+              "ins G before pos 3"
+            ],
+            "intermediate": "CTGCTTAT",
+            "window_step": "truncate CTGCTTAT to first 7 bases -> CTGCTTA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 7568,
+      "full_space": true,
+      "ambient_space_size": 7568,
+      "target_cap": null,
+      "codebook_size": 4,
+      "total_pairs": 6,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 3,
+      "window_collision_pair_pct": 50.0,
+      "affected_barcodes_window": 4,
+      "affected_barcode_pct": 100.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACC",
+          "v": "GATCTCT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "GAACTAC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (A->T)",
+              "ins G before pos 1"
+            ],
+            "intermediate": "GAACTACC",
+            "window_step": "truncate GAACTACC to first 7 bases -> GAACTAC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (T->A)",
+              "ins A before pos 6"
+            ],
+            "intermediate": "GAACTACT",
+            "window_step": "truncate GAACTACT to first 7 bases -> GAACTAC"
+          }
+        },
+        {
+          "u": "AAGGTGG",
+          "v": "CCATTGA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "CAAGTTG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (G->T)",
+              "ins C before pos 1"
+            ],
+            "intermediate": "CAAGTTGG",
+            "window_step": "truncate CAAGTTGG to first 7 bases -> CAAGTTG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (C->A)",
+              "ins G before pos 4"
+            ],
+            "intermediate": "CAAGTTGA",
+            "window_step": "truncate CAAGTTGA to first 7 bases -> CAAGTTG"
+          }
+        },
+        {
+          "u": "CCATTGA",
+          "v": "GATCTCT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "CGATCTG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (C->G)",
+              "ins C before pos 5"
+            ],
+            "intermediate": "CGATCTGA",
+            "window_step": "truncate CGATCTGA to first 7 bases -> CGATCTG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 6 (C->G)",
+              "ins C before pos 1"
+            ],
+            "intermediate": "CGATCTGT",
+            "window_step": "truncate CGATCTGT to first 7 bases -> CGATCTG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 7,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 7568,
+      "full_space": true,
+      "ambient_space_size": 7568,
+      "target_cap": null,
+      "codebook_size": 3,
+      "total_pairs": 3,
+      "min_d_L": 6,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 1,
+      "window_collision_pair_pct": 33.3333,
+      "affected_barcodes_window": 2,
+      "affected_barcode_pct": 66.67,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GCACACT",
+          "v": "AGAGGAA",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "AGCACGA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins G before pos 6"
+            ],
+            "intermediate": "AGCACGACT",
+            "window_step": "truncate AGCACGACT to first 7 bases -> AGCACGA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (G->C)",
+              "ins C before pos 3"
+            ],
+            "intermediate": "AGCACGAA",
+            "window_step": "truncate AGCACGAA to first 7 bases -> AGCACGA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 65536,
+      "full_space": true,
+      "ambient_space_size": 65536,
+      "target_cap": null,
+      "codebook_size": 11,
+      "total_pairs": 55,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 6,
+      "window_collision_pair_pct": 10.9091,
+      "affected_barcodes_window": 7,
+      "affected_barcode_pct": 63.64,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "ACCAGTCA",
+          "v": "AGCTTGCG",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AGCAGTGC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (C->G)",
+              "ins G before pos 7"
+            ],
+            "intermediate": "AGCAGTGCA",
+            "window_step": "truncate AGCAGTGCA to first 8 bases -> AGCAGTGC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (T->A)",
+              "ins G before pos 5"
+            ],
+            "intermediate": "AGCAGTGCG",
+            "window_step": "truncate AGCAGTGCG to first 8 bases -> AGCAGTGC"
+          }
+        },
+        {
+          "u": "ACCAGTCA",
+          "v": "CACGGATA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "CACCGAGT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins C before pos 1",
+              "ins G before pos 5"
+            ],
+            "intermediate": "CACCGAGTCA",
+            "window_step": "truncate CACCGAGTCA to first 8 bases -> CACCGAGT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (G->C)",
+              "ins G before pos 7"
+            ],
+            "intermediate": "CACCGAGTA",
+            "window_step": "truncate CACCGAGTA to first 8 bases -> CACCGAGT"
+          }
+        },
+        {
+          "u": "ACCAGTCA",
+          "v": "CTCCTCTT",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "CTCCAGTC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 1 (A->C)",
+              "ins T before pos 2"
+            ],
+            "intermediate": "CTCCAGTCA",
+            "window_step": "truncate CTCCAGTCA to first 8 bases -> CTCCAGTC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 5",
+              "ins G before pos 6"
+            ],
+            "intermediate": "CTCCAGTCTT",
+            "window_step": "truncate CTCCAGTCTT to first 8 bases -> CTCCAGTC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 65536,
+      "full_space": true,
+      "ambient_space_size": 65536,
+      "target_cap": null,
+      "codebook_size": 10,
+      "total_pairs": 45,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 4,
+      "window_collision_pair_pct": 8.8889,
+      "affected_barcodes_window": 5,
+      "affected_barcode_pct": 50.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CTAGCATT",
+          "v": "AACTGTAC",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "AACTAGCA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACTAGCATT",
+            "window_step": "truncate AACTAGCATT to first 8 bases -> AACTAGCA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 6 (T->C)",
+              "ins A before pos 5"
+            ],
+            "intermediate": "AACTAGCAC",
+            "window_step": "truncate AACTAGCAC to first 8 bases -> AACTAGCA"
+          }
+        },
+        {
+          "u": "GCCGAAGA",
+          "v": "TGGAGGGG",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "TGCCGAGG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 6 (A->G)",
+              "ins T before pos 1"
+            ],
+            "intermediate": "TGCCGAGGA",
+            "window_step": "truncate TGCCGAGGA to first 8 bases -> TGCCGAGG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins C before pos 3",
+              "ins C before pos 3"
+            ],
+            "intermediate": "TGCCGAGGGG",
+            "window_step": "truncate TGCCGAGGGG to first 8 bases -> TGCCGAGG"
+          }
+        },
+        {
+          "u": "GCCGAAGA",
+          "v": "CGGGTAAA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "GCGCGTAA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins G before pos 3",
+              "ins T before pos 6"
+            ],
+            "intermediate": "GCGCGTAAGA",
+            "window_step": "truncate GCGCGTAAGA to first 8 bases -> GCGCGTAA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (G->C)",
+              "ins G before pos 1"
+            ],
+            "intermediate": "GCGCGTAAA",
+            "window_step": "truncate GCGCGTAAA to first 8 bases -> GCGCGTAA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 14696,
+      "full_space": true,
+      "ambient_space_size": 14696,
+      "target_cap": null,
+      "codebook_size": 7,
+      "total_pairs": 21,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 6,
+      "window_collision_pair_pct": 28.5714,
+      "affected_barcodes_window": 7,
+      "affected_barcode_pct": 100.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACCG",
+          "v": "ACCTCTCA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AACATCTC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (A->T)",
+              "ins T before pos 7"
+            ],
+            "intermediate": "AACATCTCG",
+            "window_step": "truncate AACATCTCG to first 8 bases -> AACATCTC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (C->A)",
+              "ins A before pos 4"
+            ],
+            "intermediate": "AACATCTCA",
+            "window_step": "truncate AACATCTCA to first 8 bases -> AACATCTC"
+          }
+        },
+        {
+          "u": "AAGCTTGG",
+          "v": "ACCTCTCA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AAGCCTCT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins C before pos 4",
+              "ins C before pos 7"
+            ],
+            "intermediate": "AAGCCTCTGG",
+            "window_step": "truncate AAGCCTCTGG to first 8 bases -> AAGCCTCT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins G before pos 3"
+            ],
+            "intermediate": "AAGCCTCTCA",
+            "window_step": "truncate AAGCCTCTCA to first 8 bases -> AAGCCTCT"
+          }
+        },
+        {
+          "u": "AAGCTTGG",
+          "v": "CATGTTCC",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AATGCTTC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 7 (G->C)",
+              "ins T before pos 3"
+            ],
+            "intermediate": "AATGCTTCG",
+            "window_step": "truncate AATGCTTCG to first 8 bases -> AATGCTTC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 1 (C->A)",
+              "ins C before pos 5"
+            ],
+            "intermediate": "AATGCTTCC",
+            "window_step": "truncate AATGCTTCC to first 8 bases -> AATGCTTC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 14696,
+      "full_space": true,
+      "ambient_space_size": 14696,
+      "target_cap": null,
+      "codebook_size": 6,
+      "total_pairs": 15,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 3,
+      "window_collision_pair_pct": 20.0,
+      "affected_barcodes_window": 4,
+      "affected_barcode_pct": 66.67,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GGTATTGC",
+          "v": "AGGAAGAC",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AGGAATTG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (T->A)",
+              "ins A before pos 1"
+            ],
+            "intermediate": "AGGAATTGC",
+            "window_step": "truncate AGGAATTGC to first 8 bases -> AGGAATTG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins T before pos 6",
+              "ins T before pos 6"
+            ],
+            "intermediate": "AGGAATTGAC",
+            "window_step": "truncate AGGAATTGAC to first 8 bases -> AGGAATTG"
+          }
+        },
+        {
+          "u": "AGGAAGAC",
+          "v": "TTGTGAGC",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "ATGTGAAG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins T before pos 2",
+              "ins T before pos 4"
+            ],
+            "intermediate": "ATGTGAAGAC",
+            "window_step": "truncate ATGTGAAGAC to first 8 bases -> ATGTGAAG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 1 (T->A)",
+              "ins A before pos 6"
+            ],
+            "intermediate": "ATGTGAAGC",
+            "window_step": "truncate ATGTGAAGC to first 8 bases -> ATGTGAAG"
+          }
+        },
+        {
+          "u": "TCTCAAGG",
+          "v": "TTGTGAGC",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "TTCTCGAG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (A->G)",
+              "ins T before pos 1"
+            ],
+            "intermediate": "TTCTCGAGG",
+            "window_step": "truncate TTCTCGAGG to first 8 bases -> TTCTCGAG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (G->C)",
+              "ins C before pos 5"
+            ],
+            "intermediate": "TTCTCGAGC",
+            "window_step": "truncate TTCTCGAGC to first 8 bases -> TTCTCGAG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": null,
+      "codebook_size": 20,
+      "total_pairs": 190,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 11,
+      "window_collision_pair_pct": 5.7895,
+      "affected_barcodes_window": 13,
+      "affected_barcode_pct": 65.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AAACCTCCT",
+          "v": "AATTGCCAA",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "AAACTTGCC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (C->T)",
+              "ins G before pos 7"
+            ],
+            "intermediate": "AAACTTGCCT",
+            "window_step": "truncate AAACTTGCCT to first 9 bases -> AAACTTGCC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins C before pos 4"
+            ],
+            "intermediate": "AAACTTGCCAA",
+            "window_step": "truncate AAACTTGCCAA to first 9 bases -> AAACTTGCC"
+          }
+        },
+        {
+          "u": "AAACCTCCT",
+          "v": "CTTAACCCG",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "CTAAACCTC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins C before pos 1",
+              "ins T before pos 2"
+            ],
+            "intermediate": "CTAAACCTCCT",
+            "window_step": "truncate CTAAACCTCCT to first 9 bases -> CTAAACCTC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (T->A)",
+              "ins T before pos 8"
+            ],
+            "intermediate": "CTAAACCTCG",
+            "window_step": "truncate CTAAACCTCG to first 9 bases -> CTAAACCTC"
+          }
+        },
+        {
+          "u": "AACGATTTA",
+          "v": "ACTTGTTGT",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "AACGTTGTT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (A->T)",
+              "ins G before pos 7"
+            ],
+            "intermediate": "AACGTTGTTA",
+            "window_step": "truncate AACGTTGTTA to first 9 bases -> AACGTTGTT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins G before pos 4"
+            ],
+            "intermediate": "AACGTTGTTGT",
+            "window_step": "truncate AACGTTGTTGT to first 9 bases -> AACGTTGTT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": null,
+      "codebook_size": 18,
+      "total_pairs": 153,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 7,
+      "window_collision_pair_pct": 4.5752,
+      "affected_barcodes_window": 10,
+      "affected_barcode_pct": 55.56,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGATGTCGT",
+          "v": "TTGGTCGGT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "TTGATGTCG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 1 (C->T)",
+              "ins T before pos 1"
+            ],
+            "intermediate": "TTGATGTCGT",
+            "window_step": "truncate TTGATGTCGT to first 9 bases -> TTGATGTCG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 4",
+              "ins T before pos 5"
+            ],
+            "intermediate": "TTGATGTCGGT",
+            "window_step": "truncate TTGATGTCGGT to first 9 bases -> TTGATGTCG"
+          }
+        },
+        {
+          "u": "GTCTGGCAA",
+          "v": "GTTCCGCTT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "GTTCTCGCA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (G->C)",
+              "ins T before pos 2"
+            ],
+            "intermediate": "GTTCTCGCAA",
+            "window_step": "truncate GTTCTCGCAA to first 9 bases -> GTTCTCGCA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (T->A)",
+              "ins T before pos 5"
+            ],
+            "intermediate": "GTTCTCGCAT",
+            "window_step": "truncate GTTCTCGCAT to first 9 bases -> GTTCTCGCA"
+          }
+        },
+        {
+          "u": "GTCTGGCAA",
+          "v": "TTGGTCGGT",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "GTCTGGTCG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (A->G)",
+              "ins T before pos 7"
+            ],
+            "intermediate": "GTCTGGTCGA",
+            "window_step": "truncate GTCTGGTCGA to first 9 bases -> GTCTGGTCG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins G before pos 1",
+              "ins C before pos 3"
+            ],
+            "intermediate": "GTCTGGTCGGT",
+            "window_step": "truncate GTCTGGTCGGT to first 9 bases -> GTCTGGTCG"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": null,
+      "codebook_size": 16,
+      "total_pairs": 120,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 15,
+      "window_collision_pair_pct": 12.5,
+      "affected_barcodes_window": 12,
+      "affected_barcode_pct": 75.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACCAG",
+          "v": "AATTCTCCG",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AATTCAACC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins T before pos 3",
+              "ins T before pos 3"
+            ],
+            "intermediate": "AATTCAACCAG",
+            "window_step": "truncate AATTCAACCAG to first 9 bases -> AATTCAACC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 6 (T->A)",
+              "ins A before pos 6"
+            ],
+            "intermediate": "AATTCAACCG",
+            "window_step": "truncate AATTCAACCG to first 9 bases -> AATTCAACC"
+          }
+        },
+        {
+          "u": "AACAACCAG",
+          "v": "CCACTCCAA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "CAACATCCA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (A->T)",
+              "ins C before pos 1"
+            ],
+            "intermediate": "CAACATCCAG",
+            "window_step": "truncate CAACATCCAG to first 9 bases -> CAACATCCA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (C->A)",
+              "ins A before pos 5"
+            ],
+            "intermediate": "CAACATCCAA",
+            "window_step": "truncate CAACATCCAA to first 9 bases -> CAACATCCA"
+          }
+        },
+        {
+          "u": "AACGGTGAT",
+          "v": "ACTAGGAAG",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "AACTAGTGA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (G->A)",
+              "ins T before pos 4"
+            ],
+            "intermediate": "AACTAGTGAT",
+            "window_step": "truncate AACTAGTGAT to first 9 bases -> AACTAGTGA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins T before pos 7"
+            ],
+            "intermediate": "AACTAGTGAAG",
+            "window_step": "truncate AACTAGTGAAG to first 9 bases -> AACTAGTGA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 262144,
+      "target_cap": null,
+      "codebook_size": 11,
+      "total_pairs": 55,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 10,
+      "window_collision_pair_pct": 18.1818,
+      "affected_barcodes_window": 11,
+      "affected_barcode_pct": 100.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGATGTCGT",
+          "v": "ACGTTCACC",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "ACGATGTCA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (G->A)",
+              "ins A before pos 1"
+            ],
+            "intermediate": "ACGATGTCAT",
+            "window_step": "truncate ACGATGTCAT to first 9 bases -> ACGATGTCA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 4",
+              "ins G before pos 6"
+            ],
+            "intermediate": "ACGATGTCACC",
+            "window_step": "truncate ACGATGTCACC to first 9 bases -> ACGATGTCA"
+          }
+        },
+        {
+          "u": "GTCTGGCAA",
+          "v": "TTGCGGTAT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "TTGCTGGCA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 1 (G->T)",
+              "ins G before pos 3"
+            ],
+            "intermediate": "TTGCTGGCAA",
+            "window_step": "truncate TTGCTGGCAA to first 9 bases -> TTGCTGGCA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 7 (T->C)",
+              "ins T before pos 5"
+            ],
+            "intermediate": "TTGCTGGCAT",
+            "window_step": "truncate TTGCTGGCAT to first 9 bases -> TTGCTGGCA"
+          }
+        },
+        {
+          "u": "GTCTGGCAA",
+          "v": "GCATAGGTT",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "GTCATAGGC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 4",
+              "ins A before pos 6"
+            ],
+            "intermediate": "GTCATAGGCAA",
+            "window_step": "truncate GTCATAGGCAA to first 9 bases -> GTCATAGGC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (T->C)",
+              "ins T before pos 2"
+            ],
+            "intermediate": "GTCATAGGCT",
+            "window_step": "truncate GTCATAGGCT to first 9 bases -> GTCATAGGC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 96,
+      "codebook_size": 43,
+      "total_pairs": 903,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 56,
+      "window_collision_pair_pct": 6.2016,
+      "affected_barcodes_window": 39,
+      "affected_barcode_pct": 90.7,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AAAACCGCGC",
+          "v": "AAATCGATGA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AAAATCGACG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 5 (C->T)",
+              "ins A before pos 8"
+            ],
+            "intermediate": "AAAATCGACGC",
+            "window_step": "truncate AAAATCGACGC to first 10 bases -> AAAATCGACG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (T->C)",
+              "ins A before pos 1"
+            ],
+            "intermediate": "AAAATCGACGA",
+            "window_step": "truncate AAAATCGACGA to first 10 bases -> AAAATCGACG"
+          }
+        },
+        {
+          "u": "AAAAGTTTGG",
+          "v": "AAATCGATGA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AAAACGATTG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 6 (T->A)",
+              "ins C before pos 5"
+            ],
+            "intermediate": "AAAACGATTGG",
+            "window_step": "truncate AAAACGATTGG to first 10 bases -> AAAACGATTG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (T->A)",
+              "ins T before pos 8"
+            ],
+            "intermediate": "AAAACGATTGA",
+            "window_step": "truncate AAAACGATTGA to first 10 bases -> AAAACGATTG"
+          }
+        },
+        {
+          "u": "AAAAGTTTGG",
+          "v": "AAGCTTTTTC",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AAAAGCTTTT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 9 (G->T)",
+              "ins C before pos 6"
+            ],
+            "intermediate": "AAAAGCTTTTG",
+            "window_step": "truncate AAAAGCTTTTG to first 10 bases -> AAAAGCTTTT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins A before pos 1"
+            ],
+            "intermediate": "AAAAGCTTTTTC",
+            "window_step": "truncate AAAAGCTTTTTC to first 10 bases -> AAAAGCTTTT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "unconstrained",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 96,
+      "codebook_size": 37,
+      "total_pairs": 666,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 34,
+      "window_collision_pair_pct": 5.1051,
+      "affected_barcodes_window": 32,
+      "affected_barcode_pct": 86.49,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGATGTCGTC",
+          "v": "CGCGATTCCA",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "CGCGATGTCG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins C before pos 1",
+              "ins G before pos 2"
+            ],
+            "intermediate": "CGCGATGTCGTC",
+            "window_step": "truncate CGCGATGTCGTC to first 10 bases -> CGCGATGTCG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 9 (C->G)",
+              "ins G before pos 7"
+            ],
+            "intermediate": "CGCGATGTCGA",
+            "window_step": "truncate CGCGATGTCGA to first 10 bases -> CGCGATGTCG"
+          }
+        },
+        {
+          "u": "CGATGTCGTC",
+          "v": "TATTTCGGTG",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "CTATGTCGGT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (G->T)",
+              "ins G before pos 8"
+            ],
+            "intermediate": "CTATGTCGGTC",
+            "window_step": "truncate CTATGTCGGTC to first 10 bases -> CTATGTCGGT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (T->G)",
+              "ins C before pos 1"
+            ],
+            "intermediate": "CTATGTCGGTG",
+            "window_step": "truncate CTATGTCGGTG to first 10 bases -> CTATGTCGGT"
+          }
+        },
+        {
+          "u": "GTCTGGCAAT",
+          "v": "TCCCGGAAAA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "GTCCCGGCAA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (T->C)",
+              "ins C before pos 3"
+            ],
+            "intermediate": "GTCCCGGCAAT",
+            "window_step": "truncate GTCCCGGCAAT to first 10 bases -> GTCCCGGCAA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 7 (A->C)",
+              "ins G before pos 1"
+            ],
+            "intermediate": "GTCCCGGCAAA",
+            "window_step": "truncate GTCCCGGCAAA to first 10 bases -> GTCCCGGCAA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "lex_greedy",
+      "seed": 42,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 96,
+      "codebook_size": 32,
+      "total_pairs": 496,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 47,
+      "window_collision_pair_pct": 9.4758,
+      "affected_barcodes_window": 30,
+      "affected_barcode_pct": 93.75,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "AACAACACAC",
+          "v": "AACACGTGAA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AACAACATGA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (C->G)",
+              "ins T before pos 8"
+            ],
+            "intermediate": "AACAACATGAC",
+            "window_step": "truncate AACAACATGAC to first 10 bases -> AACAACATGA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 6 (G->A)",
+              "ins A before pos 4"
+            ],
+            "intermediate": "AACAACATGAA",
+            "window_step": "truncate AACAACATGAA to first 10 bases -> AACAACATGA"
+          }
+        },
+        {
+          "u": "AACAACACAC",
+          "v": "ACTTACTACC",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "AACATACTAC",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins T before pos 5",
+              "ins T before pos 8"
+            ],
+            "intermediate": "AACATACTACAC",
+            "window_step": "truncate AACATACTACAC to first 10 bases -> AACATACTAC"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 3 (T->A)",
+              "ins A before pos 1"
+            ],
+            "intermediate": "AACATACTACC",
+            "window_step": "truncate AACATACTACC to first 10 bases -> AACATACTAC"
+          }
+        },
+        {
+          "u": "AACAACACAC",
+          "v": "CCACGACATT",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "ACCAACGACA",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (A->C)",
+              "ins G before pos 7"
+            ],
+            "intermediate": "ACCAACGACAC",
+            "window_step": "truncate ACCAACGACAC to first 10 bases -> ACCAACGACA"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins A before pos 1",
+              "ins A before pos 4"
+            ],
+            "intermediate": "ACCAACGACATT",
+            "window_step": "truncate ACCAACGACATT to first 10 bases -> ACCAACGACA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 2,
+      "min_d_SL_rule": 5,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "seed": 101,
+      "candidate_pool_size": 20000,
+      "full_space": false,
+      "ambient_space_size": 1048576,
+      "target_cap": 96,
+      "codebook_size": 25,
+      "total_pairs": 300,
+      "min_d_L": 5,
+      "min_d_SL": 5,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 23,
+      "window_collision_pair_pct": 7.6667,
+      "affected_barcodes_window": 20,
+      "affected_barcode_pct": 80.0,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGATGTCGTC",
+          "v": "CGTAGTTAGG",
+          "d_L": 6,
+          "d_SL": 5,
+          "colliding_window": "CGTATGTCAG",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "ins T before pos 3",
+              "ins A before pos 9"
+            ],
+            "intermediate": "CGTATGTCAGTC",
+            "window_step": "truncate CGTATGTCAGTC to first 10 bases -> CGTATGTCAG"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 7 (T->C)",
+              "ins T before pos 5"
+            ],
+            "intermediate": "CGTATGTCAGG",
+            "window_step": "truncate CGTATGTCAGG to first 10 bases -> CGTATGTCAG"
+          }
+        },
+        {
+          "u": "CGATGTCGTC",
+          "v": "ACACGTCATA",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "ACGACGTCGT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 4 (T->C)",
+              "ins A before pos 1"
+            ],
+            "intermediate": "ACGACGTCGTC",
+            "window_step": "truncate ACGACGTCGTC to first 10 bases -> ACGACGTCGT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (A->G)",
+              "ins G before pos 3"
+            ],
+            "intermediate": "ACGACGTCGTA",
+            "window_step": "truncate ACGACGTCGTA to first 10 bases -> ACGACGTCGT"
+          }
+        },
+        {
+          "u": "CGATGTCGTC",
+          "v": "GCCATTCATT",
+          "d_L": 5,
+          "d_SL": 5,
+          "colliding_window": "GCCATGTCGT",
+          "u_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 2 (G->C)",
+              "ins G before pos 1"
+            ],
+            "intermediate": "GCCATGTCGTC",
+            "window_step": "truncate GCCATGTCGTC to first 10 bases -> GCCATGTCGT"
+          },
+          "v_to_window": {
+            "num_edits": 2,
+            "edits": [
+              "sub pos 8 (A->G)",
+              "ins G before pos 6"
+            ],
+            "intermediate": "GCCATGTCGTT",
+            "window_step": "truncate GCCATGTCGTT to first 10 bases -> GCCATGTCGT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    }
+  ],
+  "part3_deployed_plate_benchmarks": [
+    {
+      "n": 8,
+      "t": 1,
+      "target_plate_size": 96,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "candidate_pool_size": 14696,
+      "full_space": true,
+      "codebook_size": 96,
+      "total_pairs": 4560,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 14,
+      "window_collision_pair_pct": 0.307,
+      "affected_barcodes_window": 26,
+      "affected_barcode_pct": 27.08,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "ATCCATGG",
+          "v": "ATTCCTGC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ATTCCATG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 2"
+            ],
+            "intermediate": "ATTCCATGG",
+            "window_step": "truncate ATTCCATGG to first 8 bases -> ATTCCATG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "ATTCCATGC",
+            "window_step": "truncate ATTCCATGC to first 8 bases -> ATTCCATG"
+          }
+        },
+        {
+          "u": "GTACTGCT",
+          "v": "GATCTGCA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GTATCTGC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 4"
+            ],
+            "intermediate": "GTATCTGCT",
+            "window_step": "truncate GTATCTGCT to first 8 bases -> GTATCTGC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 2"
+            ],
+            "intermediate": "GTATCTGCA",
+            "window_step": "truncate GTATCTGCA to first 8 bases -> GTATCTGC"
+          }
+        },
+        {
+          "u": "CATCTCTC",
+          "v": "CTGCTCTT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CATGCTCT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 4"
+            ],
+            "intermediate": "CATGCTCTC",
+            "window_step": "truncate CATGCTCTC to first 8 bases -> CATGCTCT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 2"
+            ],
+            "intermediate": "CATGCTCTT",
+            "window_step": "truncate CATGCTCTT to first 8 bases -> CATGCTCT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 8,
+      "t": 1,
+      "target_plate_size": 384,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "candidate_pool_size": 14696,
+      "full_space": true,
+      "codebook_size": 146,
+      "total_pairs": 10585,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 46,
+      "window_collision_pair_pct": 0.4346,
+      "affected_barcodes_window": 72,
+      "affected_barcode_pct": 49.32,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "ATCCATGG",
+          "v": "ATTCCTGC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "ATTCCATG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 2"
+            ],
+            "intermediate": "ATTCCATGG",
+            "window_step": "truncate ATTCCATGG to first 8 bases -> ATTCCATG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 6"
+            ],
+            "intermediate": "ATTCCATGC",
+            "window_step": "truncate ATTCCATGC to first 8 bases -> ATTCCATG"
+          }
+        },
+        {
+          "u": "GTACTGCT",
+          "v": "GATCTGCA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GTATCTGC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 4"
+            ],
+            "intermediate": "GTATCTGCT",
+            "window_step": "truncate GTATCTGCT to first 8 bases -> GTATCTGC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 2"
+            ],
+            "intermediate": "GTATCTGCA",
+            "window_step": "truncate GTATCTGCA to first 8 bases -> GTATCTGC"
+          }
+        },
+        {
+          "u": "GTACTGCT",
+          "v": "AGTATGCC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGTACTGC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 1"
+            ],
+            "intermediate": "AGTACTGCT",
+            "window_step": "truncate AGTACTGCT to first 8 bases -> AGTACTGC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 5"
+            ],
+            "intermediate": "AGTACTGCC",
+            "window_step": "truncate AGTACTGCC to first 8 bases -> AGTACTGC"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 1,
+      "target_plate_size": 96,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "candidate_pool_size": 25000,
+      "full_space": false,
+      "codebook_size": 96,
+      "total_pairs": 4560,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 3,
+      "window_collision_pair_pct": 0.0658,
+      "affected_barcodes_window": 6,
+      "affected_barcode_pct": 6.25,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GTGTAGCAC",
+          "v": "GTCGTAGAG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GTCGTAGCA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 3"
+            ],
+            "intermediate": "GTCGTAGCAC",
+            "window_step": "truncate GTCGTAGCAC to first 9 bases -> GTCGTAGCA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 8"
+            ],
+            "intermediate": "GTCGTAGCAG",
+            "window_step": "truncate GTCGTAGCAG to first 9 bases -> GTCGTAGCA"
+          }
+        },
+        {
+          "u": "AACCGTAGC",
+          "v": "AACCGCTGT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AACCGCTAG",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 6"
+            ],
+            "intermediate": "AACCGCTAGC",
+            "window_step": "truncate AACCGCTAGC to first 9 bases -> AACCGCTAG"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 8"
+            ],
+            "intermediate": "AACCGCTAGT",
+            "window_step": "truncate AACCGCTAGT to first 9 bases -> AACCGCTAG"
+          }
+        },
+        {
+          "u": "CCGTGTATC",
+          "v": "CCAGTTATG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CCAGTGTAT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 3"
+            ],
+            "intermediate": "CCAGTGTATC",
+            "window_step": "truncate CCAGTGTATC to first 9 bases -> CCAGTGTAT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 6"
+            ],
+            "intermediate": "CCAGTGTATG",
+            "window_step": "truncate CCAGTGTATG to first 9 bases -> CCAGTGTAT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 9,
+      "t": 1,
+      "target_plate_size": 384,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "candidate_pool_size": 25000,
+      "full_space": false,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 112,
+      "window_collision_pair_pct": 0.1523,
+      "affected_barcodes_window": 169,
+      "affected_barcode_pct": 44.01,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "GCTCATACG",
+          "v": "GCCATAACC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GCTCATAAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 7"
+            ],
+            "intermediate": "GCTCATAACG",
+            "window_step": "truncate GCTCATAACG to first 9 bases -> GCTCATAAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 3"
+            ],
+            "intermediate": "GCTCATAACC",
+            "window_step": "truncate GCTCATAACC to first 9 bases -> GCTCATAAC"
+          }
+        },
+        {
+          "u": "GCTCATACG",
+          "v": "GACTATACC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GACTCATAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 2"
+            ],
+            "intermediate": "GACTCATACG",
+            "window_step": "truncate GACTCATACG to first 9 bases -> GACTCATAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 5"
+            ],
+            "intermediate": "GACTCATACC",
+            "window_step": "truncate GACTCATACC to first 9 bases -> GACTCATAC"
+          }
+        },
+        {
+          "u": "GTTGGATTG",
+          "v": "GTTGCGTTA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GTTGCGATT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 5"
+            ],
+            "intermediate": "GTTGCGATTG",
+            "window_step": "truncate GTTGCGATTG to first 9 bases -> GTTGCGATT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins A before pos 7"
+            ],
+            "intermediate": "GTTGCGATTA",
+            "window_step": "truncate GTTGCGATTA to first 9 bases -> GTTGCGATT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 1,
+      "target_plate_size": 96,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "candidate_pool_size": 25000,
+      "full_space": false,
+      "codebook_size": 96,
+      "total_pairs": 4560,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 2,
+      "window_collision_pair_pct": 0.0439,
+      "affected_barcodes_window": 4,
+      "affected_barcode_pct": 4.17,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "CGTGATCGAT",
+          "v": "CGGATGCGAA",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGTGATGCGA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 7"
+            ],
+            "intermediate": "CGTGATGCGAT",
+            "window_step": "truncate CGTGATGCGAT to first 10 bases -> CGTGATGCGA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 3"
+            ],
+            "intermediate": "CGTGATGCGAA",
+            "window_step": "truncate CGTGATGCGAA to first 10 bases -> CGTGATGCGA"
+          }
+        },
+        {
+          "u": "GCAATGTCTT",
+          "v": "CGCAAGTCTG",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "CGCAATGTCT",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins C before pos 1"
+            ],
+            "intermediate": "CGCAATGTCTT",
+            "window_step": "truncate CGCAATGTCTT to first 10 bases -> CGCAATGTCT"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 6"
+            ],
+            "intermediate": "CGCAATGTCTG",
+            "window_step": "truncate CGCAATGTCTG to first 10 bases -> CGCAATGTCT"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    },
+    {
+      "n": 10,
+      "t": 1,
+      "target_plate_size": 384,
+      "filter": "h<=2_GC40-60",
+      "method": "rand_greedy",
+      "candidate_pool_size": 25000,
+      "full_space": false,
+      "codebook_size": 384,
+      "total_pairs": 73536,
+      "min_d_L": 3,
+      "min_d_SL": 3,
+      "sl_rule_violations": 0,
+      "window_colliding_pairs": 36,
+      "window_collision_pair_pct": 0.049,
+      "affected_barcodes_window": 65,
+      "affected_barcode_pct": 16.93,
+      "fullread_colliding_pairs": 0,
+      "window_safe": false,
+      "fullread_safe": true,
+      "window_witnesses": [
+        {
+          "u": "TCAGTGGACC",
+          "v": "CAGTTGGACT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "TCAGTTGGAC",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 5"
+            ],
+            "intermediate": "TCAGTTGGACC",
+            "window_step": "truncate TCAGTTGGACC to first 10 bases -> TCAGTTGGAC"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 1"
+            ],
+            "intermediate": "TCAGTTGGACT",
+            "window_step": "truncate TCAGTTGGACT to first 10 bases -> TCAGTTGGAC"
+          }
+        },
+        {
+          "u": "GACTCAGAAT",
+          "v": "GACCAGAGAC",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "GACTCAGAGA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 9"
+            ],
+            "intermediate": "GACTCAGAGAT",
+            "window_step": "truncate GACTCAGAGAT to first 10 bases -> GACTCAGAGA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 4"
+            ],
+            "intermediate": "GACTCAGAGAC",
+            "window_step": "truncate GACTCAGAGAC to first 10 bases -> GACTCAGAGA"
+          }
+        },
+        {
+          "u": "AGCTGCGCAA",
+          "v": "ACTGTCGCAT",
+          "d_L": 3,
+          "d_SL": 3,
+          "colliding_window": "AGCTGTCGCA",
+          "u_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins T before pos 6"
+            ],
+            "intermediate": "AGCTGTCGCAA",
+            "window_step": "truncate AGCTGTCGCAA to first 10 bases -> AGCTGTCGCA"
+          },
+          "v_to_window": {
+            "num_edits": 1,
+            "edits": [
+              "ins G before pos 2"
+            ],
+            "intermediate": "AGCTGTCGCAT",
+            "window_step": "truncate AGCTGTCGCAT to first 10 bases -> AGCTGTCGCA"
+          }
+        }
+      ],
+      "fullread_witnesses": []
+    }
+  ],
+  "part4_three_tier_greedy_comparison": [
+    {
+      "n": 5,
+      "t": 1,
+      "filter": "unconstrained",
+      "full_space": true,
+      "sl_greedy_size": 10,
+      "sl_window_colliding_pairs": 3,
+      "sl_affected_barcode_pct": 50.0,
+      "ball_greedy_size": 9,
+      "ball_window_safe": true,
+      "cf_dl_4t1_greedy_size": 3,
+      "cf_window_safe": true
+    },
+    {
+      "n": 5,
+      "t": 1,
+      "filter": "h<=2_GC40-60",
+      "full_space": true,
+      "sl_greedy_size": 7,
+      "sl_window_colliding_pairs": 0,
+      "sl_affected_barcode_pct": 0.0,
+      "ball_greedy_size": 7,
+      "ball_window_safe": true,
+      "cf_dl_4t1_greedy_size": 2,
+      "cf_window_safe": true
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "filter": "unconstrained",
+      "full_space": true,
+      "sl_greedy_size": 28,
+      "sl_window_colliding_pairs": 3,
+      "sl_affected_barcode_pct": 21.43,
+      "ball_greedy_size": 28,
+      "ball_window_safe": true,
+      "cf_dl_4t1_greedy_size": 6,
+      "cf_window_safe": true
+    },
+    {
+      "n": 6,
+      "t": 1,
+      "filter": "h<=2_GC40-60",
+      "full_space": true,
+      "sl_greedy_size": 21,
+      "sl_window_colliding_pairs": 7,
+      "sl_affected_barcode_pct": 52.38,
+      "ball_greedy_size": 17,
+      "ball_window_safe": true,
+      "cf_dl_4t1_greedy_size": 5,
+      "cf_window_safe": true
+    },
+    {
+      "n": 7,
+      "t": 1,
+      "filter": "h<=2_GC40-60",
+      "full_space": true,
+      "sl_greedy_size": 60,
+      "sl_window_colliding_pairs": 21,
+      "sl_affected_barcode_pct": 53.33,
+      "ball_greedy_size": 55,
+      "ball_window_safe": true,
+      "cf_dl_4t1_greedy_size": 11,
+      "cf_window_safe": true
+    },
+    {
+      "n": 8,
+      "t": 2,
+      "filter": "h<=2_GC40-60",
+      "full_space": true,
+      "sl_greedy_size": 7,
+      "sl_window_colliding_pairs": 6,
+      "sl_affected_barcode_pct": 85.71,
+      "ball_greedy_size": 6,
+      "ball_window_safe": true,
+      "cf_dl_4t1_greedy_size": 1,
+      "cf_window_safe": true
+    }
+  ]
+}

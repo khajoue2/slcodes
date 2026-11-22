@@ -1,0 +1,3542 @@
+{
+  "meta": {
+    "script": "new_checks_2026-11-21/solve_optima.py",
+    "python_version": "3.12.10",
+    "cpu_count": 8,
+    "solver": "Pure Python 3.12 bitset BBMCX (Tomita MCS recoloring + verified S_q orbit symmetry breaking; zero reversal on windowed/SL) + independent zero-symmetry plain BnB verifier + multiplicative-weights dual covering LP + ILS (1-for-2 / 2-for-3)",
+    "total_elapsed_seconds": 588.153,
+    "all_codebooks_independently_verified": true
+  },
+  "identity_check": {
+    "identity": "B_r(w) == {p in Sigma^n : d_SL(w, p) <= r}",
+    "checked": [
+      {
+        "q": 2,
+        "n": 5,
+        "r": 1,
+        "words_checked": 32,
+        "exact_match": true
+      },
+      {
+        "q": 2,
+        "n": 5,
+        "r": 2,
+        "words_checked": 32,
+        "exact_match": true
+      },
+      {
+        "q": 2,
+        "n": 6,
+        "r": 3,
+        "words_checked": 64,
+        "exact_match": true
+      },
+      {
+        "q": 3,
+        "n": 4,
+        "r": 1,
+        "words_checked": 81,
+        "exact_match": true
+      },
+      {
+        "q": 3,
+        "n": 4,
+        "r": 2,
+        "words_checked": 81,
+        "exact_match": true
+      },
+      {
+        "q": 4,
+        "n": 3,
+        "r": 1,
+        "words_checked": 64,
+        "exact_match": true
+      },
+      {
+        "q": 4,
+        "n": 3,
+        "r": 2,
+        "words_checked": 64,
+        "exact_match": true
+      }
+    ]
+  },
+  "task1_certified_grid": [
+    {
+      "label": "q=2,n=3,t=1",
+      "q": 2,
+      "n": 3,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 8,
+      "ball_conflict_edges": 27,
+      "sl_conflict_edges": 27,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 28,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 1,
+        "elapsed_s": 0.0014,
+        "code": [
+          "000",
+          "111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 1,
+        "elapsed_s": 0.0013,
+        "code": [
+          "000",
+          "111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=4,t=1",
+      "q": 2,
+      "n": 4,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 16,
+      "ball_conflict_edges": 109,
+      "sl_conflict_edges": 109,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 120,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "0000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 5,
+        "elapsed_s": 0.0021,
+        "code": [
+          "0000",
+          "1111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 5,
+        "elapsed_s": 0.0028,
+        "code": [
+          "0000",
+          "1111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=5,t=1",
+      "q": 2,
+      "n": 5,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 32,
+      "ball_conflict_edges": 407,
+      "sl_conflict_edges": 407,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 491,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.0033,
+        "code": [
+          "00000",
+          "11111"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 16,
+        "elapsed_s": 0.006,
+        "code": [
+          "00101",
+          "11000",
+          "11111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 16,
+        "elapsed_s": 0.0078,
+        "code": [
+          "00101",
+          "11000",
+          "11111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=6,t=1",
+      "q": 2,
+      "n": 6,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 64,
+      "ball_conflict_edges": 1413,
+      "sl_conflict_edges": 1409,
+      "extra_ball_conflicts": 4,
+      "cf_conflict_edges": 1941,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.0062,
+        "code": [
+          "000000",
+          "011111"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 32,
+        "elapsed_s": 0.0097,
+        "code": [
+          "000000",
+          "000111",
+          "111000",
+          "111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 32,
+        "elapsed_s": 0.0106,
+        "code": [
+          "000000",
+          "000111",
+          "111000",
+          "111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=7,t=1",
+      "q": 2,
+      "n": 7,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 128,
+      "ball_conflict_edges": 4557,
+      "sl_conflict_edges": 4513,
+      "extra_ball_conflicts": 44,
+      "cf_conflict_edges": 7416,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.014,
+        "code": [
+          "0000000",
+          "0011111"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 91,
+        "elapsed_s": 0.0182,
+        "code": [
+          "0000000",
+          "0001111",
+          "0011001",
+          "1010101",
+          "1110000",
+          "1111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 103,
+        "elapsed_s": 0.0169,
+        "code": [
+          "0000000",
+          "0001111",
+          "0011001",
+          "1010101",
+          "1110000",
+          "1111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=8,t=1",
+      "q": 2,
+      "n": 8,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 256,
+      "ball_conflict_edges": 13731,
+      "sl_conflict_edges": 13483,
+      "extra_ball_conflicts": 248,
+      "cf_conflict_edges": 27307,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "elapsed_s": 0.0319,
+        "code": [
+          "00000000",
+          "00011111",
+          "11100111",
+          "11111000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 10,
+        "ub": 10,
+        "nodes": 2342,
+        "elapsed_s": 0.0993,
+        "code": [
+          "00000000",
+          "00011110",
+          "00100011",
+          "01001001",
+          "01110101",
+          "10001010",
+          "10110110",
+          "11011100",
+          "11100001",
+          "11111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 10,
+        "ub": 10,
+        "nodes": 1726,
+        "elapsed_s": 0.0832,
+        "code": [
+          "00000000",
+          "00011110",
+          "00100011",
+          "01001001",
+          "01110101",
+          "10001010",
+          "10110110",
+          "11011100",
+          "11100000",
+          "11111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=9,t=1",
+      "q": 2,
+      "n": 9,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 512,
+      "ball_conflict_edges": 39073,
+      "sl_conflict_edges": 38041,
+      "extra_ball_conflicts": 1032,
+      "cf_conflict_edges": 96561,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 5,
+        "ub": 5,
+        "elapsed_s": 0.1174,
+        "code": [
+          "000000111",
+          "000011000",
+          "011111110",
+          "110110011",
+          "111000000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 16,
+        "ub": 16,
+        "nodes": 2530200,
+        "elapsed_s": 37.738,
+        "code": [
+          "000000000",
+          "000011010",
+          "000111111",
+          "001000011",
+          "001110010",
+          "010010001",
+          "011011011",
+          "011111000",
+          "100010011",
+          "101011101",
+          "101100000",
+          "110000101",
+          "110011110",
+          "111010100",
+          "111100110",
+          "111111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 16,
+        "ub": 16,
+        "nodes": 2779630,
+        "elapsed_s": 33.9165,
+        "code": [
+          "000000000",
+          "000011001",
+          "000101011",
+          "001100001",
+          "001111101",
+          "010100010",
+          "011001111",
+          "100001111",
+          "100100100",
+          "101011011",
+          "101111000",
+          "110000001",
+          "110111001",
+          "111000110",
+          "111101010",
+          "111111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 1
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=5,t=2",
+      "q": 2,
+      "n": 5,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 32,
+      "ball_conflict_edges": 495,
+      "sl_conflict_edges": 495,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 496,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "00000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 1,
+        "elapsed_s": 0.004,
+        "code": [
+          "00000",
+          "11111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 1,
+        "elapsed_s": 0.0077,
+        "code": [
+          "00000",
+          "11111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=6,t=2",
+      "q": 2,
+      "n": 6,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 64,
+      "ball_conflict_edges": 2001,
+      "sl_conflict_edges": 2001,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 2016,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "000000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 7,
+        "elapsed_s": 0.0074,
+        "code": [
+          "000000",
+          "111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 7,
+        "elapsed_s": 0.0077,
+        "code": [
+          "000000",
+          "111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=7,t=2",
+      "q": 2,
+      "n": 7,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 128,
+      "ball_conflict_edges": 7983,
+      "sl_conflict_edges": 7983,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 8128,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "0000000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 30,
+        "elapsed_s": 0.014,
+        "code": [
+          "0000000",
+          "1111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 30,
+        "elapsed_s": 0.0141,
+        "code": [
+          "0000000",
+          "1111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=8,t=2",
+      "q": 2,
+      "n": 8,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 256,
+      "ball_conflict_edges": 31473,
+      "sl_conflict_edges": 31473,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 32640,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "00000000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 104,
+        "elapsed_s": 0.0338,
+        "code": [
+          "00000000",
+          "11111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "nodes": 104,
+        "elapsed_s": 0.0339,
+        "code": [
+          "00000000",
+          "11111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=9,t=2",
+      "q": 2,
+      "n": 9,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 512,
+      "ball_conflict_edges": 122251,
+      "sl_conflict_edges": 122195,
+      "extra_ball_conflicts": 56,
+      "cf_conflict_edges": 130807,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.0617,
+        "code": [
+          "000000000",
+          "111111111"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 256,
+        "elapsed_s": 0.0772,
+        "code": [
+          "000010001",
+          "111100000",
+          "111111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 256,
+        "elapsed_s": 0.0764,
+        "code": [
+          "000010001",
+          "111100000",
+          "111111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=10,t=2",
+      "q": 2,
+      "n": 10,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 1024,
+      "ball_conflict_edges": 465586,
+      "sl_conflict_edges": 464348,
+      "extra_ball_conflicts": 1238,
+      "cf_conflict_edges": 523565,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.1747,
+        "code": [
+          "0000000000",
+          "0111111111"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 512,
+        "elapsed_s": 0.2676,
+        "code": [
+          "0000000000",
+          "0000011111",
+          "1111100000",
+          "1111111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 513,
+        "elapsed_s": 0.2886,
+        "code": [
+          "0000000000",
+          "0000011111",
+          "1111100000",
+          "1111111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=11,t=2",
+      "q": 2,
+      "n": 11,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 2048,
+      "ball_conflict_edges": 1727842,
+      "sl_conflict_edges": 1714177,
+      "extra_ball_conflicts": 13665,
+      "cf_conflict_edges": 2093198,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.4576,
+        "code": [
+          "00000000000",
+          "00111111111"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 1074,
+        "elapsed_s": 1.0585,
+        "code": [
+          "00000000000",
+          "00000111111",
+          "00111010110",
+          "11000101001",
+          "11111000000",
+          "11111111111"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 1179,
+        "elapsed_s": 1.0714,
+        "code": [
+          "00000000000",
+          "00000111111",
+          "00111010110",
+          "11000101001",
+          "11111000000",
+          "11111111111"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=8,t=1,h<=2",
+      "q": 2,
+      "n": 8,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 68,
+      "ball_conflict_edges": 1801,
+      "sl_conflict_edges": 1763,
+      "extra_ball_conflicts": 38,
+      "cf_conflict_edges": 2265,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.007,
+        "code": [
+          "00100110",
+          "11011001"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 33,
+        "elapsed_s": 0.0082,
+        "code": [
+          "00110100",
+          "01010110",
+          "10110011",
+          "11001010"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 33,
+        "elapsed_s": 0.0081,
+        "code": [
+          "00110101",
+          "01001100",
+          "10101001",
+          "11001011"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=9,t=1,h<=2",
+      "q": 2,
+      "n": 9,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 110,
+      "ball_conflict_edges": 4001,
+      "sl_conflict_edges": 3875,
+      "extra_ball_conflicts": 126,
+      "cf_conflict_edges": 5856,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.0113,
+        "code": [
+          "001101100",
+          "110010011"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 54,
+        "elapsed_s": 0.0127,
+        "code": [
+          "001011011",
+          "001100100",
+          "010010100",
+          "101101011",
+          "110011011",
+          "110100100"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 53,
+        "elapsed_s": 0.0142,
+        "code": [
+          "001011011",
+          "001100100",
+          "010010100",
+          "101101011",
+          "110011011",
+          "110100100"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=10,t=1,h<=2",
+      "q": 2,
+      "n": 10,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 178,
+      "ball_conflict_edges": 8545,
+      "sl_conflict_edges": 8195,
+      "extra_ball_conflicts": 350,
+      "cf_conflict_edges": 14889,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "elapsed_s": 0.0184,
+        "code": [
+          "0011001101",
+          "1010101011",
+          "1100100100"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 7,
+        "ub": 7,
+        "nodes": 455,
+        "elapsed_s": 0.0285,
+        "code": [
+          "0010101001",
+          "0011001100",
+          "0100110100",
+          "0101001011",
+          "1011011011",
+          "1100101011",
+          "1101100100"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 7,
+        "ub": 7,
+        "nodes": 792,
+        "elapsed_s": 0.033,
+        "code": [
+          "0010110010",
+          "0011010011",
+          "0100101011",
+          "1001100110",
+          "1011010100",
+          "1100100100",
+          "1101011011"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 1
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=2,n=11,t=1,h<=2",
+      "q": 2,
+      "n": 11,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 288,
+      "ball_conflict_edges": 17681,
+      "sl_conflict_edges": 16811,
+      "extra_ball_conflicts": 870,
+      "cf_conflict_edges": 36919,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "elapsed_s": 0.0355,
+        "code": [
+          "00110010011",
+          "01010101010",
+          "11001101100"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 10,
+        "ub": 10,
+        "nodes": 13482,
+        "elapsed_s": 0.307,
+        "code": [
+          "00101101010",
+          "00110011011",
+          "00110100100",
+          "01001011011",
+          "01001100100",
+          "10010010100",
+          "10110110011",
+          "11001101011",
+          "11010011011",
+          "11010100100"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 10,
+        "ub": 10,
+        "nodes": 38049,
+        "elapsed_s": 0.6511,
+        "code": [
+          "00101011011",
+          "00101100100",
+          "00110010100",
+          "01001001100",
+          "01101101011",
+          "10110011011",
+          "10110100100",
+          "11001011011",
+          "11001100100",
+          "11010010100"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=3,t=1",
+      "q": 3,
+      "n": 3,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 27,
+      "ball_conflict_edges": 330,
+      "sl_conflict_edges": 330,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 351,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 4,
+        "elapsed_s": 0.0033,
+        "code": [
+          "000",
+          "111",
+          "222"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 4,
+        "elapsed_s": 0.0036,
+        "code": [
+          "000",
+          "111",
+          "222"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=4,t=1",
+      "q": 3,
+      "n": 4,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 81,
+      "ball_conflict_edges": 2535,
+      "sl_conflict_edges": 2514,
+      "extra_ball_conflicts": 21,
+      "cf_conflict_edges": 3240,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "0000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 14,
+        "elapsed_s": 0.0109,
+        "code": [
+          "0000",
+          "1111",
+          "2222"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 14,
+        "elapsed_s": 0.0088,
+        "code": [
+          "0000",
+          "1111",
+          "2222"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=5,t=1",
+      "q": 3,
+      "n": 5,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 243,
+      "ball_conflict_edges": 16089,
+      "sl_conflict_edges": 15711,
+      "extra_ball_conflicts": 378,
+      "cf_conflict_edges": 27936,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "elapsed_s": 0.028,
+        "code": [
+          "00000",
+          "11111",
+          "22222"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 7,
+        "ub": 7,
+        "nodes": 109,
+        "elapsed_s": 0.0403,
+        "code": [
+          "00000",
+          "00112",
+          "02210",
+          "11002",
+          "11111",
+          "21201",
+          "22222"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 7,
+        "ub": 7,
+        "nodes": 160,
+        "elapsed_s": 0.0408,
+        "code": [
+          "00000",
+          "00112",
+          "02022",
+          "11002",
+          "11111",
+          "12212",
+          "22010"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 1
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=6,t=1",
+      "q": 3,
+      "n": 6,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 729,
+      "ball_conflict_edges": 87021,
+      "sl_conflict_edges": 83502,
+      "extra_ball_conflicts": 3519,
+      "cf_conflict_edges": 217491,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "elapsed_s": 0.1716,
+        "code": [
+          "011111",
+          "022222",
+          "100012",
+          "201200"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 15,
+        "ub": 15,
+        "nodes": 2014676,
+        "elapsed_s": 32.4422,
+        "code": [
+          "000000",
+          "000111",
+          "000222",
+          "012202",
+          "021121",
+          "101021",
+          "111000",
+          "111111",
+          "111222",
+          "120012",
+          "201101",
+          "210201",
+          "222000",
+          "222111",
+          "222222"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 16,
+        "ub": 16,
+        "nodes": 4013332,
+        "elapsed_s": 59.7579,
+        "code": [
+          "000000",
+          "001222",
+          "012112",
+          "020221",
+          "021010",
+          "100021",
+          "110222",
+          "111111",
+          "112100",
+          "122012",
+          "200220",
+          "201100",
+          "212021",
+          "220001",
+          "221112",
+          "222222"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 4
+      },
+      "certified_separation": true
+    },
+    {
+      "label": "q=3,n=5,t=1,h<=2",
+      "q": 3,
+      "n": 5,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 180,
+      "ball_conflict_edges": 10665,
+      "sl_conflict_edges": 10323,
+      "extra_ball_conflicts": 342,
+      "cf_conflict_edges": 15834,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "elapsed_s": 0.0234,
+        "code": [
+          "00100",
+          "11211",
+          "22022"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 34,
+        "elapsed_s": 0.0305,
+        "code": [
+          "00221",
+          "01011",
+          "10200",
+          "12122",
+          "21100",
+          "22021"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 42,
+        "elapsed_s": 0.0352,
+        "code": [
+          "00201",
+          "01122",
+          "10100",
+          "12022",
+          "21211",
+          "22001"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=6,t=1,h<=2",
+      "q": 3,
+      "n": 6,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 492,
+      "ball_conflict_edges": 51279,
+      "sl_conflict_edges": 48594,
+      "extra_ball_conflicts": 2685,
+      "cf_conflict_edges": 108366,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "elapsed_s": 0.0701,
+        "code": [
+          "002211",
+          "110101",
+          "122022",
+          "201120"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 12,
+        "ub": 12,
+        "nodes": 35922,
+        "elapsed_s": 1.0062,
+        "code": [
+          "001011",
+          "002022",
+          "012210",
+          "021120",
+          "102201",
+          "110100",
+          "112122",
+          "120021",
+          "201102",
+          "210012",
+          "220200",
+          "221211"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 12,
+        "ub": 12,
+        "nodes": 82628,
+        "elapsed_s": 2.2206,
+        "code": [
+          "001010",
+          "010211",
+          "011200",
+          "022122",
+          "100200",
+          "112121",
+          "121022",
+          "122011",
+          "200122",
+          "202100",
+          "211011",
+          "220202"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 3
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=7,t=1,h<=1",
+      "q": 3,
+      "n": 7,
+      "t": 1,
+      "max_h": 1,
+      "use_gc": false,
+      "ambient_size": 192,
+      "ball_conflict_edges": 9921,
+      "sl_conflict_edges": 9195,
+      "extra_ball_conflicts": 726,
+      "cf_conflict_edges": 17331,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "elapsed_s": 0.0274,
+        "code": [
+          "0101010",
+          "1212121",
+          "2020202"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 7,
+        "ub": 7,
+        "nodes": 145,
+        "elapsed_s": 0.0305,
+        "code": [
+          "0101212",
+          "0212020",
+          "1020101",
+          "1210212",
+          "2012101",
+          "2020212",
+          "2101020"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 7,
+        "ub": 7,
+        "nodes": 521,
+        "elapsed_s": 0.0349,
+        "code": [
+          "0101010",
+          "0121212",
+          "0202020",
+          "1021201",
+          "1201021",
+          "2020121",
+          "2121020"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 2
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=8,t=1,h<=1",
+      "q": 3,
+      "n": 8,
+      "t": 1,
+      "max_h": 1,
+      "use_gc": false,
+      "ambient_size": 384,
+      "ball_conflict_edges": 27723,
+      "sl_conflict_edges": 25431,
+      "extra_ball_conflicts": 2292,
+      "cf_conflict_edges": 62508,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "elapsed_s": 0.0555,
+        "code": [
+          "01010101",
+          "12121212",
+          "20202020"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 11,
+        "ub": 11,
+        "nodes": 98914,
+        "elapsed_s": 1.9225,
+        "code": [
+          "01021202",
+          "01202010",
+          "02010201",
+          "02101210",
+          "10120121",
+          "12021212",
+          "12102020",
+          "12121010",
+          "20101021",
+          "20202101",
+          "21201202"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 13,
+        "ub": 13,
+        "nodes": 184750,
+        "elapsed_s": 3.9039,
+        "code": [
+          "01012010",
+          "01210121",
+          "02010212",
+          "02120210",
+          "10121210",
+          "10202120",
+          "12010101",
+          "12102020",
+          "20120202",
+          "20201210",
+          "20210201",
+          "21010210",
+          "21212120"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 4
+      },
+      "certified_separation": true
+    },
+    {
+      "label": "q=3,n=5,t=2",
+      "q": 3,
+      "n": 5,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 243,
+      "ball_conflict_edges": 29310,
+      "sl_conflict_edges": 29310,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 29403,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "00000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 16,
+        "elapsed_s": 0.0222,
+        "code": [
+          "00000",
+          "11111",
+          "22222"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 16,
+        "elapsed_s": 0.0228,
+        "code": [
+          "00000",
+          "11111",
+          "22222"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=3,n=6,t=2",
+      "q": 3,
+      "n": 6,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 729,
+      "ball_conflict_edges": 260355,
+      "sl_conflict_edges": 260022,
+      "extra_ball_conflicts": 333,
+      "cf_conflict_edges": 265356,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "000000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 107,
+        "elapsed_s": 0.1078,
+        "code": [
+          "000000",
+          "111111",
+          "222222"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 3,
+        "ub": 3,
+        "nodes": 107,
+        "elapsed_s": 0.1077,
+        "code": [
+          "000000",
+          "111111",
+          "222222"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=4,n=4,t=1",
+      "q": 4,
+      "n": 4,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 256,
+      "ball_conflict_edges": 20418,
+      "sl_conflict_edges": 20022,
+      "extra_ball_conflicts": 396,
+      "cf_conflict_edges": 32640,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "AAAA"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 100,
+        "elapsed_s": 0.0387,
+        "code": [
+          "AAAA",
+          "ACGT",
+          "CCCC",
+          "GGGG",
+          "TGCA",
+          "TTTT"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 6,
+        "ub": 6,
+        "nodes": 98,
+        "elapsed_s": 0.0392,
+        "code": [
+          "AAAA",
+          "ACGT",
+          "CCCC",
+          "GGGG",
+          "TGCA",
+          "TTTT"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=4,n=4,t=1,h<=2",
+      "q": 4,
+      "n": 4,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": false,
+      "ambient_size": 228,
+      "ball_conflict_edges": 17682,
+      "sl_conflict_edges": 17286,
+      "extra_ball_conflicts": 396,
+      "cf_conflict_edges": 25878,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "AACA"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 5,
+        "ub": 5,
+        "nodes": 50,
+        "elapsed_s": 0.032,
+        "code": [
+          "AAGA",
+          "ATCT",
+          "CCAC",
+          "CGTT",
+          "TGGC"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 5,
+        "ub": 5,
+        "nodes": 61,
+        "elapsed_s": 0.0348,
+        "code": [
+          "AACA",
+          "ATTG",
+          "CCGC",
+          "GGAG",
+          "TCTA"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 1
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=4,n=5,t=1,h<=1",
+      "q": 4,
+      "n": 5,
+      "t": 1,
+      "max_h": 1,
+      "use_gc": false,
+      "ambient_size": 324,
+      "ball_conflict_edges": 29130,
+      "sl_conflict_edges": 27078,
+      "extra_ball_conflicts": 2052,
+      "cf_conflict_edges": 50562,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 2,
+        "ub": 2,
+        "elapsed_s": 0.0352,
+        "code": [
+          "ACACA",
+          "GTGTG"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 8,
+        "ub": 8,
+        "nodes": 376,
+        "elapsed_s": 0.0642,
+        "code": [
+          "ACTCA",
+          "ATGTA",
+          "CATAC",
+          "CGAGC",
+          "GCACG",
+          "GTCTG",
+          "TAGAT",
+          "TGCGT"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 8,
+        "ub": 8,
+        "nodes": 484,
+        "elapsed_s": 0.0642,
+        "code": [
+          "ACGCA",
+          "AGTCT",
+          "CAGAG",
+          "CTACT",
+          "GATAT",
+          "GCGTG",
+          "TCATC",
+          "TGTAG"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 2
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=4,n=5,t=1,h<=2,GC40-60",
+      "q": 4,
+      "n": 5,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": true,
+      "ambient_size": 592,
+      "ball_conflict_edges": 71692,
+      "sl_conflict_edges": 68052,
+      "extra_ball_conflicts": 3640,
+      "cf_conflict_edges": 157844,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "elapsed_s": 0.0937,
+        "code": [
+          "AACCA",
+          "CCTTC",
+          "GGAAG",
+          "TTGGT"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 12,
+        "ub": 12,
+        "nodes": 100348,
+        "elapsed_s": 3.2957,
+        "code": [
+          "AACAC",
+          "AATGG",
+          "ACGTT",
+          "CCGAA",
+          "CCTCT",
+          "CTAGG",
+          "GATCC",
+          "GGAGA",
+          "GGCTT",
+          "TGCAA",
+          "TTACC",
+          "TTGTG"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 13,
+        "ub": 13,
+        "nodes": 219501,
+        "elapsed_s": 7.229,
+        "code": [
+          "AACCA",
+          "AATGG",
+          "ACGCT",
+          "AGAGA",
+          "CATCT",
+          "CCGAA",
+          "CTACA",
+          "GGCAA",
+          "GGTGT",
+          "GTAGG",
+          "GTCCT",
+          "TGACT",
+          "TTGCG"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 7
+      },
+      "certified_separation": true
+    },
+    {
+      "label": "q=4,n=4,t=2",
+      "q": 4,
+      "n": 4,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 256,
+      "ball_conflict_edges": 32640,
+      "sl_conflict_edges": 32640,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 32640,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "AAAA"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "nodes": 0,
+        "elapsed_s": 0.0386,
+        "code": [
+          "AAAA"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "nodes": 0,
+        "elapsed_s": 0.038,
+        "code": [
+          "AAAA"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=4,n=5,t=2",
+      "q": 4,
+      "n": 5,
+      "t": 2,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 1024,
+      "ball_conflict_edges": 520110,
+      "sl_conflict_edges": 520110,
+      "extra_ball_conflicts": 0,
+      "cf_conflict_edges": 523776,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "AAAAA"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 41,
+        "elapsed_s": 0.1674,
+        "code": [
+          "AAAAA",
+          "CCCCC",
+          "GGGGG",
+          "TTTTT"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 4,
+        "ub": 4,
+        "nodes": 41,
+        "elapsed_s": 0.1676,
+        "code": [
+          "AAAAA",
+          "CCCCC",
+          "GGGGG",
+          "TTTTT"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    },
+    {
+      "label": "q=5,n=4,t=1",
+      "q": 5,
+      "n": 4,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 625,
+      "ball_conflict_edges": 96130,
+      "sl_conflict_edges": 93340,
+      "extra_ball_conflicts": 2790,
+      "cf_conflict_edges": 195000,
+      "A_CF": {
+        "status": "CERTIFIED",
+        "lb": 1,
+        "ub": 1,
+        "elapsed_s": 0.0,
+        "code": [
+          "0000"
+        ],
+        "verified": true
+      },
+      "alpha_ball": {
+        "status": "CERTIFIED",
+        "lb": 10,
+        "ub": 10,
+        "nodes": 708,
+        "elapsed_s": 0.2329,
+        "code": [
+          "0000",
+          "0423",
+          "1111",
+          "1340",
+          "2031",
+          "2222",
+          "3214",
+          "3333",
+          "4102",
+          "4444"
+        ],
+        "verified": true
+      },
+      "alpha_SL": {
+        "status": "CERTIFIED",
+        "lb": 10,
+        "ub": 10,
+        "nodes": 746,
+        "elapsed_s": 0.2354,
+        "code": [
+          "0000",
+          "0432",
+          "1111",
+          "1240",
+          "2222",
+          "2314",
+          "3021",
+          "3333",
+          "4103",
+          "4444"
+        ],
+        "verified_sl": true,
+        "ball_collisions_in_sl_code": 0
+      },
+      "certified_separation": false
+    }
+  ],
+  "task1_certified_separations_independent_audit": [
+    {
+      "label": "q=3,n=6,t=1",
+      "unconstrained": true,
+      "q": 3,
+      "n": 6,
+      "t": 1,
+      "max_h": null,
+      "use_gc": false,
+      "ambient_size": 729,
+      "A_CF_certified": 4,
+      "alpha_ball_certified": 15,
+      "alpha_SL_status": "CERTIFIED",
+      "alpha_SL_lb": 16,
+      "alpha_SL_ub": 16,
+      "gap_SL_minus_ball_lb": 1,
+      "independent_plain_bnb_no_16_clique_s3_sym": {
+        "exists": false,
+        "nodes": 26170926,
+        "orbits_checked": 118,
+        "elapsed_s": 282.9022
+      },
+      "ball_opt_code": [
+        "000000",
+        "000111",
+        "000222",
+        "012202",
+        "021121",
+        "101021",
+        "111000",
+        "111111",
+        "111222",
+        "120012",
+        "201101",
+        "210201",
+        "222000",
+        "222111",
+        "222222"
+      ],
+      "sl_witness_code": [
+        "000000",
+        "001222",
+        "012112",
+        "020221",
+        "021010",
+        "100021",
+        "110222",
+        "111111",
+        "112100",
+        "122012",
+        "200220",
+        "201100",
+        "212021",
+        "220001",
+        "221112",
+        "222222"
+      ],
+      "sl_witness_all_ball_collisions": [
+        {
+          "u": "001222",
+          "v": "020221",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "020122"
+        },
+        {
+          "u": "001222",
+          "v": "200220",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "200122"
+        },
+        {
+          "u": "012112",
+          "v": "021010",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "012101"
+        },
+        {
+          "u": "020221",
+          "v": "200220",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 2,
+          "example_window": "020022"
+        }
+      ],
+      "cf_opt_code": [
+        "011111",
+        "022222",
+        "100012",
+        "201200"
+      ]
+    },
+    {
+      "label": "q=3,n=8,t=1,h<=1",
+      "q": 3,
+      "n": 8,
+      "t": 1,
+      "max_h": 1,
+      "use_gc": false,
+      "ambient_size": 384,
+      "A_CF_certified": 3,
+      "alpha_ball_certified": 11,
+      "alpha_SL_certified": 13,
+      "gap_SL_minus_ball": 2,
+      "zero_sym_plain_bnb_no_ball_plus1": {
+        "exists": false,
+        "witness": null,
+        "nodes": 1643002,
+        "elapsed_s": 21.9334
+      },
+      "ball_opt_code": [
+        "01021202",
+        "01202010",
+        "02010201",
+        "02101210",
+        "10120121",
+        "12021212",
+        "12102020",
+        "12121010",
+        "20101021",
+        "20202101",
+        "21201202"
+      ],
+      "sl_opt_code": [
+        "01012010",
+        "01210121",
+        "02010212",
+        "02120210",
+        "10121210",
+        "10202120",
+        "12010101",
+        "12102020",
+        "20120202",
+        "20201210",
+        "20210201",
+        "21010210",
+        "21212120"
+      ],
+      "sl_opt_all_ball_collisions": [
+        {
+          "u": "02010212",
+          "v": "02120210",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "02012021"
+        },
+        {
+          "u": "02010212",
+          "v": "20201210",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "20201021"
+        },
+        {
+          "u": "02010212",
+          "v": "21010210",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "02101021"
+        },
+        {
+          "u": "20120202",
+          "v": "20210201",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 2,
+          "example_window": "20121020"
+        }
+      ],
+      "cf_opt_code": [
+        "01010101",
+        "12121212",
+        "20202020"
+      ]
+    },
+    {
+      "label": "q=4,n=5,t=1,h<=2,GC40-60",
+      "q": 4,
+      "n": 5,
+      "t": 1,
+      "max_h": 2,
+      "use_gc": true,
+      "ambient_size": 592,
+      "A_CF_certified": 4,
+      "alpha_ball_certified": 12,
+      "alpha_SL_certified": 13,
+      "gap_SL_minus_ball": 1,
+      "zero_sym_plain_bnb_no_ball_plus1": {
+        "exists": false,
+        "witness": null,
+        "nodes": 2420342,
+        "elapsed_s": 60.0451
+      },
+      "ball_opt_code": [
+        "AACAC",
+        "AATGG",
+        "ACGTT",
+        "CCGAA",
+        "CCTCT",
+        "CTAGG",
+        "GATCC",
+        "GGAGA",
+        "GGCTT",
+        "TGCAA",
+        "TTACC",
+        "TTGTG"
+      ],
+      "sl_opt_code": [
+        "AACCA",
+        "AATGG",
+        "ACGCT",
+        "AGAGA",
+        "CATCT",
+        "CCGAA",
+        "CTACA",
+        "GGCAA",
+        "GGTGT",
+        "GTAGG",
+        "GTCCT",
+        "TGACT",
+        "TTGCG"
+      ],
+      "sl_opt_all_ball_collisions": [
+        {
+          "u": "AACCA",
+          "v": "ACGCT",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "AACGC"
+        },
+        {
+          "u": "AATGG",
+          "v": "AGAGA",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "AGATG"
+        },
+        {
+          "u": "AGAGA",
+          "v": "GTAGG",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "AGTAG"
+        },
+        {
+          "u": "CATCT",
+          "v": "CTACA",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 2,
+          "example_window": "CATAC"
+        },
+        {
+          "u": "CTACA",
+          "v": "TGACT",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "CTGAC"
+        },
+        {
+          "u": "GGTGT",
+          "v": "GTAGG",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "GGTAG"
+        },
+        {
+          "u": "TGACT",
+          "v": "TTGCG",
+          "d_SL": 3,
+          "d_L": 3,
+          "shared_window_count": 1,
+          "example_window": "TTGAC"
+        }
+      ],
+      "cf_opt_code": [
+        "AACCA",
+        "CCTTC",
+        "GGAAG",
+        "TTGGT"
+      ]
+    }
+  ],
+  "task2_three_tier_q4_t1": {
+    "task2_n5": {
+      "unconstrained": {
+        "q": 4,
+        "n": 5,
+        "t": 1,
+        "max_h": null,
+        "ambient_size": 1024,
+        "ball_conflict_edges": 175254,
+        "sl_conflict_edges": 167538,
+        "extra_ball_conflicts": 7716,
+        "cf_conflict_edges": 456822,
+        "A_CF": {
+          "status": "CERTIFIED",
+          "value": 4,
+          "upper_bound": 4,
+          "nodes": 371,
+          "elapsed_s": 0.2613,
+          "code": [
+            "AAAAA",
+            "CCCCC",
+            "GGGGG",
+            "TTTTT"
+          ],
+          "verified_lev": true,
+          "verified_ball": true
+        },
+        "alpha_ball": {
+          "status": "BEST-FOUND",
+          "lower_bound": 16,
+          "dual_lp_certified_ub": 31,
+          "dual_lp_frac_ub": 31.1752,
+          "naive_packing_ub": 64.0,
+          "min_ball_size": 16,
+          "max_ball_size": 42,
+          "elapsed_s": 3.597,
+          "code": [
+            "AAAAA",
+            "AACCG",
+            "AGTGA",
+            "ATCTA",
+            "CCAAT",
+            "CCCCC",
+            "CGAGC",
+            "CTGTC",
+            "GATAG",
+            "GCACG",
+            "GGGGG",
+            "GGTTC",
+            "TACAT",
+            "TCGCT",
+            "TTGGA",
+            "TTTTT"
+          ],
+          "verified": true
+        },
+        "alpha_SL": {
+          "status": "BEST-FOUND",
+          "lower_bound": 17,
+          "elapsed_s": 3.743,
+          "code": [
+            "AATAT",
+            "AGCGC",
+            "ATCAA",
+            "ATGGT",
+            "CACAC",
+            "CCGGC",
+            "CCTAA",
+            "CGAGT",
+            "GAAAG",
+            "GCATT",
+            "GGACC",
+            "GGGGG",
+            "GTCTG",
+            "TACGT",
+            "TCCCC",
+            "TTAGA",
+            "TTTTT"
+          ],
+          "verified_sl": true,
+          "ball_collisions_in_sl_code": 9,
+          "sample_ball_collisions": [
+            [
+              "AATAT",
+              "ATCAA",
+              "AATCA"
+            ],
+            [
+              "AATAT",
+              "GAAAG",
+              "GAATA"
+            ],
+            [
+              "AGCGC",
+              "ATGGT",
+              "ATGCG"
+            ],
+            [
+              "AGCGC",
+              "TACGT",
+              "TAGCG"
+            ],
+            [
+              "ATCAA",
+              "CACAC",
+              "CATCA"
+            ]
+          ]
+        },
+        "alpha_SL_ge_4_ThmC": {
+          "status": "CERTIFIED",
+          "lb": 4,
+          "ub": 4,
+          "elapsed_s": 0.2591,
+          "code": [
+            "AAAAA",
+            "CCCCC",
+            "GGGGG",
+            "TTTTT"
+          ],
+          "verified_sl4_and_ball": true
+        }
+      },
+      "h_le_2": {
+        "q": 4,
+        "n": 5,
+        "t": 1,
+        "max_h": 2,
+        "ambient_size": 864,
+        "ball_conflict_edges": 141750,
+        "sl_conflict_edges": 134466,
+        "extra_ball_conflicts": 7284,
+        "cf_conflict_edges": 335508,
+        "A_CF": {
+          "status": "CERTIFIED",
+          "value": 4,
+          "upper_bound": 4,
+          "nodes": 123,
+          "elapsed_s": 0.1691,
+          "code": [
+            "AATAA",
+            "CCGCC",
+            "GGAGG",
+            "TTCTT"
+          ],
+          "verified_lev": true,
+          "verified_ball": true
+        },
+        "alpha_ball": {
+          "status": "BEST-FOUND",
+          "lower_bound": 13,
+          "dual_lp_certified_ub": 26,
+          "dual_lp_frac_ub": 26.0445,
+          "naive_packing_ub": 32.0,
+          "min_ball_size": 32,
+          "max_ball_size": 42,
+          "elapsed_s": 2.27,
+          "code": [
+            "AACGG",
+            "AATAA",
+            "AGCCA",
+            "ATTCT",
+            "CAGAG",
+            "CCTGG",
+            "CTCAA",
+            "GGAAG",
+            "GGCTT",
+            "GTACC",
+            "TCGCG",
+            "TGATC",
+            "TTAGG"
+          ],
+          "verified": true
+        },
+        "alpha_SL": {
+          "status": "BEST-FOUND",
+          "lower_bound": 15,
+          "elapsed_s": 2.495,
+          "code": [
+            "AACTT",
+            "AGCAA",
+            "AGTGT",
+            "ATCGG",
+            "CATAT",
+            "CCACC",
+            "CCGTT",
+            "CGAGG",
+            "GCTGG",
+            "GGATT",
+            "GGCGC",
+            "TACAG",
+            "TCTCT",
+            "TTAAT",
+            "TTGCC"
+          ],
+          "verified_sl": true,
+          "ball_collisions_in_sl_code": 6,
+          "sample_ball_collisions": [
+            [
+              "AGCAA",
+              "TACAG",
+              "TAGCA"
+            ],
+            [
+              "AGTGT",
+              "ATCGG",
+              "AGTCG"
+            ],
+            [
+              "AGTGT",
+              "GCTGG",
+              "AGCTG"
+            ],
+            [
+              "GCTGG",
+              "GGCGC",
+              "GGCTG"
+            ],
+            [
+              "TACAG",
+              "TTAAT",
+              "TTACA"
+            ]
+          ]
+        },
+        "alpha_SL_ge_4_ThmC": {
+          "status": "CERTIFIED",
+          "lb": 4,
+          "ub": 4,
+          "elapsed_s": 0.1623,
+          "code": [
+            "AACAA",
+            "CCGCC",
+            "GGAGG",
+            "TTATT"
+          ],
+          "verified_sl4_and_ball": true
+        }
+      }
+    },
+    "task2_n6_n7": {
+      "n=6_unconstrained": {
+        "q": 4,
+        "n": 6,
+        "t": 1,
+        "max_h": null,
+        "ambient_size": 4096,
+        "alpha_ball_lb": 39,
+        "alpha_ball_status": "BEST-FOUND",
+        "alpha_ball_verified": true,
+        "alpha_ball_elapsed_s": 2.72,
+        "alpha_ball_dual_lp_ub": 109,
+        "alpha_ball_code": [
+          "AAACCC",
+          "AAAGGG",
+          "AAATTT",
+          "AATCGA",
+          "ACAGAA",
+          "ACCTAT",
+          "ACGGTG",
+          "AGCCGC",
+          "AGTTCT",
+          "ATGGCA",
+          "ATTAGT",
+          "CCCAAA",
+          "CCCCCC",
+          "CCCGGG",
+          "CCTGCT",
+          "CGATAT",
+          "CGGACG",
+          "CTAAGC",
+          "CTTTCC",
+          "GAAGTA",
+          "GACTTG",
+          "GCATCA",
+          "GGCTAC",
+          "GGGAAA",
+          "GGGCCC",
+          "GGGGGG",
+          "GGGTTT",
+          "GTCCAG",
+          "GTGATG",
+          "TAAAAA",
+          "TACTCA",
+          "TAGGAG",
+          "TCAATG",
+          "TCCCTT",
+          "TGCGTG",
+          "TGTTAA",
+          "TTGACC",
+          "TTTGGG",
+          "TTTTTT"
+        ],
+        "A_CF_lb": 8,
+        "A_CF_status": "BEST-FOUND",
+        "A_CF_verified_lev": true,
+        "A_CF_verified_ball": true,
+        "A_CF_elapsed_s": 2.5,
+        "A_CF_code": [
+          "ACTGCA",
+          "GGAAAA",
+          "GTGGGT",
+          "CCCTTT",
+          "TTTTAG",
+          "CAACGG",
+          "AAGATC",
+          "TGCCCC"
+        ],
+        "ratio_ball_over_cf": 4.875
+      },
+      "n=6_h_le_2": {
+        "q": 4,
+        "n": 6,
+        "t": 1,
+        "max_h": 2,
+        "ambient_size": 3276,
+        "alpha_ball_lb": 33,
+        "alpha_ball_status": "BEST-FOUND",
+        "alpha_ball_verified": true,
+        "alpha_ball_elapsed_s": 1.375,
+        "alpha_ball_dual_lp_ub": 84,
+        "alpha_ball_code": [
+          "AAGCCT",
+          "AAGGAA",
+          "ACCATC",
+          "ACGGCG",
+          "ACTAAG",
+          "AGATTA",
+          "AGCAGA",
+          "AGTGGT",
+          "ATTCAC",
+          "CAATAG",
+          "CACACG",
+          "CAGGTC",
+          "CCTTAC",
+          "CGACTG",
+          "CGCCAA",
+          "CTCGAG",
+          "CTCTCC",
+          "GAAGTT",
+          "GATCGC",
+          "GCCGGA",
+          "GCTTGT",
+          "GGAGGC",
+          "GGCACC",
+          "GGTGAA",
+          "GTACAT",
+          "TAACTC",
+          "TATGTA",
+          "TCCGCT",
+          "TCTATT",
+          "TGGATA",
+          "TGTTCC",
+          "TTAGAA",
+          "TTGCGG"
+        ],
+        "A_CF_lb": 6,
+        "A_CF_status": "BEST-FOUND",
+        "A_CF_verified_lev": true,
+        "A_CF_verified_ball": true,
+        "A_CF_elapsed_s": 1.818,
+        "A_CF_code": [
+          "AACAAC",
+          "ACGCGG",
+          "AGTTCA",
+          "CAATGT",
+          "CTGGAA",
+          "GGCCTT"
+        ],
+        "ratio_ball_over_cf": 5.5
+      },
+      "n=7_unconstrained": {
+        "q": 4,
+        "n": 7,
+        "t": 1,
+        "max_h": null,
+        "ambient_size": 16384,
+        "alpha_ball_lb": 95,
+        "alpha_ball_status": "BEST-FOUND",
+        "alpha_ball_verified": true,
+        "alpha_ball_elapsed_s": 1.379,
+        "alpha_ball_dual_lp_ub": null,
+        "alpha_ball_code": [
+          "AAAAAAA",
+          "CCCCCCC",
+          "GGGGGGG",
+          "TTTTTTT",
+          "AAACCCC",
+          "AAAGGGG",
+          "AAATTTT",
+          "CCCAAAA",
+          "CCCGGGG",
+          "CCCTTTT",
+          "GGGAAAA",
+          "GGGCCCC",
+          "GGGTTTT",
+          "TTTAAAA",
+          "TTTCCCC",
+          "TTTGGGG",
+          "AACCGAA",
+          "AACGGCC",
+          "AAGGTAA",
+          "AAGTTCC",
+          "ACCGGTT",
+          "ATTGGAA",
+          "CAATTAA",
+          "CCAAGCC",
+          "CCAGGAA",
+          "CCTTACC",
+          "CTTGGCC",
+          "GAACCTT",
+          "GGAATGG",
+          "GGACCAA",
+          "GGCTTAA",
+          "GGTCCGG",
+          "TTAACTT",
+          "TTCAAGG",
+          "TTCCATT",
+          "ACGTGGG",
+          "AGTCAAA",
+          "AGTCTTT",
+          "CATGTTT",
+          "CGATCCC",
+          "CTGAGGG",
+          "GCTATTT",
+          "GTCACCC",
+          "TAGCGGG",
+          "AAAACGT",
+          "CCCCAGT",
+          "GGGGACT",
+          "TTGGTTA",
+          "TTTTCAG",
+          "AGCCTCC",
+          "AGGCAGG",
+          "CGTTGAA",
+          "CTAACAA",
+          "GATTGCC",
+          "TACCACC",
+          "TCCGTAA",
+          "TCCTGCC",
+          "TGAAGAA",
+          "AAATGCA",
+          "AGGGTCG",
+          "ATTATTA",
+          "CAAAGAT",
+          "CGGCAAC",
+          "CTTCTTG",
+          "GATAAAG",
+          "GCCCGAC",
+          "GTTTACG",
+          "TGGGCAT",
+          "TTCGCGC",
+          "AACTATA",
+          "ACGAGAA",
+          "ACGCATT",
+          "ACTCGCC",
+          "ATGAGCC",
+          "CAGCGCC",
+          "CCGTCTC",
+          "CGATAGG",
+          "GCATCGG",
+          "GCCTGTG",
+          "GTAGATT",
+          "GTCGCAA",
+          "GTGCTGG",
+          "TAATGTG",
+          "TCAGACC",
+          "TGACGTT",
+          "CGGCGTG",
+          "CTCTAAT",
+          "TATCTCT",
+          "TCATATA",
+          "GAGCACA",
+          "CACACTC",
+          "TGCTACA",
+          "GAGTGAT",
+          "GCGAGCT",
+          "TAGTAGC"
+        ],
+        "A_CF_lb": 14,
+        "A_CF_status": "BEST-FOUND",
+        "A_CF_verified_lev": true,
+        "A_CF_verified_ball": true,
+        "A_CF_elapsed_s": 7.44,
+        "A_CF_code": [
+          "AAAAAAA",
+          "AACCCCC",
+          "AAGGGGG",
+          "AATTTTT",
+          "CCAACCG",
+          "CCCCAAT",
+          "CCGGTTA",
+          "CCTTGGC",
+          "GGAAGGT",
+          "GGCGACA",
+          "GGTCCTG",
+          "GTATATC",
+          "TGAGTAG",
+          "TTCGCGT"
+        ],
+        "ratio_ball_over_cf": 6.786
+      },
+      "n=7_h_le_2": {
+        "q": 4,
+        "n": 7,
+        "t": 1,
+        "max_h": 2,
+        "ambient_size": 12420,
+        "alpha_ball_lb": 81,
+        "alpha_ball_status": "BEST-FOUND",
+        "alpha_ball_verified": true,
+        "alpha_ball_elapsed_s": 1.18,
+        "alpha_ball_dual_lp_ub": null,
+        "alpha_ball_code": [
+          "AACAACC",
+          "AACCAGG",
+          "AAGAATT",
+          "AAGGCGG",
+          "AATCCTT",
+          "AGGAAGG",
+          "AGGTTCC",
+          "ATTGGCC",
+          "CAATTAA",
+          "CCAACGG",
+          "CCACCAA",
+          "CCGCCTT",
+          "CCGGAGG",
+          "CCTGGTT",
+          "CCTTGAA",
+          "CGGAACC",
+          "CTTCCGG",
+          "GGAATAA",
+          "GGCCATT",
+          "GGTGGAA",
+          "GGTTGTT",
+          "GTTAACC",
+          "TTAAGTT",
+          "TTCCTAA",
+          "TTCTTGG",
+          "TTGGATT",
+          "GGCCGGC",
+          "AACTGTT",
+          "ACCACTT",
+          "ACCGCAA",
+          "ACTTATT",
+          "ATTCGAA",
+          "CAAGACC",
+          "CAAGTGG",
+          "CACCTCC",
+          "CCGATAA",
+          "CGGTATT",
+          "CGTTAGG",
+          "CTTACAA",
+          "GAACGCC",
+          "GATCCAA",
+          "GCCAGAA",
+          "GCGGTCC",
+          "GCTAAGG",
+          "GGAGCTT",
+          "GGCTACC",
+          "TAACATT",
+          "TAATAGG",
+          "TACGGCC",
+          "TATTACC",
+          "TCCGCGG",
+          "TGGACAA",
+          "TGGCGCC",
+          "TTACTCC",
+          "TTATGAA",
+          "TTGCAGG",
+          "GCCTCTC",
+          "AGATCGG",
+          "AGTCACC",
+          "ATAGAGG",
+          "CGACGTT",
+          "CTGATGG",
+          "GACATGG",
+          "GATGATT",
+          "GTAGCAA",
+          "GTGCGTT",
+          "GTGTGCC",
+          "TCAGTAA",
+          "TCATGCC",
+          "TCGTGTT",
+          "ATAATCT",
+          "CTCTTCT",
+          "ATGGTGA",
+          "CCTCAGC",
+          "TCTCAAT",
+          "TGACCGA",
+          "TGTTCAT",
+          "AGCAGTG",
+          "CATCATA",
+          "ACGTCTG",
+          "TAGCTGA"
+        ],
+        "A_CF_lb": 13,
+        "A_CF_status": "BEST-FOUND",
+        "A_CF_verified_lev": true,
+        "A_CF_verified_ball": true,
+        "A_CF_elapsed_s": 5.209,
+        "A_CF_code": [
+          "AACAACA",
+          "AAGCCGG",
+          "AATGGAT",
+          "ACAGTTC",
+          "ATCTTAG",
+          "CCACGAG",
+          "CCGGCCT",
+          "CGATACC",
+          "CGTGTGG",
+          "CTCCATT",
+          "GCTTGCA",
+          "GTAACGT",
+          "TGAGCAA"
+        ],
+        "ratio_ball_over_cf": 6.231
+      }
+    }
+  },
+  "task3_falsification_ladder": {
+    "n=5": {
+      "rung1_tenengolts": {
+        "size": 52,
+        "isolated_1indel_safe": true,
+        "windowed_violating_pairs": 429,
+        "windowed_safe": false,
+        "witness": {
+          "u": "AAAAA",
+          "v": "AAACT",
+          "window_p": "AAACA",
+          "d_L": 2,
+          "d_SL": 2
+        }
+      },
+      "rung2_dL_ge_3": {
+        "min_dL": 3,
+        "size": 27,
+        "windowed_violating_pairs": 101,
+        "windowed_safe": false,
+        "witness": {
+          "u": "TAATG",
+          "v": "TAGAA",
+          "window_p": "TAAAG",
+          "d_L": 3,
+          "d_SL": 2
+        },
+        "code": [
+          "TAATG",
+          "CGATT",
+          "TGCGC",
+          "TAGAA",
+          "CCTAA",
+          "TCCAT",
+          "ATGTA",
+          "GATAG",
+          "AGTCC",
+          "TTAGT",
+          "GAGCT",
+          "CGGGG",
+          "CTTCG",
+          "CTCAC",
+          "GCTTT",
+          "ACGAG",
+          "GCACA",
+          "CAACC",
+          "GTCGA",
+          "CACGT",
+          "GGAAC",
+          "ACATC",
+          "AAAGA",
+          "CCCTG",
+          "GGCCG",
+          "TCTGG",
+          "TTTTC"
+        ]
+      },
+      "rung3_dL_ge_4": {
+        "min_dL": 4,
+        "size": 7,
+        "windowed_violating_pairs": 3,
+        "windowed_safe": false,
+        "witness": {
+          "u": "TAATG",
+          "v": "CCTAA",
+          "window_p": "CTAAT",
+          "d_L": 4,
+          "d_SL": 2
+        },
+        "code": [
+          "TAATG",
+          "TGCGC",
+          "CCTAA",
+          "ATGTA",
+          "ACACC",
+          "GTTGG",
+          "GGGAT"
+        ]
+      },
+      "rung4_dL_ge_5": {
+        "min_dL": 5,
+        "size": 3,
+        "windowed_violating_pairs": 0,
+        "windowed_safe": true,
+        "witness": null,
+        "code": [
+          "TAATG",
+          "GCTCA",
+          "CGGGT"
+        ]
+      }
+    },
+    "n=6": {
+      "rung1_tenengolts": {
+        "size": 166,
+        "isolated_1indel_safe": true,
+        "windowed_violating_pairs": 2200,
+        "windowed_safe": false,
+        "witness": {
+          "u": "AAATCA",
+          "v": "AAGTGC",
+          "window_p": "AAGTCA",
+          "d_L": 3,
+          "d_SL": 2
+        }
+      },
+      "rung2_dL_ge_3": {
+        "min_dL": 3,
+        "size": 80,
+        "windowed_violating_pairs": 389,
+        "windowed_safe": false,
+        "witness": {
+          "u": "AGGGGC",
+          "v": "GGAGCA",
+          "window_p": "AGGAGC",
+          "d_L": 3,
+          "d_SL": 2
+        },
+        "code": [
+          "AGGGGC",
+          "AGCCAT",
+          "ATATAT",
+          "ATTCTG",
+          "CAGCGA",
+          "CTTTTA",
+          "ACAATG",
+          "ACCAAA",
+          "CCTTCG",
+          "TCGCAA",
+          "TAAAAG",
+          "GTTGAT",
+          "TGTCAC",
+          "TATTGA",
+          "GCCAGG",
+          "AAGGTT"
+        ]
+      },
+      "rung3_dL_ge_4": {
+        "min_dL": 4,
+        "size": 16,
+        "windowed_violating_pairs": 3,
+        "windowed_safe": false,
+        "witness": {
+          "u": "AGCCAT",
+          "v": "CCATTC",
+          "window_p": "ACCATT",
+          "d_L": 4,
+          "d_SL": 2
+        },
+        "code": [
+          "AGGGGC",
+          "AGCCAT",
+          "ATTCTG",
+          "CTGTCA",
+          "TCGCAA",
+          "TAAATG",
+          "GTTGAT",
+          "CGAAGT",
+          "ACAGCT",
+          "CCATTC",
+          "GCCCGG",
+          "AATAGA",
+          "GGTTCC",
+          "TTACCC",
+          "GGCGTA",
+          "GAGAAC"
+        ]
+      },
+      "rung4_dL_ge_5": {
+        "min_dL": 5,
+        "size": 6,
+        "windowed_violating_pairs": 0,
+        "windowed_safe": true,
+        "witness": null,
+        "code": [
+          "AGGGGC",
+          "ATATAT",
+          "CCTTCG",
+          "TCGCAA",
+          "GAACCC",
+          "GTCAGG"
+        ]
+      }
+    },
+    "n=7": {
+      "rung1_tenengolts": {
+        "size": 586,
+        "isolated_1indel_safe": true,
+        "windowed_violating_pairs": 10646,
+        "windowed_safe": false,
+        "witness": {
+          "u": "AAAAAAA",
+          "v": "AAAAAGG",
+          "window_p": "AAAAAAG",
+          "d_L": 2,
+          "d_SL": 2
+        }
+      },
+      "rung2_dL_ge_3": {
+        "min_dL": 3,
+        "size": 252,
+        "windowed_violating_pairs": 1498,
+        "windowed_safe": false,
+        "witness": {
+          "u": "GACTACA",
+          "v": "GCTAAAT",
+          "window_p": "GACTAAA",
+          "d_L": 3,
+          "d_SL": 2
+        },
+        "code": [
+          "GACTACA",
+          "CCTGAAC",
+          "CTACCTA",
+          "GGACAAG",
+          "TTCTAAA",
+          "TTCAGGT",
+          "ACCAGGA",
+          "CTATAAG",
+          "TAATTAG",
+          "TTTTGTA",
+          "TACGGTA",
+          "CATCGCC",
+          "GCCTTTG",
+          "CCTTGGA",
+          "AGGATCA",
+          "GCTAAAT"
+        ]
+      },
+      "rung3_dL_ge_4": {
+        "min_dL": 4,
+        "size": 42,
+        "windowed_violating_pairs": 14,
+        "windowed_safe": false,
+        "witness": {
+          "u": "CTACCTA",
+          "v": "CTATAAT",
+          "window_p": "CTACTAA",
+          "d_L": 4,
+          "d_SL": 2
+        },
+        "code": [
+          "GACTACA",
+          "CCTGAAC",
+          "CTACCTA",
+          "GGACAAG",
+          "TTCAGGT",
+          "TAATTAG",
+          "TTTTGTA",
+          "CATCGCC",
+          "GCCTTTG",
+          "AGGATCA",
+          "CGGTTGG",
+          "ACAGGAG",
+          "TCGATGC",
+          "GAAGATT",
+          "GTTGGCG",
+          "CAGACCG",
+          "GGGCGGC",
+          "TAAGGGC",
+          "CTATAAT",
+          "ATATTGC",
+          "TCCCACG",
+          "TGGCCTT",
+          "TGTAAGA",
+          "AATGCAA",
+          "GTCGTAT",
+          "ACTCCGC",
+          "CACTGTT",
+          "AACAATC",
+          "CCATTCA",
+          "GCCGGGA",
+          "TTGTACC",
+          "GTTCATC",
+          "ACCCTAA",
+          "GCACCCT",
+          "ATGCGTG",
+          "GAGTCGT",
+          "AGGGAAT",
+          "AGTTTTT",
+          "CGCCAGT",
+          "TCAACAA",
+          "ATAAACG",
+          "GGAACTC"
+        ]
+      },
+      "rung4_dL_ge_5": {
+        "min_dL": 5,
+        "size": 11,
+        "windowed_violating_pairs": 0,
+        "windowed_safe": true,
+        "witness": null,
+        "code": [
+          "GACTACA",
+          "CCTGAAC",
+          "TTCAGGT",
+          "TAATTAG",
+          "CGTTGCT",
+          "GCGCCTT",
+          "ATTCCCC",
+          "AGGGGTG",
+          "GGAACGG",
+          "AAAAATT",
+          "TTGGCAA"
+        ]
+      }
+    }
+  },
+  "task3_binary_isolated_indel_table1": [
+    {
+      "q": 2,
+      "n": 6,
+      "t": 1,
+      "ambient_size": 64,
+      "conflict_edges": 543,
+      "status": "CERTIFIED",
+      "lower_bound": 10,
+      "upper_bound": 10,
+      "nodes": 116,
+      "elapsed_seconds": 0.0152,
+      "verified": true,
+      "code": [
+        "000000",
+        "000011",
+        "001100",
+        "001111",
+        "010010",
+        "101101",
+        "110000",
+        "110011",
+        "111100",
+        "111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 7,
+      "t": 1,
+      "ambient_size": 128,
+      "conflict_edges": 1471,
+      "status": "CERTIFIED",
+      "lower_bound": 16,
+      "upper_bound": 16,
+      "nodes": 779,
+      "elapsed_seconds": 0.0496,
+      "verified": true,
+      "code": [
+        "0000000",
+        "0000011",
+        "0001111",
+        "0011010",
+        "0100110",
+        "0101001",
+        "0110111",
+        "0111100",
+        "1000100",
+        "1001011",
+        "1011000",
+        "1011101",
+        "1100001",
+        "1101010",
+        "1110011",
+        "1111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 8,
+      "t": 1,
+      "ambient_size": 256,
+      "conflict_edges": 3839,
+      "status": "CERTIFIED",
+      "lower_bound": 30,
+      "upper_bound": 30,
+      "nodes": 119672,
+      "elapsed_seconds": 6.0519,
+      "verified": true,
+      "code": [
+        "00000000",
+        "00001110",
+        "00010101",
+        "00011000",
+        "00100011",
+        "00100100",
+        "00111011",
+        "00111100",
+        "01000010",
+        "01010111",
+        "01011010",
+        "01100110",
+        "01101001",
+        "01110000",
+        "01111110",
+        "10000001",
+        "10001111",
+        "10010110",
+        "10011001",
+        "10100101",
+        "10101000",
+        "10111101",
+        "11000011",
+        "11000100",
+        "11011011",
+        "11011100",
+        "11100111",
+        "11101010",
+        "11110001",
+        "11111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 6,
+      "t": 2,
+      "ambient_size": 64,
+      "conflict_edges": 1494,
+      "status": "CERTIFIED",
+      "lower_bound": 4,
+      "upper_bound": 4,
+      "nodes": 30,
+      "elapsed_seconds": 0.0111,
+      "verified": true,
+      "code": [
+        "000000",
+        "000111",
+        "111000",
+        "111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 7,
+      "t": 2,
+      "ambient_size": 128,
+      "conflict_edges": 5173,
+      "status": "CERTIFIED",
+      "lower_bound": 5,
+      "upper_bound": 5,
+      "nodes": 121,
+      "elapsed_seconds": 0.0231,
+      "verified": true,
+      "code": [
+        "0000000",
+        "0000111",
+        "0101010",
+        "1110000",
+        "1111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 8,
+      "t": 2,
+      "ambient_size": 256,
+      "conflict_edges": 17183,
+      "status": "CERTIFIED",
+      "lower_bound": 7,
+      "upper_bound": 7,
+      "nodes": 536,
+      "elapsed_seconds": 0.0612,
+      "verified": true,
+      "code": [
+        "00000000",
+        "00000111",
+        "00111110",
+        "01010100",
+        "11001011",
+        "11100000",
+        "11111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 9,
+      "t": 2,
+      "ambient_size": 512,
+      "conflict_edges": 54895,
+      "status": "CERTIFIED",
+      "lower_bound": 11,
+      "upper_bound": 11,
+      "nodes": 2536,
+      "elapsed_seconds": 0.2415,
+      "verified": true,
+      "code": [
+        "000000000",
+        "000111000",
+        "000111111",
+        "001001001",
+        "010110110",
+        "100000111",
+        "110011101",
+        "111000000",
+        "111010011",
+        "111111000",
+        "111111111"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 10,
+      "t": 2,
+      "ambient_size": 1024,
+      "conflict_edges": 169162,
+      "status": "BEST-FOUND",
+      "lower_bound": 16,
+      "upper_bound": 38,
+      "nodes": 233472,
+      "elapsed_seconds": 15.0633,
+      "verified": true,
+      "code": [
+        "0000000000",
+        "0000011010",
+        "0001000011",
+        "0001111000",
+        "0001111111",
+        "0011010110",
+        "0101001000",
+        "0101001111",
+        "1001011001",
+        "1011111100",
+        "1100001011",
+        "1101110000",
+        "1110000000",
+        "1110011010",
+        "1111010011",
+        "1111111111"
+      ]
+    }
+  ]
+}
