@@ -1,0 +1,1378 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "preset": "10x-3p-v2",
+    "assay": "10x Genomics Chromium Single Cell 3' / 5'",
+    "chemistry": "3' v2 / 5' v1-v2 (737K-august-2016)",
+    "source_type": "public_repo_cached",
+    "source_url": "https://raw.githubusercontent.com/Teichlab/scg_lib_structs/master/data/10X-Genomics/737K-august-2016.txt.gz",
+    "local_path": "C:\\Users\\User\\Downloads\\slcodes_project_archive_2026-11-21\\data\\whitelist_cache\\10x-3p-v2__737K-august-2016.txt.gz",
+    "sha256": "d4a852c07f6f8d117ebf980a2a5cbaba0df50b5f411d1834ab38c11936f628da",
+    "size_bytes": 2237432,
+    "flank_notes": "R1: [16bp CB][10bp UMI][poly-dT] \u2014 uncontrolled UMI bases sit immediately at the right window boundary.",
+    "file_format": "txt",
+    "is_gzip": true,
+    "total_in_file": 737280,
+    "loaded_count": 50000,
+    "sampled": true,
+    "sample_seed": 202611
+  },
+  "parameters": {
+    "t": 1,
+    "target_channel": "windowed",
+    "hamming_only_fast": false,
+    "bio_policy": {
+      "name": "10x",
+      "max_run": 4,
+      "gc_min": 0.2,
+      "gc_max": 0.8,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "do_repair": true,
+    "repair_bio": true,
+    "max_suggestions": 25,
+    "workers": 4,
+    "seed": 202611
+  },
+  "bio_qc_summary": {
+    "policy": {
+      "name": "10x",
+      "max_run": 4,
+      "gc_min": 0.2,
+      "gc_max": 0.8,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "total_barcodes": 50000,
+    "modal_length": 16,
+    "length_histogram": {
+      "16": 50000
+    },
+    "unique_valid_modal_count": 50000,
+    "duplicate_count": 0,
+    "invalid_alphabet_count": 0,
+    "wrong_length_count": 0,
+    "bio_flagged_count": 0,
+    "bio_flagged_pct": 0.0,
+    "flag_category_counts": {},
+    "telemetry": {
+      "homopolymer_run_histogram": {
+        "1": 1134,
+        "2": 28783,
+        "3": 19580,
+        "4": 503
+      },
+      "gc_min": 0.3125,
+      "gc_max": 0.6875,
+      "gc_mean": 0.5063,
+      "ggc_motif_count": 7833,
+      "ggc_motif_pct": 15.67,
+      "self_revcomp_4bp_count": 6880,
+      "self_revcomp_4bp_pct": 13.76
+    }
+  },
+  "channel_audit_summary": {
+    "n": 16,
+    "t": 1,
+    "barcode_count": 50000,
+    "total_unordered_pairs": 1249975000,
+    "scan_mode": "exact_B1_prefix_partitioned(workers=4)",
+    "target_channel": "windowed",
+    "hamming_only_fast": false,
+    "scan_elapsed_sec": 1.9,
+    "total_elapsed_sec": 7.799,
+    "tier_summary": {
+      "hamming": {
+        "colliding_pairs": 23489,
+        "affected_barcodes": 30541,
+        "affected_pct": 61.082,
+        "safe": false
+      },
+      "isolated": {
+        "colliding_pairs": 30754,
+        "affected_barcodes": 35440,
+        "affected_pct": 70.88,
+        "safe": false
+      },
+      "full-read": {
+        "colliding_pairs": 62678,
+        "affected_barcodes": 45714,
+        "affected_pct": 91.428,
+        "safe": false
+      },
+      "windowed": {
+        "colliding_pairs": 67629,
+        "affected_barcodes": 46390,
+        "affected_pct": 92.78,
+        "safe": false
+      },
+      "silent_window_only": {
+        "description": "Pairs passing d_SL >= 2t+1 (full-read safe) yet silently colliding under fixed-window extraction.",
+        "colliding_pairs": 4951,
+        "affected_barcodes": 8847,
+        "affected_pct": 17.694
+      }
+    },
+    "min_observed_among_collisions": {
+      "d_H": 2,
+      "d_L": 2,
+      "d_SL": 1
+    },
+    "target_channel_colliding_pairs": 67629,
+    "sample_witnesses": [
+      {
+        "i": 59,
+        "j": 60,
+        "u": "AAACCTGCATGCAACT",
+        "v": "AAACCTGCATGCAATC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAACCTGCATGCAATC",
+        "edit_u_to_window": "del@14(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 193,
+        "j": 194,
+        "u": "AAACGGGGTAGCGCTC",
+        "v": "AAACGGGGTAGCGTCC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAACGGGGTAGCGTCC",
+        "edit_u_to_window": "del@13(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 297,
+        "j": 298,
+        "u": "AAAGATGCAGTAACGG",
+        "v": "AAAGATGCAGTAAGCG",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAAGATGCAGTAAGCG",
+        "edit_u_to_window": "ins@13(G)+trunc(G)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 975,
+        "j": 976,
+        "u": "AACCGCGTCGCCAAAT",
+        "v": "AACCGCGTCGCCATAA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACCGCGTCGCCATAA",
+        "edit_u_to_window": "ins@13(T)+trunc(T)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1005,
+        "j": 1006,
+        "u": "AACGTTGAGGCATGTG",
+        "v": "AACGTTGAGGCATTGG",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACGTTGAGGCATTGG",
+        "edit_u_to_window": "del@13(G)+pad(G)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1051,
+        "j": 1052,
+        "u": "AACGTTGGTCTAGGTT",
+        "v": "AACGTTGGTCTAGTGT",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACGTTGGTCTAGTGT",
+        "edit_u_to_window": "ins@13(T)+trunc(T)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1082,
+        "j": 1083,
+        "u": "AACGTTGTCCCATTAT",
+        "v": "AACGTTGTCCCATTTA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACGTTGTCCCATTTA",
+        "edit_u_to_window": "del@14(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1143,
+        "j": 1144,
+        "u": "AACTCAGCATCCCACT",
+        "v": "AACTCAGCATCCCATC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACTCAGCATCCCATC",
+        "edit_u_to_window": "del@14(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1668,
+        "j": 1669,
+        "u": "AAGACCTCAGGAATCG",
+        "v": "AAGACCTCAGGAATGC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGACCTCAGGAATGC",
+        "edit_u_to_window": "del@14(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1830,
+        "j": 1831,
+        "u": "AAGCCGCTCGCCAAAT",
+        "v": "AAGCCGCTCGCCATAA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGCCGCTCGCCATAA",
+        "edit_u_to_window": "ins@13(T)+trunc(T)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 1958,
+        "j": 1959,
+        "u": "AAGGCAGAGGGCTTCC",
+        "v": "AAGGCAGAGGGTTCCC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGGCAGAGGGTTCCC",
+        "edit_u_to_window": "del@11(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 2025,
+        "j": 2026,
+        "u": "AAGGCAGTCCCAAGAT",
+        "v": "AAGGCAGTCCCAAGTA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGGCAGTCCCAAGTA",
+        "edit_u_to_window": "del@14(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 2409,
+        "j": 2410,
+        "u": "AATCGGTCAGCTCGAC",
+        "v": "AATCGGTCAGCTCGCA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AATCGGTCAGCTCGCA",
+        "edit_u_to_window": "del@14(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 3629,
+        "j": 3630,
+        "u": "ACCGTAACACAACGCC",
+        "v": "ACCGTAACACAAGCCC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACCGTAACACAAGCCC",
+        "edit_u_to_window": "del@12(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 3769,
+        "j": 3770,
+        "u": "ACCTTTACATGTCTCC",
+        "v": "ACCTTTACATGTTCCC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACCTTTACATGTTCCC",
+        "edit_u_to_window": "del@12(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 3840,
+        "j": 3841,
+        "u": "ACGAGCCCAAGCCGCT",
+        "v": "ACGAGCCCAAGCCGTC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGAGCCCAAGCCGTC",
+        "edit_u_to_window": "del@14(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 3863,
+        "j": 3864,
+        "u": "ACGAGCCGTAAGAGGA",
+        "v": "ACGAGCCGTAAGGGAA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGAGCCGTAAGGGAA",
+        "edit_u_to_window": "del@12(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 3985,
+        "j": 3986,
+        "u": "ACGAGGAGTCTCTTAT",
+        "v": "ACGAGGAGTCTCTTTA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGAGGAGTCTCTTTA",
+        "edit_u_to_window": "del@14(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4039,
+        "j": 4040,
+        "u": "ACGATACAGGCTCATT",
+        "v": "ACGATACAGGCTCTTA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGATACAGGCTCTTA",
+        "edit_u_to_window": "del@13(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4152,
+        "j": 4153,
+        "u": "ACGATGTAGGCATGGT",
+        "v": "ACGATGTAGGCATGTG",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGATGTAGGCATGTG",
+        "edit_u_to_window": "del@13(G)+pad(G)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4191,
+        "j": 4192,
+        "u": "ACGATGTCATTCCTCG",
+        "v": "ACGATGTCATTCCTGC",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGATGTCATTCCTGC",
+        "edit_u_to_window": "del@14(C)+pad(C)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4458,
+        "j": 4459,
+        "u": "ACGCCAGTCCGTACAA",
+        "v": "ACGCCAGTCCGTCAAA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGCCAGTCCGTCAAA",
+        "edit_u_to_window": "del@12(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4492,
+        "j": 4493,
+        "u": "ACGCCGAAGGTGATAT",
+        "v": "ACGCCGAAGGTGATTA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGCCGAAGGTGATTA",
+        "edit_u_to_window": "del@14(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4505,
+        "j": 4506,
+        "u": "ACGCCGACAAGCGAGT",
+        "v": "ACGCCGACAAGCGATG",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGCCGACAAGCGATG",
+        "edit_u_to_window": "del@14(G)+pad(G)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 4519,
+        "j": 4520,
+        "u": "ACGCCGACACGGTAAG",
+        "v": "ACGCCGACACGGTAGA",
+        "d_H": 2,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "hamming",
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGCCGACACGGTAGA",
+        "edit_u_to_window": "del@13(A)+pad(A)",
+        "edit_v_to_window": "exact (0 edits)"
+      },
+      {
+        "i": 6085,
+        "j": 6089,
+        "u": "AGAATAGAGCCGTCGT",
+        "v": "AGAATAGAGCTCTCGG",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGAGCTCGTCG",
+        "edit_u_to_window": "ins@10(T)+trunc(T)",
+        "edit_v_to_window": "ins@12(G)+trunc(G)"
+      },
+      {
+        "i": 6113,
+        "j": 6114,
+        "u": "AGAATAGCACTGTCGG",
+        "v": "AGAATAGCACTTACGA",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGCACTGTACG",
+        "edit_u_to_window": "ins@13(A)+trunc(G)",
+        "edit_v_to_window": "ins@11(G)+trunc(A)"
+      },
+      {
+        "i": 6126,
+        "j": 6127,
+        "u": "AGAATAGGTAAACGCG",
+        "v": "AGAATAGGTAAAGTCA",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGGTAAACGTC",
+        "edit_u_to_window": "ins@14(T)+trunc(G)",
+        "edit_v_to_window": "ins@12(C)+trunc(A)"
+      },
+      {
+        "i": 6127,
+        "j": 6129,
+        "u": "AGAATAGGTAAAGTCA",
+        "v": "AGAATAGGTAAGTTCC",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGGTAAAGTTC",
+        "edit_u_to_window": "ins@13(T)+trunc(A)",
+        "edit_v_to_window": "ins@9(A)+trunc(C)"
+      },
+      {
+        "i": 6127,
+        "j": 6131,
+        "u": "AGAATAGGTAAAGTCA",
+        "v": "AGAATAGGTCAAAGCG",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGGTCAAAGTC",
+        "edit_u_to_window": "ins@9(C)+trunc(A)",
+        "edit_v_to_window": "ins@14(T)+trunc(G)"
+      },
+      {
+        "i": 6128,
+        "j": 6146,
+        "u": "AGAATAGGTAAGAGAG",
+        "v": "AGAATAGGTTAAGAAC",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGGTTAAGAGA",
+        "edit_u_to_window": "ins@8(T)+trunc(G)",
+        "edit_v_to_window": "ins@14(G)+trunc(C)"
+      },
+      {
+        "i": 6144,
+        "j": 6149,
+        "u": "AGAATAGGTGCGCTTG",
+        "v": "AGAATAGGTTGCGTTA",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGGTTGCGCTT",
+        "edit_u_to_window": "ins@8(T)+trunc(G)",
+        "edit_v_to_window": "ins@13(C)+trunc(A)"
+      },
+      {
+        "i": 6132,
+        "j": 6154,
+        "u": "AGAATAGGTCAATACC",
+        "v": "AGAATAGTCACATACG",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGAATAGGTCACATAC",
+        "edit_u_to_window": "ins@11(C)+trunc(C)",
+        "edit_v_to_window": "ins@6(G)+trunc(G)"
+      },
+      {
+        "i": 9092,
+        "j": 9097,
+        "u": "ATAACGCAGCTCCTTC",
+        "v": "ATAACGCAGGCTCTTA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAACGCAGGCTCCTT",
+        "edit_u_to_window": "ins@8(G)+trunc(C)",
+        "edit_v_to_window": "ins@12(C)+trunc(A)"
+      },
+      {
+        "i": 9116,
+        "j": 9117,
+        "u": "ATAACGCCAGTCAGAG",
+        "v": "ATAACGCCATCACGAT",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAACGCCAGTCACGA",
+        "edit_u_to_window": "ins@13(C)+trunc(G)",
+        "edit_v_to_window": "ins@9(G)+trunc(T)"
+      },
+      {
+        "i": 9099,
+        "j": 9133,
+        "u": "ATAACGCAGTCTCAAC",
+        "v": "ATAACGCGTCTGCAAT",
+        "d_H": 6,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAACGCAGTCTGCAA",
+        "edit_u_to_window": "ins@12(G)+trunc(C)",
+        "edit_v_to_window": "ins@7(A)+trunc(T)"
+      },
+      {
+        "i": 9158,
+        "j": 9171,
+        "u": "ATAACGCTCCTTGACC",
+        "v": "ATAACGCTCTTGTACT",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAACGCTCCTTGTAC",
+        "edit_u_to_window": "ins@13(T)+trunc(C)",
+        "edit_v_to_window": "ins@8(C)+trunc(T)"
+      },
+      {
+        "i": 9167,
+        "j": 9171,
+        "u": "ATAACGCTCTCTGTCG",
+        "v": "ATAACGCTCTTGTACT",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAACGCTCTCTGTAC",
+        "edit_u_to_window": "ins@14(A)+trunc(G)",
+        "edit_v_to_window": "ins@10(C)+trunc(T)"
+      },
+      {
+        "i": 9180,
+        "j": 9198,
+        "u": "ATAAGAGAGATACACA",
+        "v": "ATAAGAGAGTACGACG",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGAGATACGAC",
+        "edit_u_to_window": "ins@13(G)+trunc(A)",
+        "edit_v_to_window": "ins@9(A)+trunc(G)"
+      },
+      {
+        "i": 9218,
+        "j": 9221,
+        "u": "ATAAGAGCATACTCTT",
+        "v": "ATAAGAGCATATGCTG",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGCATACTGCT",
+        "edit_u_to_window": "ins@13(G)+trunc(T)",
+        "edit_v_to_window": "ins@11(C)+trunc(G)"
+      },
+      {
+        "i": 9229,
+        "j": 9232,
+        "u": "ATAAGAGGTCACAAGG",
+        "v": "ATAAGAGGTCGAAAGC",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGGTCGACAAG",
+        "edit_u_to_window": "ins@10(G)+trunc(G)",
+        "edit_v_to_window": "ins@12(C)+trunc(C)"
+      },
+      {
+        "i": 9229,
+        "j": 9233,
+        "u": "ATAAGAGGTCACAAGG",
+        "v": "ATAAGAGGTCTAAAGA",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGGTCTACAAG",
+        "edit_u_to_window": "ins@10(T)+trunc(G)",
+        "edit_v_to_window": "ins@12(C)+trunc(A)"
+      },
+      {
+        "i": 9205,
+        "j": 9249,
+        "u": "ATAAGAGCAACACGCC",
+        "v": "ATAAGAGTCAACACCA",
+        "d_H": 7,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGTCAACACGC",
+        "edit_u_to_window": "ins@7(T)+trunc(C)",
+        "edit_v_to_window": "ins@14(G)+trunc(A)"
+      },
+      {
+        "i": 9242,
+        "j": 9272,
+        "u": "ATAAGAGGTTACCAGT",
+        "v": "ATAAGAGTCTACCAGA",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGGTCTACCAG",
+        "edit_u_to_window": "ins@9(C)+trunc(T)",
+        "edit_v_to_window": "ins@6(G)+trunc(A)"
+      },
+      {
+        "i": 9225,
+        "j": 9276,
+        "u": "ATAAGAGCATGTTGAC",
+        "v": "ATAAGAGTCTGTTGAG",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "ATAAGAGTCATGTTGA",
+        "edit_u_to_window": "ins@7(T)+trunc(C)",
+        "edit_v_to_window": "ins@9(A)+trunc(G)"
+      },
+      {
+        "i": 15838,
+        "j": 15840,
+        "u": "CCAATCCAGAAGGACA",
+        "v": "CCAATCCAGACAGACC",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CCAATCCAGACAGGAC",
+        "edit_u_to_window": "ins@10(C)+trunc(A)",
+        "edit_v_to_window": "ins@12(G)+trunc(C)"
+      },
+      {
+        "i": 15846,
+        "j": 15847,
+        "u": "CCAATCCAGCAGCCTC",
+        "v": "CCAATCCAGCCACCTG",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CCAATCCAGCCAGCCT",
+        "edit_u_to_window": "ins@9(C)+trunc(C)",
+        "edit_v_to_window": "ins@12(G)+trunc(G)"
+      },
+      {
+        "i": 15858,
+        "j": 15860,
+        "u": "CCAATCCAGTGACATA",
+        "v": "CCAATCCAGTGTACTC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CCAATCCAGTGTACAT",
+        "edit_u_to_window": "ins@11(T)+trunc(A)",
+        "edit_v_to_window": "ins@14(A)+trunc(C)"
+      },
+      {
+        "i": 15859,
+        "j": 15862,
+        "u": "CCAATCCAGTGCCAGA",
+        "v": "CCAATCCAGTTGCAGG",
+        "d_H": 3,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CCAATCCAGTTGCCAG",
+        "edit_u_to_window": "ins@9(T)+trunc(A)",
+        "edit_v_to_window": "ins@12(C)+trunc(G)"
+      },
+      {
+        "i": 15862,
+        "j": 15863,
+        "u": "CCAATCCAGTTGCAGG",
+        "v": "CCAATCCAGTTTGCGT",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CCAATCCAGTTTGCAG",
+        "edit_u_to_window": "ins@9(T)+trunc(G)",
+        "edit_v_to_window": "ins@14(A)+trunc(T)"
+      }
+    ]
+  },
+  "problematic_barcode_count": 46390,
+  "problematic_barcode_pct": 92.78,
+  "repair_summary": {
+    "target_channel": "windowed",
+    "repair_bio": true,
+    "input_total": 50000,
+    "kept_count": 26220,
+    "removed_total": 23780,
+    "removed_structural": 0,
+    "removed_bio_only": 0,
+    "removed_bio_and_collision": 0,
+    "removed_collision_only": 23780,
+    "churn_pct": 47.56,
+    "component_size_histogram": {
+      "2": 497,
+      "3": 148,
+      "4": 52,
+      "5": 21,
+      "6": 9,
+      "7": 4,
+      "8": 4,
+      "9": 2,
+      "44507": 1
+    },
+    "exact_vc_components": 737,
+    "greedy_vc_components": 1,
+    "vc_elapsed_sec": 314.398,
+    "replacements_requested": 25,
+    "replacements_synthesized": 25,
+    "replacements_shortfall": 0,
+    "unreplaced_removed_slots": 23755,
+    "patched_whitelist_count": 26245,
+    "replacement_backend": "direct_occupied_B1_set",
+    "replacements_verified_safe": true,
+    "replacement_verification_detail": {
+      "bio_errors": 0,
+      "duplicate_errors": 0,
+      "collision_errors": 0,
+      "checked_replacements": 25,
+      "checked_against_total": 26245
+    },
+    "replacement_elapsed_sec": 3.069,
+    "sample_replacements": [
+      {
+        "orig_index": 1,
+        "removed_barcode": "AAACCTGAGAAGAAGC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ATTCCTAGTTACATAG",
+        "gc": 0.3125,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 2,
+        "removed_barcode": "AAACCTGAGAATGTGT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CGTCGACGACAAGGTC",
+        "gc": 0.625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 3,
+        "removed_barcode": "AAACCTGAGACAGACC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GGTCGGCTAAGGGCTC",
+        "gc": 0.6875,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 5,
+        "removed_barcode": "AAACCTGAGACTAGAT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ATTCACATGAGTTTAT",
+        "gc": 0.25,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 7,
+        "removed_barcode": "AAACCTGAGAGCAATT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GCTACGCAATCAGTCG",
+        "gc": 0.5625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 9,
+        "removed_barcode": "AAACCTGAGCCAGTTT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TGTGTACATCCAGCCT",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 10,
+        "removed_barcode": "AAACCTGAGCCCAATT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TTGTGGCGAACTCCAA",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 11,
+        "removed_barcode": "AAACCTGAGCGACGTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GCCACACAAGTTCTCT",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 12,
+        "removed_barcode": "AAACCTGAGCTTCGCG",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GGCATGAGCACACATA",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 13,
+        "removed_barcode": "AAACCTGAGGACGAAA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GAGTAAGACACACGCT",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 14,
+        "removed_barcode": "AAACCTGAGGCAATTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TCCAATGCGGCACCGG",
+        "gc": 0.6875,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 17,
+        "removed_barcode": "AAACCTGAGGGAGTAA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GTGTACACTCCTGAGA",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 18,
+        "removed_barcode": "AAACCTGAGGGCTCTC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ATCCCGGGAGCTGACA",
+        "gc": 0.625,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 20,
+        "removed_barcode": "AAACCTGAGGTGCAAC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "AGATACCGCGCCTTGC",
+        "gc": 0.625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 22,
+        "removed_barcode": "AAACCTGAGGTTCCTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GAATGAACCCTGTACT",
+        "gc": 0.4375,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 24,
+        "removed_barcode": "AAACCTGAGTCATGCT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TACCATGCTTGAGGTA",
+        "gc": 0.4375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 26,
+        "removed_barcode": "AAACCTGAGTGAACGC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TAAGAACCACTCGTTC",
+        "gc": 0.4375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 28,
+        "removed_barcode": "AAACCTGAGTGAATTG",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CCGGACGGAGTAGTAA",
+        "gc": 0.5625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 30,
+        "removed_barcode": "AAACCTGAGTTAAGTG",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GTATACCAGCCTATTC",
+        "gc": 0.4375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 31,
+        "removed_barcode": "AAACCTGAGTTGTCGT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ACGGTAGTGTTAGCAT",
+        "gc": 0.4375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 32,
+        "removed_barcode": "AAACCTGAGTTTGCGT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GAAAGAGAATGTGTCG",
+        "gc": 0.4375,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 33,
+        "removed_barcode": "AAACCTGCAACGCACC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TCTGAGCATTCGTTGC",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 34,
+        "removed_barcode": "AAACCTGCAAGAGGCT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "AGGCTGTGCACGATTC",
+        "gc": 0.5625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 35,
+        "removed_barcode": "AAACCTGCAAGCCATT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ACGGTCAGGATGCAAG",
+        "gc": 0.5625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 38,
+        "removed_barcode": "AAACCTGCACAGTCGC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "AGATTCACTATGTAGC",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      }
+    ]
+  },
+  "total_pipeline_elapsed_sec": 326.789
+}
