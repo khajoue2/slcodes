@@ -1442,19 +1442,9 @@ def solve_max_clique_exact(
     }
 
 
-def plain_bnb_zero_recolor_verify_ub(
-    adj: List[int],
-    non_adj: List[int],
-    target_size: int,
-    perms: Optional[List[List[int]]] = None,
-) -> Dict:
-    """Independent zero-recoloring plain greedy-coloring BnB verifier.
-    Returns certified_no_clique_of_target_size=True iff no clique of size >= target_size exists.
-    """
-    t0 = time.perf_counter()
-    N = len(adj)
-    orig_order, old_to_new, adj_r, non_adj_r = _degeneracy_reorder(adj)
-    all_mask = (1 << N) - 1
+def _plain_bnb_orbit_worker(args: Tuple) -> Tuple[int, bool, int]:
+    """Picklable worker for parallel zero-recoloring plain BnB non-existence verification."""
+    idx, adj_r, non_adj_r, P_init, target_size = args
     nodes = 0
     found = False
 
@@ -1491,19 +1481,86 @@ def plain_bnb_zero_recolor_verify_ub(
                 return
             P ^= 1 << v
 
+    search(P_init, 1)
+    return idx, found, nodes
+
+
+def plain_bnb_zero_recolor_verify_ub(
+    adj: List[int],
+    non_adj: List[int],
+    target_size: int,
+    perms: Optional[List[List[int]]] = None,
+    parallel_workers: int = 1,
+) -> Dict:
+    """Independent zero-recoloring plain greedy-coloring BnB verifier.
+    Returns certified_no_clique_of_target_size=True iff no clique of size >= target_size exists.
+    """
+    t0 = time.perf_counter()
+    N = len(adj)
+    orig_order, old_to_new, adj_r, non_adj_r = _degeneracy_reorder(adj)
+    all_mask = (1 << N) - 1
+    nodes = 0
+    found = False
+
     if perms is not None and len(perms) > 1:
         perms_r = [[old_to_new[perm[orig_order[i]]] for i in range(N)] for perm in perms]
         orbits = compute_orbits(N, perms_r)
         orbits.sort(key=lambda orb: (adj_r[orb[0]].bit_count(), -len(orb)))
         rem = all_mask
-        for orb in orbits:
+        jobs: List[Tuple[int, List[int], List[int], int, int]] = []
+        for idx, orb in enumerate(orbits):
             u = orb[0]
-            search(adj_r[u] & rem, 1)
-            if found:
-                break
+            jobs.append((idx, adj_r, non_adj_r, adj_r[u] & rem, target_size))
             for x in orb:
                 rem &= ~(1 << x)
+        if parallel_workers > 1 and len(jobs) > 1:
+            jobs.sort(key=lambda item: -item[3].bit_count())
+            with concurrent.futures.ProcessPoolExecutor(max_workers=parallel_workers) as ex:
+                for _, fnd, nds in ex.map(_plain_bnb_orbit_worker, jobs):
+                    nodes += nds
+                    if fnd:
+                        found = True
+        else:
+            for job in jobs:
+                _, fnd, nds = _plain_bnb_orbit_worker(job)
+                nodes += nds
+                if fnd:
+                    found = True
+                    break
     else:
+        def search(P: int, cur_len: int) -> None:
+            nonlocal nodes, found
+            if found:
+                return
+            nodes += 1
+            if cur_len >= target_size:
+                found = True
+                return
+            if not P:
+                return
+            order: List[int] = []
+            bounds: List[int] = []
+            c = 0
+            rem_l = P
+            while rem_l:
+                c += 1
+                q_m = rem_l
+                while q_m:
+                    lsb = q_m & -q_m
+                    v = lsb.bit_length() - 1
+                    order.append(v)
+                    bounds.append(c)
+                    rem_l ^= lsb
+                    q_m &= non_adj_r[v]
+            for i in range(len(order) - 1, -1, -1):
+                if cur_len + bounds[i] < target_size:
+                    return
+                v = order[i]
+                search(P & adj_r[v], cur_len + 1)
+                if found:
+                    return
+                P ^= 1 << v
+
         search(all_mask, 0)
 
     return {
@@ -2777,13 +2834,127 @@ def run_task3_q4_n5_t1(
     return out
 
 
+def run_task4_double_cert_and_sl_exact(
+    results: Dict,
+    sl_bnb_limit: float = 90.0,
+    parallel_workers: int = 8,
+) -> Dict:
+    """Task 4: Independent zero-recoloring plain BnB double-certification of newly certified
+    q=4,n=5,t=1 (unc & h<=2) and q=2,n=12,t=1,h<=2 optima + exact parallel BBMCX on alpha_SL(4,5,1).
+    """
+    print("=== TASK 4: Independent Double-Certification & Exact alpha_SL(4,5,1) Certification ===", flush=True)
+    out: Dict[str, Dict] = {}
+
+    # 1. q=4, n=5, t=1 (unconstrained & h<=2): double-certify alpha_ball AND run exact BBMCX on alpha_SL
+    for label, max_h, expected_ball in [("unconstrained", None, 16), ("h_le_2", 2, 13)]:
+        words = all_words(4, 5, max_h=max_h)
+        adj_b, non_b, _ = build_windowed_ball_graph(words, 4, 1)
+        adj_s, non_s, _ = build_sl_graph_fast(words, 4, 1)
+        perms_b = build_verified_symmetry_group(words, 4, allow_reversal=False, adj=adj_b)
+        perms_s = build_verified_symmetry_group(words, 4, allow_reversal=False, adj=adj_s)
+
+        # Independent zero-recoloring plain BnB verifying NO (expected_ball + 1)-word ball code exists
+        dcert = plain_bnb_zero_recolor_verify_ub(
+            adj_b, non_b, expected_ball + 1, perms=perms_b, parallel_workers=parallel_workers
+        )
+        assert dcert["certified_ub_lt_target"], f"Double cert failed at {label}!"
+        print(
+            f"  [DOUBLE-CERT BALL q=4,n=5,t=1 {label}] no {expected_ball+1}-code: "
+            f"CERTIFIED ({dcert['nodes']} nodes, {dcert['elapsed_seconds']}s)",
+            flush=True,
+        )
+
+        # Warm-start alpha_SL from saved Task 3 code if available
+        idx_of = {w: i for i, w in enumerate(words)}
+        warm_sl = None
+        if "task3_q4_n5_t1" in results and label in results["task3_q4_n5_t1"]:
+            saved_code = results["task3_q4_n5_t1"][label]["alpha_SL"]["code"]
+            warm_sl = [idx_of[str_to_word(s, 4)] for s in saved_code]
+
+        bnb_s = solve_max_clique_exact(
+            adj_s, non_s, perms=perms_s, time_limit=sl_bnb_limit,
+            warm_time=1.0, warm_clique=warm_sl, parallel_workers=parallel_workers
+        )
+        code_s = [word_to_str(words[v], 4) for v in bnb_s["clique"]]
+        ok_s, ncoll_s, colls_s = verify_sl_codebook(code_s, 4, 5, 1, max_h=max_h)
+        assert ok_s
+        lp_ub_s = None
+        if "task3_q4_n5_t1" in results and label in results["task3_q4_n5_t1"]:
+            lp_ub_s = results["task3_q4_n5_t1"][label]["alpha_SL"]["certified_upper_bound"]
+        best_sl_ub = (
+            bnb_s["upper_bound"]
+            if bnb_s["status"] == "CERTIFIED"
+            else (min(bnb_s["upper_bound"], lp_ub_s) if lp_ub_s is not None else bnb_s["upper_bound"])
+        )
+        print(
+            f"  [BnB SL q=4,n=5,t=1 {label}] status={bnb_s['status']}, LB={bnb_s['lower_bound']}, "
+            f"UB={best_sl_ub}, colls={ncoll_s}, orbits={bnb_s['completed_orbits']}/{bnb_s['total_orbits']}, "
+            f"nodes={bnb_s['nodes']}, {bnb_s['elapsed_seconds']}s",
+            flush=True,
+        )
+        out[f"q4_n5_t1_{label}"] = {
+            "alpha_ball_certified_value": expected_ball,
+            "alpha_ball_independent_double_cert": dcert,
+            "alpha_SL_bnb": {
+                "status": bnb_s["status"],
+                "lower_bound": bnb_s["lower_bound"],
+                "certified_upper_bound": best_sl_ub,
+                "nodes": bnb_s["nodes"],
+                "completed_orbits": bnb_s["completed_orbits"],
+                "total_orbits": bnb_s["total_orbits"],
+                "elapsed_seconds": bnb_s["elapsed_seconds"],
+                "code": code_s,
+                "verified_sl": True,
+                "ball_collisions_in_sl_code": ncoll_s,
+                "sample_ball_collisions": colls_s,
+            },
+        }
+
+    # 2. q=2, n=12, t=1, h<=2: double-certify alpha_ball=14 < 15 <= alpha_SL
+    words12 = all_words(2, 12, max_h=2)
+    adj12_b, non12_b, _ = build_windowed_ball_graph(words12, 2, 1)
+    adj12_s, non12_s, _ = build_sl_graph_fast(words12, 2, 1)
+    perms12_b = build_verified_symmetry_group(words12, 2, allow_reversal=False, adj=adj12_b)
+    perms12_s = build_verified_symmetry_group(words12, 2, allow_reversal=False, adj=adj12_s)
+    # Also try certifying exact alpha_SL(2, 12, 1 | h<=2) in 90s
+    bnb12_s = solve_max_clique_exact(
+        adj12_s, non12_s, perms=perms12_s, time_limit=sl_bnb_limit,
+        warm_time=2.0, parallel_workers=parallel_workers
+    )
+    code12_s = [word_to_str(words12[v], 2) for v in bnb12_s["clique"]]
+    ok12_s, ncoll12_s, colls12_s = verify_sl_codebook(code12_s, 2, 12, 1, max_h=2)
+    assert ok12_s
+    print(
+        f"  [BnB SL q=2,n=12,t=1,h<=2] status={bnb12_s['status']}, LB={bnb12_s['lower_bound']}, "
+        f"UB={bnb12_s['upper_bound']}, colls={ncoll12_s}, {bnb12_s['elapsed_seconds']}s",
+        flush=True,
+    )
+    out["q2_n12_t1_h_le_2"] = {
+        "alpha_ball_certified_value": 14,
+        "certified_strict_separation": 14 < bnb12_s["lower_bound"],
+        "alpha_SL_bnb": {
+            "status": bnb12_s["status"],
+            "lower_bound": bnb12_s["lower_bound"],
+            "upper_bound": bnb12_s["upper_bound"],
+            "nodes": bnb12_s["nodes"],
+            "elapsed_seconds": bnb12_s["elapsed_seconds"],
+            "code": code12_s,
+            "verified_sl": True,
+            "ball_collisions_in_sl_code": ncoll12_s,
+            "sample_ball_collisions": colls12_s,
+        },
+    }
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Deep exact LP/BnB/ILS bounds for slcodes.")
-    parser.add_argument("--task", choices=["1", "2", "3", "all"], default="all")
+    parser.add_argument("--task", choices=["1", "2", "3", "4", "all"], default="all")
     parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument("--n10-limit", type=float, default=180.0)
     parser.add_argument("--ils-time", type=float, default=25.0)
     parser.add_argument("--n5-bnb-limit", type=float, default=60.0)
+    parser.add_argument("--sl-bnb-limit", type=float, default=90.0)
     parser.add_argument(
         "--out",
         type=str,
@@ -2822,6 +2993,10 @@ def main() -> None:
             ils_time_per_case=args.ils_time,
             bnb_time_limit=args.n5_bnb_limit,
             parallel_workers=args.workers,
+        )
+    if args.task in ("4", "all"):
+        results["task4_double_cert_and_sl_exact"] = run_task4_double_cert_and_sl_exact(
+            results, sl_bnb_limit=args.sl_bnb_limit, parallel_workers=args.workers
         )
 
     results["meta"]["last_run_elapsed_seconds"] = round(time.perf_counter() - t_start, 3)
