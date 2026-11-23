@@ -9,8 +9,41 @@
 | `project_files/` | Manuscript (`slcodes.tex`, revised Nov 22; `slcodes.pdf`, Aug 10 build), synchronized `CLAIMS.md` (**0 open `TODO` rows**), `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, historical `AGENT_REFLECTION.md`, and import-safe legacy Python scripts (`slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py`) |
 | `new_checks_2026-11-21/` | Forensic drift audit (`DRIFT_AUDIT.md`), seven complete proof/solver/audit reports (`THEORY_CHANNEL_PROOFS.md`, `THEORY_CONSTRAINED_PROOFS.md`, `THEORY_ASYMPTOTICS.md`, `SOLVER_REPORT.md`, `DEEP_SOLVER_REPORT.md`, `LIT_AND_AUDIT_REPORT.md`, `HAWKINS_AUDIT_REPORT.md`), pure Python 3.12 verification/solver/audit scripts + JSON checkpoints (`result_*.json`), downloaded Hawkins lists (`hawkins_lists/`), and workspace consistency checker (`check_workspace_consistency.py`) |
 | `lean_proofs/` | Five standalone zero-`sorry` pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`) machine-checking core channel, counterexample, tightness, necessity, and constrained-indel theorems |
-| `src/`, `results/` | Supplementary verification scripts and JSON checkpoints (including independent `verify_cf_ldd.py` / `verify_cf_ldd.json`) |
+| `src/`, `results/` | Production assay whitelist audit & minimal-churn repair toolkit (`src/whitelist_audit/`, `src/whitelist_cli.py`, `src/test_whitelist_audit.py`), supplementary verification scripts (`verify_cf_ldd.py`, `audit_deployed.py`, `generate_whitelists.py`), and JSON/TSV audit checkpoints (`results/whitelist_audits/`) |
+| `data/whitelist_cache/` | Cached public assay barcode whitelists (10x Genomics 3' v2/v3/v4, BD Rhapsody, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq) fetched via `whitelist_cli.py` |
 | `.agents/skills/` | Workspace skills for coding theory proofs, MILP/LP bounds, audits, Lean 4, and LaTeX hygiene |
+
+## Assay Whitelist Audit & Minimal-Churn Repair Toolkit (`whitelist_audit`)
+
+Pure Python 3.12 stdlib CLI and library (`src/whitelist_cli.py`, `src/whitelist_audit/`) for auditing commercial or custom DNA barcode whitelists across **all four decoder tiers simultaneously** (Hamming $d_H \le 2t$, isolated Levenshtein $d_L \le 2t$, full-read $d_{\mathrm{SL}} \le 2t$, fixed-window $\mathcal{B}_t$ overlap, and silent window-only failures where $d_{\mathrm{SL}} \ge 2t+1$ yet $\mathcal{B}_t$ collides) alongside biological/chemistry QC (homopolymers, GC bounds, forbidden motifs, self-revcomp stems, flanking bleed-through), then computing minimal-churn removals and synthesizing independently verified safe drop-in replacements.
+
+### Quickstart
+
+```powershell
+# List all 22 built-in public assay presets (10x v1-v4/5'v3/ATAC/Multiome, BD, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq, Hawkins)
+python src/whitelist_cli.py list-presets
+
+# Audit + minimal-churn repair on 10x GEM-X 3' v4 (or 10x-3p-v2, 10x-3p-v3, or any local .txt/.txt.gz/.tsv/.csv/.json)
+python src/whitelist_cli.py repair 10x-3p-v4 -o results/whitelist_audits/my_10x_v4 --bio-profile 10x --target-channel windowed --workers 4
+
+# Forensic check on specific barcodes
+python src/whitelist_cli.py check-pair AAACGTAAGCATTAAC AAACGTAAGCATTACG --t 1 --bio-profile 10x
+
+# Run the self-verification suite
+python src/test_whitelist_audit.py
+```
+
+### Verified Assay Whitelist Audits (`t = 1`, from `results/whitelist_audits/*/audit_report.json`)
+
+| Whitelist | Tested ($n$) | Bio Flags | Hamming ($d_H \le 2$) | Isolated ($d_L \le 2$) | Full-Read ($d_{\mathrm{SL}} \le 2$) | Fixed-Window ($\mathcal{B}_1$) | Silent Window-Only | Minimal-Churn Repair |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `quartzseq2` | 1,536 (15bp) | 0 | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 1,536 kept, 0 churn |
+| `bd-cls1` | 97 (9bp) | 7 | 0 (0.00%) | 2 (4.12%) | 37 (49.48%) | 39 (49.48%) | 2 (4.12%) | 71 kept + 26/26 verified swaps |
+| `splitseq-r1` | 96 (8bp) | 0 | 0 (0.00%) | 9 (18.75%) | 91 (87.50%) | 96 (88.54%) | 5 (10.42%) | 55 kept + 41/41 verified swaps |
+| `indrop-bc2` | 384 (8bp) | 0 | 115 (46.09%) | 173 (63.54%) | 1,056 (99.74%) | 1,232 (100.00%) | 176 (60.16%) | 132 kept + 84 verified swaps (216 total) |
+| `10x-3p-v2` (50K sample) | 50,000 (16bp) | 0 (`10x`) | 23,489 (61.08%) | 30,754 (70.88%) | 62,678 (91.43%) | 67,629 (92.78%) | 4,951 (17.69%) | 26,220 kept + 25/25 verified swaps |
+| `10x-3p-v3` (50K sample) | 50,000 (16bp) | 0 (`10x`) | 8,363 (28.30%) | 11,048 (35.58%) | 27,642 (66.44%) | 30,415 (69.66%) | 2,773 (10.38%) | 34,226 kept + 25/25 verified swaps |
+| `10x-3p-v4` (50K sample) | 50,000 (16bp) | 0 (`10x`) | 8,952 (29.91%) | 11,122 (35.73%) | 23,533 (60.05%) | 25,994 (63.57%) | 2,461 (9.29%) | 35,767 kept + 25/25 verified swaps |
 
 ## Archive Provenance & Phase 1–3 Resolution Summary
 
