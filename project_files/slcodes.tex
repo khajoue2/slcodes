@@ -431,6 +431,23 @@ them. Dropping the common leading $\mathsf{A}$ yields the minimal $n=4$ witness
 $\mathsf{ACAC}, \mathsf{CGAA} \to \mathsf{ACGA}$.
 \end{proof}
 
+\begin{remark}[Failure inside Buschmann and Bystrykh's own worked example]
+\label{rem:bb-example}
+Remarkably, the minimal $n = 4$ colliding pair $\mathsf{ACAC}, \mathsf{CGAA}$
+appears verbatim inside the flagship worked example of~\cite{buschmann2013}
+(p.~5 and Table~2), whose 4-barcode $\SL \ge 3$ codebook is
+$\{\mathsf{TTCC}, \mathsf{ACAC}, \mathsf{CGAA}, \mathsf{TAGG}\}$. Under their
+full-read decoder (e.g.\ decoding 10-base reads as in~\cite{buschmann2013},
+Table~2, and Simulation~2, p.~7), this codebook is $100\%$ zero-error by
+Theorem~\ref{thm:fullread} and Corollary~\ref{cor:bb-decoder} (the inserted
+bases displace trailing barcode bases into position~5, which the full-read
+decoder still observes). The moment the very same codebook is consumed by a
+4-base fixed-window extractor, $\mathsf{ACAC}$ and $\mathsf{CGAA}$ collide at
+$\mathsf{ACGA}$. (The broken metric proof of~\cite{buschmann2013}, p.~4,
+arose from declaring $A = B$ whenever $A \preceq B$ or $B \preceq A$, which
+is non-transitive; Theorem~\ref{thm:fullread} bypasses metricity completely.)
+\end{remark}
+
 Exhaustive enumeration in \texttt{result\_channel\_theorems.json} determines the
 exact minimal codeword length $n_{\min}(q, t)$ at which full-read unambiguous
 pairs ($\SL \ge 2t+1$) first collide under fixed-window extraction:
@@ -1214,10 +1231,20 @@ remains \texttt{TODO}, and nothing in this paper claims their published lists
 are unsafe. Similarly, Section~\ref{sec:threetier} resolves the comparison with
 Clarke and Ferreira's~\cite{clarke2004isit,clarke2004,clarke2006} metric
 $\mathrm{LD}_d$: their Proposition~3 already yields $\lev \ge 4t+1$ for pure
-indels (without tightness or substitutions), while $\mathrm{LD}_d$ matches
+indels (without tightness or substitutions; see also~\cite{buschmann2013}, p.~5,
+noting $d_L^{\min} = 5$ and $9$), while $\mathrm{LD}_d$ matches
 $\ball_1^{\mathrm{indel}}$ at $t=1$, omits substitutions, and strictly
 over-approximates $\ball_t^{\mathrm{indel}}$ for $t \ge 2$ due to step-by-step
-truncation/fill.
+truncation/fill. For isolated multi-edit and burst-deletion channels studied in
+DNA data storage, Schoeny et al.~\cite{schoeny2017} use fractional-transversal
+LPs and binary run-length-limited VT pigeonhole bounds (for growing run limit
+$f(n) = \log(2n)$, contrasting with our constant-$h$ quaternary setting in
+Section~\ref{sec:constrained}) to correct arbitrary-position deletion bursts on
+isolated words, while Song et al.~\cite{song2022} construct systematic
+polynomial-time $q$-ary $t$-deletion $s$-substitution codes with redundancy
+$(4t + 4s - 1 - \lfloor (2s-1)/q \rfloor)\log_q n + o(\log_q n)$ on isolated
+strings (which yield systematic window-safe DNA codes at large $n$ via
+Theorem~\ref{thm:4t1}).
 
 \paragraph{Open problems.}
 Five open problems from our earlier drafts are now resolved: general necessity
@@ -1344,6 +1371,12 @@ single-nucleus RNA-seq data,'' \emph{bioRxiv}, 2021.
 \bibitem{smith2017} T.~Smith, A.~Heger, and I.~Sudbery, ``UMI-tools: modeling
 sequencing errors in Unique Molecular Identifiers to improve quantification
 accuracy,'' \emph{Genome Research}, 27(3):491--499, 2017.
+\bibitem{schoeny2017} C.~Schoeny, A.~Wachter-Zeh, R.~Gabrys, and E.~Yaakobi,
+``Codes correcting a burst of deletions or insertions,'' \emph{IEEE Trans.\
+Inf.\ Theory}, 63(4):1971--1985, 2017.
+\bibitem{song2022} W.~Song, N.~Polyanskii, K.~Cai, and X.~He, ``Systematic
+codes correcting multiple-deletion and multiple-substitution errors,''
+\emph{IEEE Trans.\ Inf.\ Theory}, 68(10):6402--6416, 2022.
 \end{thebibliography}
 
 \end{document}
