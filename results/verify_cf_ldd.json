@@ -1,0 +1,104 @@
+{
+  "description": "Comparison of Clarke-Ferreira (2004/2006) step-by-step LD_d vs exact simultaneous fixed-window read balls",
+  "regimes": [
+    {
+      "q": 2,
+      "n": 5,
+      "t": 1,
+      "total_words": 32,
+      "indel_words_cf_ball_strictly_larger": 0,
+      "indel_words_sim_ball_strictly_larger": 0,
+      "indel_word_example": null,
+      "indel_pairs_cf_conflict_not_sim": 0,
+      "indel_pairs_sim_conflict_not_cf": 0,
+      "indel_pair_example": null,
+      "full_edit_pairs_missed_by_cf_indel": 46,
+      "full_edit_miss_example": {
+        "u": "00001",
+        "v": "01011",
+        "full_edit_shared_window": "00011"
+      },
+      "edit_ext_words_cf_ball_strictly_larger": 0,
+      "edit_ext_words_sim_ball_strictly_larger": 0,
+      "edit_ext_word_example": null
+    },
+    {
+      "q": 2,
+      "n": 5,
+      "t": 2,
+      "total_words": 32,
+      "indel_words_cf_ball_strictly_larger": 16,
+      "indel_words_sim_ball_strictly_larger": 0,
+      "indel_word_example": [
+        "00010",
+        "10011"
+      ],
+      "indel_pairs_cf_conflict_not_sim": 0,
+      "indel_pairs_sim_conflict_not_cf": 0,
+      "indel_pair_example": null,
+      "full_edit_pairs_missed_by_cf_indel": 0,
+      "full_edit_miss_example": null,
+      "edit_ext_words_cf_ball_strictly_larger": 0,
+      "edit_ext_words_sim_ball_strictly_larger": 0,
+      "edit_ext_word_example": null
+    },
+    {
+      "q": 2,
+      "n": 6,
+      "t": 2,
+      "total_words": 64,
+      "indel_words_cf_ball_strictly_larger": 48,
+      "indel_words_sim_ball_strictly_larger": 0,
+      "indel_word_example": [
+        "000010",
+        "010011"
+      ],
+      "indel_pairs_cf_conflict_not_sim": 0,
+      "indel_pairs_sim_conflict_not_cf": 0,
+      "indel_pair_example": null,
+      "full_edit_pairs_missed_by_cf_indel": 14,
+      "full_edit_miss_example": {
+        "u": "000001",
+        "v": "101111",
+        "full_edit_shared_window": "000111"
+      },
+      "edit_ext_words_cf_ball_strictly_larger": 8,
+      "edit_ext_words_sim_ball_strictly_larger": 0,
+      "edit_ext_word_example": [
+        "001010",
+        "100011"
+      ]
+    },
+    {
+      "q": 2,
+      "n": 7,
+      "t": 2,
+      "total_words": 128,
+      "indel_words_cf_ball_strictly_larger": 112,
+      "indel_words_sim_ball_strictly_larger": 0,
+      "indel_word_example": [
+        "0000010",
+        "0010011"
+      ],
+      "indel_pairs_cf_conflict_not_sim": 18,
+      "indel_pairs_sim_conflict_not_cf": 0,
+      "indel_pair_example": {
+        "u": "0000010",
+        "v": "1001111",
+        "cf_shared_midpoint": "0010011"
+      },
+      "full_edit_pairs_missed_by_cf_indel": 205,
+      "full_edit_miss_example": {
+        "u": "0000001",
+        "v": "0101111",
+        "full_edit_shared_window": "0000111"
+      },
+      "edit_ext_words_cf_ball_strictly_larger": 62,
+      "edit_ext_words_sim_ball_strictly_larger": 0,
+      "edit_ext_word_example": [
+        "0001010",
+        "0100011"
+      ]
+    }
+  ]
+}
