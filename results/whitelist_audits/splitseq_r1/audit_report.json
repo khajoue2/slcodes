@@ -1,0 +1,1403 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "preset": "splitseq-r1",
+    "assay": "SPLiT-seq / Parse-style combinatorial",
+    "chemistry": "Round 1 RT barcodes",
+    "source_type": "public_repo_cached",
+    "source_url": "https://raw.githubusercontent.com/Teichlab/scg_lib_structs/master/data/SPLiT-seq/SPLiT-seq_Round1_bc.csv",
+    "local_path": "C:\\Users\\User\\Downloads\\slcodes_project_archive_2026-11-21\\data\\whitelist_cache\\splitseq-r1__SPLiT-seq_Round1_bc.csv",
+    "sha256": "d19b1ccc20e1ff9a4a2829d763187ae64d28050c2e06404ee99341b525eee68f",
+    "size_bytes": 2721,
+    "flank_notes": "Split-pool combinatorial ligation barcode Round 1.",
+    "file_format": "csv",
+    "is_gzip": false,
+    "total_in_file": 96,
+    "loaded_count": 96,
+    "sampled": false,
+    "sample_seed": null
+  },
+  "parameters": {
+    "t": 1,
+    "target_channel": "windowed",
+    "hamming_only_fast": false,
+    "bio_policy": {
+      "name": "standard",
+      "max_run": 3,
+      "gc_min": 0.25,
+      "gc_max": 0.75,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "do_repair": true,
+    "repair_bio": true,
+    "max_suggestions": null,
+    "workers": 4,
+    "seed": 202611
+  },
+  "bio_qc_summary": {
+    "policy": {
+      "name": "standard",
+      "max_run": 3,
+      "gc_min": 0.25,
+      "gc_max": 0.75,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "total_barcodes": 96,
+    "modal_length": 8,
+    "length_histogram": {
+      "8": 96
+    },
+    "unique_valid_modal_count": 96,
+    "duplicate_count": 0,
+    "invalid_alphabet_count": 0,
+    "wrong_length_count": 0,
+    "bio_flagged_count": 0,
+    "bio_flagged_pct": 0.0,
+    "flag_category_counts": {},
+    "telemetry": {
+      "homopolymer_run_histogram": {
+        "1": 18,
+        "2": 77,
+        "3": 1
+      },
+      "gc_min": 0.375,
+      "gc_max": 0.625,
+      "gc_mean": 0.4792,
+      "ggc_motif_count": 6,
+      "ggc_motif_pct": 6.25,
+      "self_revcomp_4bp_count": 1,
+      "self_revcomp_4bp_pct": 1.04
+    }
+  },
+  "channel_audit_summary": {
+    "n": 8,
+    "t": 1,
+    "barcode_count": 96,
+    "total_unordered_pairs": 4560,
+    "scan_mode": "exact_B1_direct",
+    "target_channel": "windowed",
+    "hamming_only_fast": false,
+    "scan_elapsed_sec": 0.002,
+    "total_elapsed_sec": 0.005,
+    "tier_summary": {
+      "hamming": {
+        "colliding_pairs": 0,
+        "affected_barcodes": 0,
+        "affected_pct": 0.0,
+        "safe": true
+      },
+      "isolated": {
+        "colliding_pairs": 9,
+        "affected_barcodes": 18,
+        "affected_pct": 18.75,
+        "safe": false
+      },
+      "full-read": {
+        "colliding_pairs": 91,
+        "affected_barcodes": 84,
+        "affected_pct": 87.5,
+        "safe": false
+      },
+      "windowed": {
+        "colliding_pairs": 96,
+        "affected_barcodes": 85,
+        "affected_pct": 88.5417,
+        "safe": false
+      },
+      "silent_window_only": {
+        "description": "Pairs passing d_SL >= 2t+1 (full-read safe) yet silently colliding under fixed-window extraction.",
+        "colliding_pairs": 5,
+        "affected_barcodes": 10,
+        "affected_pct": 10.4167
+      }
+    },
+    "min_observed_among_collisions": {
+      "d_H": 4,
+      "d_L": 2,
+      "d_SL": 1
+    },
+    "target_channel_colliding_pairs": 96,
+    "sample_witnesses": [
+      {
+        "i": 16,
+        "j": 70,
+        "u": "AAGGTACA",
+        "v": "AAGGACAC",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGGGACA",
+        "edit_u_to_window": "sub@4:T->G",
+        "edit_v_to_window": "ins@2(G)+trunc(C)"
+      },
+      {
+        "i": 17,
+        "j": 18,
+        "u": "ACACAGAA",
+        "v": "ACAGCAGA",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACATCAGA",
+        "edit_u_to_window": "ins@3(T)+trunc(A)",
+        "edit_v_to_window": "sub@3:G->T"
+      },
+      {
+        "i": 10,
+        "j": 43,
+        "u": "CTGTAGCC",
+        "v": "CTGAGCCA",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 1,
+        "d_box": 1,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CTGCAGCC",
+        "edit_u_to_window": "sub@3:T->C",
+        "edit_v_to_window": "ins@3(C)+trunc(A)"
+      },
+      {
+        "i": 12,
+        "j": 68,
+        "u": "AACAACCA",
+        "v": "AACTCACC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACTAACC",
+        "edit_u_to_window": "ins@3(T)+trunc(A)",
+        "edit_v_to_window": "sub@4:C->A"
+      },
+      {
+        "i": 13,
+        "j": 69,
+        "u": "AACCGAGA",
+        "v": "AAGAGATC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACGAGAT",
+        "edit_u_to_window": "del@2(C)+pad(T)",
+        "edit_v_to_window": "ins@2(C)+trunc(C)"
+      },
+      {
+        "i": 0,
+        "j": 14,
+        "u": "AACGTGAT",
+        "v": "AACGCTTA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACGCTGA",
+        "edit_u_to_window": "ins@4(C)+trunc(T)",
+        "edit_v_to_window": "sub@6:T->G"
+      },
+      {
+        "i": 15,
+        "j": 69,
+        "u": "AAGACGGA",
+        "v": "AAGAGATC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGACGAT",
+        "edit_u_to_window": "del@5(G)+pad(T)",
+        "edit_v_to_window": "ins@4(C)+trunc(C)"
+      },
+      {
+        "i": 69,
+        "j": 70,
+        "u": "AAGAGATC",
+        "v": "AAGGACAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGGATCA",
+        "edit_u_to_window": "del@3(A)+pad(A)",
+        "edit_v_to_window": "ins@5(T)+trunc(C)"
+      },
+      {
+        "i": 70,
+        "j": 79,
+        "u": "AAGGACAC",
+        "v": "ATAGCGAC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AAGCGACA",
+        "edit_u_to_window": "ins@3(C)+trunc(C)",
+        "edit_v_to_window": "del@1(T)+pad(A)"
+      },
+      {
+        "i": 9,
+        "j": 18,
+        "u": "ACAAGCTA",
+        "v": "ACAGCAGA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACAAGCAG",
+        "edit_u_to_window": "del@6(T)+pad(G)",
+        "edit_v_to_window": "ins@2(A)+trunc(A)"
+      },
+      {
+        "i": 9,
+        "j": 46,
+        "u": "ACAAGCTA",
+        "v": "CAAGACTA",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACAAGACT",
+        "edit_u_to_window": "ins@5(A)+trunc(A)",
+        "edit_v_to_window": "ins@0(A)+trunc(A)"
+      },
+      {
+        "i": 17,
+        "j": 73,
+        "u": "ACACAGAA",
+        "v": "ACACGACC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACACGAAC",
+        "edit_u_to_window": "del@4(A)+pad(C)",
+        "edit_v_to_window": "sub@6:C->A"
+      },
+      {
+        "i": 18,
+        "j": 73,
+        "u": "ACAGCAGA",
+        "v": "ACACGACC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACACAGAC",
+        "edit_u_to_window": "del@3(G)+pad(C)",
+        "edit_v_to_window": "ins@4(A)+trunc(C)"
+      },
+      {
+        "i": 18,
+        "j": 79,
+        "u": "ACAGCAGA",
+        "v": "ATAGCGAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ATAGCAGA",
+        "edit_u_to_window": "sub@1:C->T",
+        "edit_v_to_window": "ins@5(A)+trunc(C)"
+      },
+      {
+        "i": 19,
+        "j": 20,
+        "u": "ACCTCCAA",
+        "v": "ACGCTCGA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGCTCCA",
+        "edit_u_to_window": "ins@2(G)+trunc(A)",
+        "edit_v_to_window": "sub@6:G->C"
+      },
+      {
+        "i": 21,
+        "j": 22,
+        "u": "ACGTATCA",
+        "v": "ACTATGCA",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACGTATGC",
+        "edit_u_to_window": "ins@6(G)+trunc(A)",
+        "edit_v_to_window": "ins@2(G)+trunc(A)"
+      },
+      {
+        "i": 23,
+        "j": 75,
+        "u": "AGAGTCAA",
+        "v": "AGATGTAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AGATGTCA",
+        "edit_u_to_window": "ins@3(T)+trunc(A)",
+        "edit_v_to_window": "del@6(A)+pad(A)"
+      },
+      {
+        "i": 24,
+        "j": 75,
+        "u": "AGATCGCA",
+        "v": "AGATGTAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AGATGCAC",
+        "edit_u_to_window": "del@4(C)+pad(C)",
+        "edit_v_to_window": "sub@5:T->C"
+      },
+      {
+        "i": 3,
+        "j": 23,
+        "u": "AGTGGTCA",
+        "v": "AGAGTCAA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AGAGGTCA",
+        "edit_u_to_window": "sub@2:T->A",
+        "edit_v_to_window": "ins@3(G)+trunc(A)"
+      },
+      {
+        "i": 3,
+        "j": 81,
+        "u": "AGTGGTCA",
+        "v": "ATTGGCTC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AGTGGCTC",
+        "edit_u_to_window": "ins@5(C)+trunc(A)",
+        "edit_v_to_window": "sub@1:T->G"
+      },
+      {
+        "i": 2,
+        "j": 78,
+        "u": "ATGCCTAA",
+        "v": "AGGCTAAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ATGCTAAC",
+        "edit_u_to_window": "del@3(C)+pad(C)",
+        "edit_v_to_window": "sub@1:G->T"
+      },
+      {
+        "i": 29,
+        "j": 34,
+        "u": "CAACCACA",
+        "v": "CATACCAA",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CAACCAAA",
+        "edit_u_to_window": "sub@6:C->A",
+        "edit_v_to_window": "del@2(T)+pad(A)"
+      },
+      {
+        "i": 46,
+        "j": 82,
+        "u": "CAAGACTA",
+        "v": "CAAGGAGC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CAAGGACT",
+        "edit_u_to_window": "ins@3(G)+trunc(A)",
+        "edit_v_to_window": "del@6(G)+pad(T)"
+      },
+      {
+        "i": 31,
+        "j": 40,
+        "u": "CAATGGAA",
+        "v": "CGACTGGA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CGAATGGA",
+        "edit_u_to_window": "ins@1(G)+trunc(A)",
+        "edit_v_to_window": "sub@3:C->A"
+      },
+      {
+        "i": 31,
+        "j": 82,
+        "u": "CAATGGAA",
+        "v": "CAAGGAGC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CAAGGAAC",
+        "edit_u_to_window": "del@3(T)+pad(C)",
+        "edit_v_to_window": "sub@6:G->A"
+      },
+      {
+        "i": 6,
+        "j": 46,
+        "u": "CAGATCTG",
+        "v": "CAAGACTA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CAAGATCT",
+        "edit_u_to_window": "ins@1(A)+trunc(G)",
+        "edit_v_to_window": "ins@5(T)+trunc(A)"
+      },
+      {
+        "i": 29,
+        "j": 68,
+        "u": "CAACCACA",
+        "v": "AACTCACC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "CAACTCAC",
+        "edit_u_to_window": "ins@4(T)+trunc(A)",
+        "edit_v_to_window": "ins@0(C)+trunc(C)"
+      },
+      {
+        "i": 27,
+        "j": 71,
+        "u": "ATCCTGTA",
+        "v": "AATCCGTC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AATCCTGT",
+        "edit_u_to_window": "ins@0(A)+trunc(A)",
+        "edit_v_to_window": "ins@5(T)+trunc(C)"
+      },
+      {
+        "i": 26,
+        "j": 76,
+        "u": "AGTCACTA",
+        "v": "AGCACCTC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGTCACCT",
+        "edit_u_to_window": "ins@5(C)+trunc(A)",
+        "edit_v_to_window": "ins@2(T)+trunc(C)"
+      },
+      {
+        "i": 4,
+        "j": 77,
+        "u": "ACCACTGT",
+        "v": "AGCCATGC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 3,
+        "d_box": 2,
+        "tiers": [
+          "windowed"
+        ],
+        "silent_window_only": true,
+        "colliding_window": "AGCCACTG",
+        "edit_u_to_window": "ins@1(G)+trunc(T)",
+        "edit_v_to_window": "ins@5(C)+trunc(C)"
+      },
+      {
+        "i": 32,
+        "j": 83,
+        "u": "CACTTCGA",
+        "v": "CACCTTAC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CACTTACG",
+        "edit_u_to_window": "ins@5(A)+trunc(A)",
+        "edit_v_to_window": "del@2(C)+pad(G)"
+      },
+      {
+        "i": 6,
+        "j": 89,
+        "u": "CAGATCTG",
+        "v": "CGGATTGC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CAGATTGC",
+        "edit_u_to_window": "del@5(C)+pad(C)",
+        "edit_v_to_window": "sub@1:G->A"
+      },
+      {
+        "i": 33,
+        "j": 83,
+        "u": "CAGCGTTA",
+        "v": "CACCTTAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CAGCTTAC",
+        "edit_u_to_window": "del@4(G)+pad(C)",
+        "edit_v_to_window": "sub@2:C->G"
+      },
+      {
+        "i": 35,
+        "j": 74,
+        "u": "CCAGTTCA",
+        "v": "ACAGATTC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CCAGATTC",
+        "edit_u_to_window": "ins@4(A)+trunc(A)",
+        "edit_v_to_window": "sub@0:A->C"
+      },
+      {
+        "i": 36,
+        "j": 50,
+        "u": "CCGAAGTA",
+        "v": "GCGAGTAA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "GCGAAGTA",
+        "edit_u_to_window": "sub@0:C->G",
+        "edit_v_to_window": "ins@3(A)+trunc(A)"
+      },
+      {
+        "i": 86,
+        "j": 87,
+        "u": "CCTAATCC",
+        "v": "CCTCTATC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CCTCAATC",
+        "edit_u_to_window": "ins@3(C)+trunc(C)",
+        "edit_v_to_window": "sub@4:T->A"
+      },
+      {
+        "i": 38,
+        "j": 87,
+        "u": "CCTCCTGA",
+        "v": "CCTCTATC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CCTCCTAT",
+        "edit_u_to_window": "del@6(G)+pad(T)",
+        "edit_v_to_window": "ins@3(C)+trunc(C)"
+      },
+      {
+        "i": 43,
+        "j": 44,
+        "u": "CTGAGCCA",
+        "v": "CTGGCATA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CTGAGCAT",
+        "edit_u_to_window": "del@5(C)+pad(T)",
+        "edit_v_to_window": "ins@3(A)+trunc(A)"
+      },
+      {
+        "i": 91,
+        "j": 92,
+        "u": "GAACAGGC",
+        "v": "GACAGTGC",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "GACAGGCA",
+        "edit_u_to_window": "del@1(A)+pad(A)",
+        "edit_v_to_window": "del@5(T)+pad(A)"
+      },
+      {
+        "i": 48,
+        "j": 94,
+        "u": "GATAGACA",
+        "v": "GATGAATC",
+        "d_H": 4,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "GATGACAT",
+        "edit_u_to_window": "del@3(A)+pad(T)",
+        "edit_v_to_window": "ins@5(C)+trunc(C)"
+      },
+      {
+        "i": 49,
+        "j": 95,
+        "u": "GCCACATA",
+        "v": "GCCAAGAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "GCCAATAC",
+        "edit_u_to_window": "del@4(C)+pad(C)",
+        "edit_v_to_window": "sub@5:G->T"
+      },
+      {
+        "i": 51,
+        "j": 95,
+        "u": "GCTAACGA",
+        "v": "GCCAAGAC",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "GCCAACGA",
+        "edit_u_to_window": "sub@2:T->C",
+        "edit_v_to_window": "ins@5(C)+trunc(C)"
+      },
+      {
+        "i": 56,
+        "j": 57,
+        "u": "GTCGTAGA",
+        "v": "GTCTGTCA",
+        "d_H": 4,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "GTCTGTAG",
+        "edit_u_to_window": "ins@3(T)+trunc(A)",
+        "edit_v_to_window": "del@6(C)+pad(G)"
+      },
+      {
+        "i": 60,
+        "j": 67,
+        "u": "TATCAGCA",
+        "v": "TTCACGCA",
+        "d_H": 4,
+        "d_L": 2,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "isolated",
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "TTCAGCAT",
+        "edit_u_to_window": "del@1(A)+pad(T)",
+        "edit_v_to_window": "del@4(C)+pad(T)"
+      },
+      {
+        "i": 12,
+        "j": 29,
+        "u": "AACAACCA",
+        "v": "CAACCACA",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACAACCAC",
+        "edit_u_to_window": "del@0(A)+pad(C)",
+        "edit_v_to_window": "ins@0(A)+trunc(A)"
+      },
+      {
+        "i": 14,
+        "j": 83,
+        "u": "AACGCTTA",
+        "v": "CACCTTAC",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CACGCTTA",
+        "edit_u_to_window": "sub@0:A->C",
+        "edit_v_to_window": "ins@3(G)+trunc(C)"
+      },
+      {
+        "i": 0,
+        "j": 13,
+        "u": "AACGTGAT",
+        "v": "AACCGAGA",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "AACGAGAT",
+        "edit_u_to_window": "sub@4:T->A",
+        "edit_v_to_window": "del@2(C)+pad(T)"
+      },
+      {
+        "i": 70,
+        "j": 82,
+        "u": "AAGGACAC",
+        "v": "CAAGGAGC",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "CAAGGACA",
+        "edit_u_to_window": "ins@0(C)+trunc(C)",
+        "edit_v_to_window": "del@6(G)+pad(A)"
+      },
+      {
+        "i": 73,
+        "j": 79,
+        "u": "ACACGACC",
+        "v": "ATAGCGAC",
+        "d_H": 5,
+        "d_L": 3,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ATACGACC",
+        "edit_u_to_window": "sub@1:C->T",
+        "edit_v_to_window": "del@3(G)+pad(C)"
+      },
+      {
+        "i": 18,
+        "j": 22,
+        "u": "ACAGCAGA",
+        "v": "ACTATGCA",
+        "d_H": 5,
+        "d_L": 4,
+        "d_SL": 2,
+        "d_box": 2,
+        "tiers": [
+          "full-read",
+          "windowed"
+        ],
+        "silent_window_only": false,
+        "colliding_window": "ACATGCAG",
+        "edit_u_to_window": "ins@3(T)+trunc(A)",
+        "edit_v_to_window": "del@2(T)+pad(G)"
+      }
+    ]
+  },
+  "problematic_barcode_count": 85,
+  "problematic_barcode_pct": 88.5417,
+  "repair_summary": {
+    "target_channel": "windowed",
+    "repair_bio": true,
+    "input_total": 96,
+    "kept_count": 55,
+    "removed_total": 41,
+    "removed_structural": 0,
+    "removed_bio_only": 0,
+    "removed_bio_and_collision": 0,
+    "removed_collision_only": 41,
+    "churn_pct": 42.7083,
+    "component_size_histogram": {
+      "5": 1,
+      "80": 1
+    },
+    "exact_vc_components": 1,
+    "greedy_vc_components": 1,
+    "vc_elapsed_sec": 0.001,
+    "replacements_requested": 41,
+    "replacements_synthesized": 41,
+    "replacements_shortfall": 0,
+    "unreplaced_removed_slots": 0,
+    "patched_whitelist_count": 96,
+    "replacement_backend": "direct_occupied_B1_set",
+    "replacements_verified_safe": true,
+    "replacement_verification_detail": {
+      "bio_errors": 0,
+      "duplicate_errors": 0,
+      "collision_errors": 0,
+      "checked_replacements": 41,
+      "checked_against_total": 96
+    },
+    "replacement_elapsed_sec": 0.08,
+    "sample_replacements": [
+      {
+        "orig_index": 0,
+        "removed_barcode": "AACGTGAT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TTACATAG",
+        "gc": 0.25,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 6,
+        "removed_barcode": "CAGATCTG",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TAACCTAA",
+        "gc": 0.25,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 7,
+        "removed_barcode": "CATCAAGT",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CAATCAGT",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 8,
+        "removed_barcode": "CGCTGATC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TTCCGGTT",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 12,
+        "removed_barcode": "AACAACCA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CTTGAACG",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 16,
+        "removed_barcode": "AAGGTACA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TGCGGTGT",
+        "gc": 0.625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 18,
+        "removed_barcode": "ACAGCAGA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GCCTTGCG",
+        "gc": 0.75,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 20,
+        "removed_barcode": "ACGCTCGA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CCGCCATT",
+        "gc": 0.625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 21,
+        "removed_barcode": "ACGTATCA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GTAAGTAT",
+        "gc": 0.25,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 23,
+        "removed_barcode": "AGAGTCAA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CTTTGGTG",
+        "gc": 0.5,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 26,
+        "removed_barcode": "AGTCACTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GCGTCTTA",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 27,
+        "removed_barcode": "ATCCTGTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TGCACGAT",
+        "gc": 0.5,
+        "max_run": 1,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 29,
+        "removed_barcode": "CAACCACA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TGTTTGCG",
+        "gc": 0.5,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 30,
+        "removed_barcode": "GACTAGTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ATCGCGAA",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 31,
+        "removed_barcode": "CAATGGAA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TGAATGCC",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 43,
+        "removed_barcode": "CTGAGCCA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TCGAGGTC",
+        "gc": 0.625,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 44,
+        "removed_barcode": "CTGGCATA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "AAGTCCAT",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 45,
+        "removed_barcode": "GAATCTGA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CTTCACAG",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 46,
+        "removed_barcode": "CAAGACTA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "ATTCTGAC",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 50,
+        "removed_barcode": "GCGAGTAA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GCTTGATT",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 56,
+        "removed_barcode": "GTCGTAGA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TTCCTGCA",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 62,
+        "removed_barcode": "TCTTCACA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CCTAGGGA",
+        "gc": 0.625,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 64,
+        "removed_barcode": "TGGAACAA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TACCCACG",
+        "gc": 0.625,
+        "max_run": 3,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 67,
+        "removed_barcode": "TTCACGCA",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TACTTGTA",
+        "gc": 0.25,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 69,
+        "removed_barcode": "AAGAGATC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TATACTCG",
+        "gc": 0.375,
+        "max_run": 1,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 71,
+        "removed_barcode": "AATCCGTC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GATGAGTT",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 73,
+        "removed_barcode": "ACACGACC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TTAGACTG",
+        "gc": 0.375,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 74,
+        "removed_barcode": "ACAGATTC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "GAGCGCGT",
+        "gc": 0.75,
+        "max_run": 1,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 75,
+        "removed_barcode": "AGATGTAC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "TCCGGAAT",
+        "gc": 0.5,
+        "max_run": 2,
+        "verified_safe": true
+      },
+      {
+        "orig_index": 77,
+        "removed_barcode": "AGCCATGC",
+        "reasons": [
+          "channel_collision"
+        ],
+        "suggested_replacement": "CCTGGTCT",
+        "gc": 0.625,
+        "max_run": 2,
+        "verified_safe": true
+      }
+    ]
+  },
+  "total_pipeline_elapsed_sec": 0.088
+}

@@ -1,0 +1,253 @@
+orig_index	removed_barcode	removal_reasons	suggested_replacement	replacement_gc	replacement_max_run	replacement_bio_penalty	verified_safe
+0	AAACAAAC	channel_collision	CATAGTTC	0.375	2	1.25	True
+1	AAACACGG	channel_collision	CTGATAAT	0.25	2	2.5	True
+3	AAACCGCC	channel_collision	CCACGGTC	0.75	2	2.5	True
+4	AAACGATC	channel_collision	TTCGCGAC	0.625	2	1.25	True
+5	AAACGTGA	channel_collision	TCCTCCGC	0.75	2	2.5	True
+6	AAACTACA	channel_collision	TGGGTGGA	0.625	3	4.25	True
+9	AAAGAGGC	channel_collision	TGTCTCTT	0.375	2	1.75	True
+10	AAAGCCCG	channel_collision	ACTCGCTT	0.5	2	0.5	True
+11	AAAGTCAT	channel_collision	CCATACGC	0.625	2	1.25	True
+12	AAATAGCA	channel_collision	CTTGGTAT	0.375	2	1.25	True
+15	AACAGAAC	channel_collision	TTAGTGGT	0.375	2	1.25	True
+20	AACGTTAC	channel_collision	GACCGGAA	0.625	2	1.75	True
+21	AACTCAGT	channel_collision	TTAAGAAC	0.25	2	2.5	True
+22	AACTGCCT	channel_collision	TTACTTGC	0.375	2	1.25	True
+23	AAGAACAG	channel_collision	TCATACAT	0.25	1	2.5	True
+24	AAGAAGGT	channel_collision	TTGATCCT	0.375	2	1.25	True
+25	AAGAGTAT	channel_collision	GCAATGAG	0.5	2	0.0	True
+27	AAGCTCCT	channel_collision	TTGGAGGC	0.625	2	2.25	True
+28	AAGGATGA	channel_collision	CAACCATG	0.5	2	0.0	True
+29	AAGGCGCT	channel_collision	GTCGCCCA	0.75	3	5.5	True
+30	AAGGGACC	channel_collision	ACTGGTGG	0.625	2	1.75	True
+31	AAGTATTG	channel_collision	CCAGCCAG	0.75	2	2.5	True
+32	AAGTCCAA	channel_collision	GAAGGACG	0.625	2	1.25	True
+33	AAGTCGGG	channel_collision	ACCATATT	0.25	2	3.0	True
+35	AAGTTGTC	channel_collision	AGCTCTGA	0.5	1	0.0	True
+37	AATACATC	channel_collision	GACTTACG	0.5	2	0.0	True
+38	AATATGAC	channel_collision	CGGACTCT	0.625	2	1.25	True
+39	AATCCGGC	channel_collision	GCGCTCTA	0.625	1	1.25	True
+40	AATCGAAG	channel_collision	TTTGCAGC	0.5	3	3.0	True
+41	AATCGTTC	channel_collision	GAAATCGT	0.375	3	4.25	True
+42	AATGGCGT	channel_collision	ACTTCAGT	0.375	2	1.25	True
+44	ACAAAGAT	channel_collision	ACAGTTAA	0.25	2	3.0	True
+45	ACAAGTAG	channel_collision	ATACTCTT	0.25	2	3.0	True
+46	ACAATCTT	channel_collision	CAAAGCCC	0.625	3	6.25	True
+47	ACACCAAG	channel_collision	TAATGCTT	0.25	2	3.0	True
+48	ACAGATAA	channel_collision	GTGGGAAA	0.5	3	5.0	True
+49	ACAGGCCA	channel_collision	ATGGATCG	0.5	2	0.0	True
+52	ACCAACCC	channel_collision	TCACGTAT	0.375	1	1.25	True
+53	ACCAAGGG	channel_collision	TATGGCCT	0.5	2	1.0	True
+55	ACCAGTTT	channel_collision	GTTTATCT	0.25	3	5.5	True
+56	ACCCATGC	channel_collision	TTTCCGGA	0.5	3	3.0	True
+57	ACCCGATT	channel_collision	GCAGACCG	0.75	2	2.5	True
+58	ACCCTCAA	channel_collision	GCCGATGG	0.75	2	3.0	True
+60	ACCTGAAG	channel_collision	CCTTTCTG	0.5	3	3.0	True
+61	ACCTTCCC	channel_collision	TCAATTGT	0.25	2	2.5	True
+62	ACGAATTC	channel_collision	ACGCAGGA	0.625	2	1.25	True
+63	ACGACGAC	channel_collision	GTATGATT	0.25	2	3.0	True
+64	ACGCTTAA	channel_collision	CGTCTGGA	0.625	2	1.25	True
+65	ACGGAGCA	channel_collision	CGAACGTG	0.625	2	1.25	True
+66	ACGGCAGT	channel_collision	GGGTCTTG	0.625	3	4.25	True
+67	ACGGGTTA	channel_collision	CGCGTTCG	0.75	2	2.5	True
+68	ACGGTTGG	channel_collision	AAGAGTCT	0.375	2	1.25	True
+69	ACGTAAAC	channel_collision	CGCCCTTA	0.625	3	4.25	True
+70	ACTAATTG	channel_collision	TTCGTTTC	0.375	3	4.25	True
+71	ACTACCCG	channel_collision	AGTCATTA	0.25	2	2.5	True
+73	ACTCATAC	channel_collision	AAGTACCA	0.375	2	1.25	True
+74	ACTCGGAA	channel_collision	CAGGAGCG	0.75	2	2.5	True
+75	ACTGCTGG	channel_collision	CGCCACGA	0.75	2	2.5	True
+76	ACTGGTCA	channel_collision	ATCGCCGT	0.625	2	1.25	True
+77	ACTTCGCT	channel_collision	GTAGTGCC	0.625	2	1.75	True
+78	AGAAACCA	channel_collision	AGAGAATT	0.25	2	3.0	True
+79	AGAAAGTG	channel_collision	ACCTACCT	0.5	2	0.0	True
+81	AGAATCAA	channel_collision	TTACCCGT	0.5	3	3.0	True
+84	AGAGAGAC	channel_collision	TTCGAAAG	0.375	3	4.25	True
+86	AGCAACGC	channel_collision	TGTGATAT	0.25	1	2.5	True
+87	AGCACGTA	channel_collision	CATCGGGT	0.625	3	4.25	True
+89	AGCCATCT	channel_collision	TTGCATTA	0.25	2	2.5	True
+90	AGCGTGGT	channel_collision	GTAGAGGG	0.625	3	6.25	True
+91	AGCTCCAC	channel_collision	ACGAATAC	0.375	2	1.25	True
+92	AGCTTCGA	channel_collision	CCTTAAAT	0.25	3	5.5	True
+94	AGGAGTCG	channel_collision	GGACAGTG	0.625	2	1.25	True
+95	AGGCAATA	channel_collision	GGCGGAGT	0.75	2	3.5	True
+99	AGGGTAAA	channel_collision	CCGGTTGG	0.75	2	3.0	True
+100	AGGTAAGC	channel_collision	GTGGCATG	0.625	2	2.25	True
+103	AGTAATGG	channel_collision	GTTCACCG	0.625	2	1.25	True
+104	AGTAGTTA	channel_collision	GAGTTCTC	0.5	2	0.0	True
+105	AGTCACAA	channel_collision	ATGTCTAA	0.25	2	3.0	True
+107	AGTGCTTC	channel_collision	CCTAGGGA	0.625	3	4.25	True
+108	AGTTGAAC	channel_collision	CCCTTCCA	0.625	3	4.25	True
+112	ATAAGCTA	channel_collision	CTGGTCCG	0.75	2	2.5	True
+114	ATACTCTC	channel_collision	TTGCCAAG	0.5	2	0.0	True
+115	ATAGATGT	channel_collision	GAGCTGTT	0.5	2	0.5	True
+118	ATCAATCG	channel_collision	ATTTAGAC	0.25	3	5.5	True
+119	ATCAGGGA	channel_collision	CTCCCGCT	0.75	3	5.5	True
+120	ATCCCACC	channel_collision					
+123	ATCGCGCT	channel_collision					
+126	ATGACAAC	channel_collision					
+127	ATGACTTG	channel_collision					
+128	ATGCATAT	channel_collision					
+129	ATGCGGAG	channel_collision					
+130	ATGGGCTC	channel_collision					
+131	ATGGTCTG	channel_collision					
+132	ATGTGCCG	channel_collision					
+133	ATTACCTT	channel_collision					
+135	ATTCTGAG	channel_collision					
+136	ATTGAAGT	channel_collision					
+137	ATTGGCCC	channel_collision					
+139	ATTTGTTG	channel_collision					
+140	CAAACATT	channel_collision					
+141	CAACGCAG	channel_collision					
+143	CAAGGGTT	channel_collision					
+144	CAAGGTAC	channel_collision					
+146	CAATTCTC	channel_collision					
+147	CACAACCT	channel_collision					
+151	CAGACTCG	channel_collision					
+152	CAGATGGG	channel_collision					
+153	CAGGTTGC	channel_collision					
+154	CAGTTTAA	channel_collision					
+155	CATGACGA	channel_collision					
+157	CATTCATT	channel_collision					
+158	CATTCGGG	channel_collision					
+159	CATTTCTA	channel_collision					
+160	CCACCTCT	channel_collision					
+161	CCACGTTG	channel_collision					
+162	CCAGACAG	channel_collision					
+163	CCAGCGAA	channel_collision					
+164	CCATATGA	channel_collision					
+165	CCATCCAC	channel_collision					
+166	CCATCGTC	channel_collision					
+167	CCATGCAT	channel_collision					
+169	CCCGTTCT	channel_collision					
+170	CCCTCTTG	channel_collision					
+172	CCCTTGCA	channel_collision					
+173	CCGACTTT	channel_collision					
+175	CCGATACG	channel_collision					
+176	CCGGAAAT	channel_collision					
+177	CCGTAGCT	channel_collision					
+179	CCTACGCT	channel_collision					
+180	CCTATTTA	channel_collision					
+182	CCTTTACA	channel_collision					
+183	CCTTTGTC	channel_collision					
+184	CGAAACTC	channel_collision					
+185	CGAACCGA	channel_collision					
+186	CGAAGAAG	channel_collision					
+190	CGATGGCA	channel_collision					
+191	CGGACTAA	channel_collision					
+192	CGGCTGTA	channel_collision					
+195	CGTCGAAT	channel_collision					
+196	CGTGCAAC	channel_collision					
+197	CGTGGGAT	channel_collision					
+199	CGTGTGTT	channel_collision					
+201	CGTTTCGT	channel_collision					
+202	CTAACGCC	channel_collision					
+203	CTACGGGA	channel_collision					
+204	CTAGACTA	channel_collision					
+206	CTAGTAGG	channel_collision					
+207	CTCAAACA	channel_collision					
+210	CTCCTCCA	channel_collision					
+211	CTCGGTGA	channel_collision					
+213	CTCTGCGT	channel_collision					
+215	CTGAGCGT	channel_collision					
+217	CTGCTAGA	channel_collision					
+219	CTGGGTAT	channel_collision					
+220	CTGTCGCA	channel_collision					
+221	CTGTGACC	channel_collision					
+222	CTGTTAAA	channel_collision					
+224	CTGTTTCC	channel_collision					
+226	CTTAGTGT	channel_collision					
+228	CTTTATCC	channel_collision					
+229	CTTTCACT	channel_collision					
+230	CTTTGGAC	channel_collision					
+231	GAAAGACA	channel_collision					
+232	GAAATACG	channel_collision					
+235	GAATGCGC	channel_collision					
+236	GACACAAA	channel_collision					
+238	GACTAGCG	channel_collision					
+240	GAGCGGAA	channel_collision					
+241	GAGGAGTG	channel_collision					
+243	GAGTGTAC	channel_collision					
+244	GATACGCA	channel_collision					
+246	GATGGTTA	channel_collision					
+249	GATTACTT	channel_collision					
+250	GATTGGGA	channel_collision					
+251	GATTTCCC	channel_collision					
+252	GCAAACTG	channel_collision					
+253	GCACTCAG	channel_collision					
+255	GCATCGAG	channel_collision					
+256	GCCAAAGC	channel_collision					
+258	GCCTGGTA	channel_collision					
+260	GCGCTGAT	channel_collision					
+261	GCGGTAAC	channel_collision					
+265	GCTACCGT	channel_collision					
+266	GCTATGGG	channel_collision					
+268	GCTTCTCC	channel_collision					
+270	GGAAGTCC	channel_collision					
+271	GGACTGGA	channel_collision					
+272	GGACTTCT	channel_collision					
+273	GGAGGTTT	channel_collision					
+276	GGCAAGGT	channel_collision					
+278	GGCCCAAT	channel_collision					
+280	GGCTATAA	channel_collision					
+281	GGCTTTGC	channel_collision					
+284	GGGCATCA	channel_collision					
+285	GGGTCATT	channel_collision					
+286	GGGTCTAG	channel_collision					
+287	GGTAAATC	channel_collision					
+290	GGTCTTTC	channel_collision					
+292	GGTTACAC	channel_collision					
+294	GGTTGAGA	channel_collision					
+296	GTAAGCCG	channel_collision					
+297	GTAATCTG	channel_collision					
+298	GTACGCTT	channel_collision					
+299	GTACGGAC	channel_collision					
+301	GTATTGAC	channel_collision					
+302	GTCAAGAG	channel_collision					
+303	GTCAGACC	channel_collision					
+306	GTCCGTCA	channel_collision					
+307	GTCCTTGC	channel_collision					
+308	GTCTAATC	channel_collision					
+309	GTCTGGAA	channel_collision					
+312	GTGAGGCA	channel_collision					
+313	GTGATAAA	channel_collision					
+314	GTGCCCAT	channel_collision					
+315	GTGCGAAG	channel_collision					
+316	GTGGTGCT	channel_collision					
+317	GTGTCACC	channel_collision					
+318	GTGTCAGG	channel_collision					
+319	GTTACTAG	channel_collision					
+321	GTTGTCCG	channel_collision					
+323	TAACTTCT	channel_collision					
+324	TAAGGGCC	channel_collision					
+325	TAATCCAT	channel_collision					
+326	TAATGTGG	channel_collision					
+327	TACCCTGC	channel_collision					
+328	TACCGCTC	channel_collision					
+330	TACCTCCC	channel_collision					
+331	TACGCGAG	channel_collision					
+332	TACGTTCG	channel_collision					
+333	TACTGAAT	channel_collision					
+335	TAGCCACA	channel_collision					
+337	TAGGCTTT	channel_collision					
+339	TAGTAGCC	channel_collision					
+340	TAGTCTCT	channel_collision					
+345	TCAAATGG	channel_collision					
+348	TCATACCA	channel_collision					
+349	TCATAGCT	channel_collision					
+350	TCATTTCA	channel_collision					
+353	TCCGACAC	channel_collision					
+354	TCCGCTGT	channel_collision					
+355	TCCTATAT	channel_collision					
+361	TCGTTCCC	channel_collision					
+363	TCTATTCC	channel_collision					
+364	TCTGATTT	channel_collision					
+367	TGAATCCT	channel_collision					
+370	TGAGCACA	channel_collision					
+373	TGCGACTA	channel_collision					
+376	TGCTTGGG	channel_collision					
+377	TGGAAAGC	channel_collision					
+378	TGGACGGA	channel_collision					
+380	TGGGAATT	channel_collision					
+381	TGGTGTCT	channel_collision					
+383	TGTTATCA	channel_collision					

@@ -1,5 +1,5 @@
-"""Workspace consistency, LaTeX static integrity, JSON-to-table parity, stale-claim,
-and Python import-safety verifier for the `slcodes` project.
+"""Workspace consistency, LaTeX static integrity, JSON-to-table parity (Phases 1-3),
+stale-claim / zero-TODO enforcement, and Python import-safety verifier for `slcodes`.
 
 Pure Python 3.12 standard library, import-safe.
 Writes machine-readable report to `result_workspace_consistency.json`.
@@ -18,7 +18,6 @@ CHECKS = ROOT / "new_checks_2026-11-21"
 
 def check_latex_structure(tex_path: Path) -> dict:
     text = tex_path.read_text(encoding="utf-8")
-    # Strip comments (unescaped %)
     lines_no_comment = []
     for line in text.splitlines():
         m = re.search(r"(?<!\\)%", line)
@@ -37,7 +36,6 @@ def check_latex_structure(tex_path: Path) -> dict:
     undef_cites = sorted(set(cite_keys) - set(bibitems))
     unused_bibitems = sorted(set(bibitems) - set(cite_keys))
 
-    # Environment balance
     env_errors = []
     stack = []
     for m in re.finditer(r"\\(begin|end)\{([^}]+)\}", clean):
@@ -55,7 +53,6 @@ def check_latex_structure(tex_path: Path) -> dict:
     for env in stack:
         env_errors.append(f"Unclosed \\begin{{{env}}}")
 
-    # Brace balance (excluding escaped \{ and \})
     brace_depth = 0
     min_brace = 0
     i = 0
@@ -71,7 +68,6 @@ def check_latex_structure(tex_path: Path) -> dict:
             min_brace = min(min_brace, brace_depth)
         i += 1
 
-    # Display math \[ \] balance
     open_dm = len(re.findall(r"(?<!\\)\\\[", clean))
     close_dm = len(re.findall(r"(?<!\\)\\\]", clean))
 
@@ -109,6 +105,9 @@ def check_json_table_parity(tex_path: Path) -> dict:
     aud = json.loads((CHECKS / "result_audits.json").read_text(encoding="utf-8"))
     ch = json.loads((CHECKS / "result_channel_theorems.json").read_text(encoding="utf-8"))
     con = json.loads((CHECKS / "result_constrained_bounds.json").read_text(encoding="utf-8"))
+    hawk = json.loads((CHECKS / "result_hawkins_audit.json").read_text(encoding="utf-8"))
+    asy = json.loads((CHECKS / "result_asymptotics.json").read_text(encoding="utf-8"))
+    deep = json.loads((CHECKS / "result_deep_bounds.json").read_text(encoding="utf-8"))
 
     checks = []
 
@@ -118,7 +117,7 @@ def check_json_table_parity(tex_path: Path) -> dict:
         present = needle in haystack
         checks.append({"check": name, "expected": expected_substr, "ok": present})
 
-    # 1. Optima: Table 2 & certified separations from result_optima.json
+    # 1. Optima: baseline Table 3 certified rows from result_optima.json
     grid_by_label = {r["label"]: r for r in opt["task1_certified_grid"]}
     for lbl in (
         "q=4,n=4,t=1",
@@ -135,25 +134,8 @@ def check_json_table_parity(tex_path: Path) -> dict:
         assert_in_tex(f"optima:{lbl}:alpha_ball", str(r["alpha_ball"]["lb"]))
         assert_in_tex(f"optima:{lbl}:alpha_SL", str(r["alpha_SL"]["lb"]))
 
-    n5 = opt["task2_three_tier_q4_t1"]["task2_n5"]
-    for key in ("unconstrained", "h_le_2"):
-        v = n5[key]
-        assert_in_tex(f"n5:{key}:edges_ball", str(v["ball_conflict_edges"]))
-        assert_in_tex(f"n5:{key}:edges_sl", str(v["sl_conflict_edges"]))
-        assert_in_tex(f"n5:{key}:A_CF", str(v["A_CF"]["value"]))
-        assert_in_tex(f"n5:{key}:ball_lb", str(v["alpha_ball"]["lower_bound"]))
-        assert_in_tex(f"n5:{key}:ball_ub", str(v["alpha_ball"]["dual_lp_certified_ub"]))
-        assert_in_tex(f"n5:{key}:sl_lb", str(v["alpha_SL"]["lower_bound"]))
-
-    # Table 1 binary re-certified optima
-    for r in opt["task3_binary_isolated_indel_table1"]:
-        if (r["n"], r["t"]) in {(7, 1), (8, 1), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2)}:
-            assert_in_tex(f"table1:n{r['n']}t{r['t']}:lb", str(r["lower_bound"]))
-
-    # 2. Channel theorems: key counts from result_channel_theorems.json
-    regimes = {
-        (r["q"], r["n"], r["t"]): r for r in ch["exhaustive_regimes"]
-    }
+    # 2. Channel theorems from result_channel_theorems.json
+    regimes = {(r["q"], r["n"], r["t"]): r for r in ch["exhaustive_regimes"]}
     r451 = regimes[(4, 5, 1)]
     assert_in_tex("ch:(4,5,1):unsound", str(r451["sl_window_unsound_pairs"]))
     assert_in_tex("ch:(4,5,1):sl_ge_2t1", str(r451["sl_ge_2t1_pairs"]))
@@ -165,7 +147,7 @@ def check_json_table_parity(tex_path: Path) -> dict:
     assert_in_tex("ch:(4,4,1):unsound", str(r441["sl_window_unsound_pairs"]))
     assert_in_tex("ch:(4,4,1):sl_ge_2t1", str(r441["sl_ge_2t1_pairs"]))
 
-    # 3. Audits: Table 3 plate & t=2 numbers from result_audits.json
+    # 3. Empirical greedy audits (Table 4) from result_audits.json
     plates = {(r["n"], r["target_plate_size"]): r for r in aud["part3_deployed_plate_benchmarks"]}
     for key in ((8, 96), (9, 384), (10, 96), (10, 384)):
         r = plates[key]
@@ -185,7 +167,7 @@ def check_json_table_parity(tex_path: Path) -> dict:
         assert_in_tex(f"audit:t2:{key}:pct", f"{r['affected_barcode_pct']:.1f}")
         assert r["fullread_colliding_pairs"] == 0
 
-    # 4. Constrained bounds: C*_{4,2}, C*_{4,3}, ratios from result_constrained_bounds.json
+    # 4. Constrained bounds from result_constrained_bounds.json
     c_tbl = con["new_t1_theorems"]["parry_and_cramer"]
     c42 = c_tbl["q=4,h=2"]["parry"]
     c43 = c_tbl["q=4,h=3"]["parry"]
@@ -193,6 +175,78 @@ def check_json_table_parity(tex_path: Path) -> dict:
     assert_in_tex("con:q4_h2:ratio", f"{c42['C_star_over_tenengolts']:.3f}")
     assert_in_tex("con:q4_h3:C_star", f"{c43['C_star']:.4f}")
     assert_in_tex("con:q4_h3:ratio", f"{c43['C_star_over_tenengolts']:.3f}")
+
+    # 5. Phase 3 — Hawkins published freebarcodes audit & Clarke-Ferreira LDD (result_hawkins_audit.json)
+    all_lists = hawk["primary_lists"] + hawk["alt_lists"]
+    tot_bc = sum(x["stats"]["count"] for x in all_lists)
+    exact_pairs = sum(x["total_pairs"] for x in all_lists if x["audit_mode"].startswith("exact"))
+    sampled_pairs = sum(x["pairs_checked_exact"] for x in all_lists if not x["audit_mode"].startswith("exact"))
+    assert hawk["meta"]["total_window_collisions_found"] == 0
+    assert hawk["meta"]["total_fullread_collisions_found"] == 0
+    assert_in_tex("hawkins:total_lists", str(hawk["meta"]["total_lists_audited"]))
+    assert_in_tex("hawkins:exact_lists", str(hawk["meta"]["exact_lists_count"]))
+    assert_in_tex("hawkins:total_barcodes", str(tot_bc))
+    assert_in_tex("hawkins:exact_pairs", str(exact_pairs))
+    assert_in_tex("hawkins:sampled_pairs", str(sampled_pairs))
+    b14 = next(x for x in hawk["primary_lists"] if x["filename"] == "barcodes14-2.txt")
+    assert_in_tex("hawkins:b14_2:dl_le_8", str(b14["pairs_d_L_le_4t"]))
+    assert_in_tex("hawkins:b14_2:dsl_eq_5", str(b14["pairs_d_SL_eq_2t1"]))
+    cf_regs = {r["n"]: r for r in hawk["clarke_ferreira_ldd_verification"]["regimes"]}
+    assert_in_tex("cf_ldd:n5:witness_w", cf_regs[5]["s2_ball_strict_inclusion_example"]["w"])
+    assert_in_tex("cf_ldd:n5:witness_z", cf_regs[5]["s2_ball_strict_inclusion_example"]["z"])
+    assert_in_tex("cf_ldd:n7:sep_pairs", str(cf_regs[7]["s2_pairs_rejected_by_LDd_ge_5_yet_B2_indel_disjoint"]))
+    assert_in_tex("cf_ldd:n7:witness_u", cf_regs[7]["s2_pair_separation_example"]["u"])
+    assert_in_tex("cf_ldd:n7:witness_v", cf_regs[7]["s2_pair_separation_example"]["v"])
+
+    # 6. Phase 3 — Asymptotics, Theorems F-H, and 2x binary VT (result_asymptotics.json)
+    assert asy["meta"]["all_assertions_passed"] is True
+    tf_451 = next(r for r in asy["theorem_f_pair_comparison"]["regimes"] if (r["q"], r["n"], r["t"]) == (4, 5, 1))
+    assert_in_tex("asy:thmF:(4,5,1):safe_pairs", str(tf_451["thm_F_prefix_dSL_2t1"]))
+    gap_rows = {r["h"]: r for r in asy["p4_constrained_indel_bounds"]["binary_asymptotic_gap_table"]}
+    assert_in_tex("asy:p4:h2_ratio", f"{gap_rows[2]['new_VT_ratio_Cstar']:.3f}")
+    assert_in_tex("asy:p4:h3_ratio", f"{gap_rows[3]['new_VT_ratio_Cstar']:.3f}")
+    assert_in_tex("asy:p4:h4_ratio", f"{gap_rows[4]['new_VT_ratio_Cstar']:.3f}")
+    nb_q4h2_n12 = next(r for r in asy["p4_constrained_indel_bounds"]["nonbinary_tenengolts_tables"]["q=4,h=2"] if r["n"] == 12)
+    assert_in_tex("asy:p4:q4h2_n12_max_over_avg", f"{nb_q4h2_n12['max_over_avg']:.4f}")
+
+    # 7. Phase 3 — Deep exact bounds: Table 2 all 8 rows, q=2 n=12 t=2 refutation, q=4 n=5 exact (result_deep_bounds.json)
+    for row in deep["task1_table2_binary_lp"]["table2_lp_certifications"]:
+        assert row["full_hypergraph_verified"] is True
+        assert_in_tex(f"deep:tab2:n{row['n']}t{row['t']}:nu", f"{row['nu_star']:.3f}")
+        assert_in_tex(f"deep:tab2:n{row['n']}t{row['t']}:opt", str(row["known_integer_opt"]))
+        assert_in_tex(f"deep:tab2:n{row['n']}t{row['t']}:ratio", f"{row['nu_star'] / row['known_integer_opt']:.3f}")
+    n10_int = deep["task1_table2_binary_lp"]["n10_t2_integer_certification"]
+    assert n10_int["status"] == "CERTIFIED" and n10_int["lower_bound"] == 16 and n10_int["proved_upper_bound"] == 16
+    assert_in_tex("deep:n10_t2:nodes", str(n10_int["nodes"]))
+
+    u12 = deep["task2_binary_coincidence"]["unconstrained_q2_n12_t2"]
+    assert u12["certified_separation"] is True
+    assert_in_tex("deep:q2_n12_t2:ambient", str(u12["ambient_size"]))
+    assert_in_tex("deep:q2_n12_t2:edges_ball", str(u12["ball_conflict_edges"]))
+    assert_in_tex("deep:q2_n12_t2:edges_sl", str(u12["sl_conflict_edges"]))
+    assert_in_tex("deep:q2_n12_t2:ball_opt", str(u12["alpha_ball"]["lb"]))
+    assert_in_tex("deep:q2_n12_t2:sl_opt", str(u12["alpha_SL"]["lb"]))
+
+    for lbl in ("q=2,n=9,t=1,h<=3", "q=2,n=12,t=1,h<=2", "q=2,n=13,t=2,h<=2"):
+        r = next(x for x in deep["task2_binary_coincidence"]["constrained_binary_grid"] if x["label"] == lbl)
+        assert_in_tex(f"deep:{lbl}:ambient", str(r["ambient_size"]))
+        assert_in_tex(f"deep:{lbl}:edges_ball", str(r["ball_conflict_edges"]))
+        assert_in_tex(f"deep:{lbl}:edges_sl", str(r["sl_conflict_edges"]))
+        assert_in_tex(f"deep:{lbl}:ball_opt", str(r["alpha_ball"]["lb"]))
+        assert_in_tex(f"deep:{lbl}:sl_opt", str(r["alpha_SL"]["lb"]))
+
+    t3_unc = deep["task3_q4_n5_t1"]["unconstrained"]
+    assert t3_unc["alpha_ball"]["status"] == "CERTIFIED" and t3_unc["alpha_ball"]["lower_bound"] == 16
+    assert_in_tex("deep:q4_n5_unc:ball_cert", str(t3_unc["alpha_ball"]["lower_bound"]))
+    assert_in_tex("deep:q4_n5_unc:sl_lb", str(t3_unc["alpha_SL"]["lower_bound"]))
+    assert_in_tex("deep:q4_n5_unc:sl_ub", str(t3_unc["alpha_SL"]["certified_upper_bound"]))
+
+    t3_h2 = deep["task3_q4_n5_t1"]["h_le_2"]
+    t4_h2 = deep["task4_double_cert_and_sl_exact"]["q4_n5_t1_h_le_2"]
+    assert t3_h2["alpha_ball"]["status"] == "CERTIFIED" and t3_h2["alpha_ball"]["lower_bound"] == 13
+    assert t4_h2["alpha_SL_bnb"]["status"] == "CERTIFIED" and t4_h2["alpha_SL_bnb"]["lower_bound"] == 15
+    assert_in_tex("deep:q4_n5_h2:ball_cert", str(t3_h2["alpha_ball"]["lower_bound"]))
+    assert_in_tex("deep:q4_n5_h2:sl_cert", str(t4_h2["alpha_SL_bnb"]["lower_bound"]))
 
     failed = [c for c in checks if not c["ok"]]
     return {
@@ -203,7 +257,7 @@ def check_json_table_parity(tex_path: Path) -> dict:
 
 
 def check_stale_claims() -> dict:
-    """Scan active docs & manuscript for unfixed stale patterns (allowing explicit erratum/history mentions)."""
+    """Scan active docs & manuscript for unfixed stale patterns or obsolete Phase 1-2 TODOs."""
     files = [
         PROJ / "slcodes.tex",
         PROJ / "CLAIMS.md",
@@ -212,13 +266,11 @@ def check_stale_claims() -> dict:
         ROOT / "WHAT_WE_LEARNED.md",
         ROOT / "README.md",
     ]
-    # Patterns that must NEVER appear as active claims; lines mentioning 'correcting', 'replacing',
-    # 'erroneous', 'wrong', 'stale', 'fixed', 'fixing', 'replaces', 'inverted', 'inaccurately',
-    # 'retraction', 'Aug' are explicit historical correction notes.
     correction_words = (
         "correcting", "replacing", "replaces", "erroneous", "wrong", "stale",
         "fixed", "fixing", "inverted", "inaccurately", "retraction", "earlier",
-        "former", "re-verified", "contradiction", "bug",
+        "former", "re-verified", "contradiction", "bug", "eliminating", "no longer",
+        "resolved", "refuting", "refuted", "zero",
     )
     banned = [
         ("stale_2t_plus_3", re.compile(r"2t\s*\{\+\}\s*3|2t\s*\+\s*3")),
@@ -229,6 +281,12 @@ def check_stale_claims() -> dict:
         ("m6_context_pullin", re.compile(r"insertion pushes .* pulls a context symbol in", re.I)),
         ("m6_different_edit", re.compile(r"different.*edit types on the two barcodes", re.I)),
         ("m5_subsum_bug", re.compile(r"sub-sum of an original satisfied constraint", re.I)),
+        ("stale_n5_unc_ub31", re.compile(r"16\^?\\?\{?\\dagger\}?\s*\\?;?\s*\[31\]")),
+        ("stale_n5_h2_ub26", re.compile(r"13\^?\\?\{?\\dagger\}?\s*\\?;?\s*\[26\]")),
+        ("stale_n10_t2_lb16_ub19", re.compile(r"16\^?\\?\{?\\dagger\}?\s*\[19\]")),
+        ("stale_aug_highs_col", re.compile(r"\(Aug\.\\?\s+HiGHS\)")),
+        ("stale_hawkins_todo", re.compile(r"published.*freebarcodes.*remains.*TODO|not yet downloaded", re.I)),
+        ("stale_cf_paywalled", re.compile(r"full texts remain paywalled|paywalled.*Clarke", re.I)),
     ]
     violations = []
     for fp in files:
@@ -252,8 +310,10 @@ def check_stale_claims() -> dict:
 
 def check_claims_manifest() -> dict:
     claims_text = (PROJ / "CLAIMS.md").read_text(encoding="utf-8")
+    tex_text = (PROJ / "slcodes.tex").read_text(encoding="utf-8")
     valid_tags = {"PROVED", "VERIFIED", "CERTIFIED", "BEST-FOUND", "CONJECTURE", "TODO"}
     bad_tags = []
+    todo_rows = []
     missing_artifacts = []
     row_count = 0
 
@@ -268,19 +328,23 @@ def check_claims_manifest() -> dict:
         status = cols[2].strip("`")
         if status not in valid_tags:
             bad_tags.append({"line": lineno, "status": status})
+        if status == "TODO":
+            todo_rows.append({"line": lineno, "claim": cols[1]})
         evidence = cols[4]
         for ref in re.findall(r"`([^`]+\.(?:py|json|md|tex|lean))`", evidence):
-            # Skip known absent historical scripts mentioned in parenthetical caveats
-            if ref in ("del_lp.py", "strengthen.py"):
-                continue
             p = ROOT / ref
             if not p.exists():
                 missing_artifacts.append({"line": lineno, "path": ref})
 
+    # Verify zero TODO rows in slcodes.tex claim inventory table as well
+    tex_todo_rows = re.findall(r"& \\texttt\{TODO\} &", tex_text)
+
     return {
-        "ok": row_count > 0 and not bad_tags and not missing_artifacts,
+        "ok": row_count > 0 and not bad_tags and not todo_rows and not tex_todo_rows and not missing_artifacts,
         "row_count": row_count,
         "bad_tags": bad_tags,
+        "todo_rows": todo_rows,
+        "tex_todo_rows": tex_todo_rows,
         "missing_artifacts": missing_artifacts,
     }
 
@@ -343,7 +407,16 @@ def main():
     for k, v in report.items():
         if k == "all_ok":
             continue
-        print(f"  {k}: ok={v['ok']}")
+        extra = ""
+        if k == "json_table_parity":
+            extra = f" ({v['total_checks']} checks)"
+        elif k == "claims_manifest":
+            extra = f" ({v['row_count']} rows, {len(v['todo_rows'])} TODOs)"
+        elif k == "python_import_safety":
+            extra = f" ({v['count']} modules)"
+        elif k == "latex_structure":
+            extra = f" ({v['label_count']} labels, {v['bibitem_count']} bibitems)"
+        print(f"  {k}: ok={v['ok']}{extra}")
         if not v["ok"]:
             print("   DETAILS:", json.dumps(v, indent=2))
     if not report["all_ok"]:

@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "preset": "quartzseq2",
+    "assay": "Quartz-Seq2",
+    "chemistry": "Cell barcodes (15bp)",
+    "source_type": "public_repo_cached",
+    "source_url": "https://raw.githubusercontent.com/Teichlab/scg_lib_structs/master/data/Quartz-seq2_cell_barcodes.txt",
+    "local_path": "C:\\Users\\User\\Downloads\\slcodes_project_archive_2026-11-21\\data\\whitelist_cache\\quartzseq2__Quartz-seq2_cell_barcodes.txt",
+    "sha256": "dc3a5e7feb76b594a3a25cc23f45c36e3779d7896e4ee038c631317927e6c029",
+    "size_bytes": 24576,
+    "flank_notes": "Followed by 8bp UMI.",
+    "file_format": "txt",
+    "is_gzip": false,
+    "total_in_file": 1536,
+    "loaded_count": 1536,
+    "sampled": false,
+    "sample_seed": null
+  },
+  "parameters": {
+    "t": 1,
+    "target_channel": "windowed",
+    "hamming_only_fast": false,
+    "bio_policy": {
+      "name": "standard",
+      "max_run": 3,
+      "gc_min": 0.25,
+      "gc_max": 0.75,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "do_repair": true,
+    "repair_bio": true,
+    "max_suggestions": null,
+    "workers": 4,
+    "seed": 202611
+  },
+  "bio_qc_summary": {
+    "policy": {
+      "name": "standard",
+      "max_run": 3,
+      "gc_min": 0.25,
+      "gc_max": 0.75,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "total_barcodes": 1536,
+    "modal_length": 15,
+    "length_histogram": {
+      "15": 1536
+    },
+    "unique_valid_modal_count": 1536,
+    "duplicate_count": 0,
+    "invalid_alphabet_count": 0,
+    "wrong_length_count": 0,
+    "bio_flagged_count": 0,
+    "bio_flagged_pct": 0.0,
+    "flag_category_counts": {},
+    "telemetry": {
+      "homopolymer_run_histogram": {
+        "1": 11,
+        "2": 1525
+      },
+      "gc_min": 0.4,
+      "gc_max": 0.6,
+      "gc_mean": 0.5055,
+      "ggc_motif_count": 278,
+      "ggc_motif_pct": 18.1,
+      "self_revcomp_4bp_count": 183,
+      "self_revcomp_4bp_pct": 11.91
+    }
+  },
+  "channel_audit_summary": {
+    "n": 15,
+    "t": 1,
+    "barcode_count": 1536,
+    "total_unordered_pairs": 1178880,
+    "scan_mode": "exact_B1_direct",
+    "target_channel": "windowed",
+    "hamming_only_fast": false,
+    "scan_elapsed_sec": 0.115,
+    "total_elapsed_sec": 0.115,
+    "tier_summary": {
+      "hamming": {
+        "colliding_pairs": 0,
+        "affected_barcodes": 0,
+        "affected_pct": 0.0,
+        "safe": true
+      },
+      "isolated": {
+        "colliding_pairs": 0,
+        "affected_barcodes": 0,
+        "affected_pct": 0.0,
+        "safe": true
+      },
+      "full-read": {
+        "colliding_pairs": 0,
+        "affected_barcodes": 0,
+        "affected_pct": 0.0,
+        "safe": true
+      },
+      "windowed": {
+        "colliding_pairs": 0,
+        "affected_barcodes": 0,
+        "affected_pct": 0.0,
+        "safe": true
+      },
+      "silent_window_only": {
+        "description": "Pairs passing d_SL >= 2t+1 (full-read safe) yet silently colliding under fixed-window extraction.",
+        "colliding_pairs": 0,
+        "affected_barcodes": 0,
+        "affected_pct": 0.0
+      }
+    },
+    "min_observed_among_collisions": {
+      "d_H": null,
+      "d_L": null,
+      "d_SL": null
+    },
+    "target_channel_colliding_pairs": 0,
+    "sample_witnesses": []
+  },
+  "problematic_barcode_count": 0,
+  "problematic_barcode_pct": 0.0,
+  "repair_summary": {
+    "target_channel": "windowed",
+    "repair_bio": true,
+    "input_total": 1536,
+    "kept_count": 1536,
+    "removed_total": 0,
+    "removed_structural": 0,
+    "removed_bio_only": 0,
+    "removed_bio_and_collision": 0,
+    "removed_collision_only": 0,
+    "churn_pct": 0.0,
+    "component_size_histogram": {},
+    "exact_vc_components": 0,
+    "greedy_vc_components": 0,
+    "vc_elapsed_sec": 0.008,
+    "replacements_requested": 0,
+    "replacements_synthesized": 0,
+    "replacements_shortfall": 0,
+    "unreplaced_removed_slots": 0,
+    "patched_whitelist_count": 1536,
+    "replacement_backend": "none",
+    "replacements_verified_safe": true,
+    "replacement_verification_detail": {
+      "bio_errors": 0,
+      "duplicate_errors": 0,
+      "collision_errors": 0,
+      "checked_replacements": 0,
+      "checked_against_total": 1536
+    },
+    "replacement_elapsed_sec": 0.0,
+    "sample_replacements": []
+  },
+  "total_pipeline_elapsed_sec": 0.144
+}
