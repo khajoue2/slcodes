@@ -1,0 +1,138 @@
+{
+  "latex_structure": {
+    "ok": true,
+    "label_count": 38,
+    "duplicate_labels": [],
+    "undefined_refs": [],
+    "unused_labels": [
+      "lem:runcount",
+      "sec:counter",
+      "sec:intro"
+    ],
+    "bibitem_count": 13,
+    "undefined_cites": [],
+    "unused_bibitems": [],
+    "env_errors": [],
+    "brace_depth_end": 0,
+    "brace_depth_min": 0,
+    "display_math_balanced": true
+  },
+  "json_table_parity": {
+    "ok": true,
+    "total_checks": 81,
+    "failed_checks": []
+  },
+  "stale_claims": {
+    "ok": true,
+    "violations": []
+  },
+  "claims_manifest": {
+    "ok": true,
+    "row_count": 31,
+    "bad_tags": [],
+    "missing_artifacts": []
+  },
+  "python_import_safety": {
+    "ok": true,
+    "count": 12,
+    "modules": [
+      {
+        "file": "new_checks_2026-11-21\\audit_literature_and_barcodes.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0723,
+        "stdout": "OK 0.0421",
+        "stderr": ""
+      },
+      {
+        "file": "new_checks_2026-11-21\\check_n5_ball_code.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0606,
+        "stdout": "OK 0.0310",
+        "stderr": ""
+      },
+      {
+        "file": "new_checks_2026-11-21\\check_workspace_consistency.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0886,
+        "stdout": "OK 0.0553",
+        "stderr": ""
+      },
+      {
+        "file": "new_checks_2026-11-21\\slcode.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0318,
+        "stdout": "OK 0.0018",
+        "stderr": ""
+      },
+      {
+        "file": "new_checks_2026-11-21\\solve_optima.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0959,
+        "stdout": "OK 0.0644",
+        "stderr": ""
+      },
+      {
+        "file": "new_checks_2026-11-21\\verify_channel_theorems.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0687,
+        "stdout": "OK 0.0379",
+        "stderr": ""
+      },
+      {
+        "file": "new_checks_2026-11-21\\verify_constrained_bounds.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0783,
+        "stdout": "OK 0.0455",
+        "stderr": ""
+      },
+      {
+        "file": "project_files\\audit_free.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0699,
+        "stdout": "OK 0.0384",
+        "stderr": ""
+      },
+      {
+        "file": "project_files\\route2d.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0661,
+        "stdout": "OK 0.0367",
+        "stderr": ""
+      },
+      {
+        "file": "project_files\\slcode.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0289,
+        "stdout": "OK 0.0013",
+        "stderr": ""
+      },
+      {
+        "file": "project_files\\verify_fullread.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0673,
+        "stdout": "OK 0.0370",
+        "stderr": ""
+      },
+      {
+        "file": "project_files\\verify_sl.py",
+        "ok": true,
+        "returncode": 0,
+        "elapsed_s": 0.0291,
+        "stdout": "OK 0.0013",
+        "stderr": ""
+      }
+    ]
+  },
+  "all_ok": true
+}

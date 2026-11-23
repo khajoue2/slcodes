@@ -1,3 +1,5 @@
+> _Historical record (August 9, 2026): preserved verbatim below. Subsequent November 21, 2026 revisions resolved its open mathematical errata and blockers — see `CLAIMS.md`, `WHAT_WE_LEARNED.md`, and `new_checks_2026-11-21/DRIFT_AUDIT.md`._
+
 # AGENT_REFLECTION.md
 ## A candid record of how this research session actually unfolded
 

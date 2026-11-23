@@ -1,0 +1,301 @@
+{
+  "repo": "hawkjo/freebarcodes",
+  "branch": "master",
+  "commit_sha": "2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2",
+  "files": [
+    {
+      "rel": "barcodes/barcodes3-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes3-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes3-1.txt",
+      "bytes": 7,
+      "count": 2
+    },
+    {
+      "rel": "barcodes/barcodes4-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes4-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes4-1.txt",
+      "bytes": 14,
+      "count": 3
+    },
+    {
+      "rel": "barcodes/barcodes5-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes5-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes5-1.txt",
+      "bytes": 59,
+      "count": 10
+    },
+    {
+      "rel": "barcodes/barcodes6-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes6-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes6-1.txt",
+      "bytes": 188,
+      "count": 27
+    },
+    {
+      "rel": "barcodes/barcodes7-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes7-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes7-1.txt",
+      "bytes": 535,
+      "count": 67
+    },
+    {
+      "rel": "barcodes/barcodes8-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes8-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes8-1.txt",
+      "bytes": 1916,
+      "count": 213
+    },
+    {
+      "rel": "barcodes/barcodes9-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes9-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes9-1.txt",
+      "bytes": 5539,
+      "count": 554
+    },
+    {
+      "rel": "barcodes/barcodes10-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes10-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes10-1.txt",
+      "bytes": 20932,
+      "count": 1903
+    },
+    {
+      "rel": "barcodes/barcodes11-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes11-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes11-1.txt",
+      "bytes": 73931,
+      "count": 6161
+    },
+    {
+      "rel": "barcodes/barcodes12-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes12-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes12-1.txt",
+      "bytes": 223781,
+      "count": 17214
+    },
+    {
+      "rel": "barcodes/barcodes13-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes13-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes13-1.txt",
+      "bytes": 794303,
+      "count": 56736
+    },
+    {
+      "rel": "barcodes/barcodes5-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes5-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes5-2.txt",
+      "bytes": 11,
+      "count": 2
+    },
+    {
+      "rel": "barcodes/barcodes6-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes6-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes6-2.txt",
+      "bytes": 13,
+      "count": 2
+    },
+    {
+      "rel": "barcodes/barcodes7-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes7-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes7-2.txt",
+      "bytes": 31,
+      "count": 4
+    },
+    {
+      "rel": "barcodes/barcodes8-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes8-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes8-2.txt",
+      "bytes": 62,
+      "count": 7
+    },
+    {
+      "rel": "barcodes/barcodes9-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes9-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes9-2.txt",
+      "bytes": 119,
+      "count": 12
+    },
+    {
+      "rel": "barcodes/barcodes10-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes10-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes10-2.txt",
+      "bytes": 340,
+      "count": 31
+    },
+    {
+      "rel": "barcodes/barcodes11-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes11-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes11-2.txt",
+      "bytes": 899,
+      "count": 75
+    },
+    {
+      "rel": "barcodes/barcodes12-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes12-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes12-2.txt",
+      "bytes": 2326,
+      "count": 179
+    },
+    {
+      "rel": "barcodes/barcodes13-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes13-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes13-2.txt",
+      "bytes": 6551,
+      "count": 468
+    },
+    {
+      "rel": "barcodes/barcodes14-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes14-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes14-2.txt",
+      "bytes": 17339,
+      "count": 1156
+    },
+    {
+      "rel": "barcodes/barcodes15-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes15-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes15-2.txt",
+      "bytes": 50927,
+      "count": 3183
+    },
+    {
+      "rel": "barcodes/barcodes16-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes16-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes16-2.txt",
+      "bytes": 149208,
+      "count": 8777
+    },
+    {
+      "rel": "barcodes/barcodes17-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes17-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes17-2.txt",
+      "bytes": 414449,
+      "count": 23025
+    },
+    {
+      "rel": "barcodes/barcodes18-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\barcodes18-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/barcodes18-2.txt",
+      "bytes": 1225898,
+      "count": 64521
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes3-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes3-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes3-1.txt",
+      "bytes": 7,
+      "count": 2
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes4-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes4-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes4-1.txt",
+      "bytes": 19,
+      "count": 4
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes5-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes5-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes5-1.txt",
+      "bytes": 53,
+      "count": 9
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes6-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes6-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes6-1.txt",
+      "bytes": 188,
+      "count": 27
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes7-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes7-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes7-1.txt",
+      "bytes": 543,
+      "count": 68
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes8-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes8-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes8-1.txt",
+      "bytes": 1916,
+      "count": 213
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes9-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes9-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes9-1.txt",
+      "bytes": 5619,
+      "count": 562
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes10-1.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes10-1.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes10-1.txt",
+      "bytes": 20855,
+      "count": 1896
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes5-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes5-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes5-2.txt",
+      "bytes": 5,
+      "count": 1
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes6-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes6-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes6-2.txt",
+      "bytes": 20,
+      "count": 3
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes7-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes7-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes7-2.txt",
+      "bytes": 31,
+      "count": 4
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes8-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes8-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes8-2.txt",
+      "bytes": 62,
+      "count": 7
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes9-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes9-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes9-2.txt",
+      "bytes": 119,
+      "count": 12
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes10-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes10-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes10-2.txt",
+      "bytes": 351,
+      "count": 32
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes11-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes11-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes11-2.txt",
+      "bytes": 899,
+      "count": 75
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes12-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes12-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes12-2.txt",
+      "bytes": 2274,
+      "count": 175
+    },
+    {
+      "rel": "barcodes/alt_lists/barcodes13-2.txt",
+      "local": "new_checks_2026-11-21/hawkins_lists\\alt_lists/barcodes13-2.txt",
+      "url": "https://raw.githubusercontent.com/hawkjo/freebarcodes/2aa1e6f4c2b02d1e7dd99052ff10aea7c575d6d2/barcodes/alt_lists/barcodes13-2.txt",
+      "bytes": 6523,
+      "count": 466
+    }
+  ]
+}

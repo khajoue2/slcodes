@@ -1,122 +1,63 @@
 # SL Barcode Codes — Progress Log
 
-_Last updated: 2026-08-09_
+_Last updated: 2026-11-21 (synchronized with revised `slcodes.tex`, `CLAIMS.md`, and `new_checks_2026-11-21/` checkpoints)_
 
-## Status: complete first draft (`slcodes.tex` → `slcodes.pdf`), theorem core proven for t=1.
+## Status: Revised manuscript (`project_files/slcodes.tex`) — all core channel, constrained-capacity, and separation theorems proved and checkpointed on disk.
+_(Note: `pdflatex` and `lean` are not installed on this host, so `project_files/slcodes.pdf` remains the August 10 build until `slcodes.tex` is recompiled on a TeX-equipped machine.)_
 
-## What is DONE and VERIFIED
+## What is DONE, PROVED, and VERIFIED (1-to-1 with `slcodes.tex` & `CLAIMS.md`)
 
-| Claim | Status | Evidence |
-|---|---|---|
-| Lemma: \|D₁(x)\| = #runs (q=4) | ✅ verified | exhaustive, n≤7 (`verify.py`) |
-| Lemma: run-merge, maxrun≤h �of ⇒ ≤2h, tight | ✅ verified | exhaustive, h≤3, n≤8 |
-| Lemma: runs ≥ ⌈n/h⌉ | ✅ verified | exhaustive |
-| Thm 1: ball-disjointness ⇔ decodable | ✅ proven | clean proof, no metric needed |
-| Thm 2: constrained packing bound | ✅ proven | follows from lemmas |
-| Thm 3: Tenengolts pigeonhole LB | ✅ proven | standard partition ∩ S |
-| Cor: Θ(\|S\|/n) constrained capacity | ✅ proven | Thm2 + Thm3 |
-| Prop: LP dominance (constrained) | ✅ proven | LP duality + restriction |
-| **Thm 4 (counterexample): SL criterion NOT sufficient** | ✅ **proven + witnessed** | AACAC vs ACGAA, both → read AACGA; 7716 violating pairs at n=5 |
-| Necessity (balls disjoint ⇒ SL≥3) | ⚠️ verified n≤5 only | Prop 3; general case = Conjecture 1 |
+| Ref (`slcodes.tex`) | Claim | Status | Evidence |
+|---|---|---|---|
+| **Thm. 1** (`thm:ball`) | Ball disjointness $\iff$ zero-error window decodability | `PROVED` | §2; `lean_proofs/WindowedChannel.lean` |
+| **Thm. 2** (`thm:readball-id`) | $p \in \mathcal{B}_t(w) \iff d_{\mathrm{SL}}(w,p) \le t$; $\mathrm{FreeDiv} = d_{\mathrm{SL}}$ on $\Sigma_q^n \times \Sigma_q^n$ | `PROVED` + `VERIFIED` | §2; `result_channel_theorems.json`; `result_audits.json` (558,944+ pairs) |
+| **Thm. 3 & Cor. 1** (`thm:fullread`, `cor:bb-decoder`) | Full-read unambiguity $\iff$ prefix-incompatible $\iff d_{\mathrm{SL}} \ge 2t+1$ (all $q,t$, any lengths); metric-free BB decoder proof | `PROVED` + `VERIFIED` | §3.1; `result_channel_theorems.json` ($>8.7\times 10^5$ equal + $10{,}524$ unequal + $195{,}446$ BB checks) |
+| **Thm. 4 / Thm. A** (`thm:necessity`) | Decoder ordering & universal necessity: disjoint $\mathcal{B}_t \implies d_{\mathrm{SL}} \ge 2t+1$ (one-way; resolves former Conj. 1) | `PROVED` + `VERIFIED` | §3.1; `result_channel_theorems.json` |
+| **Thm. 5 & Lem. 1** (`thm:counterexample`, `lem:fourbranch`) | $d_{\mathrm{SL}} \ge 2t+1$ insufficient under windows (`ACAC`/`CGAA` $\to$ `ACGA` at $n=4$, `AACAC`/`ACGAA` $\to$ `AACGA` at $n=5$, exact $n_{\min}(q,t)$); four-branch lemma proves all failures are two net-insertion truncations | `PROVED` + `VERIFIED` | §3.2; `verify_sl.py`; `result_channel_theorems.json` |
+| **Thm. 6 / Thm. B** (`thm:4t1`) | Metric sandwich; tight $d_L \ge 4t+1$ sufficiency (replaces wrong $2t+3$) with universal tightness $\min(n,4t)$; exact $A_{\mathrm{CF}}(q,4t+1,t)=q$ and $A_{\mathrm{CF}}(q,5,1\mid h\le 2)$ | `PROVED` + `VERIFIED` | §3.3; `result_channel_theorems.json`; `WindowedChannel.lean` |
+| **Thm. 7–9 / Thms. C–E** (`thm:3t1`–`thm:dpexact`) | Tight $d_{\mathrm{SL}} \ge 3t+1$ (tight at $3t$ for $q\ge 3, n\ge 4t$); $O(n^2)$ DP-box $d_{\mathrm{box},t} \ge 2t+1$ dominating both; exact $O(nt^3)$ alphabet-independent collision DP & $t\ge 2$ $\delta_{\mathrm{win}}$ split | `PROVED` + `VERIFIED` | §3.3; `result_channel_theorems.json` |
+| **Lem. 2–5, Prop. 1** (`lem:ballsize`–`prop:spectral-bug`) | Classical run lemmas ($\lvert D_1(x)\rvert=r(x)$, $r(x)\ge\lceil n/h\rceil$, $\text{maxrun}\le h \Rightarrow \le 2h$ tight), transfer matrix $M_{q,h}$, exponential gap of naive $S_q(n-1,2h)$ bound & $(2,1)$ degeneracy, $h=1$ binomial law & exact vertex degrees | `PROVED` + `VERIFIED` | §4; `verify_constrained_bounds.py`; `result_constrained_bounds.json` |
+| **Thm. 10–12, Cor. 2, Prop. 2** (`thm:safe-elem`–`prop:t-ge-2-gc`) | Elementary safe-deletion bound ($h\ge 2$); exact LP limit $C^*_{q,h} = (q-1-p_h)^{-1}$; corrected $\Theta(\lvert S_q(n,h)\rvert/n)$ for $(q,h)\ne(2,1)$ ($1.415\times$ ratio at $q=4,h=2$); $t\ge 2$ $O(\lvert S\rvert/n^t)$ & balanced GC windows | `PROVED` + `VERIFIED` | §4; `result_constrained_bounds.json` |
+| **Prop. 3** (`prop:lp`) | General-$t$ constrained LP dominance (fixed restriction proof + typicality-split dual feasibility) | `PROVED` | §5; `THEORY_CONSTRAINED_PROOFS.md` §4 |
+| **Thm. 13** (`thm:separation`) | Three independently double-certified strict separations $A_{\mathrm{CF}} < \alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$: $(3,6,1)$ unc. ($4<15<16$), $(4,5,1,h\le 2,\text{GC }40\text{--}60\%)$ ($4<12<13$), $(3,8,1,h\le 1)$ ($3<11<13$) | `CERTIFIED` | `solve_optima.py`; `result_optima.json` |
+| **Table 3** (`tab:audits`) | Empirical audits of 52 greedy $d_{\mathrm{SL}}\ge 2t+1$ DNA barcode sets ($n=5\text{--}10$, $t\in\{1,2\}$): 0 full-read collisions vs. $4.2\%\text{--}44.0\%$ affected in bio-filtered $t=1$ plates & $66.7\%\text{--}100\%$ at $t=2$ | `VERIFIED` | `audit_literature_and_barcodes.py`; `result_audits.json` |
 
-### Headline result
-The counterexample (Thm 4) is the strongest contribution: the widely-used
-minimum-sequence-Levenshtein-distance ≥ 2t+1 design rule does **not** guarantee
-t-edit correction under the adversarial windowed channel. Concrete witness:
-`AACAC` and `ACGAA` are at SL-distance 3, but one insertion into each yields the
-identical 5-base read `AACGA`. This is publishable on its own.
-
-## Certified computational results
-- Binary t=1,2 LP vs exact (Table 1): confirms LP≈OPT for t=1, gap grows for t=2.
-- Quaternary windowed t=1 (Table 2): first exact values. n=4 optima coincide
-  (ball vs SL); n=5 h≤2 both hit 13 at time limit (not yet certified optimal).
+## Corrected Computational Summary (replacing stale Aug 9 prose)
+- **Three-tier ordering (by code size):** $A_{\mathrm{CF}}(d_L \ge 4t+1) \le \alpha_{\mathrm{ball}} \le \alpha_{\mathrm{SL}}(d_{\mathrm{SL}} \ge 2t+1)$.
+- **$q=4, n=5, t=1$ (fixed from erroneous `6` / `+50%`):**
+  - Unconstrained: $A_{\mathrm{CF}} = 4$ (`CERTIFIED`), $16 \le \alpha_{\mathrm{ball}} \le 31$ (`BEST-FOUND` / certified LP UB; $\ge 4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$), $\alpha_{\mathrm{SL}} \ge 17$.
+  - $h \le 2$: $A_{\mathrm{CF}} = 4$ (`CERTIFIED`), $13 \le \alpha_{\mathrm{ball}} \le 26$, $\alpha_{\mathrm{SL}} \ge 15$.
+  - $h \le 2$, GC $40\text{--}60\%$: **$4 < 12 < 13$ (`CERTIFIED`)**.
+- **Table 1 binary baseline:** Re-certified in `result_optima.json` ($t=1, n\le 8$: 10, 16, 30; $t=2, n\le 9$: 4, 5, 7, 11; $n=10, t=2 \ge 16$), explicitly citing Sloane (2002) / OEIS A000016 & A057591 / Butenko et al. (2002). Fixed backwards $n=10$ ratio (`>= 1.28` $\to$ `1.08–1.28`, exact `1.279` using published OPT $= 16$).
 
 ## OPEN / TODO before submission
-1. **Conjecture 1** (necessity, general q,n,t) — needs a splitting argument along
-   an optimal SL alignment. All other results independent of it.
-2. **Certified separation** α(ball) < α(SL) at some finite instance — would prove
-   the criterion fails at the *optimum*, not just for greedy codes. Currently
-   optima coincide at every solved instance. Run larger n with symmetry breaking.
-3. **Compare channel model clause-by-clause** with Buschmann–Bystrykh 2013 — if
-   their correction theorem restricts the adversary, both papers stand. MUST DO;
-   determines framing (refutation vs refinement).
-4. **t≥2 constrained packing** — deletion balls of constrained strings lack a run
-   formula. Open.
-5. **Sharp constants** in Θ(|S|/n).
-6. Verify Lemma ball-size / run-merge at q=4 for a couple larger n as belt-and-suspenders.
-7. Fill author name; pick venue (Bioinformatics vs IEEE Trans IT vs ISIT short).
+1. **Clarke–Ferreira (2004, 2006) full texts (`TODO`, paywalled):** Obtain AFRICON 2004 and *SAIEE Africa Research Journal* 97(2):146–150 (2006) to compare LDD verbatim against $\mathcal{B}_t$-disjointness.
+2. **Hawkins et al. (2018) published `freebarcodes` lists (`TODO`):** Download `barcodes*.txt` from `hawkjo/freebarcodes` and audit.
+3. **Certify remaining `†` optima:** Exact $\alpha_{\mathrm{ball}}$ at $q=4, n=5$ (unconstrained $[16, 31]$ and $h\le 2$ $[13, 26]$) and $n=6$.
+4. **Recompile `slcodes.pdf` & type-check `WindowedChannel.lean`:** Run `pdflatex` twice (and `lean`) on a host with TeX/Lean installed.
+5. **Fill author last name** (`Farzaneh~\textsc{[Lastname]}`) and select target venue.
 
-## Honest risk assessment
-- Thm 4 is solid — direct computation, independently checkable by hand.
-- The *positioning* risk is item 3: if BB's original theorem already assumes
-  interior-only edits, the honest framing is "we characterize the stronger
-  adversarial model," not "we refute BB." Draft already hedges this in §Discussion
-  and the Remark after Thm 4. Do not oversell.
-- Necessity conjecture is the one unproven mathematical claim; paper is structured
-  so it is not load-bearing.
-
-## File inventory
-- `slcodes.tex` / `slcodes.pdf` — the paper
-- `slcode.py` — clean library (SL ball, seqlev, constrained strings), no side effects
-- `verify.py` — exhaustive lemma verification (ball size, run-merge, run count)
-- `verify_sl.py` — SL soundness/completeness enumeration + counterexample
-- `exp_sizes.py` — certified code-size MILP, writes result_*.json checkpoints
-- `del_lp.py`, `strengthen.py` — binary LP / cutting-plane bounds (Table 1)
-- `result_*.json` — checkpointed computational outputs
+## File inventory (on disk)
+- `project_files/slcodes.tex` — updated manuscript (Nov 21, 2026); `slcodes.pdf` — Aug 10 build (needs TeX rebuild)
+- `project_files/CLAIMS.md`, `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, `AGENT_REFLECTION.md` (Aug 9 historical)
+- `project_files/slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py` — all import-safe (`if __name__ == "__main__":`) and self-contained
+- `new_checks_2026-11-21/`:
+  - `DRIFT_AUDIT.md`, `THEORY_CHANNEL_PROOFS.md`, `THEORY_CONSTRAINED_PROOFS.md`, `SOLVER_REPORT.md`, `LIT_AND_AUDIT_REPORT.md`
+  - `verify_channel_theorems.py` + `result_channel_theorems.json`
+  - `verify_constrained_bounds.py` + `result_constrained_bounds.json`
+  - `solve_optima.py` + `result_optima.json`
+  - `audit_literature_and_barcodes.py` + `result_audits.json`
+  - `check_n5_ball_code.py` + `result_check_n5_ball_code.json` + `slcode.py`
+  - `check_workspace_consistency.py` (static LaTeX, JSON-to-table, stale-claim, and import-safety verifier)
+- `lean_proofs/WindowedChannel.lean` — pure Lean 4 Core formalization of 4 core theorems (not re-compiled on this host)
 
 ## Repro
+```powershell
+python new_checks_2026-11-21/verify_channel_theorems.py
+python new_checks_2026-11-21/verify_constrained_bounds.py
+python new_checks_2026-11-21/solve_optima.py
+python new_checks_2026-11-21/audit_literature_and_barcodes.py
+python new_checks_2026-11-21/check_workspace_consistency.py
+# On a TeX-equipped machine:
+# cd project_files; pdflatex slcodes.tex; pdflatex slcodes.tex
 ```
-python3 verify.py          # lemmas
-python3 verify_sl.py       # counterexample + necessity check
-python3 exp_sizes.py 4 all # quaternary exact sizes (checkpoints to json)
-cd . && pdflatex slcodes.tex && pdflatex slcodes.tex
-```
-
-## UPDATE 2026-08-09 (later): BB channel-model comparison — RESOLVED (was item 3)
-- Fetched BB 2013 full text. Their CHANNEL = ours (adversarial context, their own
-  "worst case" wording). Their DECODER ≠ ours: they match barcodes against the
-  ENTIRE read with free truncation; modern pipelines hard-cut a fixed n-window.
-- New Prop (full-read decodability): ambiguity ⟺ prefix-compatible corrupted
-  barcodes. Proven; exact criterion for their decoder.
-- Verified n=5,t=1,q=4: 0 of 356,238 SL≥3 pairs are prefix-compatible → BB's
-  criterion IS sound for THEIR decoder in tested regime (their Simulation 2
-  agrees); their metric-based PROOF remains broken (Hawkins 2018).
-- Final framing (now in paper §3.1 + Discussion): not a refutation of BB —
-  a decoder-mismatch result. Codes valid under BB full-read semantics silently
-  lose the guarantee when consumed by fixed-window extractors (STARsolo/
-  umi_tools style). This is the practically important and publishable claim.
-- Remaining open: does SL≥2t+1 ⇒ prefix-incompatibility for ALL q,n,t? Reduced
-  to finite check per parameter set; verify larger n before submission.
-- New file: verify_fullread.py
-
-## UPDATE 2026-08-09 (session 3): Construction program launched
-- See RESEARCH_NOTES_construction.md for full detail. Summary:
-  - Hawkins/FREE audit: SL-family distances inherit the counterexample at design
-    time; Hawkins' actual published lists NOT yet audited (do not overclaim).
-  - Falsification ladder (all exhaustive, t=1 q=4): Tenengolts+sacrificial FAILS
-    (no substitution protection) → single-edit prefix code FAILS (shift + boundary
-    wildcard) → d_L≥4 prefix ALMOST (two simultaneous boundary discounts) →
-    d_L≥5 SAFE (= Clarke–Ferreira 2004 condition, rediscovered from first principles).
-  - Three-tier result: SL≥3 unsound < α(ball) exact optimum < d_L≥5 sound-but-small.
-    At n=5: ball-opt 6 vs d_L≥5 greedy 4.
-  - Theorem targets A/B/C defined; MUST read Clarke–Ferreira 2004 before claiming
-    Thm A as new.
-
-## UPDATE 2026-08-09 (session 4): CF novelty check DONE; abstract rewritten
-- CF 2004/2006 confirmed: d_L≥5 sufficiency is THEIRS (Thm A not novel — now cited,
-  novelty claim dropped). They ALSO showed d_L-codes suboptimal for fixed windows
-  and proposed a modified "Levenshtein decoding distance" (LDD) with rate analysis.
-- NEW DUE-DILIGENCE ITEM: obtain full CF text; compare LDD vs our ball criterion.
-  Until then paper states the relationship as pending, claims only: exact iff
-  characterization, metric-free formulation, SL refutation (SL postdates CF),
-  certified optima, quaternary constrained setting.
-- Abstract rewritten around the three-tier separation (SL unsound < ball-opt
-  certified < CF sound-but-small; +50% over greedy CF at n=5).
-
-## UPDATE 2026-08-09 (session 5): reflection + problem statement docs added
-- AGENT_REFLECTION.md: candid process record (what worked, actual errors made,
-  epistemic status of each contribution, division of labor, handoff advice).
-- THEORETICAL_PROBLEMS.md: all six problem clusters (P0 solved framing; P1
-  necessity conjecture; P2 CF-novelty-critical sufficiency; P3 three-tier gap;
-  P4 constrained constants; P5 classical asymptotic gap w/ LP-ceiling scoping;
-  P6 audits) stated self-contained with attack surfaces and dependency map.

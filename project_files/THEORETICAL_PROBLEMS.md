@@ -1,147 +1,77 @@
 # THEORETICAL_PROBLEMS.md
-## The theoretical problems of this session, stated precisely
+## Status of the theoretical problems of the `slcodes` project
 
-_Companion to `slcodes.tex`. Each problem is stated self-contained with status,
-what is known, and the concrete attack surface. Notation: Σ_q alphabet of size
-q (q=4 for DNA); d_L = Levenshtein (edit) distance; d_SL = sequence-Levenshtein
-distance (edit distance with free truncation at either string's end,
-Buschmann–Bystrykh 2013); E_t(w) = {x : d_L(w,x) ≤ t}._
+_Updated 2026-11-21. Companion to `project_files/slcodes.tex`, `project_files/CLAIMS.md`, and the four verification reports in `new_checks_2026-11-21/`. Notation: $\Sigma_q$ alphabet of size $q$ ($q=4$ for DNA); $d_L$ = Levenshtein distance; $d_{\mathrm{SL}}$ = sequence--Levenshtein distance (Buschmann--Bystrykh 2013); $E_t(w) = \{x : d_L(w,x) \le t\}$; $\mathcal{F}_t(w) = \{x\cdot z : x \in E_t(w), z \in \Sigma_q^{\mathbb{N}}\}$; $\mathcal{B}_t(w) = \mathrm{win}_n(\mathcal{F}_t(w))$._
 
 ---
 
-## P0. The framing problem (solved this session, t=1 regime)
+## P0. Channel framing, exact read-ball identity, and full-read unification (**SOLVED**, all $q, n, t$)
 
-**The windowed edit channel.** A barcode w ∈ Σ_q^n is transmitted as the prefix
-of w·z with adversarial infinite context z. The channel applies ≤ t edits to
-the barcode portion, producing x; the decoder observes only the first n symbols
-of x·z. The read ball is
-    B_t(w) = { win_n(x·z) : d_L(w,x) ≤ t, z ∈ Σ^ℕ } ⊆ Σ^n.
-
-**Theorem (exact decodability; proved).** C ⊆ Σ^n admits a zero-error decoder
-iff the read balls {B_t(w)}_{w∈C} are pairwise disjoint. No metric axioms used.
-
-**Theorem (SL insufficiency; proved by witness).** d_SL ≥ 2t+1 does NOT imply
-ball disjointness. Witness (q=4, n=5, t=1): AACAC and ACGAA have d_SL = 3, yet
-one insertion into each yields the identical window AACGA. 7,716 violating
-pairs at n=5.
-
-**Proposition (full-read criterion; proved).** For the decoder that sees the
-entire read, codewords u ≠ v are ambiguous iff ∃ x_u ∈ E_t(u), x_v ∈ E_t(v)
-with one a prefix of the other. Verified: at q=4, t=1, n=5, zero of the
-356,238 pairs with d_SL ≥ 3 are prefix-compatible, so the BB rule is sound for
-the BB decoder in that regime. The failure of the SL rule is a decoder
-mismatch, not an error in BB's simulations.
+- **Exact window decodability (`slcodes.tex` Thm. 1, `PROVED`):** $C \subseteq \Sigma_q^n$ admits a zero-error window decoder iff $\{\mathcal{B}_t(w)\}_{w\in C}$ are pairwise disjoint (metric-free; formalized in `lean_proofs/WindowedChannel.lean`).
+- **Exact read-ball identity & Hawkins FREE equivalence (Thm. 2, `PROVED` + `VERIFIED`):** $p \in \mathcal{B}_t(w) \iff d_{\mathrm{SL}}(w,p) \le t$ for all $q,n,t$; hence $\mathrm{FreeDiv}(u,v) = d_{\mathrm{SL}}(u,v)$ identically on $\Sigma_q^n \times \Sigma_q^n$, and Hawkins et al.'s `DecodeSphere` equals $\mathcal{B}_t(w)$.
+- **Unifying full-read characterization (Thm. 3 & Cor. 1, `PROVED` + `VERIFIED`):** For ALL $q \ge 1, t \ge 0$ and ALL $u, v \in \Sigma_q^*$ (equal or unequal lengths):
+  $$\mathcal{F}_t(u) \cap \mathcal{F}_t(v) = \emptyset \;\Longleftrightarrow\; \text{no prefix-compatible pair in } E_t(u)\times E_t(v) \;\Longleftrightarrow\; d_{\mathrm{SL}}(u,v) \ge 2t + 1.$$
+  Rehabilitates the Buschmann–Bystrykh minimum-$d_{\mathrm{SL}}$ full-read decoder without metric axioms.
+- **Insufficiency & exact failure mechanism (Thm. 5 & Lem. 1, `PROVED` + `VERIFIED`):** $d_{\mathrm{SL}} \ge 2t+1$ fails under fixed windows starting at minimal lengths $n_{\min}(2,1)=6$, $n_{\min}(2,2)=9$, $n_{\min}(3,1)=n_{\min}(4,1)=4$ (`ACAC`/`CGAA` $\to$ `ACGA`, 396 pairs at $q=4$), $n_{\min}(3,2)=n_{\min}(4,2)=6$ (`AAACAC`/`GCGAGG` $\to$ `AAGCGA`). Every $d_{\mathrm{SL}}$-unsound window collision arises strictly via two net-insertion truncations ($i, j \le n-1$), never context pull-in.
 
 ---
 
-## P1. Necessity conjecture (OPEN — the paper's one unproven load-bearing-adjacent claim)
+## P1. Universal necessity conjecture (**SOLVED**, all $q, n, t$ — `slcodes.tex` Thm. 4 / Thm. A)
 
-**Conjecture.** For all q, n, t: B_t(u) ∩ B_t(v) = ∅ ⇒ d_SL(u,v) ≥ 2t+1.
-Equivalently, the ball-intersection graph contains the d_SL ≤ 2t graph.
-
-Status: verified exhaustively at q=4, t=1, n ≤ 5 (zero violations). The paper
-is structured so nothing depends on it, but proving it would make the ball
-criterion a strict refinement of SL in general.
-
-Attack: from d_SL(u,v) ≤ 2t, take an optimal SL alignment; split its ≤ 2t
-operations into ≤ t on each side meeting at an intermediate string; show the
-truncation discount of d_SL can be realized by the window's truncation/context
-semantics on both sides. The subtlety is that the free truncation in d_SL is
-one-shot and end-anchored while the window's truncation depends on the length
-of the corrupted barcode. A careful case split on the intermediate string's
-length vs n should close it. Verify at n = 6, 7 and t = 2 computationally
-before investing in the proof.
-
-## P2. Exact windowed sufficiency vs Clarke–Ferreira (OPEN, novelty-critical)
-
-**Known (Clarke–Ferreira 2004; verified here at q=4, t=1, n ≤ 7):**
-d_L ≥ 2t+3 (t=1: d_L ≥ 5) is sufficient for windowed decodability; the
-falsification ladder shows both slack units are necessary against the
-sufficient-condition family we tested (single-edit prefix codes and d_L ≥ 4
-both fail).
-
-**Open questions:**
-(a) General-t sufficiency: is d_L ≥ 4t+1 windowed-safe for all t (CF assert
-    the pattern; verify t=2 computationally, then prove)? The proof shape from
-    the ladder: ≤ t edits per side + 1 context wildcard per side + truncation
-    discount per side ⇒ total distance budget ≤ 2t+2 per... (formalize; the
-    double-counting of the two boundary discounts is the crux).
-(b) NOVELTY CHECK REQUIRED: does CF's "Levenshtein decoding distance" (their
-    modified distance for fixed windows, full text paywalled) coincide with,
-    or merely lower-bound, the exact ball criterion? If it is exact, our
-    Theorem 1 is a rediscovery in a general-alphabet, metric-free form and the
-    paper's novelty rests on the SL refutation + certified optima + constrained
-    results (still sufficient, but the framing must change).
-
-## P3. The three-tier gap (OPEN, quantitative)
-
-Let α_ball(n) = max windowed-decodable code, α_SL(n) = max code with pairwise
-d_SL ≥ 2t+1, A_CF(n) = max code with pairwise d_L ≥ 2t+3.
-
-Known at q=4, t=1: A_CF ≤ α_ball ≤ α_SL; at n=4 α_ball = α_SL (5 constrained /
-6 unconstrained, certified); at n=5 greedy-CF = 4 < α_ball = 6.
-
-**Open:** (a) Is α_ball = α_SL for all parameters (i.e., does the SL rule fail
-only for particular codes, never at the optimum)? A certified separation at
-some finite n, or a proof of coincidence, would be a satisfying theorem either
-way. (b) Asymptotics of α_ball/A_CF and α_SL/α_ball as n → ∞. (c) Exact
-α_ball at n = 6–16, q = 4, with GC/homopolymer constraints — the practical
-whitelist table; needs MILP with symmetry breaking (automorphisms: reversal
-does NOT act on the windowed channel — position asymmetry — so only alphabet
-permutations, order 4! = 24, are available).
-
-## P4. Constrained capacity constants (OPEN, t=1 partially solved)
-
-**Solved (this session):** for single-indel codes over S_q(n,h) (max
-homopolymer run ≤ h):
-    |S_q(n,h)|/(qn)  ≤  max|C|  ≤  (h/n)·|S_q(n−1, 2h)|,
-i.e., Θ(|S|/n) with explicit constants (Tenengolts pigeonhole below; packing
-via ball-size = runs ≥ ⌈n/h⌉ and the run-merge lemma D_1(S(n,h)) ⊆ S(n−1,2h)
-above; run-merge tight at a^h b a^h).
-
-**Open:** (a) close the constant-factor gap (the ratio involves
-λ_{q,2h}/λ_{q,h} spectral radii of the run transfer matrices); (b) t ≥ 2:
-constrained deletion balls have no run formula — find the correct combinatorial
-statistic replacing r(x) (candidate: number of distinct t-run-interval
-selections, needs its own merge lemma); (c) GC-content windows: same program,
-composition-shift lemma replaces run-merge.
-
-## P5. The classical asymptotic gap (OPEN, decades-old; scoped, not attempted)
-
-For binary t-deletion codes, upper bounds give redundancy ≥ t·log₂n − O(1)
-(size ≲ 2ⁿ/nᵗ), best constructions give ~2t·log₂n (size ~2ⁿ/n²ᵗ up to logs).
-Which exponent is right is open even for t = 2.
-
-**This session's contribution is a scoping result:** all analytic bounds in
-the sphere-packing family (Levenshtein, Kulkarni–Kiyavash, Cullina–Kiyavash,
-Fazeli–Vardy–Yaakobi generalized sphere packing) are dual-feasible points of
-one fractional-matching LP; we computed that LP exactly and showed (i)
-maximal-clique + exact odd-cycle strengthening moves it < 0.1%, and (ii) its
-integrality gap vs certified optima grows for t = 2 (1.14 → 1.18 → 1.17 →
-≥ 1.28 at n = 7..10) while staying ~1.0 for t = 1. **Conclusion: the missing
-nᵗ factor cannot come from any ball-weighting/packing argument.** Candidate
-fundamentally different tools, in decreasing plausibility: hypergraph
-containers / supersaturation on pairs sharing supersequences (second-moment
-information the LP cannot express); SOS/Lovász-theta level with a valid
-symmetrized relaxation (obstacle: the conflict graph's automorphism group is
-tiny, order 4, so no Delsarte collapse); a coherent-configuration refinement
-of the deletion graph (a Delsarte theory for the edit metric — open program).
-Decisive cheap experiment not yet run: compute ϑ at n = 9, 10 for t = 2; if
-ϑ ≈ OPT the SDP hierarchy is the right tool, if ϑ ≈ LP even SOS is stuck.
-
-## P6. Audit problems (empirical, publication-blocking)
-
-(a) Hawkins et al. (PNAS 2018) FREE-divergence lists: are their published
-    barcode sets ball-disjoint at their window lengths? (Their decode may be
-    full-read-like and sound; do not prejudge.)
-(b) DNABarcodes-generated SL sets at standard parameters (n = 8–12, d_SL = 3
-    and 5): count silently-undecodable pairs under window semantics. This
-    number is the impact statement of the applied paper.
+**Theorem (PROVED + VERIFIED):** For all $q \ge 1, n \ge 1, t \ge 0$ and $u, v \in \Sigma_q^n$,
+$$\mathcal{B}_t(u) \cap \mathcal{B}_t(v) = \emptyset \;\Longrightarrow\; \mathcal{F}_t(u) \cap \mathcal{F}_t(v) = \emptyset \;\Longleftrightarrow\; d_{\mathrm{SL}}(u,v) \ge 2t + 1.$$
+Strictly one-way ($\implies$, never $\iff$). Proved directly by combining window projection $\mathcal{B}_t(w) = \mathrm{win}_n(\mathcal{F}_t(w))$ with Theorem 3 (using geodesic midpoint splitting + right-invariance of $d_L$). Backing: `THEORY_CHANNEL_PROOFS.md` §2, `result_channel_theorems.json`.
 
 ---
 
-## Dependency map
+## P2. Exact windowed sufficiency vs. Clarke–Ferreira (**P2(a) SOLVED; P2(b) OPEN / PAYWALLED**)
 
-P1 independent. P2(b) gates the *framing* of everything. P3(c) is the applied
-deliverable and needs only engineering. P4(b) is the hardest theory here short
-of P5. P5 is a separate research program; do not couple the paper to it.
+- **P2(a) General-$t$ sufficiency & sharper criteria — SOLVED (`PROVED` + `VERIFIED`):**
+  1. **Theorem B (`thm:4t1`):** $d_L(u,v) \ge 4t + 1 \implies \mathcal{B}_t(u) \cap \mathcal{B}_t(v) = \emptyset$ for all $(q,n,t)$ (correcting the erroneous $2t+3$ pattern of the Aug draft), with universal exact tightness $\max\{d_L(u,v) : \mathcal{B}_t(u)\cap\mathcal{B}_t(v)\ne\emptyset\} = \min(n, 4t)$ for all $q \ge 2, t \ge 1, n \ge 1$, plus exact $A_{\mathrm{CF}}(q, 4t+1, t) = q$ and $A_{\mathrm{CF}}(q, 5, 1 \mid h\le 2) = 1$ ($q=2$) or $q$ ($q\ge 3$).
+  2. **Theorem C (`thm:3t1`):** $d_{\mathrm{SL}}(u,v) \ge 3t + 1 \implies \mathcal{B}_t$-disjoint for all $(q,n,t)$, universally tight at $3t$ for all $q \ge 3, t \ge 1, n \ge 4t$ (binary $n=6t$ verified $t=1..5$).
+  3. **Theorem D (`thm:dpbox`):** $O(n^2)$ DP-box criterion $d_{\mathrm{box},t}(u,v) \ge 2t+1$ suffices and simultaneously dominates both $d_L \ge 4t+1$ and $d_{\mathrm{SL}} \ge 3t+1$.
+  4. **Theorem E (`thm:dpexact`):** Exact $O(nt^3)$ alphabet-independent 3-way collision DP decides $\mathcal{B}_t(u)\cap\mathcal{B}_t(v)\ne\emptyset$; additive $\delta_{\mathrm{win}} \ge 2t+1$ is exact at $t=1$ but strictly stronger for $t \ge 2$.
+- **P2(b) Novelty gate — STILL OPEN (`TODO`, paywalled):** Verified both citations for Clarke & Ferreira (AFRICON 2004, pp. 297–300; *SAIEE Africa Research Journal* 97(2):146–150, 2006), confirming synchronous fixed-length decoding windows and equal-length LDD, but full texts remain paywalled (`LIT_AND_AUDIT_REPORT.md` §1). Comparing LDD verbatim against exact adversarial-context $\mathcal{B}_t$-disjointness and checking whether they proved general-$t$ $4t+1$ remains `TODO`.
+
+---
+
+## P3. The three-tier gap (**P3(a) SOLVED; P3(b)–(c) OPEN**)
+
+Define $A_{\mathrm{CF}}(n) = \max\{|C| : d_L \ge 4t+1\}$, $\alpha_{\mathrm{ball}}(n) = \max\{|C| : \mathcal{B}_t\text{-disjoint}\}$, and $\alpha_{\mathrm{SL}}(n) = \max\{|C| : d_{\mathrm{SL}} \ge 2t+1\}$. Always $A_{\mathrm{CF}} \le \alpha_{\mathrm{ball}} \le \alpha_{\mathrm{SL}}$.
+
+- **P3(a) Separation $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ — SOLVED (`CERTIFIED`, `slcodes.tex` Thm. 13):**
+  Three independently double-certified strict separations (`SOLVER_REPORT.md`, `result_optima.json`):
+  1. Unconstrained $q=3, n=6, t=1$: **$A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 15 < \alpha_{\mathrm{SL}} = 16$**.
+  2. Bio-filtered DNA $q=4, n=5, t=1, h\le 2$, GC $40\text{--}60\%$: **$4 < 12 < 13$**.
+  3. Homopolymer-free ternary $q=3, n=8, t=1, h\le 1$: **$3 < 11 < 13$** (gap $= 2$).
+  *(At $q=4, n=5, t=1$ unconstrained, correcting the Aug draft's stale `6`: $A_{\mathrm{CF}}=4$ certified, $16 \le \alpha_{\mathrm{ball}} \le 31$, $\alpha_{\mathrm{SL}} \ge 17$, widening to $95$ vs $14$ [$6.79\times$] at $n=7$.)*
+- **Open:**
+  - **(a') Unconstrained binary coincidence (`CONJECTURE`):** All 14 unconstrained binary instances tested ($t=1, n\le 9$; $t=2, n\le 11$) satisfy $\alpha_{\mathrm{ball}} = \alpha_{\mathrm{SL}}$. Does coincidence hold for all unconstrained $q=2$?
+  - **(b) Asymptotics** of $\alpha_{\mathrm{ball}} / A_{\mathrm{CF}}$ and $\alpha_{\mathrm{SL}} / \alpha_{\mathrm{ball}}$ as $n \to \infty$.
+  - **(c) Exact certification** of $\alpha_{\mathrm{ball}}$ at $q=4, n=5$ (unconstrained and $h\le 2$) and $n \ge 6$ with alphabet-permutation ($S_4$) symmetry breaking only (never reversal).
+
+---
+
+## P4. Constrained indel capacity (**P4(a)–(c) SOLVED; sharp constants for $t\ge 1$ & $t\ge 2$ OPEN**)
+
+- **Bug in Aug draft exposed (Prop. 1):** Naive $S_q(n-1, 2h)$ packing diverges exponentially ($\lambda_{q,2h} > \lambda_{q,h}$ strictly), and $(q,h)=(2,1)$ is degenerate ($|S_2(n,1)|=2, \max|C|=1 \ne \Theta(2/n)$).
+- **P4(a) Resolved for all $(q,h)\ne(2,1)$ (`slcodes.tex` Thms. 10–12 & Cor. 2):**
+  - Elementary non-asymptotic bound ($h\ge 2$): $|C| \le \nu^*(S_q(n,h)) \le |S_q(n-1,h)| / \lceil n/(h+2) \rceil$.
+  - **Exact fractional-matching LP limit:** $\lim_{n\to\infty} n\,\nu^*(S_q(n,h))/|S_q(n,h)| = C^*_{q,h} = (q - 1 - p_h(q,h))^{-1}$, proving merging deletions give zero asymptotic constant gain and establishing $\frac{1}{q}\frac{|S_q(n,h)|}{n} \le \max|C| \le (C^*_{q,h}+o(1))\frac{|S_q(n,h)|}{n}$ (constant ratio $q\,C^*_{q,h} = 1.415\times$ at $q=4, h=2$ and $1.350\times$ at $q=4, h=3$).
+- **P4(b) General $t \ge 2$ (`slcodes.tex` Prop. 2(1)):** Proved tight run-merge $D_t(S_q(n,h)) \subseteq S_q(n-t, (t+1)h)$ and packing bound $|C| \le (K_{q,h,t} + o(1))|S_q(n,h)|/n^t$ for all $(q,h)\ne(2,1)$ and fixed $t \ge 1$.
+- **P4(c) GC-content windows (`slcodes.tex` Prop. 2(2)):** Proved GC composition-shift lemma, non-asymptotic combined bound, and preservation of $C^*_{4,h}$ on balanced GC windows $[\alpha n, \beta n]$ ($\alpha < 1/2 < \beta$).
+- **Remaining open:** Closing the finite constant gap $q\,C^*_{q,h}$ ($1.415\times$ at $q=4, h=2$) between Tenengolts and $\nu^*$ for $t=1$, and determining the optimal leading constant in $O(|S_q(n,h)|/n^t)$ for $t \ge 2$.
+
+---
+
+## P5. The classical asymptotic gap (OPEN, out of scope — scoped)
+
+For binary $t$-deletion codes, upper bounds give size $\lesssim 2^n / n^t$ while best constructions give $\sim 2^n / n^{2t}$ up to logs.
+- **Scoping result (`slcodes.tex` §5 & Table 1):** All sphere-packing-family bounds are dominated by $\nu^*_t$ (Prop. 3, proof fixed). Re-certified Table 1 optima reproduce Sloane (2002) / OEIS A000016 & A057591 / Butenko et al. (2002); fixing the Aug draft's backwards ratio at $n=10, t=2$, the archived MILP $[16, 19]$ gives $\nu^*/\mathrm{OPT} \in [1.08, 1.28]$ (exact $20.468/16 = 1.279$ using published $\mathrm{OPT} = 16$), across $n=7..10$: $1.138, 1.179, 1.173, 1.279$. Decisive undone experiment: Lovász $\vartheta$ at $n=9, 10, t=2$.
+
+---
+
+## P6. Audit problems (**P6(b) SOLVED; P6(a) PARTIALLY SOLVED / LIST AUDIT OPEN**)
+
+- **P6(a) Hawkins et al. (PNAS 2018) FREE divergence:** Exact definition verified and proved equal to $d_{\mathrm{SL}}$ on $\Sigma_q^n \times \Sigma_q^n$ (`FreeDiv == d_SL`, `DecodeSphere == B_t`), confirming `freebarcodes` targets non-overlapping decode spheres rather than naive `FreeDiv >= 2t+1`. Auditing their actual published `barcodes*.txt` lists from `hawkjo/freebarcodes` remains `TODO`.
+- **P6(b) `DNABarcodes`-style greedy $d_{\mathrm{SL}} \ge 2t+1$ audits — SOLVED (`VERIFIED`, `result_audits.json`):** Across 52 runs ($n=5\text{--}10, t\in\{1,2\}$), 0 full-read collisions vs. $4.2\%\text{--}44.0\%$ affected barcodes in bio-filtered 96-/384-plex $t=1$ plates and $66.7\%\text{--}100\%$ at $t=2$, with $4.5\times\text{--}6\times$ size recovery via exact ball-disjoint greedy vs. $d_L \ge 4t+1$.
