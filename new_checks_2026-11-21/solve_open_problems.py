@@ -1207,7 +1207,7 @@ def run_task1_lovasz_theta(
     results_theta_prime: List[Dict] = []
 
     for n in n_list:
-        max_it = 300 if n == 6 else (500 if n == 7 else (450 if n == 8 else (280 if n == 9 else 120)))
+        max_it = 300 if n == 6 else (500 if n == 7 else (450 if n == 8 else (280 if n == 9 else 75)))
         tol = 1e-5 if n == 6 else (1e-4 if n <= 8 else (1e-3 if n == 9 else 5e-3))
         par = n >= 8
         res = solve_and_certify_lovasz_theta(

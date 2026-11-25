@@ -162,6 +162,45 @@
         "opt_ref": 11,
         "theta_over_nu_star": 0.926746,
         "theta_over_opt": 1.087335
+      },
+      {
+        "n": 10,
+        "t": 2,
+        "variant": "lovasz_theta",
+        "num_vertices": 1024,
+        "conflict_edges": 169162,
+        "d2_orbits": 272,
+        "block_dims": [
+          272,
+          240,
+          256,
+          256
+        ],
+        "admm_iterations": 75,
+        "admm_elapsed_seconds": 578.3486,
+        "cert_elapsed_seconds": 27.7516,
+        "total_elapsed_seconds": 606.1003,
+        "certified_primal_lb": 17.11181747,
+        "certified_dual_ub": 20.61514046,
+        "certified_int_ub": 20,
+        "duality_gap": 3.50332299,
+        "block_dual_cert": 20.61514046,
+        "full_cholesky_verified": true,
+        "full_dual_gershgorin_residual": 2.708944180085382e-14,
+        "full_primal_gershgorin_residual": 1.2946051565834726e-17,
+        "raw_graph_checks": {
+          "min_M_diag": 0.9999999999999997,
+          "max_M_diag_dev": 3.3306690738754696e-16,
+          "min_M_nonedge": 0.9999999999999991,
+          "max_M_nonedge_dev": 8.881784197001252e-16,
+          "max_X_edge_abs": 2.168404344971009e-19,
+          "min_X_entry": -0.000498407239376261,
+          "X_trace": 1.0000000000000002
+        },
+        "nu_star_ref": 20.46817909,
+        "opt_ref": 16,
+        "theta_over_nu_star": 1.00718,
+        "theta_over_opt": 1.288446
       }
     ],
     "schrijver_theta_prime": [
@@ -848,6 +887,268 @@
           "lb_over_A_CF": 4.375
         }
       }
+    }
+  },
+  "task3_binary_n10_t1": {
+    "q": 2,
+    "n": 10,
+    "t": 1,
+    "ambient_size": 1024,
+    "ball_conflict_edges": 106137,
+    "sl_conflict_edges": 102523,
+    "extra_ball_conflicts": 3614,
+    "s2_automorphism_verified": true,
+    "alpha_ball": {
+      "status": "BEST-FOUND",
+      "lower_bound": 26,
+      "certified_upper_bound": 41,
+      "lp_cut_certificate": {
+        "num_words": 1024,
+        "num_sq_orbits": 512,
+        "base_lp_nu_star": 71.60180995,
+        "after_clique_cuts_frac_ub": 41.46764229,
+        "after_rank2_cuts_frac_ub": 41.46764229,
+        "after_rank3_cuts_frac_ub": 41.46764229,
+        "final_dual_frac_ub": 41.46764229,
+        "final_certified_int_ub": 41,
+        "full_graph_min_cover": 0.9999999999999558,
+        "full_graph_verified": true,
+        "num_active_nonwindow_cuts": 21,
+        "active_cut_breakdown": {
+          "clique_k1": 21,
+          "rank2_triangle_free": 0,
+          "rank3_k4_free": 0
+        },
+        "history": [
+          {
+            "stage": "base_lp",
+            "num_constraints": 119,
+            "dual_strict": 71.60180995
+          },
+          {
+            "stage": "win_sep_1",
+            "added": 40,
+            "num_constraints": 159,
+            "dual_strict": 60.68822181
+          },
+          {
+            "stage": "win_sep_2",
+            "added": 40,
+            "num_constraints": 199,
+            "dual_strict": 51.83193924
+          },
+          {
+            "stage": "win_sep_3",
+            "added": 40,
+            "num_constraints": 239,
+            "dual_strict": 46.49224246
+          },
+          {
+            "stage": "win_sep_4",
+            "added": 40,
+            "num_constraints": 222,
+            "dual_strict": 43.99453666
+          },
+          {
+            "stage": "win_sep_5",
+            "added": 40,
+            "num_constraints": 238,
+            "dual_strict": 42.96461158
+          },
+          {
+            "stage": "win_sep_6",
+            "added": 40,
+            "num_constraints": 253,
+            "dual_strict": 42.27358444
+          },
+          {
+            "stage": "win_sep_7",
+            "added": 40,
+            "num_constraints": 273,
+            "dual_strict": 41.78432113
+          },
+          {
+            "stage": "win_sep_8",
+            "added": 40,
+            "num_constraints": 291,
+            "dual_strict": 41.46764229
+          }
+        ],
+        "elapsed_seconds": 254.0714
+      },
+      "code": [
+        "0000000000",
+        "0000000111",
+        "0000111010",
+        "0001100010",
+        "0001111111",
+        "0010001100",
+        "0011010111",
+        "0011110000",
+        "0100001010",
+        "0100110110",
+        "0101001111",
+        "0101010000",
+        "0111001001",
+        "0111111010",
+        "1000100100",
+        "1001011110",
+        "1001110011",
+        "1011001010",
+        "1100000110",
+        "1100110000",
+        "1101010101",
+        "1110000000",
+        "1110001111",
+        "1111011100",
+        "1111100010",
+        "1111111111"
+      ],
+      "verified_ball": true
+    },
+    "alpha_SL": {
+      "status": "BEST-FOUND",
+      "lower_bound": 26,
+      "certified_upper_bound": 59,
+      "lp_cut_certificate": {
+        "num_words": 1024,
+        "num_sq_orbits": 512,
+        "base_lp_nu_star": 86.0,
+        "after_clique_cuts_frac_ub": 59.03487352,
+        "after_rank2_cuts_frac_ub": 59.03487352,
+        "after_rank3_cuts_frac_ub": 59.03487352,
+        "final_dual_frac_ub": 59.03487352,
+        "final_certified_int_ub": 59,
+        "full_graph_min_cover": 0.9999999999999764,
+        "full_graph_verified": true,
+        "num_active_nonwindow_cuts": 152,
+        "active_cut_breakdown": {
+          "clique_k1": 152,
+          "rank2_triangle_free": 0,
+          "rank3_k4_free": 0
+        },
+        "history": [
+          {
+            "stage": "base_lp",
+            "num_constraints": 43,
+            "dual_strict": 86.0
+          },
+          {
+            "stage": "clique_round_1",
+            "added": 28,
+            "max_viol": 8.0,
+            "num_constraints": 71,
+            "dual_strict": 86.0
+          },
+          {
+            "stage": "clique_round_2",
+            "added": 30,
+            "max_viol": 5.0,
+            "num_constraints": 101,
+            "dual_strict": 83.0
+          },
+          {
+            "stage": "clique_round_3",
+            "added": 30,
+            "max_viol": 5.0,
+            "num_constraints": 131,
+            "dual_strict": 80.52054795
+          },
+          {
+            "stage": "clique_round_4",
+            "added": 29,
+            "max_viol": 5.849315,
+            "num_constraints": 160,
+            "dual_strict": 73.62761254
+          },
+          {
+            "stage": "clique_round_5",
+            "added": 27,
+            "max_viol": 4.829883,
+            "num_constraints": 187,
+            "dual_strict": 70.87367693
+          },
+          {
+            "stage": "clique_round_6",
+            "added": 28,
+            "max_viol": 3.473106,
+            "num_constraints": 215,
+            "dual_strict": 65.57349686
+          },
+          {
+            "stage": "clique_round_7",
+            "added": 28,
+            "max_viol": 2.480772,
+            "num_constraints": 243,
+            "dual_strict": 61.56872172
+          },
+          {
+            "stage": "clique_round_8",
+            "added": 27,
+            "max_viol": 2.982516,
+            "num_constraints": 153,
+            "dual_strict": 59.03487352
+          }
+        ],
+        "elapsed_seconds": 72.2111
+      },
+      "code": [
+        "0000000100",
+        "0000110011",
+        "0001010110",
+        "0010010000",
+        "0010111111",
+        "0011000101",
+        "0011111001",
+        "0100001101",
+        "0101110101",
+        "0110011110",
+        "0110101001",
+        "0111001100",
+        "0111100000",
+        "1000001110",
+        "1000101000",
+        "1001110111",
+        "1010001001",
+        "1010110110",
+        "1011100001",
+        "1100000000",
+        "1100011111",
+        "1101011100",
+        "1101100011",
+        "1110010101",
+        "1111110100",
+        "1111111111"
+      ],
+      "verified_sl": true,
+      "ball_collisions_in_sl_code": 5,
+      "sample_ball_collisions": [
+        [
+          "0110011110",
+          "1100011111",
+          "0110001111"
+        ],
+        [
+          "0111001100",
+          "1110010101",
+          "0111001010"
+        ],
+        [
+          "0111100000",
+          "1011100001",
+          "0101110000"
+        ],
+        [
+          "1000101000",
+          "1010001001",
+          "1010010100"
+        ],
+        [
+          "1001110111",
+          "1010110110",
+          "1001011011"
+        ]
+      ]
     }
   }
 }

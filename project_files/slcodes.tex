@@ -62,53 +62,79 @@ affect $4.2\%\text{--}44.0\%$ of barcodes in bio-filtered $96$-/$384$-plex
 $t{=}1$ plates and $66.7\%\text{--}100\%$ of barcodes at $t{=}2$.
 
 Third, we establish tight general-$t$ sufficient rules, exact collision
-algorithms, and an asymptotic three-tier theory for fixed-window decodability:
-extending Clarke and Ferreira's pure-indel $4t{+}1$ bound to full edits
-(including substitutions) with universal tightness at $\min(n,4t)$ and exact
-$A_{\mathrm{CF}}$ (correcting an earlier $2t{+}3$ extrapolation); proving an
-exact comparison showing their metric $\mathrm{LD}_d$ is exact for pure indels
-at $t{=}1$ yet strictly conservative for $t \ge 2$; proving tight
-$\SL \ge 3t{+}1$ (tight at $3t$ for $q \ge 3, n \ge 4t$, giving a drop-in fix
-for \texttt{DNABarcodes}), an $O(n^2)$ DP-box criterion dominating both, an
-exact $O(nt^3)$ alphabet-independent collision DP, a $t$-symbol prefix-padding
-criterion yielding the universal sandwich
-$1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$, and a sharp
-length-$(2t{+}1)$ constant-suffix lifting theorem ($s_t = 1^t 0^{t+1}$) proving
-$\alpha_{\mathrm{ball}}(q,n,t) = \Theta_{q,t}(\alpha_{\mathrm{SL}}(q,n,t)) =
-\Theta_{q,t}(A_t^{\mathrm{edit}}(q,n))$. Combining lifting with local triangle
-sparsity and Shearer's theorem proves an unbounded asymptotic separation
-$\alpha_{\mathrm{ball}}(q,n,t)/A_{\mathrm{CF}}(q,n,t) = \Omega_{q,t}(\ln n)
-\to \infty$ for all $q \ge 2, t \ge 1$ (and an explicit binary $t{=}1$ code
-achieving $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega(n)$).
+algorithms, windowed sphere-packing bounds, and an asymptotic three-tier theory
+for fixed-window decodability: extending Clarke and Ferreira's pure-indel
+$4t{+}1$ bound to full edits (including substitutions) with universal tightness
+at $\min(n,4t)$ and exact $A_{\mathrm{CF}}$ (correcting an earlier $2t{+}3$
+extrapolation); proving an exact comparison showing their metric $\mathrm{LD}_d$
+is exact for pure indels at $t{=}1$ yet strictly conservative for $t \ge 2$;
+proving tight $\SL \ge 3t{+}1$ (tight at $3t$ for $q \ge 3, n \ge 4t$, giving a
+drop-in fix for \texttt{DNABarcodes}), an $O(n^2)$ DP-box criterion dominating
+both, an exact $O(nt^3)$ alphabet-independent collision DP, and a $t$-symbol
+prefix-padding criterion yielding $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}}
+\le q^t$. For fixed-window packing limits, we derive an exact closed-form
+formula for $|\ball_1(w)|$ and its uniform mean $3(q{-}1)n - 2q + 3q\cdot q^{-n}$,
+pinning the exact windowed fractional-matching LP limit $\lim n\,\nu^*_{\mathrm{ball}}(q,n,1)/q^n
+= 1/(3(q{-}1))$ (an exact $3\times$ tightening over classical $1$-edit/$1$-indel
+packing, proving a strict capacity penalty $\limsup \alpha_{\mathrm{ball}}(2,n,1)/A_1^{\mathrm{edit}}(2,n)
+\le 2/3 < 1$), extend this to exact general-$t$ windowed LP limits $1/c_t(q)$
+and constrained $S_q(n,h)$ windowed upper bounds (exact $h{=}1$ limit
+$(q{-}1)/((q{-}2)(3q{-}4))$ and DNA $(4,2)$ constant $0.1265$, $2.80\times$
+tighter than single-indel $C^*_{4,2}$). On the constructive side, we prove
+constant-suffix lifting both unconstrained ($s_t = 1^t 0^{t+1}$, sharp length
+$2t{+}1$) and over \emph{every} homopolymer-constrained space $S_q(n,h)$ with
+$(q,h)\ne(2,1)$ and all $t \ge 1$ (sharp length $2t{+}1$ via alternating
+$\{\mathsf{A},\mathsf{C}\}^t\{\mathsf{G},\mathsf{T}\}^{t+1}$ for DNA $q \ge 4,
+h \ge 1$, plus $O(t)$ multi-block suffixes for $q{=}3,h{=}1$ and $q{=}2,h\ge 2$),
+proving capacity equivalence $\alpha_{\mathrm{ball}} = \Theta(\alpha_{\mathrm{SL}})
+= \Theta(A_t^{\mathrm{edit}})$ and unconditional separation
+$\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega(\ln n) \to \infty$ in both
+$\Sig_q^n$ and $S_q(n,h)$, alongside a $2\times$-sharper explicit binary
+adaptive $2$-bit suffix VT code ($\ge \lceil 2^n/(8(n{-}2))\rceil$, zero
+boundary loss in $S_2(n,h)$ for $h \ge 2$, attaining exact optima at $n{=}9,11$)
+and its DNA $q{=}4$ counterpart.
 
 Fourth, parallel orbit-reduced branch-and-bound with independent
 zero-recoloring double-certification proves strict three-tier separation at the
 \emph{exact optimum itself} across binary, ternary, and DNA alphabets---refuting
 the unconstrained binary coincidence conjecture at $q{=}2, n{=}12, t{=}2$
 ($\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$, plus three constrained
-binary separations), double-certifying exact $q{=}4, n{=}5, t{=}1$ DNA optima
-unconstrained ($A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < 17 \le
-\alpha_{\mathrm{SL}} \le 23$, exact $4.00\times$ / $+300\%$ over
-$A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$, gap~$2$), and under
-$h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$), alongside $(3,6,1)$ ($4 < 15 <
-16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$). Auditing all $42$ official
-published \texttt{freebarcodes} lists of Hawkins et al.\ ($187{,}888$ barcodes;
-$38$ lists verified $100\%$ exactly across $1.78 \times 10^9$ pairs) confirms
-\textbf{zero} fixed-window and full-read collisions while operating at
+binary separations), tightening $q{=}2, n{=}10, t{=}1$ ($26 \le \alpha_{\mathrm{ball}}
+\le 41$, $26 \le \alpha_{\mathrm{SL}} \le 59$), double-certifying exact
+$q{=}4, n{=}5, t{=}1$ DNA optima unconstrained ($A_{\mathrm{CF}} = 4 <
+\alpha_{\mathrm{ball}} = 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$, exact
+$4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$,
+gap~$2$), and under $h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$),
+double-certifying exact $A_{\mathrm{CF}}(4,6,1) = 8$ for both unconstrained
+($41 \le \alpha_{\mathrm{ball}} \le 73$, $\ge 5.125\times$) and $h \le 2$
+($35 \le \alpha_{\mathrm{ball}} \le 63$, $\ge 4.375\times$), alongside $(3,6,1)$
+($4 < 15 < 16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$). Auditing all $42$
+official published \texttt{freebarcodes} lists of Hawkins et al.\ ($187{,}888$
+barcodes; $38$ lists verified $100\%$ exactly across $1.78 \times 10^9$ pairs)
+confirms \textbf{zero} fixed-window and full-read collisions while operating at
 $\min \SL = \min \lev = 2t{+}1 < 4t{+}1$ ($2.5\times\text{--}5.15\times$ over
 $A_{\mathrm{CF}}$).
 
-Finally, for classical single-indel codes over $q$-ary strings $S_q(n,h)$ with
-homopolymer runs $\le h$, we expose an exponential spectral gap in naive
-run-merge packing ($S_q(n{-}1,2h)$) and a $(q,h)=(2,1)$ degeneracy, then prove
-both an elementary non-asymptotic safe-deletion bound for $h \ge 2$ and the
-exact fractional-matching LP limit $\lim_{n\to\infty} n\,\nu^*(S_q(n,h)) /
-|S_q(n,h)| = C^*_{q,h} = (q - 1 - p_h)^{-1}$ for all $(q,h)\ne(2,1)$, pinning
-$\max |C| = \Theta(|S_q(n,h)|/n)$ with a true constant factor ($1.415\times$ at
-$q{=}4, h{=}2$, and $1.382\times$ at $q{=}2, h{=}2$ via a $2\times$ binary
-Varshamov--Tenengolts improvement), extending to $t \ge 2$ and balanced GC
-windows, proving general-$t$ constrained LP dominance, and dual-certifying all
-$8$ binary baseline LPs and $\mathrm{OPT}(10,2) = 16$ on disk.
+Finally, for classical $t$-indel and $t$-edit codes over $q$-ary strings
+$S_q(n,h)$ with homopolymer runs $\le h$, we expose an exponential spectral gap
+in naive run-merge packing ($S_q(n{-}1,2h)$) and a $(q,h)=(2,1)$ degeneracy,
+then establish the exact general-$t$ fractional-matching LP limit
+$\lim_{n\to\infty} n^t\,\nu^*_t(S_q(n,h))/|S_q(n,h)| = t!\,(C^*_{q,h})^t =
+t!/(q - 1 - p_h)^t$ for \emph{all} $(q,h)\ne(2,1)$ and every fixed $t \ge 1$
+via a sharp distance-$3$ safe $t$-deletion ball lower bound (generalizing
+Levenshtein~1966), together with explicit constrained Gilbert--Varshamov and
+local-sparsity Shearer lower bounds $\Omega_{q,h,t}(|S_q(n,h)|\ln n / n^{2t})$,
+a $2\times$ binary Varshamov--Tenengolts single-indel improvement ($1.382\times$
+at $q{=}2, h{=}2$), an audit of Differential VT coset uniformity
+($\max/\mathrm{avg} = 1.000073$ at $q{=}4, h{=}2, n{=}12$), balanced GC window
+preservation, and general-$t$ constrained LP dominance. For classical binary
+$t{=}2$ deletion codes ($n{=}6\text{--}10$), we dual-certify all $8$ baseline
+LPs and $\mathrm{OPT}(10,2) = 16$ on disk and compute full-$N{\times}N$
+Cholesky-certified Lov\'asz $\vartheta$ and Schrijver $\vartheta'$ SDP bounds:
+$\lfloor\vartheta\rfloor = \mathrm{OPT}$ holds exactly at $n{=}6,7,8,9$
+($4,5,7,11$), yet $\vartheta(G_2(\{0,1\}^{10})) \ge 17.112 > 16 = \mathrm{OPT}$,
+proving that degree-$2$ SDP closes $50\%\text{--}68\%$ of the LP gap at small
+$n$ while still incurring a growing integrality gap by $n{=}10$.
 \end{abstract}
 
 \section{Introduction}
@@ -172,7 +198,7 @@ universal necessity: disjoint read balls imply $\SL(u,v) \ge 2t+1$ for all
 $(q,n,t)$ (Theorem~\ref{thm:necessity}, resolving the necessity conjecture of
 our earlier draft).
 
-\item \textbf{Tight general-$t$ sufficient rules, exact collision DP, and asymptotic three-tier theory (Sections~\ref{sec:insufficiency}--\ref{sec:asymptotics}).}
+\item \textbf{Tight general-$t$ sufficient rules, windowed sphere-packing bounds, constrained lifting, and explicit $t{=}1$ codes (Sections~\ref{sec:insufficiency}--\ref{sec:windowed-bounds}).}
 We characterize why $\SL \ge 2t+1$ fails under fixed windows: every $\SL$-unsound
 window collision arises strictly via two net-insertion truncations
 (Lemma~\ref{lem:fourbranch}), beginning at exact minimal lengths $n_{\min}(q,t)$
@@ -185,45 +211,61 @@ tight $\SL \ge 3t+1$ with tightness at $3t$ for $q \ge 3, n \ge 4t$
 (Theorem~\ref{thm:3t1}); an $O(n^2)$ DP-box criterion $\dbox \ge 2t+1$
 dominating both (Theorem~\ref{thm:dpbox}); an exact $O(nt^3)$
 alphabet-independent 3-way collision DP (Theorem~\ref{thm:dpexact}); a
-$t$-symbol prefix-padding criterion establishing the universal sandwich
-$1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$
-(Theorem~\ref{thm:prefix-pad}); a sharp length-$(2t+1)$ constant-suffix lifting
-theorem ($s_t = 1^t 0^{t+1}$) proving $\alpha_{\mathrm{ball}} =
-\Theta_{q,t}(\alpha_{\mathrm{SL}}) = \Theta_{q,t}(A_t^{\mathrm{edit}})$
-(Theorem~\ref{thm:suffix-lift}); and an unbounded asymptotic separation
-$\alpha_{\mathrm{ball}}(q,n,t)/A_{\mathrm{CF}}(q,n,t) = \Omega_{q,t}(\ln n)
-\to \infty$ for all $q \ge 2, t \ge 1$ plus an explicit binary $t=1$
-$\Omega(n)$ construction (Theorem~\ref{thm:asymp-sep}).
+$t$-symbol prefix-padding criterion establishing $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$
+(Theorem~\ref{thm:prefix-pad}); sharp length-$(2t+1)$ constant-suffix lifting
+proving $\alpha_{\mathrm{ball}} = \Theta_{q,t}(\alpha_{\mathrm{SL}}) =
+\Theta_{q,t}(A_t^{\mathrm{edit}})$ (Theorem~\ref{thm:suffix-lift}); and
+unbounded separation $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega_{q,t}(\ln n)$
+(Theorem~\ref{thm:asymp-sep}). Section~\ref{sec:windowed-bounds} then
+establishes exact windowed Levenshtein sphere-packing limits---an exact
+closed-form $|\ball_1(w)|$ formula and exact $t{=}1$ LP limit $1/(3(q{-}1))$
+proving a strict $2/3$ capacity penalty over isolated binary $1$-edit codes
+(Theorem~\ref{thm:b1-exact}), general-$t$ exact LP limits $1/c_t(q)$ and
+homopolymer-constrained $S_q(n,h)$ windowed upper bounds
+(Theorem~\ref{thm:bt-packing})---complete homopolymer-constrained lifting over
+every $S_q(n,h)$ with $(q,h)\ne(2,1)$ and all $t \ge 1$ proving constrained
+unbounded separation $\Omega_{q,h,t}(\ln n)$ (Theorem~\ref{thm:constr-lift}),
+and an exact $2\times$-sharper adaptive $2$-bit suffix binary VT code
+(plus its DNA $q{=}4$ counterpart, Theorem~\ref{thm:adapt-vt}).
 
-\item \textbf{Double-certified optimal separations, exact $q{=}4, n{=}5$ optima, and published \texttt{freebarcodes} audit (Section~\ref{sec:tables}).}
+\item \textbf{Double-certified optimal separations, exact $q{=}4, n{\in}\{5,6\}$ optima, certified SDP bounds, and published \texttt{freebarcodes} audit (Section~\ref{sec:tables}).}
 Orbit-reduced branch-and-bound with independent zero-recoloring verification
 certifies strict optimal separations $A_{\mathrm{CF}} < \alpha_{\mathrm{ball}}
 < \alpha_{\mathrm{SL}}$ across binary, ternary, and DNA regimes
 (Theorem~\ref{thm:separation}): refuting the unconstrained binary coincidence
 conjecture at $q{=}2, n{=}12, t{=}2$ ($7 < 8$, plus three constrained binary
-separations), double-certifying exact DNA optima at $q{=}4, n{=}5, t{=}1$
-unconstrained ($4 < 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$, exact
-$4.00\times$ over $A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$, gap~$2$),
-and under $h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$), plus $(3,6,1)$
-($4 < 15 < 16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$). We also dual-certify
-all $8$ classical binary LPs and $\mathrm{OPT}(10,2) = 16$ on disk
+separations), tightening $q{=}2, n{=}10, t{=}1$ ($[26,41]$ vs.\ $[26,59]$),
+double-certifying exact DNA optima at $q{=}4, n{=}5, t{=}1$ unconstrained
+($4 < 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$, exact $4.00\times$ over
+$A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$, gap~$2$), and under
+$h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$), double-certifying exact
+$A_{\mathrm{CF}}(4,6,1)=8$ both unconstrained ($41 \le \alpha_{\mathrm{ball}}
+\le 73$) and under $h \le 2$ ($35 \le \alpha_{\mathrm{ball}} \le 63$), plus
+$(3,6,1)$ ($4 < 15 < 16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$). We also
+dual-certify all $8$ classical binary LPs and $\mathrm{OPT}(10,2) = 16$ on disk
+alongside full-$N{\times}N$ Cholesky-certified Lov\'asz $\vartheta$ and
+Schrijver $\vartheta'$ SDP bounds at $n{=}6\text{--}10, t{=}2$
 (Table~\ref{tab:binary}), confirm pervasive window failures in $52$ greedy
 $\SL \ge 2t+1$ DNA designs (Table~\ref{tab:audits}), and audit all $42$
 published \texttt{freebarcodes} lists of~\cite{hawkins2018} ($38$ exact across
 $1.78 \times 10^9$ pairs: zero window and full-read collisions).
 
-\item \textbf{Sharp constrained indel capacity and general-$t$ LP dominance (Sections~\ref{sec:constrained}--\ref{sec:lp}).}
-For classical $t$-indel codes over homopolymer-constrained strings $S_q(n,h)$,
-we prove that naive run-merge packing over $S_q(n{-}1, 2h)$ suffers an
-exponential spectral gap (Proposition~\ref{prop:spectral-bug}), then close it
-via safe deletions: an elementary non-asymptotic bound for $h \ge 2$
-(Theorem~\ref{thm:safe-elem}) and the exact fractional-matching LP limit
-$C^*_{q,h} = (q - 1 - p_h)^{-1}$ for all $(q,h)\ne(2,1)$
-(Theorem~\ref{thm:safe-asymp}), pinning $\max |C| = \Theta(|S_q(n,h)|/n)$
-(Corollary~\ref{cor:theta}), cutting the binary $h \ge 2$ gap in half via
-Varshamov--Tenengolts cosets (Theorem~\ref{thm:tenengolts}), extending to
-$t \ge 2$ and balanced GC windows (Proposition~\ref{prop:t-ge-2-gc}), and
-proving general-$t$ constrained LP dominance (Proposition~\ref{prop:lp}).
+\item \textbf{Sharp general-$t$ constrained indel/edit capacity and LP dominance (Sections~\ref{sec:constrained}--\ref{sec:lp}).}
+For classical $t$-indel and $t$-edit codes over homopolymer-constrained strings
+$S_q(n,h)$, we prove that naive run-merge packing over $S_q(n{-}1, 2h)$ suffers
+an exponential spectral gap (Proposition~\ref{prop:spectral-bug}), then close it
+via safe deletions for all $(q,h)\ne(2,1)$ and \emph{every} fixed $t \ge 1$: an
+elementary non-asymptotic bound for $h \ge 2$ (Theorem~\ref{thm:safe-elem}),
+the exact $t{=}1$ fractional-matching LP limit $C^*_{q,h} = (q-1-p_h)^{-1}$
+(Theorem~\ref{thm:safe-asymp}) with $2\times$ binary VT lower bound
+(Theorem~\ref{thm:tenengolts}) and Differential VT coset audit
+(Remark~\ref{rem:vt-cosets}), the sharp distance-$3$ safe $t$-deletion ball
+lower bound (Lemma~\ref{lem:safe-tdel}), the exact general-$t$ LP limit
+$t!\,(C^*_{q,h})^t$ (Theorem~\ref{thm:tdel-lp-limit}), explicit constrained
+Gilbert--Varshamov and local-sparsity Shearer lower bounds
+$\Omega_{q,h,t}(|S_q(n,h)|\ln n / n^{2t})$ (Theorem~\ref{thm:constr-gv-shearer}),
+balanced GC windows (Proposition~\ref{prop:t-ge-2-gc}), and general-$t$
+constrained LP dominance (Proposition~\ref{prop:lp}).
 \end{enumerate}
 
 \paragraph{Notation.}
@@ -776,40 +818,56 @@ fail under shift plus boundary wildcard ($101/389/1{,}498$ colliding pairs);
 greedy $\lev \ge 4$ codes leave residual double-boundary collisions ($3/3/14$
 colliding pairs); and $\lev \ge 5$ has zero violations.
 
-\paragraph{Double-certified three-tier separation at $q = 4, t = 1, n = 5$.}
+\paragraph{Double-certified three-tier separation at $q = 4, t = 1, n \in \{5, 6\}$.}
 Replacing an erroneous table in our August draft (which accidentally carried
 the $n=4$ value~$6$ into the $n=5$ row), Table~\ref{tab:threetier} summarizes
-the exact three-tier picture at $n = 5$ from \texttt{result\_optima.json} and
-\texttt{result\_deep\_bounds.json}. Parallel $S_4$-orbit branch-and-bound with
-independent zero-recoloring double-certification now establishes exact optima
-across \emph{all three} column domains: unconstrained, $A_{\mathrm{CF}} = 4 <
-\alpha_{\mathrm{ball}} = 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$ (exact
-$4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$, scaling via best-found codes to
-$4.88\times$ at $n=6$ [$39$ vs.\ $8$] and $6.79\times$ at $n=7$ [$95$ vs.\
-$14$]); under $h \le 2$, all three tiers are certified exact with gap~$2$:
-$4 < 13 < 15$; and under $h \le 2$, GC $40\text{--}60\%$, all three tiers are
-certified exact: $4 < 12 < 13$.
+the exact three-tier picture at $n = 5$ and $n = 6$ from
+\texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json}, and
+\texttt{result\_open\_problems.json}. At $n = 5$, parallel $S_4$-orbit
+branch-and-bound with independent zero-recoloring double-certification
+establishes exact optima across \emph{all three} column domains: unconstrained,
+$A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < 17 \le
+\alpha_{\mathrm{SL}} \le 23$ (exact $4.00\times$ / $+300\%$ over
+$A_{\mathrm{CF}}$); under $h \le 2$, all three tiers are certified exact with
+gap~$2$: $4 < 13 < 15$; and under $h \le 2$, GC $40\text{--}60\%$, all three
+tiers are certified exact: $4 < 12 < 13$. At $n = 6$, independent
+zero-recoloring double-certification proves exact $A_{\mathrm{CF}}(4,6,1) = 8$
+both unconstrained ($|S|{=}4{,}096$, $2{,}947{,}346$ BBMCX nodes /
+$1{,}963{,}714$ plain BnB nodes) and under $h \le 2$ ($|S|{=}3{,}276$,
+$281{,}590$ / $239{,}049$ nodes, improving the prior lower bound $6 \to 8$),
+while verified ball-disjoint codes and full-graph-verified LP+clique cuts give
+$41 \le \alpha_{\mathrm{ball}}(4,6,1) \le 73$ ($\ge 5.125\times$ / $+412.5\%$
+over exact $A_{\mathrm{CF}} = 8$; base $\nu^*_{\mathrm{ball}} = 91.208 \to
+73.053$) and $35 \le \alpha_{\mathrm{ball}}(4,6,1 \mid h \le 2) \le 63$
+($\ge 4.375\times$ / $+337.5\%$ over exact $A_{\mathrm{CF}} = 8$; base
+$\nu^*_{\mathrm{ball}} = 75.834 \to 63.696$), scaling further via best-found
+codes at $n = 7$ to $6.79\times$ ($95$ vs.\ $14$).
 
 \begin{table}[h]
 \centering
-\caption{Double-certified three-tier separation at $q = 4, t = 1, n = 5$ (from
-\texttt{result\_optima.json} and \texttt{result\_deep\_bounds.json}). Every
-$\alpha_{\mathrm{ball}}$ entry is now double-certified exact (parallel
-$S_4$-orbit BBMCX plus independent zero-recoloring plain BnB); $\dagger$ marks
-the sole remaining best-found entry ($\alpha_{\mathrm{SL}}$ unconstrained,
-bracketed by its certified $S_4$-orbit LP+clique/rank-2 cut upper bound~$23$).
-Every $\SL \ge 3$ codebook shown contains silent fixed-window collisions
-($9$, $5$, and $7$ colliding pairs respectively).}
+\caption{Double-certified three-tier separation at $q = 4, t = 1, n \in \{5, 6\}$
+(from \texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json}, and
+\texttt{result\_open\_problems.json}). At $n{=}5$, every $\alpha_{\mathrm{ball}}$
+entry is double-certified exact; at $n{=}6$, both $A_{\mathrm{CF}} = 8$ entries
+are double-certified exact while $\dagger$ marks best-found lower bounds
+bracketed by full-graph-verified LP+cut upper bounds ($23.4001 \to [23]$,
+$73.0533 \to [73]$, $63.6957 \to [63]$). Every $\SL \ge 3$ codebook at $n{=}5$
+contains silent fixed-window collisions ($9$, $5$, and $7$ pairs respectively).}
 \label{tab:threetier}
 \small
 \begin{tabular}{lcccc}
 \toprule
-Criterion & Window-sound? & Unconstrained ($|S|{=}1{,}024$) & $h \le 2$ ($|S|{=}864$) & $h \le 2$, GC $40\text{--}60\%$ ($|S|{=}592$) \\
+Criterion & Window-sound? & Unconstrained & $h \le 2$ & $h \le 2$, GC $40\text{--}60\%$ \\
 \midrule
+\multicolumn{5}{l}{\emph{Length $n = 5$ ($|S| = 1{,}024 / 864 / 592$):}} \\
 $\SL \ge 3$~\cite{buschmann2013} & No & $17^{\dagger}\;[23]$ (9 coll.) & \textbf{15} (cert., 5 coll.) & \textbf{13} (cert., 7 coll.) \\
 $\alpha_{\mathrm{ball}}$ (Thm.~\ref{thm:ball}) & \textbf{Yes (exact)} & \textbf{16} (cert., $4.00\times$) & \textbf{13} (cert., $3.25\times$) & \textbf{12} (cert., $3.00\times$) \\
 $\SL \ge 4$ (Thm.~\ref{thm:3t1}) & Yes & \textbf{4} (cert.) & \textbf{4} (cert.) & --- \\
 $\lev \ge 5$ (Thm.~\ref{thm:4t1},~\cite{clarke2006}) & Yes & \textbf{4} (cert.) & \textbf{4} (cert.) & \textbf{4} (cert.) \\
+\midrule
+\multicolumn{5}{l}{\emph{Length $n = 6$ ($|S| = 4{,}096 / 3{,}276$):}} \\
+$\alpha_{\mathrm{ball}}$ (Thm.~\ref{thm:ball}) & \textbf{Yes (exact)} & $41^{\dagger}\;[73]$ ($\ge 5.125\times$) & $35^{\dagger}\;[63]$ ($\ge 4.375\times$) & --- \\
+$\lev \ge 5$ (Thm.~\ref{thm:4t1},~\cite{clarke2006}) & Yes & \textbf{8} (cert.) & \textbf{8} (cert.) & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -984,6 +1042,281 @@ as well as $1$ or $2$ substitutions ($\pm i, \pm(i\pm j) \not\equiv 0 \pmod{2k}$
 giving $\lev \ge 3$ on $\{0,1\}^k$; Theorem~\ref{thm:suffix-lift} with
 $s_1 = \mathsf{100}$ completes the proof (full proofs and verification in
 \texttt{THEORY\_ASYMPTOTICS.md}~\S3).
+\end{proof}
+
+\subsection{Windowed sphere-packing limits, constrained lifting, and sharper explicit $t{=}1$ codes}
+\label{sec:windowed-bounds}
+
+For any ambient set $S \subseteq \Sig_q^n$, define the windowed
+fractional-matching LP optimum
+\[
+  \nu^*_{\mathrm{ball}}(S, t) \;:=\;
+  \max\Bigl\{\sum_{w \in S} c_w \;:\;
+      \sum_{w \in S :\, p \in \ball_t(w)} c_w \le 1\;\;\forall p \in \ball_t(S),\;\;
+      c_w \ge 0\Bigr\},
+\]
+and write $\nu^*_{\mathrm{ball}}(q, n, t) := \nu^*_{\mathrm{ball}}(\Sig_q^n, t)$.
+Every zero-error fixed-window $t$-edit code $C \subseteq S$ satisfies
+$|C| \le \alpha_{\mathrm{ball}}(S, t) \le \nu^*_{\mathrm{ball}}(S, t)$. Because
+Theorem~\ref{thm:readball-id} gives $p \in \ball_t(w) \iff \SL(w,p) \le t \iff
+w \in \ball_t(p)$, the unconstrained windowed hypergraph has a \emph{symmetric}
+incidence matrix, which pins the exact asymptotic LP limit for every $q \ge 2$
+and every fixed $t \ge 1$ (full proofs and exhaustive verification in
+\texttt{THEORY\_WINDOWED\_BOUNDS.md} and \texttt{result\_windowed\_bounds.json}).
+
+For $w \in \Sig_q^n$, let $r(w) \in \{1,\dots,n\}$ be the number of maximal
+runs, $k(w) \in \{1,\dots,n\}$ the length of the final run, and
+$a(w) \in \{0,\dots,n{-}1\}$ the alternating-suffix excess ($a(w) = 0$ if
+$k(w) \ge 2$ or $n = 1$, and otherwise $\max\{m \in \{1,\dots,n{-}1\} :
+w_{n-j} = w_{n-(j\bmod 2)}\ \forall\, 0 \le j \le m\}$).
+
+\begin{theorem}[Exact $|\ball_1(w)|$ formula, exact $t{=}1$ windowed LP limit, and strict capacity penalty --- Theorems~W.1--W.2]
+\label{thm:b1-exact}
+For every $q \ge 2$, $n \ge 1$, and $w \in \Sig_q^n$:
+\begin{enumerate}
+\item \emph{(Exact closed-form ball size and uniform mean)}
+\[
+  |\ball_1(w)| \;=\; 2(q{-}1)n + q\,r(w) - (q{-}1)k(w) - a(w) - q + 1 - \mathbf{1}_{r(w) \ge 2},
+\]
+with exact global extrema $\min |\ball_1| = (q{-}1)n + 1$ (uniquely at $c^n$)
+and $\max |\ball_1| = (3q{-}2)n - 2q$ ($q \ge 3, n \ge 3$) or $4n - 6$
+($q = 2, n \ge 4$), and exact uniform expectation
+\[
+  \mathbb{E}_{w \sim \mathrm{Unif}(\Sig_q^n)}\bigl[|\ball_1(w)|\bigr]
+  \;=\; 3(q{-}1)n - 2q + 3q \cdot q^{-n} .
+\]
+\item \emph{(Exact $t{=}1$ windowed fractional-matching LP limit)}
+\[
+  \lim_{n \to \infty} \frac{n \cdot \nu^*_{\mathrm{ball}}(q, n, 1)}{q^n}
+  \;=\; \frac{1}{3(q{-}1)},
+  \qquad\text{so}\qquad
+  \alpha_{\mathrm{ball}}(q, n, 1) \;\le\; \left(\frac{1}{3(q{-}1)} + o(1)\right)\frac{q^n}{n},
+\]
+sharpening the classical isolated $1$-edit/$1$-indel Levenshtein ceiling
+$\frac{1}{q-1}\frac{q^n}{n}$ by an exact factor of $3\times$.
+\item \emph{(Strict asymptotic capacity penalty over isolated binary $1$-edit codes)}
+Since binary $\mathrm{VT}_{a^*}(n; 2n)$ achieves $A_1^{\mathrm{edit}}(2, n) \ge
+2^n/(2n)$,
+\[
+  \limsup_{n \to \infty} \frac{\alpha_{\mathrm{ball}}(2, n, 1)}{A_1^{\mathrm{edit}}(2, n)}
+  \;\le\; \frac{1/3}{1/2} \;=\; \frac{2}{3} \;<\; 1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1)~Write $\ball_1(w) = S(w) \cup D(w) \cup I(w)$ for single substitutions,
+deletions with $1$-symbol context fill, and insertions with trailing truncation.
+Exact branch and overlap counting yields $|S| = |I| = (q{-}1)n + 1$,
+$|D| = q\,r(w)$, $|S \cap D| = q + \mathbf{1}_{r(w) \ge 2}$,
+$|S \cap I| = (q{-}1)k(w) + 1$, $|D \cap I| = q + a(w)$, and
+$|S \cap D \cap I| = q$; inclusion--exclusion gives the closed form (verified
+across $3{,}478$ strings with $0$ violations), and linearity of expectation
+gives the exact mean.
+(2)~On the typical set $G_n = \{w : |r(w) - 1 - \frac{q-1}{q}(n{-}1)| \le
+\eps_n(n{-}1),\; k(w), a(w) \le \lceil 2\log_q n\rceil + 1\}$ ($\eps_n =
+\sqrt{\ln n/(n{-}1)}$), Hoeffding's inequality gives $|\Sig_q^n \setminus G_n|
+\le 4q^n/n^2$. Uniform dual weight on $G_n$ (plus $+1$ on $G_n^c$) gives
+$\nu^*_{\mathrm{ball}} \le (\frac{1}{3(q-1)} + O_q(\sqrt{\ln n/n}))q^n/n$,
+while hypergraph symmetry ($\deg_{G_n}(p) \le |\ball_1(p)|$) and $r(p) \le
+r(w) + 4$ for $p \in \ball_1(w)$ give the matching primal lower bound (checked
+against $12$ exact orbit-reduced Simplex LPs, e.g.\ exact
+$\nu^*_{\mathrm{ball}}(4, 5, 1) = 28.815287$). Part~(3) follows immediately.
+\end{proof}
+
+\begin{theorem}[General-$t$ exact windowed LP limit and constrained $S_q(n,h)$ packing bounds --- Theorems~W.3--W.4]
+\label{thm:bt-packing}
+Fix any alphabet size $q \ge 2$ and integer $t \ge 1$.
+\begin{enumerate}
+\item \emph{(Exact general-$t$ unconstrained windowed LP limit)} Define
+\[
+  c_t(q) \;:=\; \frac{(q{-}1)^t}{t!}
+  \sum_{\substack{a,b,c \ge 0 \\ a+b+c = t}} \binom{t}{a,b,c}\, q^{-\min(b,c)} .
+\]
+Explicitly, $c_1(q) = 3(q{-}1)$, $c_2(q) = (q{-}1)^2(\frac{7}{2} + \frac{1}{q})$,
+and $c_3(q) = (q{-}1)^3(\frac{5}{2} + \frac{2}{q})$. Then
+\[
+  \lim_{n \to \infty} \frac{n^t \cdot \nu^*_{\mathrm{ball}}(q, n, t)}{q^n}
+  \;=\; \frac{1}{c_t(q)},
+  \qquad\text{so}\qquad
+  \alpha_{\mathrm{ball}}(q, n, t) \;\le\; \left(\frac{1}{c_t(q)} + o(1)\right)\frac{q^n}{n^t}
+\]
+(tightening classical $t$-deletion packing by $7 + 2/q$ at $t{=}2$, e.g.\ $7.50\times$
+for DNA $q{=}4$, and $18.00\times$ at $t{=}3, q{=}4$).
+\item \emph{(Constrained $S_q(n,h)$ windowed packing bounds)} For every
+$(q,h) \ne (2,1)$, let $\lambda_{q,h}$, $p_h(q,h)$, $\bar{d}_0(q,h) = q - 1 - p_h$,
+and $\mu_{\mathrm{safe}}(q,h) = \bar{d}_0/\lambda_{q,h}$ be the Parry constants
+of Section~\ref{sec:constrained}, and let $c_{\mathrm{sub}}(q,h)$ be the exact
+Parry mean safe-substitution rate (Theorem~\ref{thm:constr-gv-shearer},
+$c_{\mathrm{sub}}(q,1) = (q{-}2)^2/(q{-}1)$). Setting
+\[
+  c_t^{\mathrm{in}}(q,h) := \sum_{a+b+c=t} \frac{c_{\mathrm{sub}}^a\,\mu_{\mathrm{safe}}^b\,\bar{d}_0^c}{a!\,b!\,c!}\,(q{-}1)^{\max(0,b-c)},
+  \quad
+  c_t^{\mathrm{ext}}(q,h) := \sum_{a+b+c=t} \frac{c_{\mathrm{sub}}^a\,\mu_{\mathrm{safe}}^b\,\bar{d}_0^c}{a!\,b!\,c!}\,q^{\max(0,b-c)},
+\]
+we have
+\[
+  \alpha_{\mathrm{ball}}(S_q(n,h), t)
+  \;\le\; \nu^*_{\mathrm{ball}}(S_q(n,h), t)
+  \;\le\; \left(\min\!\left(\frac{1}{c_t^{\mathrm{in}}(q,h)},\;
+          \frac{(q/\lambda_{q,h})^t}{c_t^{\mathrm{ext}}(q,h)}\right) + o(1)\right)
+          \frac{|S_q(n,h)|}{n^t} .
+\]
+At $h{=}1, t{=}1$ ($q \ge 3$), the limit is \emph{exact}:
+$\lim_{n\to\infty} n\,\nu^*_{\mathrm{ball}}(S_q(n,1), 1)/|S_q(n,1)| =
+(q{-}1)/((q{-}2)(3q{-}4))$ ($0.4000$ at $q{=}3$, $0.1875$ at $q{=}4$). For DNA
+$q{=}4, h{=}2, t{=}1$, the extended boundary dual $V_1^*$ yields upper constant
+$0.1265$ ($2.80\times$ sharper than single-indel $C^*_{4,2} = 0.3537$, and exact
+LP $\nu^*_{\mathrm{ball}}(S_4(5,2), 1) = 24.877$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1)~Restrict to $L$-unique strings ($L = \lceil (t{+}4)\log_q n\rceil$) with
+typical run count $r(w)$. Canonical well-separated $(a,b,c)$-edit scripts
+(spacing $\ge 3L$) map injectively into $\ball_t(w)$ (each edit's position and
+type are uniquely recovered from the following $L$-symbol window by
+$L$-uniqueness), giving $|\ball_t(w)| \ge (c_t(q) - o(1))n^t$; counting
+minimum-cost scripts via $|D_b(p)| \le \binom{r(p)+b-1}{b}$ and $|I_c|$ gives
+the matching upper bound on $|\ball_t(p)|$, pinning $\nu^*_{\mathrm{ball}}$ by
+symmetry.
+(2)~Over $S_q(n,h)$, transfer-matrix $L$-uniqueness with
+$L = \lceil (t{+}4)\log_{\lambda_{q,h}} n\rceil$ and Cram\'er concentration of
+$(N_{\mathrm{sub}}, r_{\mathrm{safe}}, m_h)$ give uniform dual feasibility on
+both $S_q(n,h)$ and the extended boundary set $V_t^* := \{p \in \Sig_q^n :
+p[:n{-}t] \in S_q(n{-}t, h)\}$ (matching the bimodal final-run effect at
+$h \ge 2$); at $h{=}1, t{=}1$, preimage degrees on $B_1(T_n) \setminus S_q(n,1)$
+stay strictly below $c_1^{\mathrm{in}}(q,1)n$, yielding the exact primal limit
+(full proofs and $24$ exact Simplex LPs in \texttt{THEORY\_WINDOWED\_BOUNDS.md}~\S3--\S4).
+\end{proof}
+
+Theorem~\ref{thm:suffix-lift}'s unconstrained suffix $s_t = 1^t 0^{t+1}$
+contains a run of length $t{+}1$ and exits $S_q(n,h)$ whenever $h \le t$. The
+next theorem resolves homopolymer-constrained lifting and the constrained
+three-tier dichotomy across \emph{every} non-degenerate regime $(q,h)\ne(2,1)$
+and every $t \ge 1$.
+
+\begin{theorem}[Complete constrained constant-suffix lifting and three-tier separation over $S_q(n,h)$ --- Theorems~W.5--W.6]
+\label{thm:constr-lift}
+Fix any $q \ge 2$, $h \ge 1$ with $(q, h) \ne (2, 1)$, and any integer $t \ge 1$.
+\begin{enumerate}
+\item \emph{(Universal constrained constant-suffix lifting)} There exists an
+explicit suffix $s \in S_q(L, h)$ of length $L = L(q,h,t) = O(t)$ such that,
+for any isolated $t$-edit code $C_0 \subseteq S_q(k, h)$, dropping the least
+frequent final symbol $a^* \in \Sig_q$ and appending $s$ (permuted so $s_1 = a^*$)
+yields a $\ball_t$-disjoint code in $S_q(k{+}L, h)$ of size
+$\ge \frac{q-1}{q}|C_0|$:
+\begin{itemize}
+\item \emph{DNA and $q \ge 4$, all $h \ge 1, t \ge 1$:} \textbf{sharp length
+$L = 2t{+}1$} via disjoint-alphabet alternating blocks
+$B_1 \in \{\mathsf{A},\mathsf{C}\}^t$, $B_2 \in \{\mathsf{G},\mathsf{T}\}^{t+1}$
+(max run $1 \le h$). Likewise $L = 2t{+}1$ for $q{=}3, h \ge t$ ($B_1 =
+\mathsf{G}^t$, $B_2 \in \{\mathsf{A},\mathsf{C}\}^{t+1}$) and $q{=}2, h \ge t{+}1$
+($s_t = 1^t 0^{t+1}$).
+\item \emph{$q{=}3, h{=}1$, all $t \ge 1$:} explicit multi-block suffix
+$s = (A\cdot B)^4\cdot A$ of length $L = 18(t{+}1)$ where $A = (01)^{t+1}$,
+$B = (21)^{t+1}$ (at $t{=}2$, exhaustive search certifies shortest length~$6$,
+e.g.\ $\mathsf{010212}$, with length~$5$ impossible).
+\item \emph{$q{=}2, h \ge 2$, all $t \ge 1$:} explicit multi-block suffix
+$s = (A\cdot B)^8\cdot A$ of length $L = 51(t{+}1)$ where $A = (101)^{t+1}$,
+$B = (001)^{t+1}$ (at $t{=}2$, exhaustive search certifies shortest length~$7$,
+e.g.\ $\mathsf{0011010}$, with lengths $5, 6$ impossible).
+\end{itemize}
+\item \emph{(Constrained capacity equivalence and unconditional $\Omega_{q,h,t}(\ln n)$ separation)}
+Consequently,
+\[
+  \frac{q{-}1}{q\,|S_q(L, h)|}\,A_t^{\mathrm{edit}}\bigl(S_q(n,h)\bigr)
+  \;\le\; \alpha_{\mathrm{ball}}\bigl(S_q(n,h), t\bigr)
+  \;\le\; \alpha_{\mathrm{SL}}\bigl(S_q(n,h), t\bigr)
+  \;\le\; A_t^{\mathrm{edit}}\bigl(S_q(n,h)\bigr),
+\]
+so $\alpha_{\mathrm{ball}}(S_q(n,h), t) = \Theta_{q,h,t}(\alpha_{\mathrm{SL}}(S_q(n,h), t))
+= \Theta_{q,h,t}(A_t^{\mathrm{edit}}(S_q(n,h)))$. Combining with the
+constrained local-sparsity Shearer bound (Theorem~\ref{thm:constr-gv-shearer})
+and the constrained $2t$-deletion ceiling on $A_{\mathrm{CF}}$
+(Theorem~\ref{thm:tdel-lp-limit}) gives
+\[
+  \frac{\alpha_{\mathrm{ball}}\bigl(S_q(n,h), t\bigr)}{A_{\mathrm{CF}}\bigl(S_q(n,h), t\bigr)}
+  \;=\; \Omega_{q,h,t}(\ln n) \;\xrightarrow{n \to \infty}\; +\infty .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For $L = 2t{+}1$ with $B_1 \in \Sig_1^t, B_2 \in \Sig_2^{t+1}$ over disjoint
+subalphabets $\Sig_1 \cap \Sig_2 = \emptyset$, the proof of
+Theorem~\ref{thm:suffix-lift} generalizes verbatim via right-cancellation of
+$B_1$ and zero cross-alphabet matches between $B_1$ and $B_2$. For
+$q{=}3, h{=}1$ and $q{=}2, h \ge 2$, any $s \in \Sig_q^L$ satisfying the
+$k$-independent self-shift inequalities $d_{\mathrm{L}}(s[:p], s[d:q']) \ge
+\min(d, 2t{+}1{-}d)$ and $d_{\mathrm{L}}(s[m:p], s[:q']) \ge \min(m, 2t{+}1{-}m)$
+across box/SL pairs lifts every $\lev \ge 2t{+}1$ code to $\dbox \ge 2t{+}1$;
+counting symbol~$2$ (in $q{=}3, h{=}1$) or symbol~$0$ (in $q{=}2, h \ge 2$)
+across alternating blocks of $(A\cdot B)^M \cdot A$ produces a contractive
+weighted telescoping chain ($2/3$ and $3/4$ ratios, verified across $10{,}000$
+pairs) proving self-shift cost $\ge \delta$. Prefix partitioning by $S_q(L,h)$
+and combining with Theorems~\ref{thm:tdel-lp-limit} and~\ref{thm:constr-gv-shearer}
+yield~(2) (full proofs in \texttt{THEORY\_WINDOWED\_BOUNDS.md}~\S5--\S6).
+\end{proof}
+
+Finally, at $t = 1$, replacing Theorem~\ref{thm:asymp-sep}(3)'s constant $3$-bit
+suffix $\mathsf{100}$ by an \emph{adaptive $2$-bit complement suffix} doubles
+the explicit binary rate, eliminates boundary loss in $S_2(n,h)$ for all
+$h \ge 2$, and lifts directly to DNA ($q = 4$):
+
+\begin{theorem}[Sharp $2\times$-improved adaptive $2$-bit suffix VT codes --- Theorem~W.7 and Prop.~W.8]
+\label{thm:adapt-vt}
+For every integer $n \ge 3$ (set $k := n{-}2$):
+\begin{enumerate}
+\item \emph{(Binary adaptive $2$-bit suffix VT code)} For every
+$a \in \mathbb{Z}_{2k}$, the code
+\[
+  C^{\mathrm{adapt}}_{n, a} \;:=\;
+  \Bigl\{x \cdot (\overline{x_k})(\overline{x_k}) \in \{0,1\}^n \;:\;
+  x \in \{0,1\}^k,\;\; \sum_{i=1}^k i\,x_i \equiv a \pmod{2k}\Bigr\}
+\]
+is zero-error fixed-window $1$-edit-correcting ($\ball_1(u) \cap \ball_1(v) =
+\emptyset$). Selecting the largest coset $a^*$ gives
+$|C^{\mathrm{adapt}}_{n, a^*}| \ge \lceil 2^n / (8(n{-}2)) \rceil$ (exact
+$2\times$ tightening over Theorem~\ref{thm:asymp-sep}(3), beating exact
+$A_{\mathrm{CF}}(2,7,1) = 2$ with size~$4$ already at $n{=}7$, and yielding
+$\alpha_{\mathrm{ball}}(2,n,1)/A_{\mathrm{CF}}(2,n,1) \ge (\frac{1}{16} - o(1))n$).
+\item \emph{(Zero-loss homopolymer preservation for $h \ge 2$)} Since
+$\overline{x_k} \ne x_k$, $x \in S_2(n{-}2, h) \implies x \cdot
+(\overline{x_k})^2 \in S_2(n, h)$ for every $h \ge 2$, yielding
+$\max_a |C^{\mathrm{adapt}}_{n,a} \cap S_2(n,h)| \ge \lceil |S_2(n{-}2,h)|/(2(n{-}2))\rceil$
+(attaining the \emph{exact certified global optima} $6$ at $n{=}9$ and $10$ at
+$n{=}11$ in $S_2(n, 2)$).
+\item \emph{(Exact sharpness)} Both modulus $2k$ and adaptive length~$2$ are
+sharp: reducing modulus to $2k{-}1$ yields collisions for all $k \ge 4$
+($\mathsf{000011}/\mathsf{001100} \to \mathsf{000110}$); no constant $2$-bit
+suffix works for any modulus (even exact integer VT sum and weight:
+$\mathsf{0110}/\mathsf{1001}$); and the adaptive $1$-bit suffix
+$x \cdot \overline{x_k}$ fails for every modulus ($\mathsf{00101}/\mathsf{11001}
+\to \mathsf{10010}$).
+\item \emph{(DNA $q{=}4$ bit-channel adaptive $2$-symbol VT code)} Identifying
+$\Sig_4 = \{0,1,2,3\}$ with $\{0,1\}^2$ via $c \leftrightarrow (\lfloor c/2\rfloor,
+c \bmod 2)$ (bitwise complement $c \mapsto 3{-}c$), every coset
+$C^{\mathrm{DNA}}_{n,a_1,a_2} := \{x \cdot (3{-}x_k)^2 : u(x) \in \mathrm{VT}_{a_1}(k;2k),\;
+v(x) \in \mathrm{VT}_{a_2}(k;2k)\}$ is zero-error $\ball_1$-disjoint and
+preserves $S_4(n,h)$ with zero boundary loss for all $h \ge 2$ (verified across
+all $36$ cosets at $n{=}5$ and $64$ cosets at $n{=}6$ with $0$ collisions).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If $x_k = y_k$, exact right-cancellation of $x_k$ reduces $u, v$ to
+Theorem~\ref{thm:suffix-lift} with $s_1 = \mathsf{100}$ (or $\mathsf{011}$).
+If $x_k = 1, y_k = 0$ (WLOG by complement symmetry) and $p \in \ball_1(u) \cap
+\ball_1(v)$, tracking the final two bits $(p_{k+1}, p_{k+2})$ forces
+$(p_{k+1}, p_{k+2}) \in \{10, 01\}$; for $10$ (WLOG), $z := p[:k]$ must satisfy
+$z \in I_1(x[:k{-}1])$ and $z = y^{\mathrm{del}} \cdot 1$ ($y^{\mathrm{del}} \in
+D_1(y)$), forcing $S(x) - S(y) \in [0, 2k]$ with $S(x) \equiv S(y) \pmod{2k}$,
+where $0$ forces $x = z = y$ and $2k$ forces $z_k = 0 \ne 1$, contradiction.
+Part~(4) follows immediately by applying~(1)--(2) to the two binary bit-channel
+projections $\pi_u, \pi_v$ (full proof and exhaustive verification for
+$n = 3..13$ in \texttt{THEORY\_WINDOWED\_BOUNDS.md}~\S7 and
+\texttt{result\_windowed\_bounds.json}).
 \end{proof}
 
 \section{Sharp bounds for homopolymer- and GC-constrained indel codes}
@@ -1213,9 +1546,10 @@ pigeonhole gives $\max_a |\mathrm{VT}_a(n) \cap S_2(n,h)| \ge
 \lceil |S_2(n,h)|/(n+1) \rceil$.
 \end{proof}
 
-\begin{remark}[Coset behavior in $S_q(n,h)$: binary vs.\ non-binary]
+\begin{remark}[Coset behavior in $S_q(n,h)$: binary vs.\ non-binary and Differential VT audit]
 \label{rem:vt-cosets}
-Exact DP enumeration (\texttt{result\_asymptotics.json}) highlights two sharp
+Exact DP enumeration (\texttt{result\_asymptotics.json} and
+\texttt{result\_levenshtein\_extensions.json}) highlights three sharp
 structural facts: (i)~unlike the unconstrained binary hypercube where
 $\mathrm{VT}_0(n)$ is always largest, inside $S_2(n,h)$ the coset $a = 0$ is
 \emph{not} always optimal and can fall strictly below the average (e.g.\ at
@@ -1224,8 +1558,14 @@ maximizing over $a$ is essential; (ii)~for $q \ge 3$, Tenengolts coset sizes on
 $S_q(n,h)$ rapidly approach uniformity ($\max/\text{avg} = 1.0014$ at
 $q{=}4, h{=}2, n{=}12$) and the modulus~$n$ cannot be reduced to $n{-}1$
 (immediate collisions at $n{=}4$, e.g.\ $\mathsf{AAGT}/\mathsf{AATG} \to
-\mathsf{AAG}$ at $q{=}4, h{=}2$). Closing the remaining $1/q$ vs.\ $C^*_{q,h}$
-gap for $q \ge 3$ therefore requires a non-Tenengolts construction.
+\mathsf{AAG}$ at $q{=}4, h{=}2$); and (iii)~likewise, the Differential VT
+(\texttt{D-VT}) codes of Nguyen, Cai, and Siegel~\cite{nguyencaisiegel2024}
+improve systematic encoding redundancy yet still partition $\Sig_q^n$ into $qn$
+cosets whose sizes on $S_q(n,h)$ converge even faster to uniformity
+($\max/\text{avg} = 1.000073$ at $q{=}4, h{=}2, n{=}12$, $|S_4(12,2)| =
+9{,}728{,}748$, and $1.000066$ at $q{=}4, h{=}3, n{=}12$). Indeed, beating the
+$\frac{1}{q}$ constant toward Levenshtein's $\frac{1}{q-1}$ ceiling for
+$q \ge 3$ remains an open classical problem even unconstrained ($h = \infty$).
 \end{remark}
 
 \begin{corollary}[Corrected constrained single-indel capacity]
@@ -1248,35 +1588,185 @@ $4\,C^*_{4,h}$ ($1.415\times$ at $h{=}2$ where $C^*_{4,2} = 0.3537$ vs.\
 $0.2500$, and $1.350\times$ at $h{=}3$ where $C^*_{4,3} = 0.3376$).
 \end{corollary}
 
-\begin{proposition}[Extensions to $t \ge 2$ deletions and GC-content windows]
+\begin{lemma}[Safe distance-$3$ $t$-deletion ball bounds, $m_h$-stability, and constrained $t$-insertion degrees]
+\label{lem:safe-tdel}
+For every $q \ge 2$, $h \ge 1$, $t \ge 1$, $n > t$, and every $x \in S_q(n,h)$:
+\begin{enumerate}
+\item \emph{(Safe distance-$3$ lower bound and $d{=}2$ sharpness)} Deleting one
+symbol from each run in any $t$-subset of $S_{\mathrm{safe}}(x)$ with pairwise
+run-index spacing $\ge 3$ maps injectively into $D_t(x) \cap S_q(n{-}t, h)$,
+yielding
+\[
+  \binom{r_{\mathrm{safe}}(x) - 2(t{-}1)}{t}
+  \;\le\; \bigl|D_t(x) \cap S_q(n{-}t, h)\bigr|
+  \;\le\; \binom{r_{\mathrm{safe}}(x)}{t} + 3(t{-}1)\binom{r(x)+t{-}2}{t{-}1} .
+\]
+Spacing $d = 3$ is strictly sharp for all $h \ge 2$: at $d = 2$, both the map
+(chained merge $x = \mathsf{01010}, A = \{2,4\} \mapsto \mathsf{000} \notin
+S_q(3,2)$) and the numerical inequality $\binom{r_{\mathrm{safe}}-(t-1)}{t}$
+fail ($x = \mathsf{010101}$ has $|D_2(x)\cap S_q(4,2)| = 9 < 10 = \binom{5}{2}$),
+whereas at $h = 1$ spacing $d = 2$ suffices ($\ge \binom{r_{\mathrm{safe}}-(t-1)}{t}$).
+\item \emph{($m_h$-stability and constrained $t$-insertion degrees)} Every
+$y \in D_t(x) \cap S_q(n{-}t, h)$ satisfies $m_h(y) \ge m_h(x) - t$ and
+$|I_t(y) \cap S_q(n, h)| \le \frac{((q{-}1)(n{-}t) - \max(0, m_h(y){-}1))^t}{t!}
++ O_{q,h,t}(n^{t-1})$, while every merged vertex
+$y \in D_t(S_q(n,h)) \setminus S_q(n{-}t, h)$ satisfies
+$|I_t(y) \cap S_q(n,h)| \le ((t{+}1)h - 1)(q{-}1)\sum_{j=0}^{t-1}\binom{n}{j}(q{-}1)^j
+= O_{q,h,t}(n^{t-1})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+(1)~Spacing $\ge 2$ ensures injectivity (comparing first differing deleted run),
+while spacing $\ge 3$ isolates each deleted length-$1$ safe run so adjacent runs
+merge at most pairwise ($\le h$). Counting clustered $t$-multisets with a gap
+$\le 2$ gives the matching upper bound.
+(2)~At least $m_h(x) - t$ length-$h$ runs survive untouched inside
+$y \in S_q(n{-}t, h)$. Under greedy leftmost subsequence embedding
+$x = w_0 y_1 w_1 \cdots y_{n-t} w_{n-t}$, well-separated simple tuples forbid
+repeating the symbol of an immediately preceding length-$h$ run ($q{-}2$
+choices), bounded via the elementary symmetric sum $e_t(a) \le (\sum a_i)^t/t!$,
+while any merged run $a^\ell$ ($\ell \in [h{+}1, (t{+}1)h]$) requires at least
+one non-$a$ insertion inside its $\ell{-}1$ interior gaps, reducing to
+$|I_{t-1}| = O(n^{t-1})$. (Full proofs and $56{,}434$ + $227{,}169$ exhaustive
+checks with $0$ violations in \texttt{THEORY\_LEVENSHTEIN\_EXTENSIONS.md}~\S1 and
+\texttt{result\_levenshtein\_extensions.json}.)
+\end{proof}
+
+\begin{theorem}[General-$t$ constrained Levenshtein upper bound and exact $t$-deletion LP limit]
+\label{thm:tdel-lp-limit}
+Let $q \ge 2$, $h \ge 1$ with $(q, h) \ne (2, 1)$, and fix any integer $t \ge 1$.
+Recall $C^*_{q,h} = (q - 1 - p_h(q,h))^{-1}$ and let $\nu^*_t(S_q(n,h))$
+(resp.\ $\nu^*_{t,\mathrm{safe}}(S_q(n,h))$) denote the full (resp.\
+safe-vertex-restricted) $t$-deletion fractional-matching LP optimum.
+\begin{enumerate}
+\item \emph{(Elementary non-asymptotic bound, $h \ge 2$)} For every $n$ with
+$\lceil n/(h{+}2)\rceil \ge 3t{-}2$,
+\[
+  A_t^{\mathrm{del}}\bigl(S_q(n,h)\bigr)
+  \;\le\; \nu^*_t\bigl(S_q(n,h)\bigr)
+  \;\le\; \nu^*_{t,\mathrm{safe}}\bigl(S_q(n,h)\bigr)
+  \;\le\; \frac{|S_q(n{-}t, h)|}{\binom{\lceil n/(h+2)\rceil - 2(t-1)}{t}} .
+\]
+\item \emph{(Certified non-asymptotic Cram\'er bound, all $(q,h)\ne(2,1)$)}
+With the identical tilted transfer-matrix parameters $(\theta^*, \mu^*, K(\theta^*))$
+of Theorem~\ref{thm:safe-asymp}(1) for any $0 < c < \mu_{\mathrm{safe}}(q,h)$,
+\[
+  A_t^{\mathrm{del}}\bigl(S_q(n,h)\bigr)
+  \;\le\; \nu^*_t\bigl(S_q(n,h)\bigr)
+  \;\le\; \frac{|S_q(n{-}t, h)|}{\binom{\lceil cn\rceil - 2(t-1)}{t}} + K(\theta^*)\,(\mu^*)^n .
+\]
+\item \emph{(Exact general-$t$ constrained $t$-deletion LP limit)}
+\[
+  \lim_{n \to \infty} \frac{n^t \cdot \nu^*_t\bigl(S_q(n,h)\bigr)}{|S_q(n,h)|}
+  \;=\;
+  \lim_{n \to \infty} \frac{n^t \cdot \nu^*_{t,\mathrm{safe}}\bigl(S_q(n,h)\bigr)}{|S_q(n,h)|}
+  \;=\; t!\,(C^*_{q,h})^t
+  \;=\; \frac{t!}{\bigl(q - 1 - p_h(q,h)\bigr)^t} .
+\]
+In particular, every $t$-indel code $C \subseteq S_q(n,h)$ satisfies
+$|C| \le (1 + o(1))\,t!\,(C^*_{q,h})^t\,|S_q(n,h)|/n^t$, generalizing both
+Levenshtein's~\cite{levenshtein1966} unconstrained ceiling $t!\,q^n/((q{-}1)n)^t$
+(as $h \to \infty$) and Theorem~\ref{thm:safe-asymp} (at $t{=}1$), and proving
+that weighting merged $t$-deletion vertices yields zero asymptotic improvement
+for any fixed $t \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Parts~(1) and~(2) substitute Lemma~\ref{lem:safe-tdel}(1) into
+Theorem~\ref{thm:safe-elem} and Theorem~\ref{thm:safe-asymp}(1) via
+Proposition~\ref{prop:lp}; letting $c \uparrow \mu_{\mathrm{safe}} =
+\bar{d}_0/\lambda_{q,h}$ gives $\limsup \le t!\,(C^*_{q,h})^t$. For the matching
+primal lower bound on $\nu^*_t(S_q(n,h))$, restrict to $T_n = \{x \in S_q(n,h) :
+m_h(x) \ge (p_h - \eps)n\}$; Lemma~\ref{lem:safe-tdel}(2) bounds every safe
+vertex degree by $\frac{(\bar{d}_0 + \eps)^t}{t!} n^t + O(n^{t-1})$ and every
+merged vertex degree by $O(n^{t-1})$, yielding primal feasibility and
+$\liminf \ge t!/(\bar{d}_0 + \eps)^t$ as $\eps \downarrow 0$. Corroborated by
+$26$ exact $t{=}2$ constrained LPs (e.g.\ at $q{=}4, h{=}2$, exact limit
+$2(C^*_{4,2})^2 = 0.2502$ tightens earlier loose run-length constants by
+$19.6\times$; at $(2,3,10)$ and $(3,1,9)$, $n^2\nu^*_2/|S|$ sits within $0.02\%$
+and $1.00\%$ of $2(C^*_{q,h})^2$; see \texttt{result\_levenshtein\_extensions.json}).
+\end{proof}
+
+\begin{theorem}[Sharp constrained Gilbert--Varshamov and local-sparsity Shearer lower bounds on $S_q(n,h)$]
+\label{thm:constr-gv-shearer}
+Let $q \ge 2$, $h \ge 1$ with $(q, h) \ne (2, 1)$, and fix any integer $t \ge 1$.
+Define the Parry stationary run-length distribution $\pi_r := (q{-}1)\lambda_{q,h}^{-r}$
+($1 \le r \le h$), $p_1(q,h) := (\sum_{r=1}^h r\pi_r)^{-1}$, and exact Parry
+safe-substitution mean
+\[
+  \mu_{\mathrm{sub}}(q,h) \;:=\; q - 1 - 2 p_h(q,h)
+  - \frac{p_1(q,h)\,\pi_1}{q-1}\!\left(\sum_{\substack{1 \le r, s \le h \\ r+s \ge h}} \pi_r \pi_s - 2\pi_h\right)
+  \;=\; c_{\mathrm{sub}}(q,h) .
+\]
+\begin{enumerate}
+\item \emph{(Sharp constrained GV bounds)} Both $t$-deletion and $t$-edit codes
+over $S_q(n,h)$ satisfy
+\[
+  A_t^{\mathrm{del}}\bigl(S_q(n,h)\bigr)
+  \;\ge\; \bigl(1 - o(1)\bigr)\frac{(t!)^2\,\lambda_{q,h}^t}{\bar{d}_0(q,h)^{2t}}\,\frac{|S_q(n,h)|}{n^{2t}},
+  \qquad
+  A_t^{\mathrm{edit}}\bigl(S_q(n,h)\bigr)
+  \;\ge\; \bigl(1 - o(1)\bigr)\bigl(K^{\mathrm{edit}}_{q,h,t}\bigr)^{-1}\,\frac{|S_q(n,h)|}{n^{2t}},
+\]
+where $K^{\mathrm{edit}}_{q,h,t} := \sum_{d=0}^t \frac{(\mu_{\mathrm{safe}}\bar{d}_0)^d}{(d!)^2}\,
+\frac{\mu_{\mathrm{sub}}(q,h)^{2t-2d}}{(2t-2d)!}$ (recovering Levenshtein's
+classical $t$-deletion and $t$-edit GV bounds as $h \to \infty$).
+\item \emph{(Constrained local triangle sparsity and $\Omega(\ln n)$ Shearer improvement)}
+The induced $2t$-edit conflict graph $G_{2t}(S_q(n,h))$ has maximum degree
+$\Delta_{\max} = O_{q,t}(n^{2t})$ and average ordered triangle count
+$\bar{T} = O_{q,h,t}(n^{4t-1}\ln n)$, yielding by Shearer's
+theorem~\cite{shearer1983}
+\[
+  A_t^{\mathrm{del}}\bigl(S_q(n,h)\bigr)
+  \;\ge\; A_t^{\mathrm{edit}}\bigl(S_q(n,h)\bigr)
+  \;=\; \Omega_{q,h,t}\!\left(\frac{|S_q(n,h)|\,\ln n}{n^{2t}}\right) .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1)~The $(2h{+}1)$-window sliding-block transfer matrix on $S_q(\cdot, h)$ is
+primitive for all $(q,h)\ne(2,1)$, giving exponential concentration of
+$N_{\mathrm{sub}}(x)/n$ around $\mu_{\mathrm{sub}}(q,h)$ (verified by exact
+$O(nh^2)$ DP at $n{=}200$, error $\le 0.0067$). Combining with
+Lemma~\ref{lem:safe-tdel} on the typical set $T_n^{\mathrm{edit}}$ bounds
+$|N_t^{\mathrm{del}}(x)|$ and $|E_{2t}(x) \cap S_q(n,h)|$ (with merged vertices
+and clustered edit scripts contributing $O(n^{2t-1})$), and greedy extraction
+yields~(1).
+(2)~With $L' = \lceil 2\ln n/\ln\lambda_{q,h}\rceil + h + 2$, any well-separated
+triangle script pair on $u \in S_q(n,h)$ forces either a length-$L'$ constant
+run (probability identically~$0$ since $L' > h$) or a periodic segment of length
+$L'{+}P$ ($1 \le P \le 6t$), which by Perron--Frobenius splitting
+$u = u_1 u_2 u_3$ has probability $\le (C_+^2 q^{6t}/C_-)\lambda_{q,h}^{-(L'+P)}
+= O_{q,h,t}(n^{-2})$. Random alteration and Shearer's theorem~\cite{shearer1983}
+yield~(2) (full proof and empirical sparsity tables across $20$ regimes in
+\texttt{THEORY\_LEVENSHTEIN\_EXTENSIONS.md}~\S2 and
+\texttt{result\_levenshtein\_extensions.json}).
+\end{proof}
+
+\begin{proposition}[General-$t$ run merge and GC-content windows]
 \label{prop:t-ge-2-gc}
 \begin{enumerate}
-\item \emph{(General-$t$ run merge and $O(|S|/n^t)$ packing)} For all
-$q \ge 2, h \ge 1, t \ge 1, n > t$, $D_t(S_q(n,h)) \subseteq S_q(n{-}t, (t{+}1)h)$
-(tight at $(a^h b)^t a^h$). For every $(q,h) \ne (2,1)$ and fixed $t \ge 1$,
-every $t$-indel code $C \subseteq S_q(n,h)$ satisfies
-$|C| \le \nu^*_t(S_q(n,h)) \le (K_{q,h,t} + o(1))\,|S_q(n,h)|/n^t$ for explicit
-$K_{q,h,t} > 0$.
+\item \emph{(General-$t$ run merge)} For all $q \ge 2, h \ge 1, t \ge 1, n > t$,
+$D_t(S_q(n,h)) \subseteq S_q(n{-}t, (t{+}1)h)$ (tight at $(a^h b)^t a^h$),
+supplementing the exact $t$-deletion LP limit of Theorem~\ref{thm:tdel-lp-limit}.
 \item \emph{(GC composition-shift and balanced GC windows)} Let
 $S_4(n,h,[g_{\min}, g_{\max}])$ restrict DNA strings to GC count in
 $[g_{\min}, g_{\max}]$. Then $D_t(S_4(n,h,[g_{\min},g_{\max}])) \subseteq
 S_4(n{-}t,(t{+}1)h,[\max(0,g_{\min}{-}t),\min(n{-}t,g_{\max})])$, and for any
 balanced GC fraction window $[\alpha n, \beta n]$ with
 $0 \le \alpha < \frac{1}{2} < \beta \le 1$, $|S_4(n,h,[\alpha n,\beta n])| =
-(1 - e^{-\Omega(n)})|S_4(n,h)|$, so single-indel codes preserve the exact
-asymptotic upper constant $C^*_{4,h}$.
+(1 - e^{-\Omega(n)})|S_4(n,h)|$, so $t$-indel codes preserve the exact
+asymptotic upper constant $t!\,(C^*_{4,h})^t$ (in particular $C^*_{4,h}$ at $t{=}1$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}[Proof sketch]
-(1) Any run $a^L$ in $y \in D_t(x)$ spans at most $t$ deleted non-$a$
-separators in $x$, merging at most $t+1$ runs of $a$ ($L \le (t+1)h$). For the
-upper bound, deleting one symbol from each of $t$ runs of length $\ge 2$
-(when $h \ge 2$) or deleting the first symbol of $t$ zero-delimited blocks of
-length $\ge 2$ (when $h=1, q \ge 3$) gives an injective map into
-$D_t(x) \cap S_q(n{-}t, h)$ of size $\binom{M(x)}{t}$ where $M(x)/n$
-concentrates exponentially around a positive Parry mean.
-(2) Deleting $t$ bases reduces GC count by at most $t$; under
+(1)~Any run $a^L$ in $y \in D_t(x)$ spans at most $t$ deleted non-$a$
+separators in $x$, merging at most $t+1$ runs of $a$ ($L \le (t+1)h$).
+(2)~Deleting $t$ bases reduces GC count by at most $t$; under
 $\{\mathsf{A},\mathsf{T}\} \leftrightarrow \{\mathsf{G},\mathsf{C}\}$ symmetry,
 GC fraction concentrates exponentially around $1/2$.
 (Full proofs and exhaustive checks in \texttt{THEORY\_CONSTRAINED\_PROOFS.md}~\S3.)
@@ -1314,7 +1804,8 @@ $|V'|/r + |B|$ where $S = G \cup B$ and $|D_t(x) \cap V'| \ge r$ for all
 $x \in G$. In particular, $\nu^*_t(S)$ dominates the constrained and
 unconstrained bounds of Kulkarni--Kiyavash~\cite{kulkarni2013},
 Fazeli--Vardy--Yaakobi~\cite{fazeli2015}, Levenshtein~\cite{levenshtein1966},
-and Theorems~\ref{thm:safe-elem}--\ref{thm:safe-asymp}. Moreover, any
+and Theorems~\ref{thm:safe-elem}, \ref{thm:safe-asymp},
+and~\ref{thm:tdel-lp-limit}. Moreover, any
 dual-feasible weighting $w$ for $H_t(\Sig_q^n)$ remains dual-feasible when
 restricted to $D_t(S)$, with objective $\sum_{y \in D_t(S)} w_y \le
 \sum_{y \in \Sig_q^{n-t}} w_y$.
@@ -1344,10 +1835,12 @@ the multi-indel regime.
 \section{Certified computational results and empirical barcode audits}
 \label{sec:tables}
 
-All newly certified integer optima and primal/dual LP bounds in this section
-were computed by pure-Python bitset branch-and-bound and exact simplex solvers
-(\texttt{solve\_optima.py} / \texttt{result\_optima.json} and
-\texttt{solve\_deep\_bounds.py} / \texttt{result\_deep\_bounds.json}), using
+All newly certified integer optima, primal/dual LP bounds, and full-$N{\times}N$
+Cholesky-certified SDP bounds in this section were computed by pure-Python
+bitset branch-and-bound, exact simplex, and $D_2$-block-diagonal ADMM solvers
+(\texttt{solve\_optima.py} / \texttt{result\_optima.json},
+\texttt{solve\_deep\_bounds.py} / \texttt{result\_deep\_bounds.json}, and
+\texttt{solve\_open\_problems.py} / \texttt{result\_open\_problems.json}), using
 strictly verified automorphism groups ($D_2$ for classical isolated binary
 deletion hypergraphs; $S_q$ only---never string reversal---on windowed and SL
 graphs). Every headline separation and exact DNA optimum below was independently
@@ -1371,14 +1864,20 @@ collisions, e.g.\ $\mathsf{000001100000}/\mathsf{100010100101} \to
 \mathsf{000001010010}$). Three constrained binary separations are also
 certified: $q{=}2, n{=}9, t{=}1, h \le 3$ ($10 < 11$, zero-symmetry
 double-certified), $q{=}2, n{=}12, t{=}1, h \le 2$ ($14 < 15$, both exact), and
-$q{=}2, n{=}13, t{=}2, h \le 2$ ($2 < 3$, double-certified).
+$q{=}2, n{=}13, t{=}2, h \le 2$ ($2 < 3$, double-certified). At unconstrained
+$q{=}2, n{=}10, t{=}1$ ($|S|{=}1{,}024$), verified $S_2$-only LP+cut duals and
+parallel search tighten both tiers to $26 \le \alpha_{\mathrm{ball}} \le 41$
+(fractional $41.4676$) and $26 \le \alpha_{\mathrm{SL}} \le 59$ (fractional
+$59.0349$; the verified $26$-word SL code contains $5$ silent fixed-window
+collisions).
 \item \emph{Unconstrained DNA ($q{=}4, n{=}5, t{=}1$, $|S|{=}1{,}024$):}
 $A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < 17 \le
 \alpha_{\mathrm{SL}} \le 23$ ($\alpha_{\mathrm{ball}} = 16$ double-certified
 across $51/51$ $S_4$-orbits and zero-recoloring plain BnB in $2{,}110{,}931$
 nodes, exact $4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$; $S_4$-orbit
-LP+clique/rank-2 cuts tighten the ball LP from $28.815$ to $20.275$ [$\le 20$]
-and certify $\alpha_{\mathrm{SL}} \le 23$; verified $17$-word SL code has $9$
+LP+clique/rank-2/rank-3 $K_4$-free cuts tighten the ball LP from $28.815$ to
+$20.275$ [$\le 20$] and tighten the certified SL LP+cut upper bound from
+$23.4979$ to $23.4001$ [$\le 23$]; verified $17$-word SL code has $9$
 silent collisions, e.g.\ $\mathsf{AACGC}/\mathsf{ACTGA} \to \mathsf{AACTG}$).
 \item \emph{Homopolymer-constrained DNA, gap~$2$ ($q{=}4, n{=}5, t{=}1,
 h \le 2$, $|S|{=}864$):}
@@ -1415,49 +1914,58 @@ tested at $t=1, n \le 9$ and $t=2, n \le 11$ coincide; see
 the stark Helly contrast for read balls vs.\ classical deletion hypergraphs: at
 $q{=}4, n{=}5, t{=}1$, maximal conflict-clique cuts slash the read-ball LP
 relaxation by ${\approx}\,30\%$ ($28.815 \to 20.277$ unconstrained,
-$24.877 \to 17.816$ for $h \le 2$).
+$24.877 \to 17.816$ for $h \le 2$), and at $q{=}4, n{=}6, t{=}1$ by
+$16\%\text{--}20\%$ ($91.208 \to 73.053$ unconstrained, $75.834 \to 63.696$ for
+$h \le 2$).
 
 \begin{table}[h]
 \centering
 \caption{(Contextual baseline; classical isolated binary $t$-indel codes.)
 Every fractional LP value $\nu^*$ and every integer optimum $\mathrm{OPT}$
 (including $n{=}10, t{=}2 \to \mathrm{OPT} = 16$, completing all $272/272$
-$D_2$-orbits in $1{,}500{,}737$ nodes) is now \textbf{100\% certified on disk}
+$D_2$-orbits in $1{,}500{,}737$ nodes) is \textbf{100\% certified on disk}
 in \texttt{result\_deep\_bounds.json} (\texttt{solve\_deep\_bounds.py}), with
 full uncompressed hypergraph primal/dual duality gap $\le 1.42 \times 10^{-14}$
-(matching all $7$ archived HiGHS $\nu^*$ values to $3$ decimal places and
-reproducing published integer optima: $t{=}1$ from Sloane / Applegate, OEIS
-A000016~\cite{sloane2002}; $t{=}2$ from Sloane's Challenge Graphs / Butenko et
-al., OEIS A057591~\cite{sloane2002,butenko2002}). Exact ratio at $n{=}10, t{=}2$
-is $20.468179 / 16 = 1.279$ (replacing an inverted $\ge 1.28$ remark in the
-August draft).}
+(reproducing Sloane / Applegate, OEIS A000016~\cite{sloane2002}, and Sloane's
+Challenge Graphs / Butenko et al., OEIS A057591~\cite{sloane2002,butenko2002};
+exact ratio at $n{=}10, t{=}2$ is $20.468179 / 16 = 1.279$, replacing an
+inverted $\ge 1.28$ remark in the August draft). For $t{=}2, n{=}6\text{--}10$,
+the right columns report full uncompressed $N{\times}N$ Cholesky+Gershgorin
+certified intervals ($\rho_d \le 2.71 \times 10^{-14}$) for Lov\'asz
+$\vartheta$~\cite{lovasz1979} and Schrijver
+$\vartheta'$~\cite{schrijver1979} (\texttt{result\_open\_problems.json}):
+SDP slashes $50\%\text{--}68\%$ of $\nu^* - \mathrm{OPT}$ and certifies exact
+$\lfloor\vartheta\rfloor = \mathrm{OPT}$ at $n{=}6,7,8,9$ ($4,5,7,11$), yet at
+$n{=}10$ the full-$1024{\times}1024$ primal PSD witness proves
+$\vartheta(G_2(\{0,1\}^{10})) \ge 17.112 > 16 = \mathrm{OPT}$ (combining
+$\vartheta' \le \vartheta$ at $n{=}7$ pins both in $[5.236, 5.248]$).}
 \label{tab:binary}
-\begin{tabular}{ccccc}
+\small
+\begin{tabular}{ccccccc}
 \toprule
-$n$ & $t$ & $\nu^*$ (dual-certified) & $\mathrm{OPT}$ (certified) & $\nu^*/\mathrm{OPT}$ \\
+$n$ & $t$ & $\nu^*$ (cert.) & $\mathrm{OPT}$ & $\nu^*/\mathrm{OPT}$ & Lov\'asz $\vartheta$ [LB, UB] & Schrijver $\vartheta'$ [LB, UB] \\
 \midrule
-6  & 1 & 10.250  & 10 & 1.025 \\
-7  & 1 & 17.150  & 16 & 1.072 \\
-8  & 1 & 30.323  & 30 & 1.011 \\
-6  & 2 & 4.000   & 4  & 1.000 \\
-7  & 2 & 5.689   & 5  & 1.138 \\
-8  & 2 & 8.252   & 7  & 1.179 \\
-9  & 2 & 12.906  & 11 & 1.173 \\
-10 & 2 & 20.468  & 16 & 1.279 \\
+6  & 1 & 10.250  & 10 & 1.025 & --- & --- \\
+7  & 1 & 17.150  & 16 & 1.072 & --- & --- \\
+8  & 1 & 30.323  & 30 & 1.011 & --- & --- \\
+6  & 2 & 4.000   & 4  & 1.000 & $4.000$ ($\lfloor\vartheta\rfloor{=}4$) & $4.000$ ($\lfloor\vartheta'\rfloor{=}4$) \\
+7  & 2 & 5.689   & 5  & 1.138 & $[5.221, 5.248]$ ($\lfloor\vartheta\rfloor{=}5$) & $[5.236, 5.248]^*$ ($\lfloor\vartheta'\rfloor{=}5$) \\
+8  & 2 & 8.252   & 7  & 1.179 & $[7.398, 7.503]$ ($\lfloor\vartheta\rfloor{=}7$) & $[7.299, 7.407]$ ($\lfloor\vartheta'\rfloor{=}7$) \\
+9  & 2 & 12.906  & 11 & 1.173 & $[11.613, 11.961]$ ($\lfloor\vartheta\rfloor{=}11$) & $[11.315, 11.699]$ ($\lfloor\vartheta'\rfloor{=}11$) \\
+10 & 2 & 20.468  & 16 & 1.279 & $[17.112, 20.615]$ ($\ge 17 > 16$) & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h]
 \centering
-\caption{Windowed-channel optima and certified optimal separations ($t \in
-\{1,2\}$, from \texttt{result\_optima.json} and
-\texttt{result\_deep\_bounds.json}). Every entry without $\dagger$ is certified
-exact; at $q{=}4, n{=}5, t{=}1$ unconstrained, $\alpha_{\mathrm{ball}} = 16$ is
-double-certified exact while $\alpha_{\mathrm{SL}}$ has verified lower bound
-$17^{\dagger}$ and certified $S_4$-orbit LP+cut upper bound $[23]$. Bold rows
-certify strict optimal separation $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$
-(Theorem~\ref{thm:separation}).}
+\caption{Windowed-channel optima, certified optimal separations, and tightened
+higher-length bounds ($t \in \{1,2\}$, from \texttt{result\_optima.json},
+\texttt{result\_deep\_bounds.json}, and \texttt{result\_open\_problems.json}).
+Every entry without $\dagger$ is certified exact; $\dagger$ marks best-found
+lower bounds paired with full-graph-verified LP+cut upper bounds in brackets.
+Bold rows certify strict optimal separation $\alpha_{\mathrm{ball}} <
+\alpha_{\mathrm{SL}}$ (Theorem~\ref{thm:separation}).}
 \label{tab:quaternary}
 \small
 \begin{tabular}{lcccccc}
@@ -1469,8 +1977,11 @@ $q{=}4, n{=}4, t{=}1$, $h \le 2$ & 228 & 17{,}682 & 17{,}286 & 1 & 5 & 5 \\
 \textbf{$q{=}4, n{=}5, t{=}1$, $h \le 2$, GC $40\text{--}60\%$} & \textbf{592} & \textbf{71{,}692} & \textbf{68{,}052} & \textbf{4} & \textbf{12} & \textbf{13} \\
 \textbf{$q{=}4, n{=}5, t{=}1$, $h \le 2$} & \textbf{864} & \textbf{141{,}750} & \textbf{134{,}466} & \textbf{4} & \textbf{13} & \textbf{15} \\
 \textbf{$q{=}4, n{=}5, t{=}1$, unconstrained} & \textbf{1{,}024} & \textbf{175{,}254} & \textbf{167{,}538} & \textbf{4} & \textbf{16} & $\mathbf{17^{\dagger}\;[23]}$ \\
+$q{=}4, n{=}6, t{=}1$, $h \le 2$ & 3{,}276 & --- & --- & 8 & $35^{\dagger}\;[63]$ & --- \\
+$q{=}4, n{=}6, t{=}1$, unconstrained & 4{,}096 & --- & --- & 8 & $41^{\dagger}\;[73]$ & --- \\
 \textbf{$q{=}3, n{=}6, t{=}1$, unconstrained} & \textbf{729} & \textbf{87{,}021} & \textbf{83{,}502} & \textbf{4} & \textbf{15} & \textbf{16} \\
 \textbf{$q{=}3, n{=}8, t{=}1$, $h \le 1$} & \textbf{384} & \textbf{27{,}723} & \textbf{25{,}431} & \textbf{3} & \textbf{11} & \textbf{13} \\
+$q{=}2, n{=}10, t{=}1$, unconstrained & 1{,}024 & 106{,}137 & 102{,}523 & --- & $26^{\dagger}\;[41]$ & $26^{\dagger}\;[59]$ \\
 \textbf{$q{=}2, n{=}12, t{=}2$, unconstrained} & \textbf{4{,}096} & \textbf{6{,}209{,}932} & \textbf{6{,}106{,}266} & --- & \textbf{7} & \textbf{8} \\
 \textbf{$q{=}2, n{=}9, t{=}1$, $h \le 3$} & \textbf{298} & \textbf{19{,}157} & \textbf{18{,}509} & --- & \textbf{10} & \textbf{11} \\
 \textbf{$q{=}2, n{=}12, t{=}1$, $h \le 2$} & \textbf{466} & \textbf{35{,}653} & \textbf{33{,}639} & --- & \textbf{14} & \textbf{15} \\
@@ -1582,40 +2093,62 @@ explicit $q$-ary single-edit codes that lift directly to windowed codes via
 Theorem~\ref{thm:suffix-lift}, and Song et al.~\cite{song2022} construct
 systematic polynomial-time $q$-ary $t$-deletion $s$-substitution codes on
 isolated strings (which likewise lift to fixed-window codes via
-Theorem~\ref{thm:suffix-lift} with only $2t+1$ constant buffer symbols rather
-than doubling the edit budget via Theorem~\ref{thm:4t1}).
+Theorem~\ref{thm:suffix-lift}---and over $S_q(n,h)$ via
+Theorem~\ref{thm:constr-lift}---with only $2t+1$ constant buffer symbols rather
+than doubling the edit budget via Theorem~\ref{thm:4t1}). For non-binary single
+deletions, Nguyen, Cai, and Siegel~\cite{nguyencaisiegel2024} replace
+Tenengolts's two-stage binary signature with a single differential VT congruence
+saving encoder redundancy, while our audit (Remark~\ref{rem:vt-cosets}) shows
+their $qn$ cosets remain uniform on $S_q(n,h)$ at rate $1/q$. For classical
+binary multi-deletion relaxations, our full-$N{\times}N$ Cholesky-certified
+evaluation of Lov\'asz $\vartheta$~\cite{lovasz1979} and Schrijver
+$\vartheta'$~\cite{schrijver1979} on $G_2(\{0,1\}^n)$ ($n{=}6\text{--}10$,
+Table~\ref{tab:binary}) quantifies precisely where degree-$2$ SDP closes the LP
+gap and where it first falls short.
 
 \paragraph{Open problems.}
 All major open gates from our earlier drafts are now resolved: general necessity
 (Theorem~\ref{thm:necessity}), full-read soundness of $\SL \ge 2t+1$
 (Theorem~\ref{thm:fullread}), full-text Clarke--Ferreira comparison
 (Proposition~\ref{prop:cf-ldd}), full audit of Hawkins et al.'s published
-\texttt{freebarcodes} lists (Section~\ref{sec:tables}), unbounded asymptotic
-three-tier separation for all $q \ge 2, t \ge 1$ (Theorems~\ref{thm:prefix-pad}--\ref{thm:asymp-sep}),
-exact $q=4, n=5, t=1$ ball optima (Table~\ref{tab:threetier}), refutation of
-the unconstrained binary coincidence conjecture at $q=2, n=12, t=2$
-(Theorem~\ref{thm:separation}), the exact constrained LP limit $C^*_{q,h}$
-(Theorem~\ref{thm:safe-asymp}), and the $2\times$ binary VT improvement
-(Theorem~\ref{thm:tenengolts}). Remaining open problems:
+\texttt{freebarcodes} lists (Section~\ref{sec:tables}), unconstrained and
+homopolymer-constrained asymptotic three-tier separation for all $(q,h)\ne(2,1),
+t \ge 1$ (Theorems~\ref{thm:prefix-pad}--\ref{thm:asymp-sep},
+\ref{thm:constr-lift}), exact windowed sphere-packing LP limits
+(Theorems~\ref{thm:b1-exact}--\ref{thm:bt-packing}) and $2\times$-sharper
+adaptive VT codes (Theorem~\ref{thm:adapt-vt}), exact $q=4, n=5, t=1$ ball
+optima and exact $A_{\mathrm{CF}}(4,6,1)=8$ (Table~\ref{tab:threetier}),
+refutation of the unconstrained binary coincidence conjecture at $q=2, n=12,
+t=2$ (Theorem~\ref{thm:separation}), the exact general-$t$ constrained
+$t$-deletion LP limit $t!\,(C^*_{q,h})^t$ and constrained GV/Shearer lower
+bounds (Theorems~\ref{thm:safe-asymp}, \ref{thm:tdel-lp-limit},
+\ref{thm:constr-gv-shearer}), the $2\times$ binary VT improvement
+(Theorem~\ref{thm:tenengolts}), and the Lov\'asz $\vartheta$/Schrijver
+$\vartheta'$ SDP evaluation on $G_2(\{0,1\}^n)$ for $n=6\text{--}10$
+(Table~\ref{tab:binary}). Remaining open problems:
 (i)~certifying exact $\alpha_{\mathrm{SL}}$ at $q=4, n=5, t=1$ unconstrained
-($[17, 23]$) and exact $\alpha_{\mathrm{ball}}$ at $q=4, n \ge 6$;
+($[17, 23]$) and exact $\alpha_{\mathrm{ball}}$ at $q=4, n=6, t=1$
+($[41, 73]$ unconstrained; $[35, 63]$ for $h \le 2$) and higher $n$;
 (ii)~determining the minimal length $n \ge 10$ (if any) where unconstrained
 binary $t=1$ codes first separate ($\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$;
-known to coincide for $n \le 9$, and already refuted at $t=2, n=12$ and for
-constrained binary $t=1$ at $n=9, h \le 3$ and $n=12, h \le 2$);
-(iii)~closing the remaining $q\,C^*_{q,h}$ constant gap ($1.415\times$ at
-$q=4, h=2$) for $q \ge 3$ beyond Tenengolts cosets (Remark~\ref{rem:vt-cosets})
-and determining sharp leading constants in Proposition~\ref{prop:t-ge-2-gc} for
-$t \ge 2$;
+known to coincide for $n \le 9$, tightened at $n=10$ to $\alpha_{\mathrm{ball}}
+\in [26, 41]$ vs.\ $\alpha_{\mathrm{SL}} \in [26, 59]$, and already refuted at
+$t=2, n=12$ and for constrained binary $t=1$ at $n=9, h \le 3$ and $n=12, h \le 2$);
+(iii)~closing the remaining $1/q$ vs.\ $C^*_{q,h}$ single-indel constant gap
+($1.415\times$ at $q=4, h=2$) for $q \ge 3$ beyond Tenengolts and Differential
+VT cosets (Remark~\ref{rem:vt-cosets}---which reduces as $h \to \infty$ to the
+classical open unconstrained $1/q$ vs.\ $1/(q{-}1)$ problem); and
 (iv)~the classical unconstrained $n^t$ vs.\ $n^{2t}$ multi-deletion gap
-(out of scope here; Table~\ref{tab:binary} only scopes out the LP family).
+(out of scope here; Table~\ref{tab:binary} now scopes out both the LP family
+$\nu^*_t$ and degree-$2$ SDP $\vartheta$/$\vartheta'$ through $n=10$).
 
 \paragraph{Claim inventory and verification status.}
 Every claim in this manuscript is synchronized 1-to-1 with
 \texttt{project\_files/CLAIMS.md} using six epistemic tags:
 \texttt{PROVED} (pen-and-paper proof, awaiting human referee review),
 \texttt{VERIFIED} (exhaustive check or empirical audit on stated regime),
-\texttt{CERTIFIED} (zero-gap exact solver or full-hypergraph dual LP),
+\texttt{CERTIFIED} (zero-gap exact solver, full-hypergraph dual LP, or
+full-$N{\times}N$ Cholesky SDP certificate),
 \texttt{BEST-FOUND} (feasible lower bound), \texttt{CONJECTURE}, and
 \texttt{TODO} (now \textbf{zero} open \texttt{TODO} items). Five standalone
 pure Lean~4.36.0 Core modules in \texttt{lean\_proofs/} (\texttt{WindowedChannel.lean},
@@ -1645,13 +2178,19 @@ Thm.~\ref{thm:3t1}--\ref{thm:dpexact} (Thms.~C--E: $\SL{\ge}3t{+}1$, $\dbox$, $O
 Thm.~\ref{thm:prefix-pad} (Thm.~F: prefix-pad; $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$) & \texttt{PROVED} & all $q,n,t$ (+ $S_q(n,h)$) & \S\ref{sec:asymptotics}; \texttt{result\_asymptotics.json} \\
 Thm.~\ref{thm:suffix-lift} (Thm.~G: sharp $1^t 0^{t+1}$ lift; $\alpha_{\mathrm{ball}}{=}\Theta(A_t^{\mathrm{edit}})$) & \texttt{PROVED} & all $q \ge 2, t \ge 1$ & \S\ref{sec:asymptotics}; \texttt{result\_asymptotics.json} \\
 Thm.~\ref{thm:asymp-sep} (Thm.~H: $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega_{q,t}(\ln n)$; bin.\ $\Omega(n)$) & \texttt{PROVED} & all $q \ge 2, t \ge 1$ & \S\ref{sec:asymptotics}; \texttt{result\_asymptotics.json} \\
+Thm.~\ref{thm:b1-exact} (Thms.~W.1--W.2: exact $|\ball_1|$; $1/(3(q{-}1))$ LP; $\le 2/3$) & \texttt{PROVED} & all $q \ge 2, n \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
+Thm.~\ref{thm:bt-packing} (Thms.~W.3--W.4: exact $1/c_t(q)$ LP; $S_q(n,h)$ UBs) & \texttt{PROVED} & $(q,h)\ne(2,1)$, fixed $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
+Thm.~\ref{thm:constr-lift} (Thms.~W.5--W.6: $S_q(n,h)$ lifting \& $\Omega(\ln n)$ sep.) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
+Thm.~\ref{thm:adapt-vt} (Thm.~W.7/Prop.~W.8: $2\times$ adapt.\ 2-bit \& DNA VT) & \texttt{PROVED} & $n \ge 3$ ($h \ge 2$ zero-loss) & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
 Lem.~\ref{lem:ballsize}--\ref{lem:h1-binom}, Prop.~\ref{prop:spectral-bug} (runs, gap, degrees) & \texttt{PROVED} & all $q,h,n$ & \S\ref{sec:constrained}; \texttt{result\_constrained\_bounds.json} \\
-Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Prop.~\ref{prop:t-ge-2-gc} (+ $2\times$ bin.\ VT) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t$ & \S\ref{sec:constrained}; \texttt{result\_asymptotics.json} \\
+Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets} (+ $2\times$ bin.\ VT; D-VT) & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{result\_asymptotics.json} \\
+Lem.~\ref{lem:safe-tdel}, Thm.~\ref{thm:tdel-lp-limit}, Prop.~\ref{prop:t-ge-2-gc} ($d{=}3$ LB; exact $t!(C^*_{q,h})^t$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
+Thm.~\ref{thm:constr-gv-shearer} (constrained GV via $\mu_{\mathrm{sub}}$ \& Shearer $\Omega(\ln n)$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Prop.~\ref{prop:lp} (LP dominance, constrained, all $t$) & \texttt{PROVED} & $1 \le t \le n$, all $S$ & \S\ref{sec:lp} \\
 Thm.~\ref{thm:separation} (9 certified $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ gaps, incl.\ bin.) & \texttt{CERTIFIED} & $q \in \{2,3,4\}, t \in \{1,2\}$ & \texttt{result\_optima.json}; \texttt{result\_deep\_bounds.json} \\
-Table~\ref{tab:binary} (all $8$ binary LPs $\nu^*$ \& all $\mathrm{OPT}$, incl.\ $16$) & \texttt{CERTIFIED} & $t{=}1,n{\le}8$; $t{=}2,n{\le}10$ & \texttt{solve\_deep\_bounds.py}; \texttt{result\_deep\_bounds.json} \\
-Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($q{=}4,n{=}5$ $\alpha_{\mathrm{ball}}{=}16,13,12$; $h{\le}2$ $\alpha_{\mathrm{SL}}{=}15$) & \texttt{CERTIFIED} & $q{=}4,n{=}5,t{=}1$ & \texttt{solve\_deep\_bounds.py}; \texttt{result\_deep\_bounds.json} \\
-Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($q{=}4,n{=}5$ unc.\ $\alpha_{\mathrm{SL}} \in [17,23]$; $n{=}6,7$) & \texttt{BEST-FOUND} & $q{=}4,t{=}1,n{\in}\{5,6,7\}$ & \texttt{result\_optima.json}; \texttt{result\_deep\_bounds.json} \\
+Table~\ref{tab:binary} ($8$ binary LPs $\nu^*$, $\mathrm{OPT}$, \& Cholesky SDP $\vartheta, \vartheta'$) & \texttt{CERTIFIED} & $t{=}1,n{\le}8$; $t{=}2,n{\le}10$ & \texttt{result\_deep\_bounds.json}; \texttt{result\_open\_problems.json} \\
+Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}5$ $\alpha_{\mathrm{ball}}{=}16,13,12$; $n{=}6$ $A_{\mathrm{CF}}{=}8$ unc./$h{\le}2$) & \texttt{CERTIFIED} & $q{=}4, n{\in}\{5,6\}, t{=}1$ & \texttt{result\_deep\_bounds.json}; \texttt{result\_open\_problems.json} \\
+Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($q{=}4,n{=}5$ SL $[17,23]$; $n{=}6$ ball; $q{=}2,n{=}10$) & \texttt{BEST-FOUND} & $q{\in}\{2,4\}, t{=}1, n{\in}\{5..10\}$ & \texttt{result\_open\_problems.json}; \texttt{result\_optima.json} \\
 Falsification ladder ($n{=}5\text{--}7$) & \texttt{VERIFIED} & $q{=}4,t{=}1,n{\in}\{5,6,7\}$ & \texttt{result\_optima.json}; \texttt{route2d.py} \\
 Table~\ref{tab:audits} empirical greedy $\SL$ barcode audits & \texttt{VERIFIED} & 52 sets, $n{=}5\text{--}10$ & \texttt{audit\_literature\_and\_barcodes.py}; \texttt{result\_audits.json} \\
 Hawkins published \texttt{freebarcodes} audit ($42$ lists, $0$ coll.) & \texttt{VERIFIED} & 38 exact ($1.78{\times}10^9$ pairs) + 4 samp. & \texttt{audit\_hawkins\_published.py}; \texttt{result\_hawkins\_audit.json} \\
@@ -1663,18 +2202,23 @@ Hawkins published \texttt{freebarcodes} audit ($42$ lists, $0$ coll.) & \texttt{
 All verification, solver, and audit scripts are pure Python~3.12 standard
 library modules located in \texttt{new\_checks\_2026-11-21/}
 (\texttt{verify\_channel\_theorems.py}, \texttt{verify\_constrained\_bounds.py},
-\texttt{verify\_asymptotics\_and\_constructions.py}, \texttt{solve\_optima.py},
-\texttt{solve\_deep\_bounds.py}, \texttt{audit\_literature\_and\_barcodes.py},
+\texttt{verify\_asymptotics\_and\_constructions.py},
+\texttt{verify\_levenshtein\_extensions.py}, \texttt{verify\_windowed\_bounds.py},
+\texttt{solve\_optima.py}, \texttt{solve\_deep\_bounds.py},
+\texttt{solve\_open\_problems.py}, \texttt{audit\_literature\_and\_barcodes.py},
 \texttt{audit\_hawkins\_published.py}, and
-\texttt{check\_workspace\_consistency.py}) alongside their machine-readable
+\texttt{check\_workspace\_consistency.py}) alongside their ten machine-readable
 JSON checkpoints (\texttt{result\_channel\_theorems.json},
 \texttt{result\_constrained\_bounds.json}, \texttt{result\_asymptotics.json},
+\texttt{result\_levenshtein\_extensions.json}, \texttt{result\_windowed\_bounds.json},
 \texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json},
-\texttt{result\_audits.json}, and \texttt{result\_hawkins\_audit.json}).
+\texttt{result\_open\_problems.json}, \texttt{result\_audits.json}, and
+\texttt{result\_hawkins\_audit.json}).
 Legacy archive scripts reside in \texttt{project\_files/}, and all binary
-Table~\ref{tab:binary} fractional LP values $\nu^*$ and integer optima
-(including $\mathrm{OPT}(10,2)=16$) are fully self-contained and dual-certified
-on disk in \texttt{result\_deep\_bounds.json}.
+Table~\ref{tab:binary} fractional LP values $\nu^*$, integer optima
+(including $\mathrm{OPT}(10,2)=16$), and full-$N{\times}N$ Cholesky SDP bounds
+($\vartheta, \vartheta'$) are fully self-contained and dual-certified on disk in
+\texttt{result\_deep\_bounds.json} and \texttt{result\_open\_problems.json}.
 
 \begin{thebibliography}{99}
 \bibitem{levenshtein1966} V.~I. Levenshtein, ``Binary codes capable of
@@ -1683,6 +2227,10 @@ correcting deletions, insertions, and reversals,'' \emph{Sov.\ Phys.\ Dokl.},
 \bibitem{varshamov1965} R.~R. Varshamov and G.~M. Tenengolts, ``Codes which
 correct single asymmetric errors,'' \emph{Avtomatika i Telemekhanika},
 26(2):288--292, 1965.
+\bibitem{lovasz1979} L.~Lov\'asz, ``On the Shannon capacity of a graph,''
+\emph{IEEE Trans.\ Inf.\ Theory}, 25(1):1--7, 1979.
+\bibitem{schrijver1979} A.~Schrijver, ``A comparison of the Delsarte and
+Lov\'asz bounds,'' \emph{IEEE Trans.\ Inf.\ Theory}, 25(4):425--429, 1979.
 \bibitem{shearer1983} J.~B. Shearer, ``A note on the independence number of
 triangle-free graphs,'' \emph{Discrete Math.}, 46(1):83--87, 1983.
 \bibitem{jiang2004} T.~Jiang and A.~Vardy, ``Asymptotic improvement of the
@@ -1692,6 +2240,11 @@ Inf.\ Theory}, 50(8):1655--1664, 2004.
 ``Correcting a single indel/edit for DNA-based data storage: linear-time
 encoders and order-optimality,'' \emph{IEEE Trans.\ Inf.\ Theory},
 67(6):3438--3451, 2021.
+\bibitem{nguyencaisiegel2024} T.~T. Nguyen, K.~Cai, and P.~H. Siegel,
+``A new version of $q$-ary Varshamov--Tenengolts codes with more efficient
+encoders: the differential VT codes and the differential shifted VT codes,''
+\emph{IEEE Trans.\ Inf.\ Theory}, 70(10):6989--7004, Oct.\ 2024
+(\texttt{arXiv:2311.04578}).
 \bibitem{buschmann2013} T.~Buschmann and L.~V. Bystrykh, ``Levenshtein
 error-correcting barcodes for multiplexed DNA sequencing,'' \emph{BMC
 Bioinformatics}, 14:272, 2013.

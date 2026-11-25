@@ -1,4 +1,4 @@
-"""Workspace consistency, LaTeX static integrity, JSON-to-table parity (Phases 1-3),
+"""Workspace consistency, LaTeX static integrity, JSON-to-table parity (Phases 1-4, all 10 checkpoints),
 stale-claim / zero-TODO enforcement, and Python import-safety verifier for `slcodes`.
 
 Pure Python 3.12 standard library, import-safe.
@@ -108,6 +108,9 @@ def check_json_table_parity(tex_path: Path) -> dict:
     hawk = json.loads((CHECKS / "result_hawkins_audit.json").read_text(encoding="utf-8"))
     asy = json.loads((CHECKS / "result_asymptotics.json").read_text(encoding="utf-8"))
     deep = json.loads((CHECKS / "result_deep_bounds.json").read_text(encoding="utf-8"))
+    lev_ext = json.loads((CHECKS / "result_levenshtein_extensions.json").read_text(encoding="utf-8"))
+    win_bnd = json.loads((CHECKS / "result_windowed_bounds.json").read_text(encoding="utf-8"))
+    open_p = json.loads((CHECKS / "result_open_problems.json").read_text(encoding="utf-8"))
 
     checks = []
 
@@ -247,6 +250,114 @@ def check_json_table_parity(tex_path: Path) -> dict:
     assert t4_h2["alpha_SL_bnb"]["status"] == "CERTIFIED" and t4_h2["alpha_SL_bnb"]["lower_bound"] == 15
     assert_in_tex("deep:q4_n5_h2:ball_cert", str(t3_h2["alpha_ball"]["lower_bound"]))
     assert_in_tex("deep:q4_n5_h2:sl_cert", str(t4_h2["alpha_SL_bnb"]["lower_bound"]))
+
+    # 8. Phase 4 — General-t Constrained Levenshtein Extensions (result_levenshtein_extensions.json)
+    s_tdel = lev_ext["safe_t_deletion_bounds"]
+    assert s_tdel["status"] == "PASS"
+    assert s_tdel["d3_injectivity_failures"] == 0 and s_tdel["d3_membership_failures"] == 0
+    assert s_tdel["d3_numeric_failures"] == 0 and s_tdel["h1_d2_failures"] == 0
+    assert s_tdel["elem_h_ge_2_failures"] == 0 and s_tdel["safe_t_del_upper_bound_failures"] == 0
+    assert_in_tex("lev_ext:safe_t_del:checks", str(s_tdel["total_string_t_checks"]))
+    assert_in_tex("lev_ext:d2_map_witness", s_tdel["d2_map_escapes_minimal_witnesses"][0]["x"])
+    assert_in_tex("lev_ext:d2_num_witness", s_tdel["d2_numeric_ineq_minimal_witnesses"][0]["x"])
+
+    t_ins = lev_ext["t_insertion_degrees_and_mh"]
+    assert t_ins["status"] == "PASS" and t_ins["mh_stability_violations"] == 0
+    assert t_ins["safe_deg_ub_violations"] == 0 and t_ins["merged_deg_ub_violations"] == 0
+    assert_in_tex("lev_ext:mh_pairs", str(t_ins["mh_stability_pairs_checked"]))
+
+    t2_lps = lev_ext["small_n_t2_constrained_lps"]
+    assert t2_lps["status"] == "PASS" and t2_lps["num_cases"] == 26
+    assert_in_tex("lev_ext:t2_lp_count", str(t2_lps["num_cases"]))
+
+    gv_tbl = lev_ext["parry_mu_sub_and_gv_bounds"]
+    assert gv_tbl["status"] == "PASS"
+    gv_42 = next(r for r in gv_tbl["parry_and_gv_table"] if (r["q"], r["h"]) == (4, 2))
+    assert_in_tex("lev_ext:q4_h2_t2_limit", f"{gv_42['bounds_by_t']['t=2']['lp_upper_const_t_fact_Cstar_t']:.4f}")
+
+    dvt = lev_ext["dvt_constrained_audit"]
+    assert dvt["status"] == "PASS"
+    dvt_42_12 = next(r for r in dvt["constrained_dvt_cosets"] if (r["q"], r["h"], r["n"]) == (4, 2, 12))
+    dvt_43_12 = next(r for r in dvt["constrained_dvt_cosets"] if (r["q"], r["h"], r["n"]) == (4, 3, 12))
+    assert_in_tex("lev_ext:dvt_q4_h2_n12_ratio", f"{dvt_42_12['max_over_avg']:.6f}")
+    assert_in_tex("lev_ext:dvt_q4_h2_n12_S", str(dvt_42_12["size_S"]))
+    assert_in_tex("lev_ext:dvt_q4_h3_n12_ratio", f"{dvt_43_12['max_over_avg']:.6f}")
+
+    # 9. Phase 4 — Windowed Sphere-Packing Bounds & Constrained Lifting (result_windowed_bounds.json)
+    assert win_bnd["meta"]["all_assertions_passed"] is True
+    sec1 = win_bnd["section1_b1_exact"]
+    assert sec1["formula_violations"] == 0 and sec1["symmetry_violations"] == 0
+    assert_in_tex("win_bnd:b1_checked", str(sec1["total_strings_checked"]))
+
+    lp_u1 = next(r for r in win_bnd["section2_general_t_and_lp"]["lp_unconstrained_t1"] if (r["q"], r["n"]) == (4, 5))
+    assert_in_tex("win_bnd:nu_ball_4_5_1", f"{lp_u1['nu_star_ball']:.6f}")
+
+    parry_c = {(r["q"], r["h"]): r for r in win_bnd["section3_constrained_windowed"]["parry_constants"]}
+    assert_in_tex("win_bnd:ub_q4_h2", f"{parry_c[(4, 2)]['best_windowed_ub_t1']:.4f}")
+    assert_in_tex("win_bnd:ub_q3_h1", f"{parry_c[(3, 1)]['best_windowed_ub_t1']:.4f}")
+    assert_in_tex("win_bnd:ub_q4_h1", f"{parry_c[(4, 1)]['best_windowed_ub_t1']:.4f}")
+    lp_c425 = next(r for r in win_bnd["section3_constrained_windowed"]["lp_constrained_t1"] if (r["q"], r["h"], r["n"]) == (4, 2, 5))
+    assert_in_tex("win_bnd:nu_ball_q4_h2_n5", f"{lp_c425['nu_star_all']:.3f}")
+
+    sec4 = win_bnd["section4_constrained_lifting"]
+    assert sec4["telescoping_lemma_q2_h2_violations"] == 0
+    assert_in_tex("win_bnd:shortest_q3_h1_t2", sec4["shortest_t2_constrained_suffixes"]["q3_h1_t2"]["sample_witnesses"][0])
+    assert_in_tex("win_bnd:shortest_q2_h2_t2", sec4["shortest_t2_constrained_suffixes"]["q2_h2_t2"]["sample_witnesses"][1])
+
+    sec5 = win_bnd["section5_explicit_t1_codes"]
+    assert all(r["violating_cosets"] == 0 for r in sec5["binary_adaptive_2bit_vt_unconstrained"])
+    assert all(r["violating_cosets"] == 0 for r in sec5["binary_adaptive_2bit_vt_constrained"])
+    c_b9 = next(r for r in sec5["binary_adaptive_2bit_vt_constrained"] if (r["h"], r["n"]) == (2, 9))
+    c_b11 = next(r for r in sec5["binary_adaptive_2bit_vt_constrained"] if (r["h"], r["n"]) == (2, 11))
+    assert c_b9["best_size"] == 6 and c_b11["best_size"] == 10
+
+    # 10. Phase 4 — Open Problems: Cholesky SDPs, DNA q=4 n=6, DNA q=4 n=5 SL, Binary n=10 (result_open_problems.json)
+    sdp = open_p["task1_lovasz_theta_p5"]
+    for row in sdp["lovasz_theta"]:
+        assert row["full_cholesky_verified"] is True
+        if row["n"] == 6:
+            assert_in_tex("open_p:theta:n6", f"{row['certified_dual_ub']:.3f}")
+        else:
+            assert_in_tex(f"open_p:theta:n{row['n']}:lb", f"{row['certified_primal_lb']:.3f}")
+            assert_in_tex(f"open_p:theta:n{row['n']}:ub", f"{row['certified_dual_ub']:.3f}")
+    for row in sdp["schrijver_theta_prime"]:
+        assert row["full_cholesky_verified"] is True
+        if row["n"] == 6:
+            assert_in_tex("open_p:theta_p:n6", f"{row['certified_dual_ub']:.3f}")
+        elif row["n"] == 7:
+            assert_in_tex("open_p:theta_p:n7:lb", f"{row['certified_primal_lb']:.3f}")
+        else:
+            assert_in_tex(f"open_p:theta_p:n{row['n']}:lb", f"{row['certified_primal_lb']:.3f}")
+            assert_in_tex(f"open_p:theta_p:n{row['n']}:ub", f"{row['certified_dual_ub']:.3f}")
+
+    q4_n5_sl = open_p["task2_q4_open_problems"]["q4_n5_t1_unconstrained_sl"]
+    assert q4_n5_sl["lp_cut_certificate"]["full_graph_verified"] is True
+    assert_in_tex("open_p:q4_n5_sl:frac_ub", f"{q4_n5_sl['lp_cut_certificate']['final_dual_frac_ub']:.4f}")
+
+    q4_n6 = open_p["task2_q4_open_problems"]["q4_n6_t1"]
+    for reg in ("unconstrained", "h_le_2"):
+        d = q4_n6[reg]
+        assert d["A_CF"]["status"] == "CERTIFIED" and d["A_CF"]["lower_bound"] == 8 and d["A_CF"]["verified_cf"] is True
+        assert d["alpha_ball"]["verified_ball"] is True and d["alpha_ball"]["lp_cut_certificate"]["full_graph_verified"] is True
+        assert_in_tex(f"open_p:q4_n6_{reg}:ambient", str(d["ambient_size"]))
+        assert_in_tex(f"open_p:q4_n6_{reg}:A_CF_nodes", str(d["A_CF"]["nodes"]))
+        assert_in_tex(f"open_p:q4_n6_{reg}:ball_lb", str(d["alpha_ball"]["lower_bound"]))
+        assert_in_tex(f"open_p:q4_n6_{reg}:ball_ub", str(d["alpha_ball"]["certified_upper_bound"]))
+        assert_in_tex(f"open_p:q4_n6_{reg}:ratio", f"{d['alpha_ball']['lb_over_A_CF']:.3f}")
+        assert_in_tex(f"open_p:q4_n6_{reg}:nu_star", f"{d['alpha_ball']['lp_cut_certificate']['base_lp_nu_star']:.3f}")
+        assert_in_tex(f"open_p:q4_n6_{reg}:clique_ub", f"{d['alpha_ball']['lp_cut_certificate']['final_dual_frac_ub']:.3f}")
+
+    bin10 = open_p["task3_binary_n10_t1"]
+    assert bin10["s2_automorphism_verified"] is True
+    assert bin10["alpha_ball"]["verified_ball"] is True and bin10["alpha_SL"]["verified_sl"] is True
+    assert_in_tex("open_p:bin10:edges_ball", str(bin10["ball_conflict_edges"]))
+    assert_in_tex("open_p:bin10:edges_sl", str(bin10["sl_conflict_edges"]))
+    assert_in_tex("open_p:bin10:ball_lb", str(bin10["alpha_ball"]["lower_bound"]))
+    assert_in_tex("open_p:bin10:ball_ub", str(bin10["alpha_ball"]["certified_upper_bound"]))
+    assert_in_tex("open_p:bin10:ball_frac", f"{bin10['alpha_ball']['lp_cut_certificate']['final_dual_frac_ub']:.4f}")
+    assert_in_tex("open_p:bin10:sl_lb", str(bin10["alpha_SL"]["lower_bound"]))
+    assert_in_tex("open_p:bin10:sl_ub", str(bin10["alpha_SL"]["certified_upper_bound"]))
+    assert_in_tex("open_p:bin10:sl_frac", f"{bin10['alpha_SL']['lp_cut_certificate']['final_dual_frac_ub']:.4f}")
 
     failed = [c for c in checks if not c["ok"]]
     return {
