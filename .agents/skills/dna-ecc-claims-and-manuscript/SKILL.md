@@ -25,10 +25,16 @@ Every mathematical or empirical claim must carry one explicit tag and an evidenc
 
 ## 2. Reproducibility & Anti-Drift Rules
 
-1. **Trust JSON over prose.** Never copy numbers from old prose, abstracts, or chat notes into tables. Generate or verify every table entry directly from saved `result_*.json` checkpoints.
-2. **Watch for known archive bugs before citing the Aug 2026 draft:**
-   - Replace `d_L ≥ 2t + 3` with `d_L ≥ 4t + 1` (tight for all `t`; `2t + 3` is false for `t ≥ 2`).
-   - Replace the stale `n = 5` three-tier entry (`6, certified` / `50%`) with the verified lower bound `≥ 13` (contradicts the old `6` row, which was accidentally carried over from `n = 4`).
-   - Re-derive or locate the full proof of Theorem A (necessity `B_t(u) ∩ B_t(v) = ∅ ⇒ d_SL ≥ 2t + 1`) before changing Conjecture 1 to `PROVED`, and ensure it is written one-way (`⇒`), never `iff`.
-3. **Script hygiene:** Keep every verification and solver script import-safe (`if __name__ == "__main__":`) and write machine-readable JSON checkpoints immediately on completion.
-4. **LaTeX build check:** Follow the build and log-inspection checklist in [claims_and_latex_checklist.md](./references/claims_and_latex_checklist.md).
+1. **Always run the automated consistency gatekeeper** after editing `slcodes.tex` or `CLAIMS.md`:
+   ```powershell
+   python new_checks_2026-11-21/check_workspace_consistency.py
+   ```
+   Confirm `ALL_OK = True` (checks static LaTeX balance, 53 labels, 23 bibitems, 184 JSON-to-table parity checks across all 10 `result_*.json` files, banned stale-claim regexes, 37 `CLAIMS.md` rows with `0` `TODO`s, and import-safety of all 18 Python scripts).
+2. **Trust JSON over prose.** Never copy numbers from old prose, abstracts, or chat notes into tables. Generate or verify every table entry directly from saved `result_*.json` checkpoints.
+3. **Never re-introduce historical archive bugs (fixed in `slcodes.tex`):**
+   - Keep `d_L ≥ 4t + 1` (tight for all `t`, Theorem 6; `2t + 3` is false for `t ≥ 2`).
+   - Keep certified `q=4, n=5, t=1` values (`4 < 16 < [17,23]` unconstrained, `4 < 13 < 15` for `h ≤ 2`, `4 < 12 < 13` for `h ≤ 2`, GC `40–60%`), never the stale `6` / `+50%` row.
+   - Keep necessity strictly one-way (`B_t(u) ∩ B_t(v) = ∅ ⇒ d_SL ≥ 2t + 1`, Theorem 4), never `iff`.
+   - Keep safe-deletion bounds (`C*_{q,h} = (q - 1 - p_h)^{-1}`, Theorems 17–20), never naive `S_q(n-1, 2h)` run-merge capacity.
+4. **Script & proof hygiene:** Keep every verification and solver script import-safe (`if __name__ == "__main__":`), and keep all proofs in `slcodes.tex` complete inside `\begin{proof}...\end{proof}` (`0` `[Proof sketch]` blocks).
+5. **LaTeX build check:** Follow the build and log-inspection checklist in [claims_and_latex_checklist.md](./references/claims_and_latex_checklist.md).

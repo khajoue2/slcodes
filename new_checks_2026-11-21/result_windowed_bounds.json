@@ -1,7 +1,7 @@
 {
   "meta": {
     "script": "verify_windowed_bounds.py",
-    "elapsed_seconds": 5.952,
+    "elapsed_seconds": 6.142,
     "all_assertions_passed": true
   },
   "section1_b1_exact": {
@@ -1263,10 +1263,10 @@
         "q3_h_ge_t_pass": true,
         "q2_h_ge_t1_len": 3,
         "q2_h_ge_t1_pass": true,
-        "q3_h1_multiblock_len": 36,
-        "q3_h1_multiblock_pass": true,
-        "q2_h2_multiblock_len": 102,
-        "q2_h2_multiblock_pass": true
+        "q3_h1_3block_6t_len": 6,
+        "q3_h1_3block_6t_pass": true,
+        "q2_h2_dyadic_len": 30,
+        "q2_h2_dyadic_pass": true
       },
       {
         "t": 2,
@@ -1276,10 +1276,10 @@
         "q3_h_ge_t_pass": true,
         "q2_h_ge_t1_len": 5,
         "q2_h_ge_t1_pass": true,
-        "q3_h1_multiblock_len": 54,
-        "q3_h1_multiblock_pass": true,
-        "q2_h2_multiblock_len": 153,
-        "q2_h2_multiblock_pass": true
+        "q3_h1_3block_6t_len": 12,
+        "q3_h1_3block_6t_pass": true,
+        "q2_h2_dyadic_len": 105,
+        "q2_h2_dyadic_pass": true
       },
       {
         "t": 3,
@@ -1289,10 +1289,10 @@
         "q3_h_ge_t_pass": true,
         "q2_h_ge_t1_len": 7,
         "q2_h_ge_t1_pass": true,
-        "q3_h1_multiblock_len": 72,
-        "q3_h1_multiblock_pass": true,
-        "q2_h2_multiblock_len": 204,
-        "q2_h2_multiblock_pass": true
+        "q3_h1_3block_6t_len": 18,
+        "q3_h1_3block_6t_pass": true,
+        "q2_h2_dyadic_len": 156,
+        "q2_h2_dyadic_pass": true
       },
       {
         "t": 4,
@@ -1301,7 +1301,11 @@
         "q3_h_ge_t_len": 9,
         "q3_h_ge_t_pass": true,
         "q2_h_ge_t1_len": 9,
-        "q2_h_ge_t1_pass": true
+        "q2_h_ge_t1_pass": true,
+        "q3_h1_3block_6t_len": 24,
+        "q3_h1_3block_6t_pass": true,
+        "q2_h2_dyadic_len": 231,
+        "q2_h2_dyadic_pass": true
       }
     ],
     "shortest_t2_constrained_suffixes": {
@@ -1444,6 +1448,16 @@
       }
     ],
     "telescoping_lemma_q2_h2_violations": 0,
+    "telescoping_pairs_checked": 4120,
+    "fixed_M_refutation_witness": {
+      "M": 2,
+      "t": 12,
+      "m": 12,
+      "g": 3,
+      "actual_d_L": 11,
+      "required_min": 12,
+      "refutes_fixed_M_equal_blocks": true
+    },
     "constrained_edit_graph_local_sparsity": [
       {
         "q": 2,

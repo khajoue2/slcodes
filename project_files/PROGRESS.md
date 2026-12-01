@@ -3,7 +3,7 @@
 _Last updated: 2026-11-22 (Phase 4 complete; synchronized with revised `slcodes.tex`, `CLAIMS.md`, and all 10 verified checkpoints in `new_checks_2026-11-21/`)_
 
 ## Status: Phase 4 Complete — ZERO open `TODO` gates; all channel, windowed sphere-packing, constrained lifting, general-$t$ Levenshtein extension, Hawkins-audit, Clarke–Ferreira, Cholesky SDP, and exact-separation results proved/certified and checkpointed on disk.
-_(Note: `pdflatex` and `lean` are not installed on this host, so `project_files/slcodes.pdf` remains the August 10 build until `slcodes.tex` is recompiled twice on a TeX-equipped machine.)_
+_(Note: `lean` 4.36.0 compiles all 7 zero-`sorry` modules in `lean_proofs/` on this host; `pdflatex` is not installed on this host, so `project_files/slcodes.pdf` remains the August 10 build until `slcodes.tex` is recompiled twice on a TeX-equipped machine.)_
 
 ## What is DONE, PROVED, CERTIFIED, and VERIFIED (1-to-1 with `slcodes.tex` & `CLAIMS.md`)
 
@@ -15,7 +15,7 @@ _(Note: `pdflatex` and `lean` are not installed on this host, so `project_files/
 | **Thm. 4 / Thm. A** (`thm:necessity`) | Decoder ordering & universal necessity: disjoint $\mathcal{B}_t \implies d_{\mathrm{SL}} \ge 2t+1$ (one-way; resolves former Conj. 1) | `PROVED` | §3.1; `result_channel_theorems.json`; `lean_proofs/Necessity.lean` |
 | **Thm. 5 & Lem. 1** (`thm:counterexample`, `lem:fourbranch`) | $d_{\mathrm{SL}} \ge 2t+1$ insufficient under windows (`ACAC`/`CGAA` $\to$ `ACGA` at $n=4$, `AACAC`/`ACGAA` $\to$ `AACGA` at $n=5$, exact $n_{\min}(q,t)$); four-branch lemma proves all failures are two net-insertion truncations | `PROVED` | §3.2; `verify_sl.py`; `result_channel_theorems.json`; `lean_proofs/CounterexampleAndTightness.lean` |
 | **Thm. 6 / Thm. B** (`thm:4t1`) | Full-edit $d_L \ge 4t+1$ sufficiency (extending Clarke–Ferreira Prop. 3 pure-indel $4s+1$, replacing wrong $2t+3$) with universal tightness $\min(n,4t)$; exact $A_{\mathrm{CF}}(q,4t+1,t)=q$ and $A_{\mathrm{CF}}(q,5,1\mid h\le 2)$ | `PROVED` | §3.3; `result_channel_theorems.json`; `lean_proofs/WindowedChannel.lean` |
-| **Thm. 7–9 / Thms. C–E** (`thm:3t1`–`thm:dpexact`) | Tight $d_{\mathrm{SL}} \ge 3t+1$ (tight at $3t$ for $q\ge 3, n\ge 4t$); $O(n^2)$ DP-box $d_{\mathrm{box},t} \ge 2t+1$ dominating both; exact $O(nt^3)$ alphabet-independent collision DP & $t\ge 2$ $\delta_{\mathrm{win}}$ split | `PROVED` | §3.3; `result_channel_theorems.json` |
+| **Thm. 7–9 / Thms. C–E** (`thm:3t1`–`thm:dpexact`) | Tight $d_{\mathrm{SL}} \ge 3t+1$ (tight at $3t$ for $q\ge 3, n\ge 4t$ & $q=2, n\ge 6t$); $O(n^2)$ DP-box $d_{\mathrm{box},t} \ge 2t+1$ dominating both; exact $O(nt^3)$ alphabet-independent collision DP & $t\ge 2$ $\delta_{\mathrm{win}}$ split | `PROVED` | §3.3; `lean_proofs/ChannelCriteria.lean`; `result_channel_theorems.json` |
 | **Prop. 1** (`prop:cf-ldd`) | **Clarke–Ferreira (2004, 2006) `P2(b)` RESOLVED:** Open-access SAIEE 2006 retrieved verbatim; $\mathcal{B}_s^{\mathrm{indel}} \subseteq B_{\mathrm{LD}_d}(\cdot, s)$ always, exact at $s=1$, strictly conservative for $s \ge 2$ (`00010`$\to$`10011`; 18 pairs at $n=7, s=2$, e.g. `0000010`/`1001111`); omits substitutions | `PROVED` | §3.3; `HAWKINS_AUDIT_REPORT.md`; `result_hawkins_audit.json`; `results/verify_cf_ldd.json` |
 | **Thm. 10–12 / Thms. F–H** (`thm:prefix-pad`–`thm:asymp-sep`) | $t$-symbol prefix-padding ($1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$); sharp $1^t 0^{t+1}$ constant-suffix lift ($\alpha_{\mathrm{ball}} = \Theta(A_t^{\mathrm{edit}})$); **unbounded three-tier separation (`P3(b)` SOLVED)** $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega_{q,t}(\ln n)$ for all $q \ge 2, t \ge 1$ & binary $t=1$ $\Omega(n)$ | `PROVED` | §3.4; `THEORY_ASYMPTOTICS.md`; `result_asymptotics.json` |
 | **Thm. 13–14 / Thms. W.1–W.4** (`thm:b1-exact`, `thm:bt-packing`) | Exact closed-form $\lvert\mathcal{B}_1(w)\rvert$, exact mean $3(q-1)n - 2q + 3q\cdot q^{-n}$, exact $t=1$ windowed LP limit $1/(3(q-1))$ ($3\times$ tighter, proving $\limsup \alpha_{\mathrm{ball}}(2,n,1)/A_1^{\mathrm{edit}}(2,n) \le 2/3$); general-$t$ exact windowed LP limit $1/c_t(q)$ & constrained $S_q(n,h)$ windowed UBs (exact $h=1$ limit $\frac{q-1}{(q-2)(3q-4)}$; DNA $(4,2)$ $0.1265$, $2.80\times$ tighter than $C^*_{4,2}$) | `PROVED` | §3.5; `THEORY_WINDOWED_BOUNDS.md`; `result_windowed_bounds.json` |
@@ -39,17 +39,17 @@ _(Note: `pdflatex` and `lean` are not installed on this host, so `project_files/
 
 ## Remaining pre-submission steps (ZERO mathematical/audit `TODO` gates!)
 1. **Recompile `slcodes.pdf`:** Run `pdflatex slcodes.tex` twice on a TeX-equipped machine and inspect the second `.log` for zero `undefined`/`multiply`/errors.
-2. **Fill author last name** (`Farzaneh~\textsc{[Lastname]}`) and select target venue.
+2. **Select target venue** (author field in `slcodes.tex` updated to `Farzaneh Khajouei`).
 3. **Optional future extensions:** Exact $\alpha_{\mathrm{SL}}$ at $q=4, n=5$ unconstrained ($[17, 23]$) and exact $\alpha_{\mathrm{ball}}$ at $q=4, n \ge 6$; unconstrained binary $t=1$ separation for $n \ge 10$; classical open $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
 
 ## File inventory (on disk)
-- `project_files/slcodes.tex` — updated manuscript (Nov 22, 2026 Phase 4); `slcodes.pdf` — Aug 10 build (needs TeX rebuild)
-- `project_files/CLAIMS.md`, `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, `AGENT_REFLECTION.md` (Aug 9 historical)
+- `project_files/slcodes.tex` — updated manuscript (Nov 30, 2026, author `Farzaneh Khajouei`, 30 complete self-contained proofs); `slcodes.pdf` — Aug 10 build (rebuild via two `pdflatex` passes; see `README.md`)
+- `project_files/CLAIMS.md`, `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, `AGENT_REFLECTION.md` (two-part: Aug 9 + Nov 21–30)
 - `project_files/slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py` — all import-safe (`if __name__ == "__main__":`) and self-contained
 - `new_checks_2026-11-21/`:
   - Reports: `DRIFT_AUDIT.md`, `THEORY_CHANNEL_PROOFS.md`, `THEORY_CONSTRAINED_PROOFS.md`, `THEORY_ASYMPTOTICS.md`, `THEORY_WINDOWED_BOUNDS.md`, `THEORY_LEVENSHTEIN_EXTENSIONS.md`, `SOLVER_REPORT.md`, `DEEP_SOLVER_REPORT.md`, `OPEN_PROBLEMS_SOLVER_REPORT.md`, `LIT_AND_AUDIT_REPORT.md`, `HAWKINS_AUDIT_REPORT.md`
   - Scripts + 10 JSON checkpoints: `verify_channel_theorems.py`, `verify_constrained_bounds.py`, `verify_asymptotics_and_constructions.py`, `verify_windowed_bounds.py`, `verify_levenshtein_extensions.py`, `solve_optima.py`, `solve_deep_bounds.py`, `solve_open_problems.py`, `audit_literature_and_barcodes.py`, `audit_hawkins_published.py`, `check_n5_ball_code.py`, `check_workspace_consistency.py` (+ matching `result_*.json` checkpoints and `hawkins_lists/`)
-- `lean_proofs/` — 5 standalone pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`; zero `sorry`)
+- `lean_proofs/` — 7 standalone pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean`; zero `sorry`)
 
 ## Repro
 ```powershell

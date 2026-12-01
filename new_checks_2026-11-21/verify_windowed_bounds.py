@@ -897,8 +897,36 @@ def satisfies_universal_self_shift_criterion(s: Word, t: int) -> bool:
     return True
 
 
+def build_ternary_h1_suffix(t: int) -> Word:
+    """Explicit 3-block suffix s = (01)^t (21)^t (01)^t in S_3(6t, 1) of length 6t."""
+    return (0, 1) * t + (2, 1) * t + (0, 1) * t
+
+
+def build_dyadic_binary_h2_suffix(t: int) -> Word:
+    """
+    Explicit dyadic halving-block suffix in S_2(L(t), 2) of length L(t) = O(t):
+    Track U^{(s)} = W^{(s)} - 1 starting at U^{(0)} = 2t - 1. While U^{(s)} >= 1,
+    append 8 blocks (A_s B_s)^4 of length K_s = 3 * ceil((U^{(s)} + 1) / 3) where
+    A_s = (110)^{K_s/3}, B_s = (010)^{K_s/3}, and set U^{(s+1)} = (3 * U^{(s)}) // 4;
+    finally append one closing pair (110)(010)^t (eliminating U = 0, i.e., Delta=1, E=0).
+    """
+    U = 2 * t - 1
+    out: List[int] = []
+    while U >= 1:
+        m = (U + 3) // 3
+        A = (1, 1, 0) * m
+        B = (0, 1, 0) * m
+        for _ in range(4):
+            out.extend(A)
+            out.extend(B)
+        U = (3 * U) // 4
+    out.extend((1, 1, 0))
+    out.extend((0, 1, 0) * t)
+    return tuple(out)
+
+
 def verify_section4_constrained_lifting() -> Dict:
-    # 1. Universal self-shift criterion on infinite families for t = 1..4 (multi-block t=1..3)
+    # 1. Universal self-shift criterion on infinite families for t = 1..4
     universal_family_checks = []
     for t in [1, 2, 3, 4]:
         s_dna = tuple(i % 2 for i in range(t)) + tuple(2 + (i % 2) for i in range(t + 1))
@@ -913,6 +941,10 @@ def verify_section4_constrained_lifting() -> Dict:
         assert in_sqnh(s_q2_ht1, t + 1) and len(s_q2_ht1) == 2 * t + 1
         assert satisfies_universal_self_shift_criterion(s_q2_ht1, t)
 
+        s_q3_h1 = build_ternary_h1_suffix(t)
+        assert in_sqnh(s_q3_h1, 1) and len(s_q3_h1) == 6 * t
+        assert satisfies_universal_self_shift_criterion(s_q3_h1, t)
+
         row = {
             "t": t,
             "dna_q4_h1_len": len(s_dna),
@@ -921,24 +953,15 @@ def verify_section4_constrained_lifting() -> Dict:
             "q3_h_ge_t_pass": True,
             "q2_h_ge_t1_len": len(s_q2_ht1),
             "q2_h_ge_t1_pass": True,
+            "q3_h1_3block_6t_len": len(s_q3_h1),
+            "q3_h1_3block_6t_pass": True,
         }
-        if t <= 3:
-            A3 = (0, 1) * (t + 1)
-            B3 = (2, 1) * (t + 1)
-            s_q3_h1 = (A3 + B3) * 4 + A3
-            assert in_sqnh(s_q3_h1, 1) and len(s_q3_h1) == 18 * (t + 1)
-            assert satisfies_universal_self_shift_criterion(s_q3_h1, t)
-
-            A2 = (1, 0, 1) * (t + 1)
-            B2 = (0, 0, 1) * (t + 1)
-            s_q2_h2 = (A2 + B2) * 8 + A2
-            assert in_sqnh(s_q2_h2, 2) and len(s_q2_h2) == 51 * (t + 1)
+        if t <= 4:
+            s_q2_h2 = build_dyadic_binary_h2_suffix(t)
+            assert in_sqnh(s_q2_h2, 2)
             assert satisfies_universal_self_shift_criterion(s_q2_h2, t)
-
-            row["q3_h1_multiblock_len"] = len(s_q3_h1)
-            row["q3_h1_multiblock_pass"] = True
-            row["q2_h2_multiblock_len"] = len(s_q2_h2)
-            row["q2_h2_multiblock_pass"] = True
+            row["q2_h2_dyadic_len"] = len(s_q2_h2)
+            row["q2_h2_dyadic_pass"] = True
         universal_family_checks.append(row)
 
     # 2. Exact shortest universal lifting suffixes at t=2 for (q=3, h=1) and (q=2, h=2)
@@ -1026,23 +1049,44 @@ def verify_section4_constrained_lifting() -> Dict:
             }
         )
 
-    # 4. Exact check of integer telescoping lemma 3*e_even >= 4*x - 3*y for 1 <= x, y <= 100
-    def cB(r: int) -> int:
-        return (r // 3) * 2 + min(2, r % 3)
-
-    def cA(r: int) -> int:
-        return (r // 3) + (1 if r % 3 == 2 else 0)
-
+    # 4. Direct ground-truth lev_dist verification of exact block inequality
+    #    3 * d_L(W_r, W_r[x:] * W_{r+1}[:y]) >= 2*x - y - 1  (and >= 1 at x=y=1 on AB)
+    #    for A_m = (110)^m, B_m = (010)^m across m = 1..8 and all 0 <= x, y <= 3*m,
+    #    PLUS explicit refutation witness showing why fixed-M equal-length periodic blocks
+    #    fail at m = 3 * 4^{M-1}, g = 3 (M=2, t=12 -> 11 < 12).
     tel_viol = 0
-    for x in range(1, 101):
-        for y in range(1, 101):
-            dp = max(0, y - x)
-            dm = dp + x - y
-            s = max(0, cB(x) - cA(y) - dp)
-            em = dp + dm + s
-            if 3 * em < 4 * x - 3 * y:
-                tel_viol += 1
+    tel_pairs_checked = 0
+    for m_blk in range(1, 9):
+        K_blk = 3 * m_blk
+        A_blk = (1, 1, 0) * m_blk
+        B_blk = (0, 1, 0) * m_blk
+        if lev_dist(A_blk, A_blk[1:] + B_blk[:1]) < 1:
+            tel_viol += 1
+        for x in range(0, K_blk + 1):
+            for y in range(0, K_blk + 1):
+                tel_pairs_checked += 2
+                e_ab = lev_dist(A_blk, A_blk[x:] + B_blk[:y])
+                e_ba = lev_dist(B_blk, B_blk[x:] + A_blk[:y])
+                if 3 * e_ab < 2 * x - y - 1 or 3 * e_ba < 2 * x - y - 1:
+                    tel_viol += 1
     assert tel_viol == 0
+
+    # Refutation witness for fixed-M = 2 equal-length periodic blocks at t = 12:
+    A_ref = (1, 1, 0) * 12
+    B_ref = (0, 1, 0) * 12
+    s_fixed_m2 = (A_ref + B_ref) * 2 + A_ref
+    L_ref = len(s_fixed_m2)
+    d_fixed_m2 = lev_dist(s_fixed_m2[12:L_ref], s_fixed_m2[: L_ref - 3])
+    assert d_fixed_m2 == 11  # strictly < min(12, 25 - 12) = 12!
+    fixed_M_refutation = {
+        "M": 2,
+        "t": 12,
+        "m": 12,
+        "g": 3,
+        "actual_d_L": d_fixed_m2,
+        "required_min": 12,
+        "refutes_fixed_M_equal_blocks": True,
+    }
 
     # 5. Constrained local triangle sparsity on G_2(S_q(k, h))
     sparsity_rows = []
@@ -1090,6 +1134,8 @@ def verify_section4_constrained_lifting() -> Dict:
         "shortest_t2_constrained_suffixes": shortest_t2,
         "pairwise_lifting_checks": pairwise_lifting_checks,
         "telescoping_lemma_q2_h2_violations": tel_viol,
+        "telescoping_pairs_checked": tel_pairs_checked,
+        "fixed_M_refutation_witness": fixed_M_refutation,
         "constrained_edit_graph_local_sparsity": sparsity_rows,
     }
 

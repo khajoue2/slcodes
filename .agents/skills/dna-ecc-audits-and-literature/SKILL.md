@@ -21,6 +21,9 @@ python .agents/skills/dna-ecc-audits-and-literature/scripts/audit_barcodes.py --
 
 # Quick spot-check of specific barcodes from the CLI
 python .agents/skills/dna-ecc-audits-and-literature/scripts/audit_barcodes.py --barcodes AACAC ACGAA --t 1
+
+# Full 4-tier commercial/custom assay audit + minimal-churn repair (22 built-in presets: 10x, BD, SPLiT-seq, inDrop, Quartz-Seq2, Hawkins, etc.)
+python src/whitelist_cli.py audit 10x-3p-v4 -o results/whitelist_audits/check_v4 --bio-profile 10x --workers 4
 ```
 
 ### Reporting Rules for Audits
@@ -32,11 +35,11 @@ python .agents/skills/dna-ecc-audits-and-literature/scripts/audit_barcodes.py --
 
 Never use words like **"first"**, **"new"**, or **"novel"** for a theorem, distance threshold, or exact code size until every relevant item in [literature_checklist.md](./references/literature_checklist.md) has been checked:
 
-1. **Clarke & Ferreira (2004, 2006):** Confirm whether their "Levenshtein decoding distance" (LDD) for fixed-length windows equals or merely lower-bounds the exact ball-disjointness criterion. (`d_L ≥ 5` sufficiency at `t = 1` is already theirs—cite, do not claim as new.)
-2. **Buschmann & Bystrykh (2013) & `DNABarcodes` (2017):** Clause-by-clause comparison already resolved as a **decoder mismatch** (full-read vs fixed-window extraction). Do not frame as a refutation of their full-read simulations.
-3. **Hawkins et al. (PNAS 2018):** Observed non-metricity of `d_SL` and proposed FREE divergence. Audit their published lists before making claims about their codes.
-4. **Sloane's challenge graphs & classical deletion tables:** Always verify whether certified binary/quaternary classical Levenshtein optima (`t = 1, 2`) already appear in published tables before labeling them new.
-5. **Burst-deletion literature (Levenshtein, Schoeny et al.):** Required before claiming novelty on `frame+edit` channels (contiguous frame deletion + edits).
+1. **Clarke & Ferreira (2004, 2006) — CLOSED:** Prop. 3 proves pure-indel `d_L ≥ 2(p+i+d)+1` (`4s+1`); our Theorem 6 credits this and extends to full edits + universal tightness `min(n, 4t)`. Prop. 6 (`LD_d`) is exact for pure indels at `s = 1`, strictly conservative for `s ≥ 2` (`Proposition 1`, `result_hawkins_audit.json`), and omits substitutions.
+2. **Buschmann & Bystrykh (2013) & `DNABarcodes` (2017) — CLOSED:** Clause-by-clause comparison resolved as a **decoder mismatch** (full-read vs fixed-window extraction; `Theorem 3` & `Corollary 1` rehabilitate their full-read decoder without metric axioms, while `d_SL ≥ 3t+1` in `Theorem 7` gives a one-line drop-in fix for fixed-window users).
+3. **Hawkins et al. (PNAS 2018) — CLOSED:** `DecodeSphere_m = B_m` and `FreeDiv = d_SL` identically (`Theorem 2`). All 42 official `hawkjo/freebarcodes` lists (`187,888` barcodes; 38 exact across `1.78 × 10^9` pairs) have **0 fixed-window and 0 full-read collisions** (`result_hawkins_audit.json`).
+4. **Sloane's challenge graphs, classical tables, & D-VT (2024) — CLOSED:** Binary `t = 1, 2` values (`n ≤ 10`) match OEIS `A000016` / `A057591` (`Table 2`), and Nguyen–Cai–Siegel (2024) D-VT cosets are audited on `S_q(n, h)` (`Remark 3`, `result_levenshtein_extensions.json`).
+5. **Burst-deletion & systematic edit literature (Schoeny et al. 2017, Song et al. 2022) — CLOSED:** Both study isolated strings; cited appropriately. Re-check if extending to `frame+edit` channels.
 
 ## Validation Checklist
 

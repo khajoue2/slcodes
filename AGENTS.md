@@ -3,24 +3,31 @@
 This file provides workspace-level instructions automatically loaded by agents and agent swarms operating in this project.
 
 ## Orientation (Read First)
-1. `README.md` — archive contents, missing files, and known errors in the August 9–10 draft.
-2. `project_files/CLAIMS.md` — ground truth manifest of claims, epistemic statuses, and evidence artifacts.
-3. `WHAT_WE_LEARNED.md` — consolidated results (`[FILES]` vs `[NOTES]`), open problem queue, and method lessons.
-4. `project_files/AGENT_REFLECTION.md` — process postmortem and pitfalls to avoid.
+1. `README.md` — workspace map, `whitelist_audit` CLI quickstart, Phase 1–4 + proof-overhaul summary, and cross-platform **New Computer Setup & Verification** instructions.
+2. `project_files/CLAIMS.md` — ground-truth manifest of all 37 manuscript claims, epistemic statuses (`0` open `TODO` rows), Lean 4 modules, and backing JSON checkpoints.
+3. `WHAT_WE_LEARNED.md` — consolidated results (`[VERIFIED ON DISK]` vs. `[NOTES ONLY]`), remaining open research problems, and method lessons.
+4. `project_files/AGENT_REFLECTION.md` — two-part candid process postmortem (Part I: Aug 9, 2026 initial draft; Part II: Nov 21–30, 2026 Phases 1–4, whitelist toolkit, and referee-grade proof & Lean 4 overhaul).
 
-## Known Errata in Archived Draft (`project_files/slcodes.tex`)
-- Do **not** propagate the uncorrected `d_L ≥ 2t+3` generalization for `t ≥ 2` (later notes record `4t+1`, tight; `2t+3` only matches at `t=1`).
-- Do **not** cite `α(ball) = 6` at `q=4, n=5, t=1` or the abstract's "50%" claim — `new_checks_2026-11-21/check_n5_ball_code.py` found a verified 13-word ball-disjoint code at `n=5`.
-- Anything tagged `[NOTES]` in `WHAT_WE_LEARNED.md` (Theorem A, Theorem B, `framecodes` v0.1.0, etc.) is **not** backed by artifacts in this folder and must be re-derived or re-verified before treating as established.
+## Current Manuscript & Three-Layer Verification Stack
+- **Manuscript (`project_files/slcodes.tex`):** Author `Farzaneh Khajouei`; contains 22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 4 tables, and 30 complete self-contained `\begin{proof}...\end{proof}` environments (`0` `[Proof sketch]` blocks).
+  - *PDF rebuild note:* Close any PDF viewer holding a file lock on `project_files/slcodes.pdf`, remove any temporary `project_files/slcodes_new.*` artifacts, and run `pdflatex -interaction=nonstopmode slcodes.tex` **twice**, checking the second `slcodes.log` for zero `undefined`, `multiply`, or `!` errors.
+- **Python 3.12 verification, solvers, & consistency gatekeeper (zero third-party `pip` dependencies):**
+  - Always run `python new_checks_2026-11-21/check_workspace_consistency.py` after editing `slcodes.tex` or `CLAIMS.md` (`ALL_OK = True` checks static LaTeX balance, 53 labels, 23 bibitems, 184 JSON-to-table parity checks across all 10 `result_*.json` checkpoints, stale-claim regexes, 37 `CLAIMS.md` rows, and import-safety of all 18 Python scripts).
+  - Production commercial barcode whitelist auditor & minimal-churn repair CLI: `src/whitelist_cli.py` and `src/whitelist_audit/` (self-test: `python src/test_whitelist_audit.py`).
+- **Lean 4 formalization (`lean_proofs/`):**
+  - Seven standalone zero-`sorry` pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean` — 4,743 lines, 190 `theorem`/`lemma` declarations, zero Mathlib download needed). Toolchain pinned in `lean_proofs/lean-toolchain` (`leanprover/lean4:v4.36.0`).
+
+## Historical Errata Guardrails (Fixed in `slcodes.tex` — Never Re-Introduce)
+- Do **not** propagate `d_L ≥ 2t+3` for `t ≥ 2` (true tight threshold is `4t+1`, Theorem 6; `2t+3` matches only at `t = 1`).
+- Do **not** cite `α(ball) = 6` or `+50%` at `q=4, n=5, t=1` (double-certified exact DNA optima are `α_ball = 16` unconstrained [`4.00×` over `A_CF = 4`], `13 < 15` for `h ≤ 2`, and `12 < 13` for `h ≤ 2`, GC `40–60%`).
+- Do **not** derive constrained capacity from naive run-merge packing `|S_q(n-1, 2h)| / ⌈n/h⌉` (exponential spectral gap `λ_{q,2h} > λ_{q,h}`, Proposition 2, plus `(q, h) = (2, 1)` degeneracy); use safe deletions `D_t(x) ∩ S_q(n-t, h)` and Parry constant `C*_{q,h} = (q - 1 - p_h)^{-1}` (Theorems 17–19).
+- Do **not** use fixed-`M` equal-length periodic suffixes `(A·B)^M·A` for binary `h = 2` constant-suffix lifting at large `t` (fails self-shift at `m = 3·4^{M-1}, g = 3`; use the dyadic halving-block suffix of Theorem 15).
+- Anything tagged `[NOTES ONLY]` in `WHAT_WE_LEARNED.md` (`framecodes` v0.1.0) is **not** in this archive and must be derived and verified from scratch before citing.
 
 ## Research & Swarm Discipline
-- **Verify before proving:** Exhaustively test combinatorial lemmas and conjectures at small parameters before drafting proofs. Always test `t ≥ 2` before generalizing from `t = 1`.
-- **Epistemic tagging:** Tag every claim with `PROVED`, `VERIFIED(<regime>)`, `CERTIFIED`, `BEST-FOUND`, `CONJECTURE`, or `TODO` alongside its backing artifact, and update `CLAIMS.md` accordingly.
-- **Checkpoint to JSON:** Save all experimental and solver outputs to machine-readable JSON files in disk checkpoints; consume table numbers from JSON, never retype from prose.
-- **Script hygiene:** Put runnable code behind `if __name__ == "__main__":` guards. Note that `project_files/verify_fullread.py`, `route2d.py`, and `audit_free.py` currently execute at import time, and `route2d.py` imports a missing `route2c.py`.
-- **Audit before drafting / claiming novelty:** Perform literature and model audits before labeling results "first" or "new".
-- **LaTeX builds:** Run `pdflatex` twice and check the second log for `undefined`, `multiply`, or `error`.
-
-## Swarm Coordination Tips
-- Divide work cleanly by ownership (e.g., literature audit, formal proof derivation/refereeing, computational verification/MILP, and manuscript updates).
-- If editing files concurrently across swarm workers, initialize a Git repository in this workspace first so workers can use isolated `share`/`branch` workspaces without file conflicts.
+- **Verify before proving:** Exhaustively test combinatorial lemmas, block-balance inequalities (especially deletion vs. insertion column-offset signs `Δφ`), and symmetric interval widths on concrete strings and `t ≥ 2` before writing proofs.
+- **Zero metric axioms on non-metrics & valid symmetries only:** Never assume triangle inequality on `d_SL` or `FreeDiv`. String reversal is **not** a symmetry of `B_t` or `d_SL`; use only verified alphabet permutations `S_q` (and verify every generator programmatically on the graph adjacency bitset).
+- **Epistemic tagging & JSON authority:** Tag every claim with `PROVED`, `VERIFIED(<regime>)`, `CERTIFIED`, `BEST-FOUND`, `CONJECTURE`, or `TODO` in `CLAIMS.md`. Consume all manuscript numbers from saved JSON checkpoints, never retype from prose.
+- **Script hygiene:** Keep all runnable Python code behind `if __name__ == "__main__":` guards using pure Python 3.12 stdlib where possible.
+- **Audit before claiming novelty:** Complete clause-by-clause model and literature checks before using "first" or "new".
+- **Swarm & Git workflow:** Divide tasks cleanly by ownership (theory/Lean, computational/SDP/BnB, audits, manuscript). Initialize Git (`git init`, using root `.gitignore`) before launching concurrent multi-agent `share`/`branch` edits.

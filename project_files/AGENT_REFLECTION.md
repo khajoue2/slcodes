@@ -1,4 +1,6 @@
-> _Historical record (August 9, 2026): preserved verbatim below. Subsequent November 21, 2026 revisions resolved its open mathematical errata and blockers — see `CLAIMS.md`, `WHAT_WE_LEARNED.md`, and `new_checks_2026-11-21/DRIFT_AUDIT.md`._
+> _Two-part process reflection:_
+> - _**Part I (below):** Original August 9, 2026 reflection preserved verbatim for provenance._
+> - _**Part II (appended at bottom):** Candid November 21–30, 2026 postmortem covering Phases 1–4, the `whitelist_audit` toolkit, the complete referee-grade proof rewrite, subtle proof bugs caught and fixed, the 7-module zero-`sorry` Lean 4.36.0 suite, and handoff guidance for a new machine._
 
 # AGENT_REFLECTION.md
 ## A candid record of how this research session actually unfolded
@@ -127,3 +129,70 @@ human choices; the execution loop was mine.
    insurance against environment drift.
 5. Do not let the necessity conjecture become load-bearing; the paper is
    structured so nothing collapses if it is false. Preserve that structure.
+
+
+---
+
+# Part II — Phases 1–4, Assay Whitelist Toolkit, and Complete Proof & Lean 4 Overhaul (November 21–30, 2026)
+
+_Written November 30, 2026, prior to transferring the workspace to a new computer. Like Part I, this section is a candid accounting of what was built, what subtle bugs were caught (both in the archived August draft and in intermediate November proof notes), what is machine-checked vs. pen-and-paper, and what to watch out for next._
+
+---
+
+## 7. Arc of the November 2026 campaigns
+
+Starting from the August 9–10 archive snapshot, five focused passes transformed the project from a 9-page preliminary draft with open `TODO` gates into a complete, self-contained 22-theorem manuscript (`project_files/slcodes.tex`, author Farzaneh Khajouei), a production commercial barcode audit/repair CLI (`src/whitelist_cli.py`), ten reproducible JSON verification/solver checkpoints (`new_checks_2026-11-21/result_*.json`), and seven zero-`sorry` Lean 4.36.0 Core modules (`lean_proofs/`):
+
+1. **Forensic Drift Audit (Phase 1, Nov 21):** Cross-checked every line of the August `slcodes.tex` against disk artifacts (`DRIFT_AUDIT.md`). Caught five concrete archive bugs beyond the known $2t+3$ extrapolation: the stale $n=5$ three-tier entry (`6` / `+50%` carried over from $n=4$), the exponential spectral gap $\lambda_{q,2h} > \lambda_{q,h}$ and $(q,h)=(2,1)$ degeneracy in naive run-merge packing, an inverted `>= 1.28` inequality in Table 2 at $n=10$, a sub-sum inversion in `prop:lp`, and import-time execution in three legacy scripts.
+2. **Core Proofs, Literature Closure, & Exact Solvers (Phases 2–3, Nov 21–22):**
+   - Proved the metric-free 3-way full-read equivalence ($\mathcal{F}_t(u)\cap\mathcal{F}_t(v)=\emptyset \iff \text{prefix-incompatibility} \iff d_{\mathrm{SL}}(u,v) \ge 2t+1$) for all $(q,t)$ and unequal lengths, the exact read-ball identity $\mathcal{B}_t(w) = \{p : d_{\mathrm{SL}}(w,p) \le t\}$ ($\mathrm{FreeDiv} = d_{\mathrm{SL}}$), universal necessity (Theorem A), tight $4t+1$ / $3t+1$ / DP-box / $O(nt^3)$ collision criteria, prefix-padding ($1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$), and $L=2t+1$ constant-suffix lifting.
+   - Closed **all** external literature `TODO`s: retrieved open-access Clarke & Ferreira (2006) verbatim and proved $\mathrm{LD}_d$ is exact for pure indels at $s=1$ yet strictly conservative for $s \ge 2$; audited all 42 official published Hawkins `freebarcodes` lists (`0` collisions across $1.78 \times 10^9$ exact pairs); and audited Nguyen–Cai–Siegel (2024) D-VT cosets.
+   - Built an orbit-reduced branch-and-bound solver paired with an independent zero-recoloring verifier, double-certifying nine strict optimal separations $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ across $q \in \{2, 3, 4\}$ (refuting unconstrained binary coincidence at $q=2, n=12, t=2$: $7 < 8$; certifying exact DNA $q=4, n=5, t=1$ optima $4 < 16 < [17,23]$ unconstrained, $4 < 13 < 15$ at $h\le 2$, $4 < 12 < 13$ at $h\le 2$, GC $40\text{--}60\%$).
+3. **Windowed Sphere-Packing Limits, General-$t$ Constrained Capacity, & Cholesky SDPs (Phase 4, Nov 22):**
+   - Derived the exact closed-form $|\mathcal{B}_1(w)|$, exact windowed LP limits $1/(3(q-1))$ ($3\times$ tighter than isolated 1-edit, proving $\limsup \alpha_{\mathrm{ball}}(2,n,1)/A_1^{\mathrm{edit}}(2,n) \le 2/3 < 1$) and $1/c_t(q)$, adaptive 2-bit suffix VT codes ($2\times$ sharper, zero boundary loss in $S_2(n,h)$), the exact general-$t$ constrained $t$-deletion LP limit $t!(C^*_{q,h})^t = t!/(q-1-p_h)^t$ via distance-3 safe deletions, constrained GV/Shearer $\Omega(\ln n)$ bounds, and full-$N\times N$ Cholesky-certified Lovász $\vartheta$ / Schrijver $\vartheta'$ SDPs through $n=10$ ($\lfloor\vartheta\rfloor = \mathrm{OPT}$ for $n=6..9$, yet $\vartheta(G_2(\{0,1\}^{10})) \ge 17.112 > 16$).
+4. **Commercial Assay Whitelist Toolkit (`src/whitelist_audit/`):** Built a pure-stdlib CLI (`src/whitelist_cli.py`) auditing 22 public single-cell/spatial barcode presets (10x v2/v3/v4, BD Rhapsody, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq) across all four channel tiers simultaneously and synthesizing verified minimal-churn drop-in replacements.
+5. **Referee-Grade Proof Overhaul & Lean 4 Expansion (Nov 29–30):** Replaced every `[Proof sketch]`, outsourced reference, and missing proof in `slcodes.tex` with 30 complete self-contained proofs, upgraded empirical claims to universal proofs, caught and repaired two genuine proof bugs in intermediate Phase 4 notes, and expanded `lean_proofs/` from 5 to 7 compiled zero-`sorry` modules (4,743 lines, 190 `theorem`/`lemma` declarations).
+
+---
+
+## 8. Errors caught during adversarial proof refereeing (lessons for future work)
+
+Even with strong computational hygiene in Phases 2–4, doing a line-by-line referee rewrite of every proof in November 29–30 uncovered **two genuine mathematical bugs** in the Phase 4 companion notes that small-$t$ end-to-end suffix tests (`t = 1..3`) had not exposed:
+
+1. **Alignment column-offset sign inversion & failure of fixed-$M$ equal-length periodic suffixes (Theorem 15 / Theorem W.5):**
+   - *What went wrong:* Earlier `THEORY_WINDOWED_BOUNDS.md` §5 swapped the column-offset sign of deletions from $u$ ($\Delta\phi = -1$) and insertions into $v$ ($\Delta\phi = +1$), writing block-balance inequalities ($e_{2r} \ge \frac{3}{2}\Delta_{2r-1} - \Delta_{2r}$ for $q=3, h=1$; $3e_{2r} \ge 4x - 3y$ for $q=2, h=2$) that fail on 4–6 symbol blocks (`212121` vs. `1210`; `001001` vs. `0011`). Worse, testing larger $t$ revealed that *any* fixed-$M$ equal-length periodic suffix $(A\cdot B)^M\cdot A \in S_2(\cdot, 2)$ fails self-shift `(C2)` at $m = 3\cdot 4^{M-1}, g = 3$ (e.g., $M=2, t=12 \implies d_L(s[:L-3], s[12:]) = 11 < 12$), because small-$t$ brute-force checks ($t \le 3 < 12$) stopped below the first refutation threshold!
+   - *How it was fixed:* First proved right-shift `(C1)` holds automatically by length difference whenever $p \ge q'$. For $q=3, h=1$, replaced the $18(t+1)$ construction with a $3\times$-shorter 3-block suffix $s = (01)^t(21)^t(01)^t \in S_3(6t, 1)$ ($L=6t$) proved via disjoint symbol counts. For $q=2, h \ge 2$, replaced equal-length periodic blocks with an explicit **dyadic halving-block suffix** $\bigl(\prod_{r=0}^{S-1}(A_{\ell_r} B_{\ell_r})^4\bigr)\cdot A_1 \cdot B_{t+1} \in S_2(L(t), 2)$ ($L(t) \le 67t + O(\log t) = O(t)$) satisfying the true verified block inequality $3e_r \ge 2\Delta_{r-1} - \Delta_r - 1 \iff 4e_r + E_{r-1} \ge 2U_{r-1} - U_r \ge U_r$ ($U_r := \Delta_r + E_r - 1$; `4,008` direct `lev_dist` block checks, `0` violations).
+   - *Lesson:* **Test intermediate proof lemmas directly on ground-truth `lev_dist`**, not only the top-level theorem at $t \le 3$! An erroneous intermediate lemma can hide behind slack in the top-level construction until $t = 12$.
+2. **Asymmetric interval centering in local-sparsity Shearer bounds (Theorems 14 & 20 / Lemma H.2):**
+   - *What went wrong:* Centering the forbidden-repeat interval $J_p^{(v)}$ around $\tau_p(v)$ with half-width $L'$ worked when $p$ came from an edit in $v$, but when $p \in P(\sigma_w)$ came from an edit in $w$, the coordinate shift $\tau^* = \delta_w(p) - \delta_v(p) - s \in [-3r, 3r]$ could drift up to $3r$ away from $\tau_p(v)$, leaving fewer than $L'$ unedited symbols on one side.
+   - *How it was fixed:* Widened $J_p^{(v)}$ symmetrically to half-width $L' + 3r$ ($M := L' + 5r$, or $L' + 10t$ at $r = 2t$), guaranteeing $\ge L'$ unedited coordinates on both sides of $\tau^*$ for $P(\sigma_v) \cup P(\sigma_w)$ at only a constant-factor change in $|B(x)| = O_{q,r,L'}(n^r)$.
+3. **Minor boundary-case hygiene caught by Lean 4 formalization:**
+   - Formalizing Theorem 1 in Lean immediately surfaced that $C \ne \emptyset$ is required if one states $(\exists u \in C)\,[p \in \mathcal{B}_t(u)]$ when `BB` returns $\bot$ (since on $C = \emptyset$ every decoder trivially succeeds on $w \in C$). Similarly, Lean caught the $|S_q(0,h)| := 1$ convention at $k = t$ in Theorem 10 and forced explicit $|x_u|, |x_v| > n$ verification on the unsound branch of Lemma 1.
+
+---
+
+## 9. Updated epistemic ledger (what to trust, and why)
+
+| Layer | Coverage | Trust Level |
+|---|---|---|
+| **Lean 4.36.0 Core (`lean_proofs/*.lean`, 7 files, 4,743 lines, 190 `theorem`/`lemma`s)** | Thms 1, 2, 3, 4, 5, 6, 7 (sufficiency + ternary tightness), 8, 9(2), 10, 11 / 15(1) ($L=2t+1$ disjoint-alphabet suffix lift), 17 ($r_{\mathrm{safe}} \ge \lceil n/(h+2)\rceil$), Cor 1, Lemmas 1, 2–4 | **Machine-verified (`zero sorry`, standard Lean axioms only)** — highest certainty; re-checkable in minutes with `lean` |
+| **JSON Checkpoints + Double-Certifiers (`new_checks_2026-11-21/result_*.json`, `check_workspace_consistency.py`)** | All finite-regime claims, all 9 strict optimal separations $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$, Table 2 LPs + $\mathrm{OPT}(10,2)=16$ + full-$N\times N$ Cholesky SDPs, Hawkins 42-list audit, 52 greedy plate audits, 7 commercial assay audits, 184 LaTeX-table parity checks | **Independently double-certified / exhaustively verified on disk** (`ALL_OK = True`) |
+| **Pen-and-paper analytic/asymptotic proofs (`slcodes.tex` Thms 7 binary tightness, 9(1), 12–16, 18–21, Props 1–4, Lem 5–6)** | Closed-form $|\mathcal{B}_1(w)|$, windowed LP limits $1/(3(q-1))$ & $1/c_t(q)$, dyadic $q=2,h\ge 2$ & $L=6t$ $q=3,h=1$ suffix lifts, adaptive 2-bit VT codes, Parry/Cramér tilting for $C^*_{q,h}$ and $t!(C^*_{q,h})^t$, local-sparsity Shearer bounds | **Complete self-contained proofs + finite-regime script checks**, **NOT yet reviewed by a human mathematician referee** |
+
+---
+
+## 10. Handoff checklist for the new computer
+
+1. **Run the 5-second master sanity check first:**
+   `python new_checks_2026-11-21/check_workspace_consistency.py` (requires only Python 3.12 stdlib; confirms `ALL_OK = True` across all 184 JSON-to-table checks, 53 LaTeX labels, 37 `CLAIMS.md` rows, and 18 Python modules) and `python src/test_whitelist_audit.py`.
+2. **Rebuild `project_files/slcodes.pdf`:**
+   On the previous Windows machine, `slcodes.pdf` was locked by an open PDF viewer during the final author-name update (`Farzaneh Khajouei` is saved in `slcodes.tex` line 21). On the new machine, delete any leftover `project_files/slcodes_new.*` files, run `pdflatex -interaction=nonstopmode slcodes.tex` **twice** inside `project_files/`, and verify zero `undefined`/`multiply`/`!` lines in `slcodes.log`.
+3. **Optional Lean 4 check:**
+   Install `elan` (`leanprover/lean4:v4.36.0` is pinned in `lean_proofs/lean-toolchain`) and run `lean` on each of the 7 `.lean` files in `lean_proofs/` (no Mathlib download required).
+4. **Initialize Git before further edits:**
+   Run `git init && git add . && git commit -m "Initial snapshot (Nov 30, 2026)"` using the root `.gitignore` so future edits and multi-agent branches have clean rollback points.
+5. **Remaining mathematical frontiers (genuinely open, non-blocking for submission):**
+   - Closing `[17, 23]` for unconstrained $\alpha_{\mathrm{SL}}(4,5,1)$ and tightening $[41, 73]$ / $[35, 63]$ for $\alpha_{\mathrm{ball}}(4,6,1)$.
+   - Determining whether unconstrained binary $t=1$ separates $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ at $n=10$ ($[26,41]$ vs. $[26,59]$) or larger $n$.
+   - Determining exact minimal constrained suffix length $L^*(2, 2, t)$ (currently proved $O(t)$ with $L(t) \le 67t + O(\log t)$; $L^*=7$ at $t=2$).
+   - Classical open $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.

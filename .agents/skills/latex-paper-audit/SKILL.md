@@ -21,15 +21,12 @@ description: >-
 - Ensure every symbol and channel semantic (`d_L`, `d_SL`, read ball `B_t(w)`, window vs. full-read decoder) is defined before first use and used consistently.
 - Remove stale hedges (e.g., "we will compare with X before submission") only after the corresponding audit is actually completed.
 
-## 3. Build & Log Verification
-When `pdflatex` is available:
-1. Run `pdflatex` **twice** in non-stop mode so references and citations resolve:
-   ```powershell
-   pdflatex -interaction=nonstopmode slcodes.tex
-   pdflatex -interaction=nonstopmode slcodes.tex
-   ```
-2. Inspect the **second** `.log` file for:
-   - `undefined` (undefined references/citations/control sequences)
-   - `multiply` (multiply-defined labels)
-   - `!` / `Error` (LaTeX compilation errors)
-3. Report the exact count of warnings/errors and list any unresolved references before declaring the build clean.
+## 3. Automated Parity Gatekeeper & Build Verification
+1. Always run `python new_checks_2026-11-21/check_workspace_consistency.py` first (`ALL_OK = True` verifies 53 labels, 23 bibitems, 184 JSON-to-table parity checks, banned stale-claim regexes, 37 `CLAIMS.md` rows, and 18 Python modules).
+2. When `pdflatex` is available (ensure `slcodes.pdf` is not open/locked in a PDF viewer):
+   - Run `pdflatex` **twice** in non-stop mode so references and citations resolve:
+     ```powershell
+     pdflatex -interaction=nonstopmode slcodes.tex
+     pdflatex -interaction=nonstopmode slcodes.tex
+     ```
+   - Inspect the **second** `.log` file for `undefined`, `multiply`, and `!` / `Error`, and report exact counts before declaring the build clean.

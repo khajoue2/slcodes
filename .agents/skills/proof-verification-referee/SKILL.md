@@ -23,8 +23,10 @@ If a test fails:
 
 ## 3. Adversarial Referee Pass (Line-by-Line Audit)
 Audit every pen-and-paper proof as a skeptical journal referee:
-- **Definitions & quantifiers:** Are edge cases (`t = 0`, `n ≤ 2t`, empty strings, homopolymer boundaries, context suffixes) handled without hidden assumptions?
-- **No hidden metric axioms:** For non-metric quantities (such as sequence-Levenshtein `d_SL`), flag any implicit use of symmetry or the triangle inequality.
+- **Definitions & quantifiers:** Are edge cases (`t = 0`, `C = ∅`, `n ≤ 2t`, empty strings `|S_q(0,h)| := 1`, degenerate `(q,h) = (2,1)`, homopolymer boundaries, context suffixes) handled without hidden assumptions?
+- **Intermediate lemma testing (not just top-level `t ≤ 3`):** Test every intermediate block-balance inequality directly on ground-truth `lev_dist` (watch deletion `Δφ = -1` vs. insertion `Δφ = +1` column-offset signs, and check large-`t` periodic refutations such as `m = 3·4^{M-1}`!).
+- **Symmetric edit-isolation intervals:** In local-sparsity / Shearer proofs, check that forbidden-repeat intervals cover shifts coming from *both* endpoints (`P(σ_v) ∪ P(σ_w)`, requiring half-width `L' + 3r`).
+- **No hidden metric axioms:** For non-metric quantities (such as sequence-Levenshtein `d_SL` or `FreeDiv`), flag any implicit use of triangle inequality.
 - **Channel / decoder semantics:** Confirm every step matches the stated extraction model (e.g., fixed-window vs. full-read vs. isolated edit channel).
 - **Tightness claims:** Require an explicit witness construction (and script verification) for every stated tightness bound.
 - **Unrecovered notes:** Treat results tagged `[NOTES]` in `WHAT_WE_LEARNED.md` as unverified hypotheses until a complete proof and script check exist on disk.

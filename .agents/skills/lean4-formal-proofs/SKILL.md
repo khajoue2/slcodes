@@ -11,17 +11,28 @@ description: >-
 
 This skill guides writing, building, and checking machine-verified Lean 4 proofs for the DNA error-correcting codes project.
 
-## Environment & Toolchain
+## Environment & Toolchain (Windows, macOS, & Linux)
 
-- Toolchain manager: `elan` (installed in `%USERPROFILE%\.elan\bin`).
-- If `lean` or `lake` is not on the default shell `PATH`, prepend `%USERPROFILE%\.elan\bin`:
+- Toolchain pinned in `lean_proofs/lean-toolchain`: **`leanprover/lean4:v4.36.0`** (managed via `elan`, zero Mathlib download needed).
+- Ensure `~/.elan/bin` (macOS/Linux) or `%USERPROFILE%\.elan\bin` (Windows) is on `PATH`:
   ```powershell
+  # Windows PowerShell
   $env:PATH = "$env:USERPROFILE\.elan\bin;$env:PATH"
-  lean --version
-  lake --version
+  lean --version   # Lean (version 4.36.0, ...)
   ```
-- Single-file check (no project needed): `lean MyProof.lean`
-- Project build (inside a Lake project directory): `lake build`
+  ```bash
+  # macOS / Linux
+  export PATH="$HOME/.elan/bin:$PATH"
+  lean --version
+  ```
+- Compile all 7 standalone zero-`sorry` modules in `lean_proofs/`:
+  - `WindowedChannel.lean` (Thm 1, decoder ordering, abstract $4t+1$ metric sandwich)
+  - `EditDistance.lean` (concrete computable `lev`, symmetry, triangle inequality, concrete $4t+1$ sufficiency)
+  - `CounterexampleAndTightness.lean` (`AACAC`/`ACGAA`, universal $d_L=4t$ & ternary $d_{\mathrm{SL}}=3t$ tightness, $q=2,n=6$ minimal witness)
+  - `Necessity.lean` (Thm 4 universal necessity $\mathcal{B}_t(u)\cap\mathcal{B}_t(v)=\emptyset \implies d_{\mathrm{SL}}(u,v)\ge 2t+1$)
+  - `ConstrainedIndels.lean` (Lemmas 2–4: $|D_1(x)| = r(x)$, $r(x) \ge \lceil n/h\rceil$, $2h$ run-merge & tightness)
+  - `ChannelCriteria.lean` (Thms 2, 3, 5, 7, 8, 9(2), 10, Cor 1, Lem 1 — 1,145 lines)
+  - `LiftingAndSafeDel.lean` (`lev_reverse_eq`, `lev_split_row`, Thms 11 & 15(1) $L=2t+1$ suffix lift, Thm 17 $r_{\mathrm{safe}} \ge \lceil n/(h+2)\rceil$ — 1,566 lines)
 
 ## Formalization Workflow for DNA ECC Theorems
 

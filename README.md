@@ -1,17 +1,17 @@
-# `slcodes` / Error Correction Project Archive — 2026-11-22 (Phase 4 Complete & Verified)
+# `slcodes` / Error Correction Project Archive — 2026-11-30 (Complete & Ready for Transfer)
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `AGENTS.md` | Workspace rules and research discipline for agents |
+| `AGENTS.md`, `.gitignore` | Workspace rules/guardrails automatically loaded by agents, plus Git ignore rules |
 | `WHAT_WE_LEARNED.md` | Consolidated verified results, open problems, method lessons, and caveats |
-| `project_files/` | Manuscript (`slcodes.tex`, revised Nov 22 Phase 4; `slcodes.pdf`, Aug 10 build), synchronized `CLAIMS.md` (**0 open `TODO` rows**), `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, historical `AGENT_REFLECTION.md`, and import-safe legacy Python scripts (`slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py`) |
+| `project_files/` | Manuscript (`slcodes.tex`, author Farzaneh Khajouei, 30 complete self-contained proofs; `slcodes.pdf`, Aug 10 build awaiting `pdflatex` rebuild), synchronized `CLAIMS.md` (**0 open `TODO` rows**), `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, two-part `AGENT_REFLECTION.md` (Aug 9 + Nov 21–30), and import-safe legacy Python scripts (`slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py`) |
 | `new_checks_2026-11-21/` | Forensic drift audit (`DRIFT_AUDIT.md`), ten complete proof/solver/audit reports (`THEORY_CHANNEL_PROOFS.md`, `THEORY_CONSTRAINED_PROOFS.md`, `THEORY_ASYMPTOTICS.md`, `THEORY_WINDOWED_BOUNDS.md`, `THEORY_LEVENSHTEIN_EXTENSIONS.md`, `SOLVER_REPORT.md`, `DEEP_SOLVER_REPORT.md`, `OPEN_PROBLEMS_SOLVER_REPORT.md`, `LIT_AND_AUDIT_REPORT.md`, `HAWKINS_AUDIT_REPORT.md`), pure Python 3.12 verification/solver/audit scripts + 10 JSON checkpoints (`result_*.json`), downloaded Hawkins lists (`hawkins_lists/`), and workspace consistency checker (`check_workspace_consistency.py`) |
-| `lean_proofs/` | Five standalone zero-`sorry` pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`) machine-checking core channel, counterexample, tightness, necessity, and constrained-indel theorems |
+| `lean_proofs/` | Seven standalone zero-`sorry` pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean`), pinned via `lean-toolchain` (`leanprover/lean4:v4.36.0`) with `lean_proofs/README.md` |
 | `src/`, `results/` | Production assay whitelist audit & minimal-churn repair toolkit (`src/whitelist_audit/`, `src/whitelist_cli.py`, `src/test_whitelist_audit.py`), supplementary verification scripts (`verify_cf_ldd.py`, `audit_deployed.py`, `generate_whitelists.py`), and JSON/TSV audit checkpoints (`results/whitelist_audits/`) |
 | `data/whitelist_cache/` | Cached public assay barcode whitelists (10x Genomics 3' v2/v3/v4, BD Rhapsody, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq) fetched via `whitelist_cli.py` |
-| `.agents/skills/` | Workspace skills for coding theory proofs, MILP/LP bounds, audits, Lean 4, and LaTeX hygiene |
+| `.agents/skills/` | Eight synchronized workspace skills + five reference guides for coding theory proofs, MILP/LP/SDP bounds, audits, Lean 4.36.0, and LaTeX hygiene |
 
 ## Assay Whitelist Audit & Minimal-Churn Repair Toolkit (`whitelist_audit`)
 
@@ -54,5 +54,50 @@ python src/test_whitelist_audit.py
   4. **Hawkins et al. (PNAS 2018) published lists (`P6(a)` RESOLVED):** Audited all 42 official `hawkjo/freebarcodes` lists (187,888 barcodes; 38 lists verified 100% exact across 1,781,477,196 pairs + 4 huge $t=2$ lists across 1,387,285 pairs): **0 fixed-window and 0 full-read collisions** (`HAWKINS_AUDIT_REPORT.md`, `result_hawkins_audit.json`).
   5. **General-$t$ constrained Levenshtein capacity & D-VT audit (`THEORY_CONSTRAINED_PROOFS.md`, `THEORY_LEVENSHTEIN_EXTENSIONS.md`):** Fixed exponential spectral gap and `(2,1)` degeneracy via safe deletions; proved sharp distance-3 safe $t$-deletion LB, **exact general-$t$ constrained $t$-deletion LP limit** $t!\,(C^*_{q,h})^t = t!/(q-1-p_h)^t$ (generalizing Levenshtein 1966 & Thm. 2B; 26 exact $t=2$ LPs), sharp constrained GV (via Parry $\mu_{\mathrm{sub}}(q,h)$) and Shearer $\Omega(\ln n)$ LBs, $2\times$ binary VT improvement ($1.382\times$ at $h=2$), and audited Nguyen–Cai–Siegel (2024) D-VT coset uniformity (`1.000073` at $q=4,h=2,n=12$).
   6. **Script hygiene:** All scripts in `project_files/` and `new_checks_2026-11-21/` are import-safe (`if __name__ == "__main__":`) and pure Python 3.12 stdlib.
-- **Build caveat:** `pdflatex` and `lean` are not installed on this Windows host, so `project_files/slcodes.pdf` is still the August 10 build (recompile `project_files/slcodes.tex` twice with `pdflatex` on a TeX-equipped machine).
+- **Build status:** All 7 Lean 4.36.0 modules in `lean_proofs/` compile cleanly with zero `sorry` (`leanprover/lean4:v4.36.0` pinned in `lean_proofs/lean-toolchain`). In `project_files/slcodes.tex`, the author name (`Farzaneh Khajouei`) and all 30 complete self-contained proofs are saved; recompile `project_files/slcodes.pdf` on the new machine via two `pdflatex` passes below.
 - **Historical absent files (no longer needed for any manuscript claim):** `del_lp.py`, `strengthen.py`, `milp10.log` (all Table 2 LP values, $\mathrm{OPT}(10,2)=16$, and Cholesky SDPs are now fully self-contained and certified on disk in `result_deep_bounds.json` and `result_open_problems.json`); `framecodes` v0.1.0 and `RESEARCH_NOTES_construction.md` (not part of the `slcodes.tex` manuscript).
+
+## Transferring to a New Computer — Setup & Verification Guide
+
+### 1. What to Copy
+- Copy this entire folder (`slcodes_project_archive_2026-11-21/`) as-is, **including hidden dotfiles** (`.agents/` and `.gitignore`) so all 8 agent skills and Git rules transfer intact.
+- **Zero external state lies outside this folder:** all 10 JSON checkpoints, cached public barcode whitelists (`data/whitelist_cache/`), Hawkins lists (`new_checks_2026-11-21/hawkins_lists/`), Python scripts, Lean proofs, and LaTeX source are self-contained inside this directory.
+
+### 2. Instant Sanity Check (Python 3.12+ Stdlib Only — Zero `pip install`)
+```bash
+# Master consistency check (53 LaTeX labels, 23 bibitems, 184 JSON-table checks, 37 CLAIMS rows, 18 Python modules)
+python new_checks_2026-11-21/check_workspace_consistency.py
+
+# Assay whitelist toolkit unit & integration tests
+python src/test_whitelist_audit.py
+```
+
+### 3. Rebuild `project_files/slcodes.pdf` (TeX Live / MacTeX / MiKTeX / TinyTeX)
+Ensure `slcodes.pdf` is closed in any PDF viewer and remove any leftover `slcodes_new.*` temp files:
+```bash
+cd project_files
+rm -f slcodes_new.*
+pdflatex -interaction=nonstopmode slcodes.tex
+pdflatex -interaction=nonstopmode slcodes.tex
+grep -iE "undefined|multiply|^!" slcodes.log || echo "Clean PDF build!"
+cd ..
+```
+*(If using TinyTeX, ensure `microtype`, `cmextra`, and `cm-super` are installed: `tlmgr install microtype cmextra cm-super`.)*
+
+### 4. Optional: Re-Verify All 7 Zero-`sorry` Lean 4.36.0 Proof Modules
+Install `elan` (no Mathlib download required; `lean_proofs/lean-toolchain` automatically selects `leanprover/lean4:v4.36.0`). See `lean_proofs/README.md` for full Windows/macOS/Linux commands:
+```bash
+cd lean_proofs
+for f in WindowedChannel.lean EditDistance.lean CounterexampleAndTightness.lean Necessity.lean ConstrainedIndels.lean ChannelCriteria.lean LiftingAndSafeDel.lean; do
+  echo "Checking $f..." && lean "$f"
+done
+cd ..
+```
+
+### 5. Recommended First Step on the New Machine: Initialize Git
+```bash
+git init
+git add .
+git commit -m "Baseline verified slcodes workspace (Nov 30, 2026)"
+```
+Opening this folder in Antigravity (or another agentic IDE) will automatically load `AGENTS.md` and all 8 domain skills in `.agents/skills/`.

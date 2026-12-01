@@ -271,7 +271,7 @@ We now prove that the logarithmic improvement over Gilbert–Varshamov (Jiang–
 1. Immediate from $G_{2t}(S_q(n, h)) \subseteq G_{2t}(\Sigma_q^n)$ and Lemma H.2(1) of `THEORY_ASYMPTOTICS.md`.
 
 2. Set $r := 2t$. Since $(q, h) \neq (2, 1)$, $\lambda_{q, h} > 1$ strictly, and by Perron–Frobenius on the primitive matrix $M_{q, h}$ there exist constants $0 < C_-(q, h) \le C_+(q, h) < \infty$ such that $C_- \lambda_{q, h}^m \le |S_q(m, h)| \le C_+ \lambda_{q, h}^m$ for every integer $m \ge 0$ (with $|S_q(0, h)| = 1$). Set
-   $$L' \;:=\; \left\lceil \frac{2 \ln n}{\ln \lambda_{q, h}} \right\rceil + h + 2 \;=\; \Theta_{q, h}(\ln n), \qquad M \;:=\; L' + 2r.$$
+   $$L' \;:=\; \left\lceil \frac{2 \ln n}{\ln \lambda_{q, h}} \right\rceil + h + 2 \;=\; \Theta_{q, h}(\ln n), \qquad M \;:=\; L' + 5r.$$
    Assume $n \ge 12 r M$. Following Lemma H.2(2) of `THEORY_ASYMPTOTICS.md`, decompose pairs $(v, w)$ counted by $T(u)$ into:
    - **Class A** ($d_L(u, v) \le r - 1$ or $d_L(u, w) \le r - 1$): deterministically at most $O_{q, r}(n^{2r - 1})$ per $u$.
    - **Class B, non-well-separated** pairs of cost-$r$ scripts $(\sigma_v, \sigma_w)$: deterministically at most $O_{q, r}(M n^{2r - 1}) = O_{q, h, r}(n^{2r - 1} \ln n)$ per $u$.

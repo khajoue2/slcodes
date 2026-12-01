@@ -24,11 +24,11 @@ For every LP, MILP, SDP, or search experiment:
    - `codebook`: explicit list of codewords for any lower bound / optimal code found.
 3. **Never confuse `BEST-FOUND` with `CERTIFIED`.** Only mark `CERTIFIED` when the solver proves optimality (zero integrality/duality gap, verified status code) and constraints match the exact mathematical definition.
 
-## 3. Mandatory Independent Witness Verification
-Before trusting or reporting any codebook returned by a solver or heuristic:
+## 3. Mandatory Independent Witness & Dual Verification
+Before trusting or reporting any codebook or upper bound returned by a solver or heuristic:
 1. Run an **independent pairwise checker** (using the raw channel definition, e.g., `sl_ball` disjointness or exact edit distance, not the solver's constraint matrix) on the saved JSON `codebook`.
-2. Verify all auxiliary constraints (alphabet membership, length `n`, max homopolymer run `h`, GC content, etc.).
-3. Check monotonicity sanity bounds (e.g., an unconstrained optimum must be `≥` any constrained code size at the same `(q, n, t)`).
+2. **Symmetry & double-certification:** Never apply string reversal to windowed (`B_t`) or `d_SL` graphs. Verify every alphabet-permutation generator programmatically on the graph adjacency bitset, and double-certify headline exact optima with an independent zero-recoloring plain branch-and-bound solver (`solve_optima.py`, `solve_deep_bounds.py`). For SDP bounds (`ϑ`, `ϑ'`), save dual feasible matrices and verify PSD via full-$N \times N$ Cholesky factorization + Gershgorin residual bounds (`solve_open_problems.py`).
+3. Verify all auxiliary constraints (alphabet membership, length `n`, max homopolymer run `h`, GC content, etc.) and monotonicity sanity bounds (unconstrained optimum `≥` constrained code size at the same `(q, n, t)`).
 
 ## 4. Validation
 - Confirm the JSON checkpoint parses cleanly and passes the independent witness verifier.

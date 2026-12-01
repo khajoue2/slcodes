@@ -1,21 +1,35 @@
-# Python
+# Python bytecode & caches
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-venv/
+.pytest_cache/
 
-# LaTeX build artifacts
+# LaTeX auxiliary & temporary build files (keep slcodes.tex and slcodes.pdf tracked)
 *.aux
 *.log
 *.out
 *.toc
+*.lof
+*.lot
+*.bbl
+*.blg
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-*.bbl
-*.blg
+project_files/slcodes_new.*
+project_files/pass1.stdout.txt
+project_files/pass2.stdout.txt
 
-# OS / Editor
+# Lean / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.c
+*.trace
+
+# OS & editor clutter
 .DS_Store
 Thumbs.db
+Desktop.ini
+*.swp
+*~

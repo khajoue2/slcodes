@@ -18,7 +18,7 @@
 \title{Exact Decodability of DNA Barcodes under Fixed-Window Extraction:\\
 Unifying Full-Read and Windowed Channels, Sharp Constrained Bounds,\\
 and Certified Optimal Separations}
-\author{Farzaneh~\textsc{[Lastname]}\thanks{Data Sciences Platform, Broad Institute of MIT and Harvard.
+\author{Farzaneh Khajouei\thanks{Data Sciences Platform, Broad Institute of MIT and Harvard.
 Working draft of November 22, 2026 (revised from the August 9, 2026 draft).
 Verification status of every claim is tabulated in Section~\ref{sec:claims};
 self-contained verification scripts and JSON checkpoints accompany the manuscript in
@@ -68,8 +68,8 @@ $4t{+}1$ bound to full edits (including substitutions) with universal tightness
 at $\min(n,4t)$ and exact $A_{\mathrm{CF}}$ (correcting an earlier $2t{+}3$
 extrapolation); proving an exact comparison showing their metric $\mathrm{LD}_d$
 is exact for pure indels at $t{=}1$ yet strictly conservative for $t \ge 2$;
-proving tight $\SL \ge 3t{+}1$ (tight at $3t$ for $q \ge 3, n \ge 4t$, giving a
-drop-in fix for \texttt{DNABarcodes}), an $O(n^2)$ DP-box criterion dominating
+proving tight $\SL \ge 3t{+}1$ (tight at $3t$ for $q \ge 3, n \ge 4t$ and
+$q{=}2, n \ge 6t$, giving a drop-in fix for \texttt{DNABarcodes}), an $O(n^2)$ DP-box criterion dominating
 both, an exact $O(nt^3)$ alphabet-independent collision DP, and a $t$-symbol
 prefix-padding criterion yielding $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}}
 \le q^t$. For fixed-window packing limits, we derive an exact closed-form
@@ -85,7 +85,7 @@ constant-suffix lifting both unconstrained ($s_t = 1^t 0^{t+1}$, sharp length
 $2t{+}1$) and over \emph{every} homopolymer-constrained space $S_q(n,h)$ with
 $(q,h)\ne(2,1)$ and all $t \ge 1$ (sharp length $2t{+}1$ via alternating
 $\{\mathsf{A},\mathsf{C}\}^t\{\mathsf{G},\mathsf{T}\}^{t+1}$ for DNA $q \ge 4,
-h \ge 1$, plus $O(t)$ multi-block suffixes for $q{=}3,h{=}1$ and $q{=}2,h\ge 2$),
+h \ge 1$, plus $L{=}6t$ and dyadic $O(t)$ suffixes for $q{=}3,h{=}1$ and $q{=}2,h\ge 2$),
 proving capacity equivalence $\alpha_{\mathrm{ball}} = \Theta(\alpha_{\mathrm{SL}})
 = \Theta(A_t^{\mathrm{edit}})$ and unconditional separation
 $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega(\ln n) \to \infty$ in both
@@ -207,8 +207,8 @@ We prove progressively sharper sound criteria for all $(q,n,t)$: extending
 Clarke and Ferreira's pure-indel $4t+1$ bound to full edits $\lev \ge 4t+1$
 with exact tightness at $\min(n, 4t)$ (Theorem~\ref{thm:4t1}) alongside an exact
 characterization of their $\mathrm{LD}_d$ metric (Proposition~\ref{prop:cf-ldd});
-tight $\SL \ge 3t+1$ with tightness at $3t$ for $q \ge 3, n \ge 4t$
-(Theorem~\ref{thm:3t1}); an $O(n^2)$ DP-box criterion $\dbox \ge 2t+1$
+tight $\SL \ge 3t+1$ with universal tightness at $3t$ for $q \ge 3, n \ge 4t$
+and $q = 2, n \ge 6t$ (Theorem~\ref{thm:3t1}); an $O(n^2)$ DP-box criterion $\dbox \ge 2t+1$
 dominating both (Theorem~\ref{thm:dpbox}); an exact $O(nt^3)$
 alphabet-independent 3-way collision DP (Theorem~\ref{thm:dpexact}); a
 $t$-symbol prefix-padding criterion establishing $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$
@@ -322,32 +322,77 @@ maximum zero-error code has size~$1$.
 
 \begin{theorem}[Exact window decodability]
 \label{thm:ball}
-A set $C \subseteq \Sig_q^n$ admits a zero-error window decoder
+A nonempty set $C \subseteq \Sig_q^n$ admits a zero-error window decoder
 $D : \Sig_q^n \to C$ recovering every $w \in C$ from every $p \in \ball_t(w)$
 if and only if the read balls $\{\ball_t(w)\}_{w \in C}$ are pairwise disjoint.
 \end{theorem}
 
 \begin{proof}
-If the balls are pairwise disjoint, set $D(p) = w$ whenever $p \in \ball_t(w)$
-(arbitrary otherwise); every channel output of $w$ lies solely in $\ball_t(w)$.
-Conversely, if $p \in \ball_t(u) \cap \ball_t(v)$ for distinct $u, v \in C$,
-the channel can output $p$ from either codeword, so any decoder errs on at
-least one of them.
+Fix $w_0 \in C$. If the balls $\{\ball_t(w)\}_{w \in C}$ are pairwise disjoint,
+define $D(p) := w$ whenever $p \in \ball_t(w)$ for the unique such $w \in C$,
+and $D(p) := w_0$ for $p \notin \bigcup_{w \in C} \ball_t(w)$; every channel
+output of $w$ lies solely in $\ball_t(w)$ and maps back to $w$. Conversely, if
+$p \in \ball_t(u) \cap \ball_t(v)$ for distinct $u, v \in C$, then $D(p)$
+cannot equal both $u$ and $v$, so $D$ fails on at least one of them.
 \end{proof}
 
-We collect three elementary properties of the true metric $\lev$ used
-repeatedly below:
+We collect five elementary metric-free properties of $\lev$ and $\SL$ used
+repeatedly below (all machine-checked with zero \texttt{sorry} in
+\texttt{lean\_proofs/ChannelCriteria.lean} and
+\texttt{lean\_proofs/LiftingAndSafeDel.lean}):
 \begin{enumerate}
-\item \emph{Prefix restriction:} for all $a, b \in \Sig_q^*$ and $p \preceq b$,
-there exists $a' \preceq a$ with $\lev(a', p) \le \lev(a, b)$ (any shortest
-grid path from $(0,0)$ to $(|a|,|b|)$ crosses column $|p|$ at some $(i, |p|)$
-with subpath cost $\le \lev(a,b)$).
-\item \emph{Right-invariance:} for all $x, y, s \in \Sig_q^*$,
-$\lev(x \cdot s, y \cdot s) \le \lev(x, y)$ (apply an optimal $x \to y$ script
-to the prefix and leave $s$ fixed).
-\item \emph{Geodesic midpoint splitting:} if $\lev(x, y) = k \le 2t$, taking
-step $\lfloor k/2 \rfloor$ along a shortest edit sequence gives $m \in \Sig_q^*$
-with $\lev(x, m) \le t$ and $\lev(m, y) \le t$.
+\item \emph{Prefix restriction and row/column splitting:} for all
+$a, b \in \Sig_q^*$ and $p \preceq b$, there exists $a' \preceq a$ with
+$\lev(a', p) \le \lev(a, b)$; more generally, for any concatenation
+$a = a_1 \cdot a_2$, any shortest edit-grid path from $(0,0)$ to $(|a|,|b|)$
+crosses row $|a_1|$ at some vertex $(|a_1|, j^*)$ ($0 \le j^* \le |b|$), giving
+$\lev(a_1, b[:j^*]) + \lev(a_2, b[j^*:]) = \lev(a, b)$ (and symmetrically along
+any column).
+\item \emph{Subadditivity and exact left/right cancellation of $\lev$:}
+$\lev(u_1 u_2, v_1 v_2) \le \lev(u_1, v_1) + \lev(u_2, v_2)$, and for all
+$w, x, y \in \Sig_q^*$,
+\[
+  \lev(w \cdot x, w \cdot y) \;=\; \lev(x, y) \;=\; \lev(x \cdot w, y \cdot w).
+\]
+Indeed, $\le$ holds by leaving $w$ untouched. For $\ge$, consider an optimal
+alignment of $(c \cdot x, c \cdot y)$ ($c \in \Sig_q$): if the leading $c$'s
+align to each other, dropping that cost-$0$ match leaves an alignment of
+$(x, y)$ of the same cost; otherwise at least one leading $c$ is deleted or
+substituted (cost $\ge 1$) and at most one aligns to a later symbol, so
+removing both leading $c$'s (and deleting/substituting any newly orphaned
+partner at cost $\le 1$) produces an alignment of $(x, y)$ of cost at most
+$\lev(c \cdot x, c \cdot y)$. Induction on $|w|$ gives left-cancellation, and
+string reversal ($\lev(x^{\mathrm{rev}}, y^{\mathrm{rev}}) = \lev(x, y)$) gives
+right-cancellation.
+\item \emph{Exact left-cancellation and prefix-monotonicity of $\SL$:} for all
+$w, x, y \in \Sig_q^*$ and $0 \le i \le |x|$, $0 \le j \le |y|$,
+\[
+  \SL(w \cdot x, w \cdot y) \;=\; \SL(x, y)
+  \qquad\text{and}\qquad
+  \SL(x[:i], y[:j]) \;\le\; \SL(x, y).
+\]
+For $\SL(c \cdot x, c \cdot y)$, nonempty prefixes strip $c$ via item~2, while
+the empty prefix has cost $|c \cdot x| = |x| + 1 > \SL(x, y)$ (resp.\
+$|c \cdot y| > \SL(x, y)$); induction on $|w|$ yields left-cancellation. For
+prefix-monotonicity, if WLOG $\SL(x, y) = \lev(x, y[:j_0])$, prefix restriction
+on $(y[:j_0], x, x[:i])$ gives $k \le j_0$ with
+$\lev(x[:i], y[:k]) \le \SL(x, y)$; if $k \le j$ this already bounds
+$\SL(x[:i], y[:j])$, and if $k > j$, prefix restriction on
+$(x[:i], y[:k], y[:j])$ gives $m \le i$ with
+$\lev(x[:m], y[:j]) \le \lev(x[:i], y[:k]) \le \SL(x, y)$.
+\item \emph{Geodesic splitting:} if $\lev(x, z) \le a + b$ ($a, b \in \mathbb{N}$),
+stopping after $\min(a, \lev(x, z))$ steps of a shortest edit sequence from $x$
+to $z$ gives $m \in \Sig_q^*$ with $\lev(x, m) \le a$ and $\lev(m, z) \le b$.
+\item \emph{Length, symbol-count, and LCS lower bounds:} each single edit
+changes length by at most $1$ and changes $\#_S(x) := |\{i : x_i \in S\}|$ (for
+any $S \subseteq \Sig_q$) by at most $1$, and matched pairs in an optimal
+alignment form a common subsequence of length $\ell \le \mathrm{LCS}(x, y)$
+with at least $\max(|x|, |y|) - \ell$ edit columns, so
+\[
+  \lev(x, y) \;\ge\; \max\!\Bigl(\bigl||x| - |y|\bigr|,\;
+  \bigl|\#_S(x) - \#_S(y)\bigr|,\;
+  \max(|x|, |y|) - \mathrm{LCS}(x, y)\Bigr).
+\]
 \end{enumerate}
 
 \begin{theorem}[Exact read-ball identity and equivalence with FREE divergence]
@@ -503,14 +548,31 @@ $v = \mathsf{ACGAA}$, shared window $p = \mathsf{AACGA}$).
 \end{theorem}
 
 \begin{proof}
-For $u = \mathsf{AACAC}$ and $v = \mathsf{ACGAA}$, direct DP computation gives
-$\SL(u,v) = 3$. Inserting $\mathsf{G}$ after position~3 of $u$ gives
-$\mathsf{AACGAC}$ with length-$5$ window $\mathsf{AACGA}$; inserting
-$\mathsf{A}$ before position~1 of $v$ gives $\mathsf{AACGAA}$ with the same
-length-$5$ window $\mathsf{AACGA}$. Thus $\mathsf{AACGA} \in \ball_1(u) \cap
-\ball_1(v)$, and by Theorem~\ref{thm:ball} no window decoder can distinguish
-them. Dropping the common leading $\mathsf{A}$ yields the minimal $n=4$ witness
-$\mathsf{ACAC}, \mathsf{CGAA} \to \mathsf{ACGA}$.
+Set $u_0 := \mathsf{ACAC}$ and $v_0 := \mathsf{CGAA}$. Observe first that for
+every string $w_1$ that is either $\eps$ or starts with $\mathsf{A}$ and
+contains no $\mathsf{G}$, $\lev(w_1, \mathsf{CG}) \ge 2$: if an alignment
+matches no symbols its cost is $\max(|w_1|, 2) \ge 2$, while the only possible
+match is $\mathsf{C}$ at some index $i \ge 2$ of $w_1$ against index~$1$ of
+$\mathsf{CG}$, costing $\ge (i - 1) + 1 \ge 2$ (deleting the leading prefix of
+$w_1$ and inserting/substituting $\mathsf{G}$). Hence:
+(i)~for any prefix $u' \preceq u_0$, splitting an optimal alignment of
+$(u', \mathsf{CGAA})$ at column~$2$ into $(w_1, \mathsf{CG})$ and
+$(w_2, \mathsf{AA})$ gives $\lev(w_1, \mathsf{CG}) \ge 2$ and
+$\lev(w_2, \mathsf{AA}) \ge 1$ (as $\mathsf{AA}$ is not a substring of $u_0$),
+total $\ge 3$;
+(ii)~for any prefix $v' \preceq v_0$, either $|v'| \le 1$ (giving
+$|u_0| - |v'| \ge 3$) or $\mathsf{CG} \preceq v'$, where splitting $(u_0, v')$
+at column~$2$ gives $\lev(w_1, \mathsf{CG}) \ge 2$ plus either $w_2 = \eps$
+(so $w_1 = u_0$ has $\mathrm{LCS}(u_0, \mathsf{CG}) = 1$ and
+$\lev(u_0, \mathsf{CG}) \ge 3$) or $w_2 \ne \eps$ ending in $\mathsf{C}$
+against $v'[2:] \in \{\eps, \mathsf{A}, \mathsf{AA}\}$ (cost $\ge 1$), again
+total $\ge 3$.
+Since $\lev(\mathsf{ACA}, \mathsf{CGAA}) = 3$, $\SL(u_0, v_0) = 3$, and left-cancelling
+$\mathsf{A}$ gives $\SL(\mathsf{AACAC}, \mathsf{ACGAA}) = 3$. Yet inserting
+$\mathsf{G}$ after $\mathsf{AC}$ in $u_0$ yields $\mathsf{ACGAC}$ and inserting
+$\mathsf{A}$ before $v_0$ yields $\mathsf{ACGAA}$, both truncating to
+$\mathsf{ACGA} \in \ball_1(u_0) \cap \ball_1(v_0)$ (and prepending $\mathsf{A}$
+gives $\mathsf{AACGA} \in \ball_1(\mathsf{AACAC}) \cap \ball_1(\mathsf{ACGAA})$).
 \end{proof}
 
 \begin{remark}[Failure inside Buschmann and Bystrykh's own worked example]
@@ -573,7 +635,12 @@ Theorem~\ref{thm:fullread} forces $\SL(u,v) \le 2t$. By symmetry the same holds
 if $(v, p)$ uses the row branch. Thus $\SL(u,v) \ge 2t+1$ forces both sides into
 strict column branches $i, j \le n - 1$ (as $i = n$ or $j = n$ is included in
 the row branch via $p \preceq p$), and $n - i = |p| - |u[:i]| \le \lev(u[:i], p)
-\le t$ gives $i \ge n - t$ (and likewise $j \ge n - t$).
+\le t$ gives $i \ge n - t$ (and likewise $j \ge n - t$). Finally, for any
+corruption pair $(x_u, x_v) \in E_t(u) \times E_t(v)$ realizing
+$p = \mathrm{win}_n(x_u \cdot z_u) = \mathrm{win}_n(x_v \cdot z_v)$ when
+$\SL(u,v) \ge 2t + 1$, having $|x_u| \le n$ would force
+$x_u = p[:|x_u|] \preceq p$ and hence place $(u, p)$ in the row branch (contradicting
+$\SL(u,v) \ge 2t+1$); therefore $|x_u| > n$, and symmetrically $|x_v| > n$.
 \end{proof}
 
 \subsection{Tight general-$t$ sufficient rules, exact collision DP, and the three-tier separation}
@@ -636,11 +703,14 @@ satisfy $\lev(u,v) = n$ and collide at $0^n$ ($n \le t$) or $0^{n-t}1^t$
 ($t < n < 2t$).
 (4) At $n = 4t+1$, $\lev(u,v) \ge n$ forces Hamming distance $n$, so all
 codewords differ in position~$1$ ($|C| \le q$), attained by $\{a^{4t+1}\}$. For
-$n = 5, t = 1, h \le 2$ and $q \ge 3$, $w_a = a^2(a{+}1)a^2$ ($a \in \mathbb{Z}_q$)
-has at most one match between $w_a$ and $w_{a+1}$, giving cost $\ge \max(2,j-1)
-+ \max(2,5-j) \ge 5$; for $q = 2$, any $u \in S_2(5,2)$ has $r(u) \ge 3$ runs
-and hence $\ge 2$ transitions matching its complement $\bar{u}$ at shift~$1$,
-giving $\lev(u, \bar{u}) \le 1 + 2 + 1 = 4 < 5$.
+$n = 5, t = 1, h \le 2$ and $q \ge 3$, let $w_a = a^2(a{+}1)a^2$
+($a \in \mathbb{Z}_q$): for $b \notin \{a, a \pm 1 \pmod q\}$, $w_a$ and $w_b$
+share zero symbols so $\lev(w_a, w_b) = 5$, while for $b = a + 1 \pmod q$
+($q \ge 3 \implies b + 1 \not\equiv a$), only symbol $b$ is shared (at index~$3$
+of $w_a$ and $\{1,2,4,5\}$ of $w_b$), giving at most one match $(3, j)$ and cost
+$\ge \max(2,j-1) + \max(2,5-j) \ge 5$; for $q = 2$, any $u \in S_2(5,2)$ has
+$r(u) \ge 3$ runs and hence $\ge 2$ transitions matching its complement
+$\bar{u}$ at shift~$1$, giving $\lev(u, \bar{u}) \le 1 + 2 + 1 = 4 < 5$.
 \end{proof}
 
 \begin{theorem}[Tight $\SL$ sufficiency: $\SL \ge 3t+1$ --- Theorem~C]
@@ -649,36 +719,101 @@ For all $q \ge 1$, $n \ge 1$, $t \ge 0$, and $u, v \in \Sig_q^n$,
 \[
   \SL(u, v) \ge 3t + 1 \;\Longrightarrow\; \ball_t(u) \cap \ball_t(v) = \emptyset .
 \]
-Moreover, this threshold is universally tight at $\SL(u, v) = 3t$ for all
-$q \ge 3$, $t \ge 1$, and $n \ge 4t$, witnessed by
+Moreover, this threshold is universally tight at $\SL(u, v) = 3t$:
+\begin{enumerate}
+\item for all $q \ge 3$, $t \ge 1$, and $n \ge 4t$, witnessed by
 $u = \mathsf{A}^{n-3t}\mathsf{C}^t\mathsf{A}^t\mathsf{C}^t$,
 $v = \mathsf{A}^{n-4t}\mathsf{C}^t\mathsf{G}^t\mathsf{A}^{2t}$, and
 $p = \mathsf{A}^{n-3t}\mathsf{C}^t\mathsf{G}^t\mathsf{A}^t \in \ball_t(u)
-\cap \ball_t(v)$.
+\cap \ball_t(v)$;
+\item for binary alphabets $q = 2$, all $t \ge 1$, and all $n \ge 6t$, witnessed by
+$u = 0^{n-4t}1^t0^t1^t0^t$, $v = 0^{n-6t}1^t0^{3t}1^{2t}$, and
+$p = 0^{n-6t}1^t0^{2t}1^t0^t1^t \in \ball_t(u) \cap \ball_t(v)$ (with $n = 6t$
+exhaustively verified minimal at $t \in \{1, 2\}$).
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Suppose $p \in \ball_t(u) \cap \ball_t(v)$. By Lemma~\ref{lem:fourbranch},
-either $\SL(u,v) \le 2t \le 3t$, or there exist $i, j \in [\max(0,n-t), n-1]$
-with $\lev(u[:i], p) \le t$ and $\lev(v[:j], p) \le t$. By the triangle
-inequality on $\lev$,
+\emph{Sufficiency:} Suppose $p \in \ball_t(u) \cap \ball_t(v)$. By
+Lemma~\ref{lem:fourbranch}, either $\SL(u,v) \le 2t \le 3t$, or there exist
+$i, j \in [\max(0,n-t), n-1]$ with $\lev(u[:i], p) \le t$ and
+$\lev(v[:j], p) \le t$. By the triangle inequality on $\lev$,
 \[
   \SL(u, v) \;\le\; \lev(u[:i], v)
   \;\le\; \lev(u[:i], p) + \lev(p, v[:j]) + \lev(v[:j], v)
   \;\le\; t + t + (n - j) \;\le\; 3t .
 \]
-For tightness when $q \ge 3, n \ge 4t$: inserting $\mathsf{G}^t$ after
-$\mathsf{A}^{n-3t}\mathsf{C}^t$ in $u$ and inserting $\mathsf{A}^t$ at the
-front of $v$ both give window $p \in \ball_t(u) \cap \ball_t(v)$, so
-$\SL(u,v) \le 3t$. Left-cancelling $\mathsf{A}^{n-4t}$ reduces $\SL(u,v) \ge 3t$
-to $\tilde{u} = \mathsf{A}^t\mathsf{C}^t\mathsf{A}^t\mathsf{C}^t$ and
-$\tilde{v} = \mathsf{C}^t\mathsf{G}^t\mathsf{A}^{2t}$; a case split on whether
-an optimal alignment matches any $\mathsf{A}$ and/or any $\mathsf{C}$ shows
-$\lev(\tilde{u}, v') \ge 3t$ for all $v' \preceq \tilde{v}$ and
-$\lev(u', \tilde{v}) \ge 3t$ for all $u' \preceq \tilde{u}$ (full case analysis
-in \texttt{THEORY\_CHANNEL\_PROOFS.md}~\S4). For $q = 2$, the family
-$u = 0^{2t}1^t0^t1^t0^t$, $v = 1^t0^{3t}1^{2t}$ at $n = 6t$ also achieves
-$\SL = 3t$ (verified for $t = 1..5$).
+
+\emph{Tightness for $q \ge 3, n \ge 4t$:} Inserting $\mathsf{G}^t$ after
+$\mathsf{A}^{n-3t}\mathsf{C}^t$ in $u$ gives $p \cdot \mathsf{C}^t$ and
+inserting $\mathsf{A}^t$ at the front of $v$ gives $p \cdot \mathsf{A}^t$, so
+$p \in \ball_t(u) \cap \ball_t(v)$ and hence $\SL(u,v) \le 3t$. Left-cancelling
+$\mathsf{A}^{n-4t}$ reduces $\SL(u,v) \ge 3t$ to $\tilde{u} =
+\mathsf{A}^t\mathsf{C}^t\mathsf{A}^t\mathsf{C}^t$ and $\tilde{v} =
+\mathsf{C}^t\mathsf{G}^t\mathsf{A}^{2t}$ (note $\tilde{u}$ contains zero
+$\mathsf{G}$'s).
+\begin{itemize}
+\item For any $v' \preceq \tilde{v}$, fix an optimal alignment of
+$(\tilde{u}, v')$ with $m_A$ matched $\mathsf{A}$'s and $m_C$ matched
+$\mathsf{C}$'s. If $m_A = 0$, then $m_C \le t$ leaves $\ge |\tilde{u}| - m_C
+\ge 3t$ unmatched symbols of $\tilde{u}$ (cost $\ge 3t$). If $m_C = 0$ and
+$m_A \ge 1$, the first matched $\mathsf{A}$ $(i_1, j_1)$ has $i_1 \le 3t$ and
+$j_1 \ge 2t+1$, costing $\ge j_1 - 1 \ge 2t$ before $(i_1, j_1)$ and $\ge t$
+afterward (as $\tilde{u}[i_1:]$ contains $\mathsf{C}^t$ while $v'[j_1:]$ has no
+$\mathsf{C}$'s). If $m_A, m_C \ge 1$, every $\mathsf{C}$ in $\tilde{v}$
+precedes every $\mathsf{A}$, so the last matched $\mathsf{C}$ $(i_C, j_C)$
+strictly precedes the first matched $\mathsf{A}$ $(i_A, j_A)$: before
+$(i_C, j_C)$, $\tilde{u}[:i_C-1]$ contains $\mathsf{A}^t$ vs.\ $\mathsf{C}$'s
+(cost $\ge t$); between them, $v'[j_C:j_A-1]$ contains $\mathsf{G}^t$ vs.\ zero
+$\mathsf{G}$'s (cost $\ge t$); after $(i_A, j_A)$, $\tilde{u}[i_A:]$ contains
+$\mathsf{C}^t$ vs.\ $\mathsf{A}$'s (cost $\ge t$), total $\ge 3t$.
+\item For any $u' \preceq \tilde{u}$, fix an optimal alignment of
+$(u', \tilde{v})$. If $m_A = 0$, $m_C \le t$ leaves $\ge |\tilde{v}| - t = 3t$
+unmatched symbols of $\tilde{v}$. If $m_C = 0$ and $m_A \ge 1$: either all
+matched $\mathsf{A}$'s lie in one $\mathsf{A}^t$-block of $u'$ ($m_A \le t$,
+cost $\ge 4t - t = 3t$), or matched $\mathsf{A}$'s occur in both
+$\mathsf{A}^t$-blocks, where the first matched $\mathsf{A}$ $(i_1, j_1)$ has
+$j_1 \ge 2t+1$ (prefix cost $\ge 2t$) and the segment to the first matched
+$\mathsf{A}$ in the second block crosses the middle $\mathsf{C}^t$ against
+$\mathsf{A}$'s (cost $\ge t$). If $m_A, m_C \ge 1$, after the last matched
+$\mathsf{C}$ $(i_C, j_C)$ ($i_C > t$), prefix cost is $\ge t$ (from leading
+$\mathsf{A}^t$), while all matched $\mathsf{A}$'s lie in the second
+$\mathsf{A}^t$-block ($m_A \le t$), leaving $\ge t$ unmatched $\mathsf{G}$'s plus
+$\ge 2t - m_A \ge t$ unmatched $\mathsf{A}$'s in $\tilde{v}[j_C:]$, total $\ge 3t$.
+\end{itemize}
+
+\emph{Tightness for $q = 2, n \ge 6t$:} Inserting $1^t$ after $0^{n-6t}$ in $u$
+gives $p \cdot 0^t$ and inserting $1^t$ after $0^{n-6t}1^t0^{2t}$ in $v$ gives
+$p \cdot 1^t$, so $p \in \ball_t(u) \cap \ball_t(v)$ and $\SL(u,v) \le 3t$.
+Left-cancelling $0^{n-6t}$ reduces $\SL(u,v) \ge 3t$ to $\tilde{u} =
+0^{2t}1^t0^t1^t0^t$ and $\tilde{v} = 1^t0^{3t}1^{2t}$. Notice that the three
+$0$-runs of $\tilde{u}$ have lengths $2t, t, t$ separated by full $1^t$-runs, so
+any contiguous substring $w$ of $\tilde{u}$ with $\#_0(w) = z$ and $\#_1(w) = o$
+having $z \ge 2t + 1$ must touch two $0$-runs and hence contain a full $1^t$-run
+($o \ge t$); contrapositively $o < t \implies 3t - z \ge t$, so every substring
+$w$ of $\tilde{u}$ satisfies $\lev(w, 0^{3t}) \ge \max(o, 3t - z) \ge t$.
+\begin{itemize}
+\item \emph{Column branch ($\tilde{u}[:i]$ vs.\ $\tilde{v}$):} Splitting at
+columns $t$ and $4t$ into $(w_1, 1^t)$, $(w_2, 0^{3t})$, $(w_3, 1^{2t})$ with
+counts $(z_r, o_r)$ gives $e_1 \ge \max(z_1, t - o_1)$, $e_2 \ge t$, and
+$e_3 \ge \max(z_3, 2t - o_3)$. If $o_1 \ge 1$, $w_1$ contains the leading
+$0^{2t}$ ($z_1 \ge 2t \implies e_1 + e_2 \ge 3t$); if $o_1 = 0$ and
+$o_3 \le t$, $e_1 + e_2 + e_3 \ge t + t + (2t - o_3) \ge 3t$; if $o_1 = 0$ and
+$o_3 \ge t + 1$, $w_3$ touches both $1^t$-runs and hence contains the middle
+$0^t$-run ($z_3 \ge t \implies e_1 + e_2 + e_3 \ge 3t$).
+\item \emph{Row branch ($\tilde{u}$ vs.\ $\tilde{v}[:j]$):} If $j \le 3t$,
+$6t - j \ge 3t$. If $3t < j \le 4t$, splitting $(\tilde{u}, 1^t 0^{j-t})$ at
+column~$t$ into $(w_1, 1^t)$ and $(w_2, 0^{j-t})$ ($o_1 + o_2 = 2t$) gives
+$e_1 \ge \max(z_1, t - o_1)$ and $e_2 \ge o_2$: for $o_1 = 0$, $t + 2t = 3t$;
+for $1 \le o_1 \le t$, $z_1 \ge 2t$ and $o_2 \ge t$; for $o_1 > t$, $w_1$
+contains $0^{2t}$ and the middle $0^t$ ($z_1 \ge 3t$). If $4t < j \le 6t$,
+splitting $(\tilde{u}, 1^t 0^{3t} 1^{j-4t})$ at columns $t$ and $4t$ gives
+$e_1 \ge \max(z_1, t - o_1)$, $e_2 \ge \max(o_2, 3t - z_2) \ge t$, and
+$e_3 \ge z_3$: for $o_1 \ge 1$, $z_1 \ge 2t \implies e_1 + e_2 \ge 3t$; for
+$o_1 = 0$ and $o_2 = 2t$, $e_1 + e_2 \ge t + 2t = 3t$; for $o_1 = 0$ and
+$o_2 < 2t$, the suffix $w_3$ begins before index $5t$ and contains the trailing
+$0^t$ ($z_3 \ge t \implies e_1 + e_2 + e_3 \ge 3t$). \qedhere
+\end{itemize}
 \end{proof}
 
 Theorem~\ref{thm:3t1} provides an immediate drop-in fix for deployed
@@ -737,18 +872,78 @@ $\SL(u,p) = 1$, $\SL(v,p) = 3$, yet $\ball_2(u) \cap \ball_2(v) = \emptyset$).
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
+\begin{proof}
 (1) By Theorem~\ref{thm:readball-id}, $p \in \ball_t(u) \cap \ball_t(v)$ iff
-$\SL(u,p) \le t$ and $\SL(v,p) \le t$. Aligning each emitted symbol $p_\ell$
-jointly against $u$ and $v$ (with intra-layer deletions and free context once
-$a=n$ or $b=n$), any choice $p_\ell \notin \{u_a, v_b\}$ when at least one side
-consumes a symbol is weakly dominated by $\{u_a, v_b\}$, bounding branching by
-$O(1)$ per state across at most $(n+1)(2t+1)^2(t+1)$ states.
-(2) At $t=1$, $\SL(u,p) + \SL(v,p) \le 2$ implies either both terms are $\le 1$
-($p \in \ball_1(u) \cap \ball_1(v)$) or one is $0$ (say $p = u$, so
-$\SL(v,u) \le 2$ and balls intersect by Theorem~\ref{thm:necessity}). At
-$t = 2$, $42$ split pairs exist at $q=3, n=6$ and $168$ at $q=2, n=10$
-(\texttt{result\_channel\_theorems.json}).
+$\SL(u,p) \le t$ and $\SL(v,p) \le t$. Observe that $\SL(w, p) \le t$ holds iff
+$p$ is generated from $w$ in $n$ symbol-emission layers $\ell = 0, \dots, n$
+starting at $(a, c_w) = (0, 0)$, where within any layer $\ell$ one may delete
+$w_{a+1}$ for $a < n$ via $(a, c_w) \to (a + 1, c_w + 1)$, and to emit symbol
+$p_{\ell+1} = c \in \Sig_q$ one takes either: (i)~match/substitution
+$(a, c_w) \to (a + 1, c_w + \mathbf{1}[c \ne w_{a+1}])$ ($a < n$),
+(ii)~insertion $(a, c_w) \to (a, c_w + 1)$, or (iii)~when $a = n$, zero-cost
+context emission $(n, c_w) \to (n, c_w)$ (which realizes the row branch
+$\lev(w, p[:\ell_1]) \le t$ once $a$ reaches $n$ at layer $\ell_1$, while
+finishing at layer $n$ with $a \le n$ after final intra-layer deletions realizes
+the column branch $\lev(w[:a], p) \le t$).
+
+Running this automaton synchronously on $u$ and $v$, let $F_\ell(a, b, c_u) \in
+\{0, \dots, t\} \cup \{+\infty\}$ denote the minimum $v$-cost $c_v \le t$
+achievable after emitting $\ell$ window symbols while having consumed $u[:a]$ at
+cost $c_u \le t$ and $v[:b]$. At each layer $\ell$, first relax intra-layer
+deletions $(a + 1, b, c_u + 1) \leftarrow F_\ell(a, b, c_u)$ ($a < n, c_u < t$)
+and $(a, b + 1, c_u) \leftarrow F_\ell(a, b, c_u) + 1$ ($b < n$) in topological
+order of $a + b$. Next, to advance from $\ell$ to $\ell + 1$, pick one fixed
+default symbol $a_0 \in \Sig_q$ and restrict emitted symbols to the candidate set
+$C(a, b) := \{a_0\} \cup \{u_{a+1} : a < n\} \cup \{v_{b+1} : b < n\}$ of size
+at most $3$: every transition with $c \in C(a, b)$ is a genuine window symbol so
+the DP is sound, and conversely in any true synchronous run emitting some
+$c \notin C(a, b)$, replacing $c$ by $a_0$ leaves every step cost unchanged
+(any match/substitution step had $\mathbf{1}[c \ne u_{a+1}] = 1 \ge
+\mathbf{1}[a_0 \ne u_{a+1}]$, while insertions and $a = n$ context steps are
+symbol-blind), proving completeness. Finally, before $a$ reaches $n$ each edit
+changes $a - \ell$ by at most $1$ so $|a - \ell| \le c_u \le t$, and if $a = n$
+is first reached at layer $\ell_1 \ge n - t$ then $0 \le n - \ell \le n - \ell_1
+\le t$ continues to hold for all $\ell \in [\ell_1, n]$ (and identically
+$|b - \ell| \le t$). Thus at most $(n + 1)(2t + 1)^2(t + 1)$ states are visited
+with $O(1)$ transitions per state, giving $O(n t^3)$ time and witness recovery
+by backpointers, independent of $q$.
+
+(2) For all $(q, n, t)$, $p \in \ball_t(u) \cap \ball_t(v) \implies \SL(u, p) +
+\SL(v, p) \le 2t$, so $\delta_{\mathrm{win}}(u, v) \ge 2t + 1 \implies
+\ball_t(u) \cap \ball_t(v) = \emptyset$. At $t = 1$, if $\SL(u, p) + \SL(v, p)
+\le 2$, either both terms are $\le 1$ ($p \in \ball_1(u) \cap \ball_1(v)$) or
+one term is $0$, say $p = u$, so $\SL(v, u) \le 2$ and $\ball_1(u) \cap
+\ball_1(v) \ne \emptyset$ by Theorem~\ref{thm:necessity}. At $q = 3, n = 6,
+t = 2$, let $u = \mathsf{AAACAC}$, $v = \mathsf{CGAGGG}$, and
+$p = \mathsf{AAACGA}$: inserting $\mathsf{G}$ after $\mathsf{AAAC}$ in $u$ gives
+$\SL(u, p) \le 1$, and inserting $\mathsf{AAA}$ before $v$ gives $\SL(v, p) \le 3$,
+so $\delta_{\mathrm{win}}(u, v) \le 4 = 2t$. Yet $\SL(u, v) = 5 > 4$ (every
+prefix of $v$ has at most one $\mathsf{A}$ and one $\mathsf{C}$ against four
+$\mathsf{A}$'s and two $\mathsf{C}$'s in $u$, while every prefix of $u$ has zero
+$\mathsf{G}$'s and at most one $\mathsf{C}$ before its fourth symbol against
+four $\mathsf{G}$'s in $v$). By Lemma~\ref{lem:fourbranch}, any
+$w \in \ball_2(u) \cap \ball_2(v)$ must satisfy $\lev(u[:i], w) \le 2$ and
+$\lev(v[:j], w) \le 2$ for some $i, j \in \{4, 5\}$. Since $|w| = 6$, an edit
+script of cost $\le 2$ from $u[:i] \in \{\mathsf{AAAC}, \mathsf{AAACA}\}$ uses
+$6 - i$ insertions, $0$ deletions, and $\le i - 4$ substitutions, forcing
+$\#_{\mathsf{A}}(w) \ge 3$ and $\#_{\mathsf{G}}(w) \le 2$. Likewise, a cost-$\le 2$
+script from $v[:j] \in \{\mathsf{CGAG}, \mathsf{CGAGG}\}$ uses $6 - j$
+insertions, $0$ deletions, and $\le j - 4$ substitutions; achieving
+$\#_{\mathsf{A}}(w) \ge 3$ and $\#_{\mathsf{G}}(w) \le 2$ forces all $6 - j$
+insertions to insert $\mathsf{A}$ and all $j - 4$ substitutions to change
+$\mathsf{G} \to \mathsf{A}$, leaving the unique leading $\mathsf{C}$ untouched
+with $\#_{\mathsf{C}}(w) = 1$, $\#_{\mathsf{G}}(w) = 2$, and at most $6 - j$
+$\mathsf{A}$'s preceding $\mathsf{C}$ in $w$ (and for $j = 4$, both $\mathsf{G}$'s
+strictly after $\mathsf{C}$). On $u[:i]$, however, keeping $\#_{\mathsf{C}}(w) = 1$
+and $\#_{\mathsf{G}}(w) = 2$ leaves $\mathsf{C}$ at index~$4$ untouched while
+using all edits to create the two $\mathsf{G}$'s, leaving $\ge 7 - i$
+$\mathsf{A}$'s before $\mathsf{C}$ (ruling out $j = 5$, where $6 - j = 1 < 7 - i$,
+and $i = j = 4$, where $7 - 4 = 3 > 2$) and, at $i = 5, j = 4$, forcing both
+$\mathsf{G}$'s after $\mathsf{C}$ and hence all three leading $\mathsf{A}$'s
+before $\mathsf{C}$ ($3 > 2$), contradiction! Thus $\ball_2(u) \cap \ball_2(v) =
+\emptyset$ ($42$ such pairs at $q=3, n=6, t=2$ and $168$ at $q=2, n=10, t=2$ in
+\texttt{result\_channel\_theorems.json}; also machine-checked in
+\texttt{lean\_proofs/ChannelCriteria.lean}).
 \end{proof}
 
 \paragraph{Relation to Clarke--Ferreira and the four-rung falsification ladder.}
@@ -807,6 +1002,47 @@ leaves $\mathrm{LD}_d \ge 2s+1$ unsound ($46$ missed full-edit collisions at
 $q{=}2, n{=}5, s{=}1$, e.g.\ $\mathsf{00001}/\mathsf{01011} \to \mathsf{00011}$).
 \end{enumerate}
 \end{proposition}
+
+\begin{proof}
+(1) Each single $I_d$ or $D_d$ step moves inside $\ball_1^{\mathrm{indel}}(\cdot)$
+(and $w \in \ball_1^{\mathrm{indel}}(w)$), so $B_{\mathrm{LD}_d}(w, s) =
+(\ball_1^{\mathrm{indel}})^s(w)$. Given $p = \mathrm{win}_n(x \cdot z) \in
+\ball_s^{\mathrm{indel}}(w)$ with $d_{\mathrm{indel}}(w, x) \le s$, fix a
+longest common subsequence $w_{\mathrm{LCS}}$ of $(w, x)$ of length $\ell$, so
+$d' := n - \ell$ symbols of $w$ are deleted and $i' := |x| - \ell$ symbols are
+inserted into $w_{\mathrm{LCS}}$ to form $x$, with $d' + i' =
+d_{\mathrm{indel}}(w, x) \le s$. First execute $d'$ atomic $D_d$ steps deleting
+the $d'$ unmatched symbols of $w$ while borrowing at the right end the first
+$\min(d', \max(0, n - |x|))$ context symbols of $z$ followed by arbitrary dummy
+symbols, producing $w_{\mathrm{LCS}} \cdot b_1 \cdots b_{d'} \in \Sig_q^n$.
+Then execute the $i'$ insertions of $x \setminus w_{\mathrm{LCS}}$ in increasing
+order of their target indices in $x$, skipping any insertion whose target index
+exceeds $n$ (which falls outside $\mathrm{win}_n(x \cdot z)$); each retained
+insertion applies $I_d$, shifting symbols right and pushing out a rightmost
+dummy symbol, yielding $\mathrm{win}_n(x \cdot z) = p$ in at most
+$d' + i' \le s$ steps.
+
+(2) At $s = 1$, $B_{\mathrm{LD}_d}(w, 1) = \{w\} \cup I_d(w) \cup D_d(w) =
+\ball_1^{\mathrm{indel}}(w)$ identically. Since $\mathrm{LD}_d$ is an integer-valued
+metric, $\ball_1^{\mathrm{indel}}(u) \cap \ball_1^{\mathrm{indel}}(v) = \emptyset
+\iff \mathrm{LD}_d(u, v) \ge 3$.
+
+(3) At $q = 2, n = 5, s = 2$, let $w = \mathsf{00010}$ and $q' = \mathsf{10011}$.
+Applying $I_d$ (insert $\mathsf{1}$ at index~$1 \to \mathsf{10001}$) followed by
+$D_d$ (delete index~$4$, borrow $\mathsf{1} \to \mathsf{10011}$) gives
+$\mathrm{LD}_d(w, q') \le 2$. Yet if $q' = \mathrm{win}_5(x \cdot z)$ with
+$d_{\mathrm{indel}}(w, x) \le 2$, deleting all three leading $\mathsf{0}$'s of
+$w$ would cost $3 > 2$ edits, so $x_1 = \mathsf{1}$ must be inserted before
+$w_1$ ($1$ edit spent), leaving at most $1$ indel to turn $\mathsf{00010} \cdot z$
+into a string starting with $\mathsf{0011}$---impossible because $\mathsf{00010}$
+begins with three $\mathsf{0}$'s (requiring $\ge 1$ deletion) and contains only
+one $\mathsf{1}$ (requiring $\ge 1$ insertion before its trailing $\mathsf{0}$),
+total $\ge 3$ indels. Thus $q' \notin \ball_2^{\mathrm{indel}}(w)$. Under full
+edits at $s = 1$, $\mathsf{00001}$ (substitute index~$4 \to \mathsf{00011}$) and
+$\mathsf{01011}$ (substitute index~$2 \to \mathsf{00011}$) both reach
+$\mathsf{00011} \in \ball_1(\mathsf{00001}) \cap \ball_1(\mathsf{01011})$
+despite $\mathrm{LD}_d(\mathsf{00001}, \mathsf{01011}) = 3$.
+\end{proof}
 
 Proposition~\ref{prop:cf-ldd} is exhaustively verified in
 \texttt{result\_hawkins\_audit.json} (and \texttt{results/verify\_cf\_ldd.json}).
@@ -911,30 +1147,34 @@ pairs vs.\ $83{,}490$ for $\SL \ge 4$ and $66{,}954$ for $\lev \ge 5$.)
   \;\le\; q^t\,\alpha_{\mathrm{ball}}(q, n, t),
 \]
 so $1 \le \alpha_{\mathrm{SL}}(q,n,t)/\alpha_{\mathrm{ball}}(q,n,t) \le q^t$
-universally. Likewise, over $S_q(n,h)$ ($q \ge 2, h \ge 1$),
+universally. Likewise, over $S_q(n,h)$ ($q \ge 2, h \ge 1$, with
+$|S_q(0,h)| := 1$),
 $\alpha_{\mathrm{SL}}(S_q(n{-}t,h), t) \le \alpha_{\mathrm{ball}}(S_q(n,h), t)
 \le \alpha_{\mathrm{SL}}(S_q(n,h), t) \le |S_q(t,h)|\,\alpha_{\mathrm{ball}}(S_q(n,h), t)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Prefix restriction gives prefix-monotonicity of $\SL$: $a' \preceq a, b' \preceq b
-\implies \SL(a', b') \le \SL(a, b) \le \lev(a, b)$. Applying this to every entry
-$D[i,j]$ ($n{-}t \le i,j \le n$) and to $(u,v)$ proves $\SL(u[:n{-}t], v[:n{-}t])
-\le \dbox(u,v)$; if $\SL(u[:n{-}t], v[:n{-}t]) \le 2t$ via $\lev(u[:n{-}t], v^*)
-\le 2t$ ($v^* \preceq v[:n{-}t] \preceq v$), the triangle inequality on $\lev$
-gives $\SL(u,v) \le \lev(u, u[:n{-}t]) + \lev(u[:n{-}t], v^*) \le 3t$.
+By Section~\ref{sec:window} (item~3), $\SL$ is monotone on prefixes:
+$a' \preceq a, b' \preceq b \implies \SL(a', b') \le \SL(a, b) \le \lev(a, b)$.
+Applying this to every entry $D[i,j]$ ($n{-}t \le i,j \le n$) and to $(u,v)$
+proves $\SL(u[:n{-}t], v[:n{-}t]) \le \dbox(u,v)$; if
+$\SL(u[:n{-}t], v[:n{-}t]) \le 2t$ via $\lev(u[:n{-}t], v^*) \le 2t$
+($v^* \preceq v[:n{-}t] \preceq v$), the triangle inequality on $\lev$ gives
+$\SL(u,v) \le \lev(u, u[:n{-}t]) + \lev(u[:n{-}t], v^*) \le t + 2t = 3t$ (and
+symmetrically for $u^* \preceq u[:n{-}t]$).
 For~(2), padding any optimal full-read code $C' \subseteq \Sig_q^{n-t}$ by $0^t$
-(or by an alternating non-repeating suffix $a_1\cdots a_t$ with $a_r \ne a_{r-1}$
-inside $S_q(n,h)$) yields a $\ball_t$-disjoint code by~(1). Conversely,
+(or, inside $S_q(n,h)$ with $q \ge 2, h \ge 1$, appending to each $w \in C'$ the
+alternating suffix $a_1 \cdots a_t$ starting with some $a_1 \ne w_{n-t}$ and
+$a_r \ne a_{r-1}$) yields a $\ball_t$-disjoint code by~(1). Conversely,
 partitioning an optimal full-read code $C \subseteq \Sig_q^n$ (resp.\ $S_q(n,h)$)
 by its \emph{length-$t$ prefix} $p \in \Sig_q^t$ (resp.\ $S_q(t,h)$) and
 applying exact left-cancellation $\SL(p \cdot u'', p \cdot v'') = \SL(u'', v'')$
-yields $\alpha_{\mathrm{SL}}(q,n,t) \le q^t \alpha_{\mathrm{SL}}(q,n{-}t,t)$
-(resp.\ $|S_q(t,h)|$). Note that \emph{suffix} partitioning fails because
-deleting a shared suffix can drop $\SL$ below $2t+1$ (e.g.\ $u'=\mathsf{0011}$,
-$v'=\mathsf{1000}$, $s=\mathsf{0}$ has $\SL(u's,v's)=3$ yet $\SL(u',v')=2$, and
-similarly at $t=2$).
+(Section~\ref{sec:window}, item~3) yields $\alpha_{\mathrm{SL}}(q,n,t) \le q^t
+\alpha_{\mathrm{SL}}(q,n{-}t,t)$ (resp.\ $|S_q(t,h)|$). Note that \emph{suffix}
+partitioning fails because deleting a shared suffix can drop $\SL$ below $2t+1$
+(e.g.\ $u'=\mathsf{0011}$, $v'=\mathsf{1000}$, $s=\mathsf{0}$ has
+$\SL(u's,v's)=3$ yet $\SL(u',v')=2$, and similarly at $t=2$).
 \end{proof}
 
 Appending a single constant synchronization buffer of length $2t+1$ (independent
@@ -970,20 +1210,65 @@ so $\alpha_{\mathrm{ball}}(q,n,t) = \Theta_{q,t}(\alpha_{\mathrm{SL}}(q,n,t))
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-By right-cancellation of $\lev$ and splitting an optimal edit path at row
-$k{+}t$, one first shows $\lev(x \cdot 1^t 0^r, y \cdot 1^t) \ge 2t+1$ for all
-$r \ge 0$ (if the split column is $j^* = k{+}t{-}d \ge k$, the prefix costs
-$\ge \lev(x,y) - d$ and the suffix $\lev(0^r, 1^d) = \max(r,d) \ge d$; if
-$j^* = k{-}m < k$, the prefix length gap costs $\ge t+m$ and the $t$ unmatched
-$1$'s in the suffix cost $\ge t$). This immediately bounds every box entry
-$D[i,j]$ ($n{-}t \le i,j \le n$) and every prefix truncation $v[:n{-}r]$ with
-$r \le t+1$; for $t+2 \le r \le 2t$, the same split at row $k{+}t$ uses
-$t+1$ zeros against $y[j^*:]\cdot 1^{t-c}$ to give cost $\ge 2t+1$. Part~(2)
-follows by appending $s_t$ to an optimal isolated $t$-edit code of length
-$n{-}2t{-}1$ and partitioning an optimal length-$n$ code by its first $2t+1$
-symbols (full proof and exhaustive verification in
-\texttt{THEORY\_ASYMPTOTICS.md}~\S2).
+\begin{proof}
+(1) More generally, let $\Sig_1, \Sig_2 \subseteq \Sig_q$ be any disjoint
+subalphabets ($\Sig_1 \cap \Sig_2 = \emptyset$), $B_1 \in \Sig_1^t$,
+$B_2 \in \Sig_2^{t+1}$, and $s := B_1 \cdot B_2 \in \Sig_q^{2t+1}$ (taking
+$\Sig_1 = \{1\}, \Sig_2 = \{0\}$ gives $s = s_t$). Set $u := x \cdot B_1 \cdot B_2$
+and $v := y \cdot B_1 \cdot B_2$ of length $n = k + 2t + 1$ with
+$\lev(x, y) \ge 2t + 1$. By Theorem~\ref{thm:dpbox}(1) and symmetry of $\lev$,
+it suffices to show $\lev(x \cdot B_1 \cdot B_2[:a],\; V) \ge 2t + 1$ where
+$V := v[:j]$ ($0 \le j \le n$) and either $a = t + 1$ ($\SL$ row/column
+entries) or $k + t + 1 \le j \le k + t + a$ ($a \in \{1, \dots, t + 1\}$, box
+entries with $j \le i$).
+
+If $j \le k$, then $a = t + 1$ and $|u| - |V| = k + 2t + 1 - j \ge 2t + 1$.
+Assume $k < j \le n$. Split an optimal edit-grid path $\pi$ for
+$(x \cdot B_1 \cdot B_2[:a],\; V)$ at row $k + t$, visiting $(k + t, j^*)$
+($0 \le j^* \le j$) with subpath costs $e_1 + e_2$:
+\begin{itemize}
+\item \emph{Case 1 ($k + t \le j^* \le j$):} Write $m' := j^* - (k + t)$, so
+$V[:j^*] = y \cdot B_1 \cdot B_2[:m']$. By right-cancellation of $B_1$ and the
+triangle inequality on $\lev$, $e_1 \ge \lev(x \cdot B_1, y \cdot B_1) - m' =
+\lev(x, y) - m'$. Meanwhile $e_2 \ge |B_2[:a]| - |V[j^*:]| = a - (j - j^*)$.
+Whether $a = t + 1$ (where $j \le k + 2t + 1 \implies a - (j - j^*) \ge m'$) or
+$j \le k + t + a$ (again $a - (j - j^*) \ge m'$), summing gives $e_1 + e_2 \ge
+\lev(x, y) \ge 2t + 1$.
+\item \emph{Case 2 ($k \le j^* < k + t$):} Write $d := k + t - j^* \in
+\{1, \dots, t\}$, so $V[:j^*] = y \cdot B_1[:t-d]$. Right-cancelling $B_1$ via
+the triangle inequality gives $e_1 \ge \lev(x \cdot B_1, y \cdot B_1) - d =
+\lev(x, y) - d$. If $j \ge k + t$, then $V[j^*:] = B_1[t-d:] \cdot B_2[:j-k-t]$
+contains $d$ symbols of $\Sig_1$ against zero $\Sig_1$-symbols in $B_2[:a]$,
+forcing $e_2 \ge d$; if $j < k + t$, then $a = t + 1$ and $V[j^*:] \in \Sig_1^*$
+contains zero $\Sig_2$-symbols against $t + 1$ symbols of $\Sig_2$ in $B_2$,
+forcing $e_2 \ge t + 1 > d$. In both cases $e_1 + e_2 \ge \lev(x, y) \ge 2t + 1$.
+\item \emph{Case 3 ($0 \le j^* < k$):} Length difference gives $e_1 \ge
+(k + t) - j^*$. If $j \ge k + t$, then $V[j^*:] = y[j^*:] \cdot B_1 \cdot
+B_2[:j-k-t]$ contains all $t$ symbols of $B_1 \in \Sig_1^t$ against zero
+$\Sig_1$-symbols in $B_2[:a]$, giving $e_2 \ge t$ and $e_1 + e_2 \ge 2t +
+(k - j^*) \ge 2t + 1$. If $j < k + t$, then $a = t + 1$ and $V[j^*:] = y[j^*:]
+\cdot B_1[:j-k]$ contains at most $|y[j^*:]| = k - j^*$ symbols of $\Sig_2$
+against $t + 1$ in $B_2$, forcing $e_2 \ge \max(0, t + 1 - (k - j^*))$ and
+$e_1 + e_2 \ge \max(k + t - j^*, 2t + 1) \ge 2t + 1$.
+\end{itemize}
+(This entire argument is machine-checked with zero \texttt{sorry} in
+\texttt{lean\_proofs/LiftingAndSafeDel.lean}.)
+
+(2) Appending $s_t$ to an optimal isolated $t$-edit code in $\Sig_q^{n-2t-1}$
+gives $A_t^{\mathrm{edit}}(q, n{-}2t{-}1) \le \alpha_{\mathrm{ball}}(q, n, t)
+\le \alpha_{\mathrm{SL}}(q, n, t) \le A_t^{\mathrm{edit}}(q, n)$ (by
+Theorem~\ref{thm:necessity} and $\SL \le \lev$). Partitioning an optimal
+length-$n$ code by its first $2t + 1$ symbols and applying exact
+left-cancellation of $\lev$ gives $A_t^{\mathrm{edit}}(q, n{-}2t{-}1) \ge
+q^{-(2t+1)} A_t^{\mathrm{edit}}(q, n)$.
+
+(3) At $t = 1$, $\lev(\mathsf{0001}, \mathsf{0110}) = 3$, yet deleting one
+$\mathsf{0}$ from $\mathsf{000110}$ with context $\mathsf{1}$ and inserting
+$\mathsf{0}$ before $\mathsf{011010}$ both yield window $\mathsf{001101}$. At
+$t = 2$, $\lev(\mathsf{00011}, \mathsf{11100}) = 5$, yet deleting one
+$\mathsf{0}$ and one $\mathsf{1}$ from $\mathsf{000111100}$ with context
+$\mathsf{11}$ and inserting $\mathsf{00}$ before $\mathsf{111001100}$ both yield
+window $\mathsf{001110011}$.
 \end{proof}
 
 Combining Theorem~\ref{thm:suffix-lift} with an elementary upper bound on
@@ -1022,26 +1307,87 @@ windowed $1$-edit codes achieving $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} =
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-(1) Any $C$ with $\lev \ge 4t+1$ has pairwise disjoint $2t$-deletion balls
-$D_{2t}(x) \subseteq \Sig_q^{n-2t}$; induction on $n$ shows $|D_s(x)| \ge
-\binom{r(x)-s+1}{s}$, and Hoeffding concentration of $r(x)-1 \sim
-\mathrm{Bin}(n{-}1, (q{-}1)/q)$ yields the bound.
-(2) On the isolated $2t$-edit conflict graph $G_{2t}(\Sig_q^k)$ ($k = n{-}2t{-}1$),
-maximum degree is $\Delta \le C_1 k^{2t}$, while well-separated pairs of cost-$2t$
-edit scripts forming a triangle force a periodic repetition of length
-$L' = \lceil 2\log_q k\rceil + 1$ with probability $O_{q,t}(k^{-2})$, bounding
-the average per-vertex triangle count by $\bar{T} \le C_2 k^{4t-1}\ln k$
-(in the spirit of Jiang--Vardy~\cite{jiang2004}). Random vertex sampling with
-$p = (\bar{T}_{\mathrm{ub}}+1)^{-1/2}$, triangle deletion, and Shearer's
-theorem~\cite{shearer1983} yield $A_t^{\mathrm{edit}}(q,k) =
-\Omega_{q,t}(q^k \ln k / k^{2t})$, and Theorem~\ref{thm:suffix-lift} lifts this
-to $\alpha_{\mathrm{ball}}(q,n,t)$.
-(3) Modulus $2k$ separates $1$ deletion+$1$ insertion (difference in $[-k,k]$)
-as well as $1$ or $2$ substitutions ($\pm i, \pm(i\pm j) \not\equiv 0 \pmod{2k}$),
-giving $\lev \ge 3$ on $\{0,1\}^k$; Theorem~\ref{thm:suffix-lift} with
-$s_1 = \mathsf{100}$ completes the proof (full proofs and verification in
-\texttt{THEORY\_ASYMPTOTICS.md}~\S3).
+\begin{proof}
+(1) Any code $C \subseteq \Sig_q^n$ with $\lev(u,v) \ge 4t + 1$ has pairwise
+disjoint $2t$-deletion balls $D_{2t}(x) \subseteq \Sig_q^{n-2t}$ (as
+$z \in D_{2t}(u) \cap D_{2t}(v) \implies \lev(u,v) \le 4t$). We first prove by
+induction on $|x| = n$ that $|D_s(x)| \ge \binom{r(x) - s + 1}{s}$ for all
+$s \ge 0$ (with $\binom{m}{0} = 1$ and $\binom{m}{s} = 0$ for $m < s, s \ge 1$).
+The base cases $s = 0$ and $n \le s$ hold directly. For $n > s \ge 1$, write
+$x = a^\ell \cdot u$ ($\ell \ge 1$): if $\ell \ge 2$, $x[2:] = a^{\ell-1}\cdot u$
+has $r(x[2:]) = r(x)$ and $a \cdot D_s(x[2:]) \subseteq D_s(x)$, giving the
+claim by induction; if $\ell = 1$, write $x = a \cdot b \cdot w$ ($b \ne a$,
+$r(b\cdot w) = r(x) - 1$, $r(w) \ge r(x) - 2$), and note $a \cdot D_s(b\cdot w)$
+and $b \cdot D_{s-1}(w)$ are disjoint subsets of $D_s(x)$ (starting with $a \ne b$
+of length $n - s \ge 1$), so Pascal's identity gives $|D_s(x)| \ge
+\binom{r(x)-s}{s} + \binom{r(x)-s}{s-1} = \binom{r(x)-s+1}{s}$. Now under
+$x \sim \mathrm{Unif}(\Sig_q^n)$, $r(x) - 1 = \sum_{i=1}^{n-1}
+\mathbf{1}[x_{i+1} \ne x_i] \sim \mathrm{Bin}(n - 1, p)$ with $p := \frac{q-1}{q}$.
+Setting $\eps_n := \sqrt{\frac{(2t+1)\ln n}{2(n-1)}}$ and $G_n := \{x : r(x) \ge
+(p - \eps_n)(n - 1) + 1\}$, Hoeffding's inequality gives $|\Sig_q^n \setminus G_n|
+\le q^n / n^{2t+1}$, while every $x \in G_n$ has $|D_{2t}(x)| \ge (1 - o(1))
+\frac{p^{2t}}{(2t)!} n^{2t}$, whence $|C| \le q^{n-2t} / \min_{x \in G_n}|D_{2t}(x)|
++ q^n/n^{2t+1} = (1 + o(1))\frac{(2t)!}{(q-1)^{2t}}\frac{q^n}{n^{2t}}$.
+
+(2) Set $k := n - 2t - 1$ and $r := 2t$, and consider the conflict graph
+$G_r(\Sig_q^k)$ ($u \sim v \iff 1 \le \lev(u,v) \le r$, inspired by
+Jiang--Vardy~\cite{jiang2004}). Every $v \in E_r(u) \cap \Sig_q^k$ is generated
+by a script of $d$ deletions, $s$ substitutions, and $d$ insertions with
+$2d + s \le r$, giving $\le \sum_{2d+s \le r} \binom{k}{d}\binom{k}{s}q^s
+\binom{k+d}{d}q^d \le C_1(q,r) k^r$ neighbors (and $\le C_0 k^{r-1}$ at
+distance $\le r - 1$). To bound $T(u) := |\{(v,w) \in N(u)^2 : v \ne w,\;
+\lev(v,w) \le r\}|$ in expectation over $u \sim \mathrm{Unif}(\Sig_q^k)$:
+pairs with $\min(\lev(u,v), \lev(u,w)) \le r - 1$ contribute $\le 2 C_0 C_1
+k^{2r-1}$. Remaining pairs satisfy $\lev(u,v) = \lev(u,w) = r$ and arise from
+cost-$r$ scripts $(\sigma_v, \sigma_w)$ whose substitutions are all non-trivial
+($c_p \ne u_p$). Set $L' := \lceil 2\log_q k \rceil + 1$ and $M := L' + 5r$.
+Script pairs whose $2r$ edit coordinates in $P(\sigma_v) \cup P(\sigma_w)$ are
+not pairwise separated by $\ge 3M$ or within $3M$ of $\{1, k\}$ number at most
+$O_{q,r}(M k^{2r-1}) = O_{q,r}(k^{2r-1}\ln k)$. For a well-separated pair
+$(\sigma_v, \sigma_w)$, let $\delta_v(p), \delta_w(p) \in [-r, r]$ be the net
+length shifts strictly before $p$. The $2r$ intervals $J_p^{(v)} :=
+[p + \delta_v(p) - (L' + 3r),\; p + \delta_v(p) + (L' + 3r)]$ have pairwise gap
+$\ge 3M - 2(L' + 3r) - r = L' + 8r > 2$, so by pigeonhole any cost-$\le r$
+alignment $\pi$ of $(v, w)$ has zero edit edges on at least one $J_p^{(v)}$,
+forcing a constant shift $s \in [-r, r]$ with $v[i] = w[i + s]$ across $J_p^{(v)}$.
+Whether $p \in P(\sigma_v)$ (around $\tau = 0$, shift $\Delta = \delta_v(p) -
+\delta_w(p) + s \in [-3r, 3r]$) or $p \in P(\sigma_w)$ (around $v$-offset
+$\tau^* = \delta_w(p) - \delta_v(p) - s \in [-3r, 3r]$, leaving $\ge L'$
+unedited coordinates on each side inside $J_p^{(v)}$), the non-trivial edit at
+$p$ either rules out $\Delta = 0$ (substitution) or forces $\ge L' - 1$
+consecutive equalities when $\Delta = 0$ (indel), and when $1 \le |\Delta| \le 3r$
+forces $u[a + j] = u[a + j + |\Delta|]$ for $L' - 1$ consecutive indices $j$,
+each occurring with probability $\le q^{-(L'-1)} \le k^{-2}$. Union-bounding
+over $2r(6r + 1)$ choices of $(p, \Delta)$ gives well-separated expectation
+$O_{q,r}(k^{2r-2})$, so $\bar{T} := \mathbb{E}[T(u)] \le C_2(q,r) k^{2r-1}\ln k$.
+
+Now apply random alteration on $G_r(\Sig_q^k)$ ($N = q^k$, $\Delta = C_1 k^r$,
+unordered triangles $\mathcal{T} \le \frac{1}{6} N \bar{T}$, $\bar{T}_{\mathrm{ub}}
+:= C_2 k^{2r-1}\ln k$): sample $W \subseteq \Sig_q^k$ i.i.d.\ with probability
+$p := \min(1, (\bar{T}_{\mathrm{ub}} + 1)^{-1/2})$ and delete one vertex per
+triangle in $G[W]$ to obtain a triangle-free $W'$ with $\mathbb{E}[|W'| -
+\frac{e(G[W'])}{2p\Delta}] \ge pN - \frac{1}{3}p^3 \bar{T}_{\mathrm{ub}} N -
+\frac{p^2 N \Delta / 2}{2p\Delta} \ge \frac{5}{12} pN$. Picking a realization
+with $|W'| \ge \frac{5}{12} pN$ and average degree $d_{\mathrm{avg}} < 4p\Delta$,
+Shearer's triangle-free bound~\cite{shearer1983} gives $\alpha(G[W']) \ge |W'|
+f(4p\Delta)$ where $f(x) = \frac{x\ln x - x + 1}{(x-1)^2} \ge \frac{\ln x - 1}{x}$
+for $x > 1$. Since $4p\Delta = \Theta_{q,t}(\sqrt{k/\ln k})$, we obtain
+$A_t^{\mathrm{edit}}(q,k) = \Omega_{q,t}(q^k \ln k / k^{2t})$, and
+Theorem~\ref{thm:suffix-lift}(2) plus Theorem~\ref{thm:prefix-pad}(2) yield~(2).
+
+(3) On $V_{k,a} := \{x \in \{0,1\}^k : S(x) := \sum_{i=1}^k i x_i \equiv a
+\pmod{2k}\}$ ($k = n - 3$), suppose $x \ne y \in V_{k,a}$ had $\lev(x,y) \le 2$:
+(i)~if $z \in D_1(x) \cap D_1(y)$ (weight $W = \sum_{j=1}^{k-1} z_j$), inserting
+bit $b$ at slot $p \in \{1,\dots,k\}$ changes $S$ by $R_p(z) := \sum_{j=p}^{k-1}
+z_j \in [0, W]$ if $b = 0$ and $W + 1 + L_p(z) \in [W + 1, k]$ if $b = 1$, so
+$|(S(x) - S(z)) - (S(y) - S(z))| \le k < 2k$ forces $S(x) - S(z) = S(y) - S(z)$
+in $\mathbb{Z}$, hence equal $b$ and (as $R_p$ changes only across $1$'s and
+$L_p$ only across $0$'s) $x = y$; (ii)~one substitution changes $S$ by $\pm i
+\in [-k, k] \setminus \{0\}$; (iii)~two substitutions at $1 \le i < j \le k$
+change $S$ by $\pm(i + j)$ ($3 \le i + j \le 2k - 1$) or $\pm(j - i)$
+($1 \le j - i \le k - 1$), never $0 \pmod{2k}$. Thus $\lev(x,y) \ge 3$,
+pigeonhole gives $|V_{k,a^*}| \ge 2^k/(2k) = 2^n/(16(n-3))$, and
+Theorem~\ref{thm:suffix-lift}(1) with $s_1 = \mathsf{100}$ completes~(3).
 \end{proof}
 
 \subsection{Windowed sphere-packing limits, constrained lifting, and sharper explicit $t{=}1$ codes}
@@ -1104,24 +1450,71 @@ Since binary $\mathrm{VT}_{a^*}(n; 2n)$ achieves $A_1^{\mathrm{edit}}(2, n) \ge
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-(1)~Write $\ball_1(w) = S(w) \cup D(w) \cup I(w)$ for single substitutions,
-deletions with $1$-symbol context fill, and insertions with trailing truncation.
-Exact branch and overlap counting yields $|S| = |I| = (q{-}1)n + 1$,
-$|D| = q\,r(w)$, $|S \cap D| = q + \mathbf{1}_{r(w) \ge 2}$,
-$|S \cap I| = (q{-}1)k(w) + 1$, $|D \cap I| = q + a(w)$, and
-$|S \cap D \cap I| = q$; inclusion--exclusion gives the closed form (verified
-across $3{,}478$ strings with $0$ violations), and linearity of expectation
-gives the exact mean.
-(2)~On the typical set $G_n = \{w : |r(w) - 1 - \frac{q-1}{q}(n{-}1)| \le
-\eps_n(n{-}1),\; k(w), a(w) \le \lceil 2\log_q n\rceil + 1\}$ ($\eps_n =
-\sqrt{\ln n/(n{-}1)}$), Hoeffding's inequality gives $|\Sig_q^n \setminus G_n|
-\le 4q^n/n^2$. Uniform dual weight on $G_n$ (plus $+1$ on $G_n^c$) gives
-$\nu^*_{\mathrm{ball}} \le (\frac{1}{3(q-1)} + O_q(\sqrt{\ln n/n}))q^n/n$,
-while hypergraph symmetry ($\deg_{G_n}(p) \le |\ball_1(p)|$) and $r(p) \le
-r(w) + 4$ for $p \in \ball_1(w)$ give the matching primal lower bound (checked
-against $12$ exact orbit-reduced Simplex LPs, e.g.\ exact
-$\nu^*_{\mathrm{ball}}(4, 5, 1) = 28.815287$). Part~(3) follows immediately.
+\begin{proof}
+(1) For $n = 1$, $r = k = 1, a = 0$ and $|\ball_1(w)| = q$. Assume $n \ge 2$ and
+write $\ball_1(w) = S(w) \cup D(w) \cup I(w)$, where $S(w) = \{p : d_H(w,p) \le 1\}$,
+$D(w) = \{y \cdot c : y \in D_1(w), c \in \Sig_q\}$, and $I(w) = I_1(w[:n{-}1])$.
+By Levenshtein~\cite{levenshtein1966}, $|S(w)| = (q{-}1)n + 1$, $|D(w)| = q\,r(w)$,
+and $|I(w)| = (q{-}1)(n{-}1) + q = (q{-}1)n + 1$. For the intersections:
+\begin{itemize}
+\item $S(w) \cap D(w)$: deleting $w_n$ gives the $q$ strings $w[:n{-}1]\cdot c
+\in S(w)$; deleting at the rightmost index $m < n$ of an earlier run creates a
+mismatch $p_m = w_{m+1} \ne w_m$, so $d_H(w,p) \le 1$ holds iff $w_{m+1} = \dots
+= w_n = c$, i.e.\ $m = n - k(w)$ (existing iff $r(w) \ge 2$) and $c = w_n$,
+giving one extra string $p^* := w[:n{-}k{-}1]\cdot w_n^{k+1}$ and $|S \cap D| =
+q + \mathbf{1}_{r(w) \ge 2}$.
+\item $S(w) \cap I(w)$: besides $w$, any $p \in (S \cap I) \setminus \{w\}$
+arising at its rightmost insertion slot $j \in \{1,\dots,n\}$ in $w[:n{-}1]$ has
+either $j = n$ ($w[:n{-}1]\cdot c$ for $c \ne w_n$: $q{-}1$ strings) or
+$j < n$ with $c \ne w_j$, where $d_H(w,p) = 1$ forces $w_j = \dots = w_n$, i.e.\
+$j \in \{n{-}k{+}1, \dots, n{-}1\}$ ($(k{-}1)(q{-}1)$ distinct strings), giving
+$|S \cap I| = (q{-}1)k(w) + 1$.
+\item $S(w) \cap D(w) \cap I(w)$: all $q$ strings $w[:n{-}1]\cdot c$ lie in all
+three sets, whereas when $r(w) \ge 2$, $p^*$ lacks one copy of $w_{n-k} \ne w_n$
+from $w[:n{-}1]$ and cannot lie in $I_1(w[:n{-}1])$, so $|S \cap D \cap I| = q$.
+\item $D(w) \cap I(w)$: besides the $q$ strings $w[:n{-}1]\cdot c$ (deleting from
+the final run), suppose $p = y \cdot c \in I_1(w[:n{-}1])$ deletes from an
+earlier run at its rightmost index $i \le n - k$ ($w_i \ne w_{i+1}$) and inserts
+$b$ into $w[:n{-}1]$ at its leftmost slot $j$ ($j = 1$ or $b \ne w_{j-1}$). If
+$k(w) \ge 2$, then $w_{n-1} = w_n$; equality $y \cdot c = p$ forces $j \le i$
+and $w_\ell = w_{\ell+2}$ on $[j, i{-}1]$, which at $i = n - k \le n - 2$ would
+require $p_{n-1} = w_n$ yet from $I(w)$ shifts $w_{n-2}$ into $p_{n-1}$ (requiring
+$i = n - 1$, impossible when $k \ge 2$); hence $|D \cap I| = q$ when $k(w) \ge 2$
+($a(w) = 0$). When $k(w) = 1$ ($w_{n-1} \ne w_n$), any extra $p \in (D \cap I)
+\setminus \{w[:n{-}1]\cdot c\}$ must set $c = w_{n-1}$ (as $I_1(w[:n{-}1])$ ends
+in $w_{n-1}$ whenever $j \le n - 1$), delete at $i = n - 1$ (giving $y\cdot c =
+w[:n{-}2]\cdot w_n w_{n-1}$), and insert $b$ at slot $j = n - m$ ($1 \le m \le
+a(w)$, $b = w_{n - ((m+1)\bmod 2)}$), shifting the alternating suffix
+$w[n{-}m .. n{-}1]$ by one step onto $w[n{-}m{+}1 .. n{-}2]\cdot w_n w_{n-1}$,
+which produces exactly $a(w)$ distinct extra strings (one per $m \in \{1,\dots,a(w)\}$).
+Thus $|D \cap I| = q + a(w)$.
+\end{itemize}
+Inclusion--exclusion yields the closed form (verified on $3{,}478$ strings with
+$0$ violations). For $w = c^n$, $r = 1, k = n, a = 0$ gives $(q{-}1)n + 1$,
+whereas every non-constant string ($r \ge 2$, $k + a \le n$) satisfies
+$|\ball_1(w)| - ((q{-}1)n + 1) = (q{-}1)(n - k) + q(r - 1) - a - 1 \ge
+(q{-}2)a + (q{-}1) \ge 1$.
+Maximizing $q\,r - (q{-}1)k - a$: for $q \ge 3, n \ge 3$, $r = n, k = 1, a = 1$
+(attained by $01\cdots$ ending in $012$) gives $(3q{-}2)n - 2q$; for $q = 2,
+n \ge 4$, $r = n \implies a = n{-}1$ gives $3n - 2$, whereas $r = n - 1, k = 1,
+a = 1$ (ending in $0010$) gives $4n - 6 > 3n - 2$ for $n > 4$ (and $10 = 10$ at
+$n = 4$). Under uniform $w \in \Sig_q^n$, $\mathbb{E}[r] = 1 + \frac{q-1}{q}(n{-}1)$,
+$(q{-}1)\mathbb{E}[k] = (q{-}1)\sum_{m=1}^n q^{1-m} = q(1 - q^{-n})$,
+$\mathbb{E}[a] = \frac{q-1}{q}\sum_{m=1}^{n-1} q^{1-m} = 1 - q^{1-n}$, and
+$\Pr[r \ge 2] = 1 - q^{1-n}$; substituting gives $3(q{-}1)n - 2q + 3q\cdot q^{-n}$.
+
+(2) Define $G_n := \{w \in \Sig_q^n : |r(w) - 1 - \frac{q-1}{q}(n{-}1)| \le
+\eps_n(n{-}1),\; k(w), a(w) \le \lceil 2\log_q n\rceil + 1\}$ with $\eps_n :=
+\sqrt{\ln n / (n{-}1)}$. Hoeffding's inequality and union bounds give
+$|G_n^c| \le 4q^n/n^2$. Every $w \in G_n$ satisfies $|\ball_1(w)| = (3(q{-}1) +
+O_q(\sqrt{\ln n/n}))n =: M_n^-$ (min) and $\le M_n^+$ (max). Assigning dual
+weights $y_p = 1/M_n^-$ on $\Sig_q^n$ plus $+1$ on $G_n^c$ gives
+$\nu^*_{\mathrm{ball}} \le q^n/M_n^- + |G_n^c| = (\frac{1}{3(q-1)} + o(1))q^n/n$.
+Conversely, by Theorem~\ref{thm:readball-id}, $p \in \ball_1(w) \iff w \in \ball_1(p)$,
+and a single windowed edit changes $r(\cdot)$ by at most $4$, so every
+$p \in \ball_1(G_n)$ has $\deg_{G_n}(p) \le |\ball_1(p)| \le (3(q{-}1) + o(1))n$;
+setting $c_w = (\max_{p \in \ball_1(G_n)}|\ball_1(p)|)^{-1}\mathbf{1}_{w \in G_n}$
+is primal-feasible and gives the matching lower bound. Part~(3) follows directly.
 \end{proof}
 
 \begin{theorem}[General-$t$ exact windowed LP limit and constrained $S_q(n,h)$ packing bounds --- Theorems~W.3--W.4]
@@ -1171,23 +1564,64 @@ LP $\nu^*_{\mathrm{ball}}(S_4(5,2), 1) = 24.877$).
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-(1)~Restrict to $L$-unique strings ($L = \lceil (t{+}4)\log_q n\rceil$) with
-typical run count $r(w)$. Canonical well-separated $(a,b,c)$-edit scripts
-(spacing $\ge 3L$) map injectively into $\ball_t(w)$ (each edit's position and
-type are uniquely recovered from the following $L$-symbol window by
-$L$-uniqueness), giving $|\ball_t(w)| \ge (c_t(q) - o(1))n^t$; counting
-minimum-cost scripts via $|D_b(p)| \le \binom{r(p)+b-1}{b}$ and $|I_c|$ gives
-the matching upper bound on $|\ball_t(p)|$, pinning $\nu^*_{\mathrm{ball}}$ by
-symmetry.
-(2)~Over $S_q(n,h)$, transfer-matrix $L$-uniqueness with
-$L = \lceil (t{+}4)\log_{\lambda_{q,h}} n\rceil$ and Cram\'er concentration of
-$(N_{\mathrm{sub}}, r_{\mathrm{safe}}, m_h)$ give uniform dual feasibility on
-both $S_q(n,h)$ and the extended boundary set $V_t^* := \{p \in \Sig_q^n :
-p[:n{-}t] \in S_q(n{-}t, h)\}$ (matching the bimodal final-run effect at
-$h \ge 2$); at $h{=}1, t{=}1$, preimage degrees on $B_1(T_n) \setminus S_q(n,1)$
-stay strictly below $c_1^{\mathrm{in}}(q,1)n$, yielding the exact primal limit
-(full proofs and $24$ exact Simplex LPs in \texttt{THEORY\_WINDOWED\_BOUNDS.md}~\S3--\S4).
+\begin{proof}
+(1) Set $L := \lceil (t + 4)\log_q n \rceil$. Call $w \in \Sig_q^n$
+\emph{$L$-unique} if all $n - L + 1$ contiguous substrings of length $L$ in $w$
+are distinct; a union bound gives $|\{w : w \text{ not } L\text{-unique}\}| \le
+\binom{n}{2} q^{n-L} \le q^n / n^{t+2}$. Let $G_n$ be the set of $L$-unique
+strings with $|r(w) - \frac{q-1}{q}n| \le \sqrt{n\ln n}$ ($|G_n^c| = o(q^n/n^t)$).
+For $w \in G_n$ and any $(a,b,c)$ with $a + b + c = t$, consider \emph{canonical
+well-separated} scripts in $[3L, n - 3L - t]$ whose $t$ edit coordinates have
+pairwise spacing $\ge 3L$, deleting only the rightmost symbol of a chosen run
+($(\frac{q-1}{q} - o(1))^b n^b / b!$ choices), substituting to $x \ne w_i$
+($(q{-}1)^a n^a / a!$), inserting $x \ne w_{i+1}$ ($(q{-}1)^c n^c / c!$), and
+appending $\max(0, b - c)$ context symbols in $\Sig_q^{\max(0, b-c)}$. Any two
+distinct canonical scripts (even across different $(a,b,c)$ triples) differ at a
+first edit coordinate $p$, after which $w[p{+}1 .. p{+}L]$ is undisturbed in the
+other output; if the two outputs agreed, $w$ would contain two identical
+length-$L$ substrings at distinct offsets (or an immediate symbol mismatch at
+$p$ when offsets agree), contradicting $L$-uniqueness (and once all $t$ interior
+edits match, any $b - c > 0$ context tail appears verbatim in the last $b - c$
+window positions). Summing over $a + b + c = t$ with $q^{-b} q^{\max(0,b-c)} =
+q^{-\min(b,c)}$ gives $|\ball_t(w)| \ge (c_t(q) - o(1))n^t$ on $G_n$, hence
+$\limsup n^t \nu^*_{\mathrm{ball}}/q^n \le 1/c_t(q)$ via dual weights
+$y_p = (\min_{w\in G_n}|\ball_t(w)|)^{-1}$ plus $+1$ on $G_n^c$ (corroborated
+by exact orbit-reduced Simplex LPs, e.g.\ $\nu^*_{\mathrm{ball}}(4, 5, 1) =
+28.815287$). Conversely, for any $p \in \ball_t(G_n)$, $r(p) \le
+\frac{q-1}{q}n + \sqrt{n\ln n} + 4t$, and by symmetry $\deg_{G_n}(p) \le
+|\ball_t(p)|$: every $v \in \ball_t(p)$ at edit counts $(a,b,c)$ with $a+b+c=t$
+arises from choosing $y \in D_b(p)$ ($\le \binom{r(p)+b-1}{b}$ strings), $a$
+substitutions ($\le \binom{n-b}{a}(q{-}1)^a$), $c$ insertions ($\le
+\frac{((q-1)n+q)^c}{c!}$), and $\max(0,b-c)$ context symbols ($q^{\max(0,b-c)}$),
+while $a + b + c < t$ contributes $O_{q,t}(n^{t-1})$. Thus $|\ball_t(p)| \le
+(c_t(q) + o(1))n^t$, making uniform primal weights on $G_n$ feasible and proving
+$\liminf \ge 1/c_t(q)$.
+
+(2) Over $S_q(n,h)$ with $(q,h) \ne (2,1)$, set $L := \lceil (t + 4)
+\log_{\lambda_{q,h}} n \rceil + h$. By Perron--Frobenius on $M_{q,h}$, the
+fraction of strings in $S_q(n,h)$ failing $L$-uniqueness is $O(n^2 \lambda_{q,h}^{-L})
+= O(n^{-(t+2)})$, and by Cram\'er concentration (Theorems~\ref{thm:safe-asymp}
+and~\ref{thm:constr-gv-shearer}), the typical subset $T_n \subseteq S_q(n,h)$
+with $N_{\mathrm{sub}}(w) = (c_{\mathrm{sub}} \pm \eps)n$, $r_{\mathrm{safe}}(w)
+= (\mu_{\mathrm{safe}} \pm \eps)n$, and $m_h(w) = (p_h \pm \eps)n$ satisfies
+$|S_q(n,h) \setminus T_n| = O(\gamma^n)$ ($\gamma < \lambda_{q,h}$). On $T_n$,
+canonical $(a,b,c)$-scripts separated by $\ge 3L + 2h$ map injectively into
+$\ball_t(w) \cap S_q(n,h)$ when each of the $\max(0, b - c)$ context symbols avoids
+repeating its predecessor ($(q{-}1)^{\max(0,b-c)}$ choices, giving $|\ball_t(w)
+\cap S_q(n,h)| \ge (c_t^{\mathrm{in}}(q,h) - O(\eps) - o(1))n^t$) and into
+$\ball_t(w) \cap V_t^*$ ($V_t^* := \{p \in \Sig_q^n : p[:n{-}t] \in S_q(n{-}t,h)\}$,
+$|V_t^*| = q^t |S_q(n{-}t,h)| = ((q/\lambda_{q,h})^t + o(1))|S_q(n,h)|$) with
+all $q^{\max(0,b-c)}$ context fills, yielding both dual upper bounds as
+$\eps \downarrow 0$. At $h = 1, t = 1$ ($q \ge 3$), every $p \in S_q(n,1)$ has
+$|\ball_1(p) \cap S_q(n,1)| = c_1^{\mathrm{in}}(q,1)n + O(1)$ where
+$c_1^{\mathrm{in}}(q,1) = \frac{(q-2)(3q-4)}{q-1}$, while any $p \in
+\ball_1(S_q(n,1)) \setminus S_q(n,1)$ contains at least one adjacent repeat
+$p_i = p_{i+1}$: an interior repeat $i < n - 1$ forces the single edit on
+$w \in S_q(n,1)$ to touch $\{i, i{+}1\}$ ($O(q)$ preimages), whereas a sole
+boundary repeat $p_{n-1} = p_n$ (from deletion + context fill $p_n$) has at most
+$(q{-}2)n + O(q) < c_1^{\mathrm{in}}(q,1)n$ preimages since
+$\frac{(q-2)(3q-4)}{q-1} > q - 2$ for all $q \ge 3$. Uniform primal weights on
+$S_q(n,1)$ therefore match the dual constant $(q{-}1)/((q{-}2)(3q{-}4))$.
 \end{proof}
 
 Theorem~\ref{thm:suffix-lift}'s unconstrained suffix $s_t = 1^t 0^{t+1}$
@@ -1213,14 +1647,19 @@ $B_1 \in \{\mathsf{A},\mathsf{C}\}^t$, $B_2 \in \{\mathsf{G},\mathsf{T}\}^{t+1}$
 (max run $1 \le h$). Likewise $L = 2t{+}1$ for $q{=}3, h \ge t$ ($B_1 =
 \mathsf{G}^t$, $B_2 \in \{\mathsf{A},\mathsf{C}\}^{t+1}$) and $q{=}2, h \ge t{+}1$
 ($s_t = 1^t 0^{t+1}$).
-\item \emph{$q{=}3, h{=}1$, all $t \ge 1$:} explicit multi-block suffix
-$s = (A\cdot B)^4\cdot A$ of length $L = 18(t{+}1)$ where $A = (01)^{t+1}$,
-$B = (21)^{t+1}$ (at $t{=}2$, exhaustive search certifies shortest length~$6$,
-e.g.\ $\mathsf{010212}$, with length~$5$ impossible).
-\item \emph{$q{=}2, h \ge 2$, all $t \ge 1$:} explicit multi-block suffix
-$s = (A\cdot B)^8\cdot A$ of length $L = 51(t{+}1)$ where $A = (101)^{t+1}$,
-$B = (001)^{t+1}$ (at $t{=}2$, exhaustive search certifies shortest length~$7$,
-e.g.\ $\mathsf{0011010}$, with lengths $5, 6$ impossible).
+\item \emph{$q{=}3, h{=}1$, all $t \ge 1$:} explicit $3$-block suffix
+$s = (01)^t(21)^t(01)^t \in S_3(6t, 1)$ of length $L = 6t$ (at $t{=}2$,
+exhaustive search certifies shortest length~$6$, e.g.\ $\mathsf{010212}$, with
+length~$5$ impossible).
+\item \emph{$q{=}2, h \ge 2$, all $t \ge 1$:} explicit dyadic halving-block
+suffix $s = \bigl(\prod_{r=0}^{S-1}(A_{\ell_r} B_{\ell_r})^4\bigr)\cdot A_1 \cdot
+B_{t+1} \in S_2(L(t), 2)$ of length $L(t) \le 67t + O(\log t) = O(t)$ ($30, 105,
+156, 231$ at $t{=}1..4$), where $A_\ell := (110)^\ell$, $B_\ell := (010)^\ell$,
+$U^{(0)} := 2t{-}1$, $U^{(r+1)} := \lfloor \frac{3}{4}U^{(r)}\rfloor$ until
+$U^{(S)} = 0$, and $\ell_r := \lceil (U^{(r)}{+}1)/3\rceil$ (at $t{=}2$,
+exhaustive search certifies shortest length~$7$, e.g.\ $\mathsf{0011010}$, with
+lengths $5, 6$ impossible; whereas fixed-$M$ equal-length periodic blocks fail
+at large~$t$).
 \end{itemize}
 \item \emph{(Constrained capacity equivalence and unconditional $\Omega_{q,h,t}(\ln n)$ separation)}
 Consequently,
@@ -1242,21 +1681,73 @@ and the constrained $2t$-deletion ceiling on $A_{\mathrm{CF}}$
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-For $L = 2t{+}1$ with $B_1 \in \Sig_1^t, B_2 \in \Sig_2^{t+1}$ over disjoint
-subalphabets $\Sig_1 \cap \Sig_2 = \emptyset$, the proof of
-Theorem~\ref{thm:suffix-lift} generalizes verbatim via right-cancellation of
-$B_1$ and zero cross-alphabet matches between $B_1$ and $B_2$. For
-$q{=}3, h{=}1$ and $q{=}2, h \ge 2$, any $s \in \Sig_q^L$ satisfying the
-$k$-independent self-shift inequalities $d_{\mathrm{L}}(s[:p], s[d:q']) \ge
-\min(d, 2t{+}1{-}d)$ and $d_{\mathrm{L}}(s[m:p], s[:q']) \ge \min(m, 2t{+}1{-}m)$
-across box/SL pairs lifts every $\lev \ge 2t{+}1$ code to $\dbox \ge 2t{+}1$;
-counting symbol~$2$ (in $q{=}3, h{=}1$) or symbol~$0$ (in $q{=}2, h \ge 2$)
-across alternating blocks of $(A\cdot B)^M \cdot A$ produces a contractive
-weighted telescoping chain ($2/3$ and $3/4$ ratios, verified across $10{,}000$
-pairs) proving self-shift cost $\ge \delta$. Prefix partitioning by $S_q(L,h)$
-and combining with Theorems~\ref{thm:tdel-lp-limit} and~\ref{thm:constr-gv-shearer}
-yield~(2) (full proofs in \texttt{THEORY\_WINDOWED\_BOUNDS.md}~\S5--\S6).
+\begin{proof}
+(1) Dropping the least frequent final symbol $a^* \in \Sig_q$ of $C_0$ retains
+$\ge \frac{q-1}{q}|C_0|$ words, and permuting $\Sig_q$ so $s_1 = a^*$ guarantees
+$x_k \ne s_1$, so $x \cdot s \in S_q(k{+}L, h)$ whenever $s \in S_q(L, h)$.
+The $L = 2t + 1$ regimes ($q \ge 4, h \ge 1$; $q = 3, h \ge t$; $q = 2, h \ge t{+}1$)
+follow directly from the disjoint-alphabet proof of
+Theorem~\ref{thm:suffix-lift}(1).
+
+For $q = 3, h = 1$ and $q = 2, h \ge 2$, we first show that any $s \in \Sig_q^L$
+($L \ge 2t + 1$) satisfying $\lev(s[:q'], s[m:p]) \ge \min(m, 2t + 1 - m)$ for
+all $1 \le m \le \min(p, 2t)$ and every pair $(p, q')$ in the box family
+($L{-}t \le q' \le p \le L$) and SL family ($p = L, L{-}2t \le q' \le L$) lifts
+every $\lev(x, y) \ge 2t + 1$ pair ($x, y \in \Sig_q^k$) to $\dbox(x\cdot s,
+y\cdot s) \ge 2t + 1$. Indeed, split an optimal alignment of $(x\cdot s[:p],
+y\cdot s[:q'])$ at row $k$, visiting $(k, j^*)$: if $j^* = k$, prefix cost is
+$\lev(x, y) \ge 2t + 1$; if $j^* = k + d$ ($1 \le d \le q'$), prefix cost is
+$\ge \max(d, 2t + 1 - d)$ and (as $p \ge q'$) suffix length difference alone
+gives $\lev(s[:p], s[d:q']) \ge (p - q') + d \ge \min(d, 2t + 1 - d)$; if
+$j^* = k - m$ ($1 \le m \le k$), prefix cost is $\ge \max(m, 2t + 1 - m)$, and
+for $m \le 2t$, splitting the suffix alignment of $(s[:p], y[k{-}m:]\cdot s[:q'])$
+at column $m$ visits $(c^*, m)$ with cost $\ge |c^* - m| + \lev(s[c^*:p], s[:q'])
+\ge \lev(s[m:p], s[:q']) \ge \min(m, 2t + 1 - m)$ when $m \le p$ (while $m > p$
+implies $p, q' \ge L - t \ge t + 1$ and total cost $\ge m + (m - p) + q' > 2t + 1$).
+
+\emph{Subcase $q = 3, h = 1$ ($s = (01)^t(21)^t(01)^t \in S_3(6t, 1)$):} Fix
+$p, q' \ge 4t$ and $1 \le m \le 2t$, and suppose $e := \lev(s[:q'], s[m:p]) \le
+\min(m, 2t + 1 - m) - 1$. Split an optimal alignment at row $2t$, visiting
+$(2t, j_1)$ with costs $e_1 + e_2 = e$; the shift $\Delta_1 := m + j_1 - 2t$
+satisfies $1 \le m - e \le \Delta_1 \le m + e \le 2t \le p - 2t$. On the prefix
+piece, aligning $(01)^t$ (zero $2$'s) to $(01)^t[m:]\cdot (21)^t[:\Delta_1]$
+uses $d_1^-$ deletions from $u$, $d_1^+$ insertions into $v$, and $s_1$
+substitutions with $d_1^- = m - \Delta_1 + d_1^+ \ge m - \Delta_1$ and $d_1^+ +
+s_1 \ge \#_2((21)^t[:\Delta_1]) = \lceil \Delta_1/2 \rceil$, so $e_1 \ge
+m - \lfloor \Delta_1/2 \rfloor$. On the suffix piece, $s[2t:q']$ has $t$
+copies of~$2$ while $s[2t+\Delta_1:p]$ has $t - \lceil \Delta_1/2 \rceil$ (since
+$p, q' \ge 4t$ and $(01)^t$ has zero $2$'s), forcing $e_2 \ge \lceil \Delta_1/2
+\rceil$ and $e = e_1 + e_2 \ge m$, contradiction.
+
+\emph{Subcase $q = 2, h \ge 2$ (dyadic suffix):} Clearly $s \in S_2(L(t), 2)$
+with $s_1 = 1$. Suppose $e := \lev(s[:q'], s[m:p]) \le \min(m, 2t + 1 - m) - 1$
+($p, q' \ge L(t) - 2t$). Track an optimal alignment across the $R = 8S + 1$
+blocks $W_1, \dots, W_{8S}, A_1$ preceding $B_{t+1}$: let $\Delta_r := m + j_r
+- i_r$, $e_r$ be the cost on $W_r$, and $E_r := e - \sum_{j=1}^r e_j \ge 0$.
+Since $|\Delta_r - \Delta_{r-1}| \le e_r = E_{r-1} - E_r$, we have $\Delta_r -
+E_r \ge m - e \ge 1$ and $\Delta_r + E_r \le m + e \le 2t$, so $i_r + \Delta_r
+\le L(t) - 3(t{+}1) + 2t < p, q'$. Set $U_r := \Delta_r + E_r - 1 \ge 2E_r \ge 0$
+(non-increasing, $U_0 \le 2t - 1 = U^{(0)}$). Across any block $W_r \to W_{r+1}$
+of opposite types ($A_\ell \leftrightarrow B_{\ell'}$) with $|W_r| \ge \Delta_{r-1}$
+and $|W_{r+1}| \ge \Delta_r$, cancelling $W_r[\Delta_{r-1}:]$ and counting $1$'s
+on $A \to B$ ($\#_1(A[:x]) = \lceil 2x/3 \rceil$, $\#_1(B[:y]) = \lfloor (y{+}1)/3\rfloor$)
+or $0$'s on $B \to A$ ($\#_0(B[:x]) = \lceil 2x/3 \rceil$, $\#_0(A[:y]) =
+\lfloor y/3 \rfloor$) gives $3e_r \ge 2\Delta_{r-1} - \Delta_r - 1$; substituting
+$\Delta_{r-1} = U_{r-1} + 1 - E_{r-1}$ and $\Delta_r = U_r + 1 - E_{r-1} + e_r$
+cancels $-1$ identically to give $4e_r + E_{r-1} \ge 2U_{r-1} - U_r \ge U_r$.
+Summing over the $8$ blocks of stage $r$ gives $8 U_{8r+8} \le 4 E_{8r} + 8 E_{8r}
+\le 6 U_{8r}$, so $U_{8r+8} \le \lfloor \frac{3}{4}U_{8r}\rfloor \le U^{(r+1)}$
+by induction on $r$. Thus $U_{8S} \le U^{(S)} = 0$, forcing $E_{8S} = 0$ and
+$\Delta_{8S} = 1$; on the final block $A_1 = \mathsf{110}$ before $B_{t+1}$,
+$E_{8S} = 0$ forces $e_R = 0$ and $\Delta_R = 1$, contradicting
+$\lev(\mathsf{110}, \mathsf{100}) = 1$.
+
+(2) Partitioning an optimal code in $S_q(n, h)$ by its length-$L$ prefix in
+$S_q(L, h)$ and left-cancelling $\lev$ gives $A_t^{\mathrm{edit}}(S_q(n{-}L, h))
+\ge |S_q(L, h)|^{-1} A_t^{\mathrm{edit}}(S_q(n, h))$; combining with~(1),
+Theorem~\ref{thm:constr-gv-shearer}, and the $2t$-deletion bound
+$A_{\mathrm{CF}}(S_q(n,h), t) = O_{q,h,t}(|S_q(n,h)|/n^{2t})$ from
+Theorem~\ref{thm:tdel-lp-limit} proves~(2).
 \end{proof}
 
 Finally, at $t = 1$, replacing Theorem~\ref{thm:asymp-sep}(3)'s constant $3$-bit
@@ -1304,19 +1795,59 @@ all $36$ cosets at $n{=}5$ and $64$ cosets at $n{=}6$ with $0$ collisions).
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-If $x_k = y_k$, exact right-cancellation of $x_k$ reduces $u, v$ to
-Theorem~\ref{thm:suffix-lift} with $s_1 = \mathsf{100}$ (or $\mathsf{011}$).
-If $x_k = 1, y_k = 0$ (WLOG by complement symmetry) and $p \in \ball_1(u) \cap
-\ball_1(v)$, tracking the final two bits $(p_{k+1}, p_{k+2})$ forces
-$(p_{k+1}, p_{k+2}) \in \{10, 01\}$; for $10$ (WLOG), $z := p[:k]$ must satisfy
-$z \in I_1(x[:k{-}1])$ and $z = y^{\mathrm{del}} \cdot 1$ ($y^{\mathrm{del}} \in
-D_1(y)$), forcing $S(x) - S(y) \in [0, 2k]$ with $S(x) \equiv S(y) \pmod{2k}$,
-where $0$ forces $x = z = y$ and $2k$ forces $z_k = 0 \ne 1$, contradiction.
-Part~(4) follows immediately by applying~(1)--(2) to the two binary bit-channel
-projections $\pi_u, \pi_v$ (full proof and exhaustive verification for
-$n = 3..13$ in \texttt{THEORY\_WINDOWED\_BOUNDS.md}~\S7 and
-\texttt{result\_windowed\_bounds.json}).
+\begin{proof}
+(1) Let $x \ne y$ satisfy $S(x) \equiv S(y) \pmod{2k}$ ($\lev(x, y) \ge 3$ by
+the proof of Theorem~\ref{thm:asymp-sep}(3)), and set $u := x \cdot
+(\overline{x_k})^2$, $v := y \cdot (\overline{y_k})^2$. If $x_k = y_k$, assume
+WLOG $x_k = y_k = 1$ by bitwise complementation; then $u = x[:k{-}1]\cdot
+\mathsf{100}$, $v = y[:k{-}1]\cdot \mathsf{100}$, and right-cancelling $1$ gives
+$\lev(x[:k{-}1], y[:k{-}1]) = \lev(x, y) \ge 3$, so $\ball_1(u) \cap \ball_1(v)
+= \emptyset$ by Theorem~\ref{thm:suffix-lift}(1). If $x_k \ne y_k$, assume WLOG
+$x_k = 1, y_k = 0$, writing $x = x'\cdot 1, y = y'\cdot 0$, $u = x'\cdot
+\mathsf{100}$, $v = y'\cdot \mathsf{011}$. Suppose $p \in \ball_1(u) \cap
+\ball_1(v)$ and set $z := p[:k]$. Inspecting $(p_{k+1}, p_{k+2})$: on $u = x\cdot
+\mathsf{00}$, edits inside $x$ yield $\mathsf{00}$ (sub), $\{\mathsf{00},\mathsf{01}\}$
+(del+ctx), or $\mathsf{10}$ (ins+trunc, $z \in I_1(x')$), and edits inside
+$\mathsf{00}$ keep $z = x$ with $(p_{k+1}, p_{k+2}) \in \{\mathsf{00},\mathsf{01},
+\mathsf{10}\}$ (never $\mathsf{11}$); symmetrically on $v = y\cdot \mathsf{11}$,
+$(p_{k+1}, p_{k+2})$ is never $\mathsf{00}$. By complement symmetry assume WLOG
+$(p_{k+1}, p_{k+2}) = \mathsf{10}$. Then from $u$, $z = x$ or $z \in I_1(x')$;
+from $v$, $z = y$ or $z = y^{\mathrm{del}}\cdot 1$ ($y^{\mathrm{del}} \in D_1(y)$).
+Any subcase with $z = x$ or $z = y$ gives $\lev(x, y) \le 2$, impossible. In the
+remaining case $z \in I_1(x')$ and $z = y^{\mathrm{del}}\cdot 1$, the single-bit
+insertion identity $S(\text{ins}(w)) - S(w) \in [0, k]$ (attaining $0$ iff
+appending $0$, and $k$ iff appending $1$) gives $S(z) - S(x) = (S(z) - S(x')) - k
+\in [-k, 0]$ and $S(z) - S(y) = k - (S(y) - S(y^{\mathrm{del}})) \in [0, k]$,
+hence $S(x) - S(y) \in [0, 2k]$. Since $2k \mid (S(x) - S(y))$, either $S(x) -
+S(y) = 0$ (forcing $S(z) - S(x') = k \implies z = x'\cdot 1 = x$ and $S(y) -
+S(y^{\mathrm{del}}) = k \implies y = y^{\mathrm{del}}\cdot 1 = z$, so $x = y$)
+or $S(x) - S(y) = 2k$ (forcing $S(z) - S(x') = 0 \implies z = x'\cdot 0$,
+contradicting $z_k = 1$). Pigeonhole over the $2k$ cosets gives~(1).
+
+(2) Since $\overline{x_k} \ne x_k$, $(\overline{x_k})^2$ starts a fresh run of
+length $2 \le h$, so $x \in S_2(k, h) \implies x\cdot(\overline{x_k})^2 \in
+S_2(n, h)$ identically for all $h \ge 2$.
+
+(3) At $k = 4, M = 2k - 1 = 7$, $x = \mathsf{0000}, y = \mathsf{0011}$ ($S = 0, 7$)
+give $u = \mathsf{000011}$ (del $\mathsf{0}$, ctx $\mathsf{0} \to \mathsf{000110}$)
+and $v = \mathsf{001100}$ (ins $\mathsf{0}$ at front $\to \mathsf{000110}$). For
+constant $2$-bit suffixes, $x = \mathsf{0110}, y = \mathsf{1001}$ have identical
+integer $S(x) = S(y) = 5$ and weight~$2$, yet $x\cdot ab$ and $y\cdot ab$
+collide for every $ab \in \{0,1\}^2$ ($\mathsf{001000}, \mathsf{001101},
+\mathsf{010010}, \mathsf{010011}$). For adaptive $1$-bit $x\cdot\overline{x_k}$,
+$x = \mathsf{0010}, y = \mathsf{1100}$ ($S(x) = S(y) = 3$) give
+$\mathsf{00101}/\mathsf{11001} \to \mathsf{10010}$ (ins $\mathsf{1}$ at front vs.\
+del index~$1$, ctx $\mathsf{0}$).
+
+(4) Under $c \leftrightarrow (u(c), v(c)) \in \{0,1\}^2$, complementation
+$c \mapsto 3 - c$ flips both bits simultaneously, so the coordinate projections
+of $w = x \cdot (3 - x_k)^2$ are $u(w) = u(x)\cdot(\overline{u(x)_k})^2 \in
+C^{\mathrm{adapt}}_{n, a_1}$ and $v(w) = v(x)\cdot(\overline{v(x)_k})^2 \in
+C^{\mathrm{adapt}}_{n, a_2}$, while every single windowed edit in $\ball_1(w)$
+induces a valid windowed edit of cost $\le 1$ in both $\ball_1(u(w))$ and
+$\ball_1(v(w))$. Distinct codewords differ in $u(x)$ or $v(x)$ and thus have
+disjoint $\ball_1$ in that bit coordinate by~(1), while $3 - x_k \ne x_k$
+preserves $S_4(n, h)$ for all $h \ge 2$.
 \end{proof}
 
 \section{Sharp bounds for homopolymer- and GC-constrained indel codes}
@@ -1495,24 +2026,52 @@ asymptotic improvement over safe deletions alone.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-By double counting edges between $S_q(n,h)$ and $S_q(n{-}1,h)$ via
-Lemma~\ref{lem:h1-binom}(2), the Parry mean of $r_{\mathrm{safe}}(x)/n$ equals
-$\mu_{\mathrm{safe}}(q,h) = \bar{d}_0(q,h)/\lambda_{q,h} > 0$, where $p_h(q,h)$
-is the stationary probability of state~$h$ in $M_{q,h}$. Splitting $S_q(n,h)$
-at $r_{\mathrm{safe}}(x) \ge \lceil cn \rceil$ and bounding the exceptional set
-via Markov's inequality on $\sum_x e^{-\theta r_{\mathrm{safe}}(x)} =
-\mathbf{1}^\top T(\theta)^{n-2} w_2(\theta)$ yields (1) and $\limsup \le
-C^*_{q,h}$. For the matching lower bound on $\nu^*(S_q(n,h))$, restrict to the
-typical set $T_n = \{x \in S_q(n,h) : m_h(x) \ge (p_h - \eps)n\}$ (which has
-density $1 - o(1)$ by Cram\'er tilting of $M_{q,h}$); every safe vertex
-$y \in D_1(T_n) \cap S_q(n{-}1, h)$ has $m_h(y) \ge m_h(x) - 1$ and hence
-degree $\le (\bar{d}_0 + \eps)n + 2$, while merged vertices have degree
-$\le (q{-}1)h$, so $c_x = ((\bar{d}_0 + \eps)n + 2)^{-1}\mathbf{1}_{x\in T_n}$
-is primal-feasible and gives $\liminf \ge C^*_{q,h}$ as $\eps \downarrow 0$.
-(Full details and 33 exact small-$n$ LP checks in
-\texttt{THEORY\_CONSTRAINED\_PROOFS.md}~\S2 and
-\texttt{result\_constrained\_bounds.json}.)
+\begin{proof}
+In the primitive matrix $M_{q,h}$, the right eigenvector $r_m = \lambda_{q,h}^{h-m}$
+and left eigenvector $\ell_m = (q{-}1)\sum_{j=m}^h \lambda_{q,h}^{-(j-m+1)}$ give
+the Parry stationary probability of run-length state~$h$ as $\ell_h r_h /
+\sum_{m=1}^h \ell_m r_m = (\sum_{m=1}^h m\,\lambda_{q,h}^{h-m})^{-1} = p_h(q,h)$,
+so $\lim_{n\to\infty} \frac{1}{n}\mathbb{E}_{x \sim \mathrm{Unif}(S_q(n,h))}[m_h(x)]
+= p_h(q,h)$. Double-counting safe deletion edges between $S_q(n,h)$ and
+$S_q(n{-}1,h)$ via Lemma~\ref{lem:h1-binom}(2) gives
+\[
+  \sum_{x \in S_q(n,h)} r_{\mathrm{safe}}(x)
+  \;=\; \sum_{y \in S_q(n-1,h)} \bigl((q{-}1)n + 1 - m_h(y)\bigr),
+\]
+and dividing by $n\,|S_q(n,h)|$ using $|S_q(n{-}1,h)|/|S_q(n,h)| \to
+\lambda_{q,h}^{-1}$ yields $\lim_{n\to\infty}\frac{1}{n}\mathbb{E}[r_{\mathrm{safe}}(x)]
+= \bar{d}_0(q,h)/\lambda_{q,h} = \mu_{\mathrm{safe}}(q,h) > 0$ (as $p_1 = 1 <
+q - 1$ for $h = 1, q \ge 3$, and $p_h < \frac{1}{3} < q - 1$ for $h \ge 2$).
+
+(1) For $h = 1, q \ge 3$, Lemma~\ref{lem:h1-binom}(1) gives
+$r_{\mathrm{safe}}(x) - 2 \sim \mathrm{Bin}(n{-}2, \frac{q-2}{q-1})$, so
+Chernoff's bound directly yields $|\{x \in S_q(n,1) : r_{\mathrm{safe}}(x) <
+\lceil cn\rceil\}| \le K(\theta^*)(\mu^*)^n$ with $\mu^* < q - 1 = \lambda_{q,1}$.
+For $h \ge 2$, whether the previous run of $x$ is safe is determined at each run
+transition by $(\ell_{\mathrm{prev}}, \ell_{\mathrm{curr}}, \mathrm{same})$
+($\mathrm{same} = \mathbf{1}[c_{\mathrm{curr}} = c_{\mathrm{prev}\text{-}1}]$
+when $\ell_{\mathrm{curr}} = 1$, totaling $\frac{h(h+3)}{2} - 1$ states), yielding
+a primitive tilted transfer matrix $T(\theta)$ with $\sum_{x \in S_q(n,h)}
+e^{-\theta r_{\mathrm{safe}}(x)} = \mathbf{1}^\top T(\theta)^{n-2} w_2(\theta)$
+and $\rho(T(0)) = \lambda_{q,h}$. By analytic perturbation of the simple
+Perron--Frobenius root, $\frac{d}{d\theta}\bigl(c\theta + \ln\rho(T(\theta))\bigr)\big|_{\theta=0}
+= c - \mu_{\mathrm{safe}}(q,h) < 0$, so choosing $\theta^* > 0$ small gives
+$\mu^* := e^{c\theta^*}\rho(T(\theta^*)) < \lambda_{q,h}$ and Markov's inequality
+bounds $B_n(c) := \{x : r_{\mathrm{safe}}(x) < \lceil cn\rceil\}$ by
+$K(\theta^*)(\mu^*)^n$; Proposition~\ref{prop:lp} yields~(1).
+
+(2) Letting $n \to \infty$ in~(1) and then $c \uparrow \mu_{\mathrm{safe}}(q,h)$
+gives $\limsup_{n\to\infty} n\,\nu^*(S_q(n,h))/|S_q(n,h)| \le (\lambda_{q,h}
+\mu_{\mathrm{safe}})^{-1} = C^*_{q,h}$. Conversely, for any $\eps > 0$, tilting entry
+$(1, h)$ of $M_{q,h}$ by $e^{-\phi}$ ($\phi > 0$ small; or taking $T_n = S_q(n,1)$
+at $h = 1$) shows $T_n := \{x \in S_q(n,h) : m_h(x) \ge (p_h - \eps)n\}$ has
+$|T_n| = (1 - O(\gamma^n/\lambda_{q,h}^n))|S_q(n,h)|$. Every safe vertex
+$y \in D_1(T_n) \cap S_q(n{-}1,h)$ has $m_h(y) \ge m_h(x) - 1 \ge (p_h - \eps)n - 1$
+and hence $\deg_{T_n}(y) \le (\bar{d}_0 + \eps)n + 2$ by Lemma~\ref{lem:h1-binom}(2),
+while merged vertices have degree $\le (q{-}1)h$. Setting $c_x :=
+(\max((\bar{d}_0 + \eps)n + 2, (q{-}1)h))^{-1}\mathbf{1}_{x \in T_n}$ is
+primal-feasible for $\nu^*(S_q(n,h))$, giving $\liminf \ge (\bar{d}_0 + \eps)^{-1}$;
+letting $\eps \downarrow 0$ completes~(2).
 \end{proof}
 
 \begin{theorem}[Constrained single-indel lower bounds: Tenengolts and $2\times$ binary VT]
@@ -1616,21 +2175,51 @@ $|I_t(y) \cap S_q(n,h)| \le ((t{+}1)h - 1)(q{-}1)\sum_{j=0}^{t-1}\binom{n}{j}(q{
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-(1)~Spacing $\ge 2$ ensures injectivity (comparing first differing deleted run),
-while spacing $\ge 3$ isolates each deleted length-$1$ safe run so adjacent runs
-merge at most pairwise ($\le h$). Counting clustered $t$-multisets with a gap
-$\le 2$ gives the matching upper bound.
-(2)~At least $m_h(x) - t$ length-$h$ runs survive untouched inside
-$y \in S_q(n{-}t, h)$. Under greedy leftmost subsequence embedding
-$x = w_0 y_1 w_1 \cdots y_{n-t} w_{n-t}$, well-separated simple tuples forbid
-repeating the symbol of an immediately preceding length-$h$ run ($q{-}2$
-choices), bounded via the elementary symmetric sum $e_t(a) \le (\sum a_i)^t/t!$,
-while any merged run $a^\ell$ ($\ell \in [h{+}1, (t{+}1)h]$) requires at least
-one non-$a$ insertion inside its $\ell{-}1$ interior gaps, reducing to
-$|I_{t-1}| = O(n^{t-1})$. (Full proofs and $56{,}434$ + $227{,}169$ exhaustive
-checks with $0$ violations in \texttt{THEORY\_LEVENSHTEIN\_EXTENSIONS.md}~\S1 and
-\texttt{result\_levenshtein\_extensions.json}.)
+\begin{proof}
+(1) Let the runs of $x$ be $(a_1, \ell_1), \dots, (a_r, \ell_r)$ ($a_j \ne a_{j+1}$,
+$1 \le \ell_j \le h$). First, for any distinct $t$-subsets $A \ne B \subseteq
+\{1, \dots, r\}$ each having pairwise spacing $\ge 2$, let $i := \min(A \triangle B)$
+and assume WLOG $i \in A \setminus B$. After the identical prefix from runs $< i$,
+run~$i$ contributes $\ell_i - 1$ copies of $a_i$ to $y_A$ followed immediately
+by run $i + 1$ of symbol $a_{i+1} \ne a_i$, which has remaining length
+$\ell_{i+1} \ge 1$ because $i \in A$ and spacing $\ge 2$ imply $i + 1 \notin A$;
+in $y_B$, $i \notin B$ leaves all $\ell_i$ copies of $a_i$ intact, so $y_A$ has
+strictly fewer ($\ell_i - 1 < \ell_i$) leading $a_i$'s after the shared prefix
+than $y_B$, proving injectivity. Next, when $A \subseteq S_{\mathrm{safe}}(x)$
+has pairwise spacing $\ge 3$, only deleted singleton runs ($\ell_i = 1, i \in A$)
+can merge runs $i - 1$ and $i + 1$; spacing $\ge 3$ ensures neither $i \pm 1$
+nor $i \pm 2$ lies in $A$, so merges are pairwise disjoint and each merged run
+has length $\le \ell_{i-1} + \ell_{i+1} \le h$ (by $i \in S_{\mathrm{safe}}(x)$),
+keeping $y_A \in S_q(n{-}t, h)$. Stars-and-bars gives $\binom{r_{\mathrm{safe}}(x)
+- 2(t-1)}{t}$ such $t$-subsets (while at $h = 1$, $i \in S_{\mathrm{safe}}(x)
+\implies a_{i-1} \ne a_{i+1}$ prevents all merges even at spacing $d = 2$).
+Conversely, every $y \in D_t(x) \cap S_q(n{-}t, h)$ arises from a $t$-multiset
+$M$ of deleted run indices: if $M$ has pairwise gap $\ge 3$, no adjacent deletes
+can rescue an unsafe merge so $M \subseteq S_{\mathrm{safe}}(x)$
+($\le \binom{r_{\mathrm{safe}}(x)}{t}$ choices), whereas multisets having at
+least one consecutive pair within gap $\{0, 1, 2\}$ number at most
+$3(t{-}1)\binom{r(x)+t-2}{t-1}$. All $d = 2$ witnesses are directly verified
+($56{,}434$ checks, $0$ violations in \texttt{result\_levenshtein\_extensions.json}).
+
+(2) Deleting $t$ symbols touches at most $t$ length-$h$ runs of $x$ and (for
+$y \in S_q(n{-}t, h)$) creates no run $> h$, so $m_h(y) \ge m_h(x) - t$. Every
+$x \in I_t(y) \cap S_q(n, h)$ has a unique leftmost subsequence embedding of $y$,
+writing $x = w_0 y_1 w_1 \cdots y_{n-t} w_{n-t}$ with $\sum_{i=0}^{n-t} |w_i| = t$
+and $c \ne y_{i+1}$ for every symbol $c$ of $w_i$ ($0 \le i < n - t$). Tuples
+with $\max_i |w_i| \ge 2$ or $|w_{n-t}| \ge 1$ contribute $O_{q,h,t}(n^{t-1})$.
+For simple interior tuples $0 \le i_1 < \dots < i_t < n - t$ ($|w_{i_s}| = 1$),
+each slot $i$ admits $a_i \le q - 1$ symbols ($c \ne y_{i+1}$), tightened to
+$a_i \le q - 2$ ($c \notin \{y_i, y_{i+1}\}$) at each of the $\ge \max(0,
+m_h(y) - 1)$ interior right endpoints of length-$h$ runs of $y$; hence
+$\sum_{i_1 < \dots < i_t} a_{i_1}\cdots a_{i_t} \le (\sum_i a_i)^t / t! \le
+\frac{((q-1)(n-t) - \max(0, m_h(y)-1))^t}{t!}$. Finally, any merged vertex
+$y \in D_t(S_q(n,h)) \setminus S_q(n{-}t, h)$ contains a run $a^\ell$ of length
+$\ell \in [h{+}1, (t{+}1)h]$ (Proposition~\ref{prop:t-ge-2-gc}(1)), so every
+$x \in I_t(y) \cap S_q(n, h)$ must insert at least one symbol $b \ne a$ into one
+of its $\ell - 1 \le (t{+}1)h - 1$ interior gaps, leaving $t - 1$ canonical
+insertions ($\le \sum_{j=0}^{t-1}\binom{n}{j}(q{-}1)^j$; all degree and
+$m_h$-stability bounds are also verified across $227{,}169$ $(x, y)$ pairs with
+$0$ violations in \texttt{result\_levenshtein\_extensions.json}).
 \end{proof}
 
 \begin{theorem}[General-$t$ constrained Levenshtein upper bound and exact $t$-deletion LP limit]
@@ -1673,20 +2262,36 @@ for any fixed $t \ge 1$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-Parts~(1) and~(2) substitute Lemma~\ref{lem:safe-tdel}(1) into
-Theorem~\ref{thm:safe-elem} and Theorem~\ref{thm:safe-asymp}(1) via
-Proposition~\ref{prop:lp}; letting $c \uparrow \mu_{\mathrm{safe}} =
-\bar{d}_0/\lambda_{q,h}$ gives $\limsup \le t!\,(C^*_{q,h})^t$. For the matching
-primal lower bound on $\nu^*_t(S_q(n,h))$, restrict to $T_n = \{x \in S_q(n,h) :
-m_h(x) \ge (p_h - \eps)n\}$; Lemma~\ref{lem:safe-tdel}(2) bounds every safe
-vertex degree by $\frac{(\bar{d}_0 + \eps)^t}{t!} n^t + O(n^{t-1})$ and every
-merged vertex degree by $O(n^{t-1})$, yielding primal feasibility and
-$\liminf \ge t!/(\bar{d}_0 + \eps)^t$ as $\eps \downarrow 0$. Corroborated by
-$26$ exact $t{=}2$ constrained LPs (e.g.\ at $q{=}4, h{=}2$, exact limit
-$2(C^*_{4,2})^2 = 0.2502$ tightens earlier loose run-length constants by
-$19.6\times$; at $(2,3,10)$ and $(3,1,9)$, $n^2\nu^*_2/|S|$ sits within $0.02\%$
-and $1.00\%$ of $2(C^*_{q,h})^2$; see \texttt{result\_levenshtein\_extensions.json}).
+\begin{proof}
+(1) For $h \ge 2$, Theorem~\ref{thm:safe-elem} gives $r_{\mathrm{safe}}(x) \ge
+\lceil n/(h{+}2)\rceil$ for every $x \in S_q(n,h)$, so Lemma~\ref{lem:safe-tdel}(1)
+gives $|D_t(x) \cap S_q(n{-}t, h)| \ge \binom{\lceil n/(h+2)\rceil - 2(t-1)}{t}
+=: R_n \ge 1$; setting dual weights $w_y = 1/R_n$ on $S_q(n{-}t, h)$ and $0$ on
+merged vertices yields~(1).
+
+(2) Partition $S_q(n,h) = G_n(c) \sqcup B_n(c)$ where $B_n(c) := \{x :
+r_{\mathrm{safe}}(x) < \lceil cn\rceil\}$ has $|B_n(c)| \le K(\theta^*)(\mu^*)^n$
+by Theorem~\ref{thm:safe-asymp}(1). Every $x \in G_n(c)$ satisfies
+$|D_t(x) \cap S_q(n{-}t, h)| \ge \binom{\lceil cn\rceil - 2(t-1)}{t}$ by
+Lemma~\ref{lem:safe-tdel}(1), so Proposition~\ref{prop:lp} yields~(2).
+
+(3) Since $|S_q(n{-}t, h)|/|S_q(n,h)| \to \lambda_{q,h}^{-t}$ and $\mu^* <
+\lambda_{q,h}$, sending $n \to \infty$ in~(2) and then $c \uparrow
+\mu_{\mathrm{safe}}(q,h) = \bar{d}_0(q,h)/\lambda_{q,h}$ proves $\limsup n^t
+\nu^*_{t,\mathrm{safe}}/|S_q(n,h)| \le t!/\bar{d}_0(q,h)^t = t!\,(C^*_{q,h})^t$.
+Conversely, fix $\eps > 0$ and let $T_n := \{x \in S_q(n,h) : m_h(x) \ge
+(p_h - \eps)n\}$ ($|T_n| = (1 - o(1))|S_q(n,h)|$ as in
+Theorem~\ref{thm:safe-asymp}(2)). By Lemma~\ref{lem:safe-tdel}(2), every safe
+vertex $y \in D_t(T_n) \cap S_q(n{-}t, h)$ satisfies $m_h(y) \ge (p_h - \eps)n - t$
+and hence $\deg_{T_n}(y) \le |I_t(y) \cap S_q(n,h)| \le \frac{(\bar{d}_0 + \eps)^t}{t!}
+n^t + O_{q,h,t}(n^{t-1})$, while every merged vertex $y \in D_t(T_n) \setminus
+S_q(n{-}t, h)$ satisfies $\deg_{T_n}(y) = O_{q,h,t}(n^{t-1})$. Setting
+$c_x := (\max_{y \in D_t(T_n)} \deg_{T_n}(y))^{-1}\mathbf{1}_{x \in T_n}$ is
+primal-feasible for $\nu^*_t(S_q(n,h))$, yielding $\liminf n^t \nu^*_t /
+|S_q(n,h)| \ge t!/(\bar{d}_0 + \eps)^t$; letting $\eps \downarrow 0$ completes
+the proof (corroborated by $26$ exact $t{=}2$ constrained LPs in
+\texttt{result\_levenshtein\_extensions.json}, e.g.\ $2(C^*_{4,2})^2 = 0.2502$
+at $q{=}4, h{=}2$, tightening loose run-length constants by $19.6\times$).
 \end{proof}
 
 \begin{theorem}[Sharp constrained Gilbert--Varshamov and local-sparsity Shearer lower bounds on $S_q(n,h)$]
@@ -1726,24 +2331,50 @@ theorem~\cite{shearer1983}
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-(1)~The $(2h{+}1)$-window sliding-block transfer matrix on $S_q(\cdot, h)$ is
-primitive for all $(q,h)\ne(2,1)$, giving exponential concentration of
-$N_{\mathrm{sub}}(x)/n$ around $\mu_{\mathrm{sub}}(q,h)$ (verified by exact
-$O(nh^2)$ DP at $n{=}200$, error $\le 0.0067$). Combining with
-Lemma~\ref{lem:safe-tdel} on the typical set $T_n^{\mathrm{edit}}$ bounds
-$|N_t^{\mathrm{del}}(x)|$ and $|E_{2t}(x) \cap S_q(n,h)|$ (with merged vertices
-and clustered edit scripts contributing $O(n^{2t-1})$), and greedy extraction
-yields~(1).
-(2)~With $L' = \lceil 2\ln n/\ln\lambda_{q,h}\rceil + h + 2$, any well-separated
-triangle script pair on $u \in S_q(n,h)$ forces either a length-$L'$ constant
-run (probability identically~$0$ since $L' > h$) or a periodic segment of length
-$L'{+}P$ ($1 \le P \le 6t$), which by Perron--Frobenius splitting
-$u = u_1 u_2 u_3$ has probability $\le (C_+^2 q^{6t}/C_-)\lambda_{q,h}^{-(L'+P)}
-= O_{q,h,t}(n^{-2})$. Random alteration and Shearer's theorem~\cite{shearer1983}
-yield~(2) (full proof and empirical sparsity tables across $20$ regimes in
-\texttt{THEORY\_LEVENSHTEIN\_EXTENSIONS.md}~\S2 and
-\texttt{result\_levenshtein\_extensions.json}).
+\begin{proof}
+(1) Whether changing $x_i$ to $b \ne x_i$ preserves $S_q(n, h)$ depends solely on
+$x[i{-}h .. i{+}h]$. The transition matrix $A_{2h}$ on $S_q(2h, h)$ is primitive
+for all $(q, h) \ne (2, 1)$ because any $u, v \in S_q(2h, h)$ ($a := u_{2h},
+b := v_1$) admit valid bridges of coprime lengths: for $q \ge 3$, $u\cdot c\cdot v$
+($c \notin \{a,b\}$, length~$1$) and $u\cdot c_1 c_2 \cdot v$ ($c_1 \ne a,
+c_2 \notin \{c_1, b\}$, length~$2$); for $q = 2, h \ge 2$, $u\cdot \bar{a}\cdot v$
+and $u\cdot \bar{a}^2\cdot v$ (lengths $1, 2$ when $a = b$), or $u\cdot \bar{a}a\cdot v$
+and $u\cdot \bar{a}^2 a\cdot v$ (lengths $2, 3$ when $a \ne b$). Under the Parry
+renewal process (i.i.d.\ run lengths $\ell_k \sim \pi_r = (q{-}1)\lambda_{q,h}^{-r}$,
+mean $1/p_1$), a run of length $\ell_k \ge 2$ loses $2\pi_h$ safe substitutions
+in expectation (endpoints abutting length-$h$ runs), while $\ell_k = 1$ loses
+$2\pi_h$ when $a_{k-1} \ne a_{k+1}$ (prob $\frac{q-2}{q-1}$) and
+$\sum_{r+s \ge h}\pi_r\pi_s$ when $a_{k-1} = a_{k+1}$ (prob $\frac{1}{q-1}$);
+dividing by $1/p_1$ (using $p_1\pi_h = p_h$) gives $\mu_{\mathrm{sub}}(q,h)$,
+and tilting $A_{2h}$ gives $|\{x : N_{\mathrm{sub}}(x) > (\mu_{\mathrm{sub}} +
+\eps)n\}| = O(\gamma^n)$ ($\gamma < \lambda_{q,h}$; verified by exact $O(nh^2)$
+DP at $n{=}200$). On the typical set $T_n^{\mathrm{edit}} := \{x \in S_q(n,h) :
+r_{\mathrm{safe}}(x) \le (\mu_{\mathrm{safe}} + \eps)n,\; m_h(x) \ge (p_h - \eps)n,\;
+N_{\mathrm{sub}}(x) \le (\mu_{\mathrm{sub}} + \eps)n\}$ ($|T_n^{\mathrm{edit}}| =
+(1 - o(1))|S_q(n,h)|$), Lemma~\ref{lem:safe-tdel} bounds $|I_t(D_t(x)) \cap
+S_q(n,h)| \le (\frac{\bar{d}_0^{2t}}{(t!)^2 \lambda_{q,h}^t} + O(\eps) + o(1))n^{2t}$
+(merged $y$ contribute $O(n^{2t-1})$), and in $E_{2t}(x) \cap S_q(n,h)$, scripts
+with $2d + s < 2t$ or edit coordinates within $2h + 2$ contribute $O(n^{2t-1})$,
+while well-separated $(d, s, d)$-scripts ($s = 2t - 2d$) factor into $\le
+\binom{r_{\mathrm{safe}}(x)}{d} \binom{N_{\mathrm{sub}}(x)}{s}
+\frac{((q-1)n - m_h(x) + 1)^d}{d!}$ strings; greedy independent-set extraction
+and $\eps \downarrow 0$ yield~(1).
+
+(2) Set $r := 2t$, $L' := \lceil 2\ln n / \ln\lambda_{q,h}\rceil + h + 2$, and
+$M := L' + 5r$, using $C_- \lambda_{q,h}^m \le |S_q(m,h)| \le C_+ \lambda_{q,h}^m$.
+Repeating the decomposition of Theorem~\ref{thm:asymp-sep}(2) on
+$G_r(S_q(n,h)) \subseteq G_r(\Sig_q^n)$, Class~A and non-well-separated script
+pairs contribute $O_{q,h,t}(n^{4t-1}\ln n)$ deterministically. For any
+well-separated script pair $(\sigma_v, \sigma_w)$, a triangle with $u \in
+S_q(n,h)$ forces on some $J_p^{(v)}$ (half-width $L' + 3r$) either a constant run
+of length $\ge L' > h$ in $u$ (probability~$0$ in $S_q(n,h)$) or a segment
+$u_2 = u[a .. a + L' + P - 1]$ of period $P = |\Delta| \in \{1, \dots, 3r\}$
+($\le q^{3r}$ choices for $u_2$); splitting $u = u_1 u_2 u_3$ with $u_1, u_3 \in
+S_q(\cdot, h)$ bounds its probability under $u \sim \mathrm{Unif}(S_q(n,h))$ by
+$\frac{C_+^2 q^{3r}}{C_-}\lambda_{q,h}^{-(L'+P)} \le \frac{C_+^2 q^{3r}}{C_-}n^{-2}$.
+Hence $\bar{T} = O_{q,h,t}(n^{4t-1}\ln n)$, and random alteration plus
+Shearer's theorem~\cite{shearer1983} (as in Theorem~\ref{thm:asymp-sep}(2))
+prove~(2).
 \end{proof}
 
 \begin{proposition}[General-$t$ run merge and GC-content windows]
@@ -1763,13 +2394,30 @@ asymptotic upper constant $t!\,(C^*_{4,h})^t$ (in particular $C^*_{4,h}$ at $t{=
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof sketch]
-(1)~Any run $a^L$ in $y \in D_t(x)$ spans at most $t$ deleted non-$a$
-separators in $x$, merging at most $t+1$ runs of $a$ ($L \le (t+1)h$).
-(2)~Deleting $t$ bases reduces GC count by at most $t$; under
-$\{\mathsf{A},\mathsf{T}\} \leftrightarrow \{\mathsf{G},\mathsf{C}\}$ symmetry,
-GC fraction concentrates exponentially around $1/2$.
-(Full proofs and exhaustive checks in \texttt{THEORY\_CONSTRAINED\_PROOFS.md}~\S3.)
+\begin{proof}
+(1) Any maximal run $a^L$ in $y \in D_t(x)$ originates from runs of $a$ in $x$
+whose intervening non-$a$ runs were completely deleted; since at most $t$ symbols
+are deleted in total, at most $t$ intervening separators are removed, merging at
+most $t + 1$ runs of $a$ in $x$ of length $\le h$ each ($L \le (t + 1)h$,
+attained by deleting all $t$ copies of $b$ in $(a^h b)^t a^h$).
+
+(2) Deleting $t$ symbols deletes between $0$ and $t$ $\mathrm{GC}$ bases, shifting
+$\mathrm{GC}$ count into $[\max(0, g_{\min} - t), \min(n - t, g_{\max})]$. Next,
+the symbol involution $\tau : (\mathsf{A},\mathsf{T},\mathsf{G},\mathsf{C})
+\mapsto (\mathsf{G},\mathsf{C},\mathsf{A},\mathsf{T})$ is a run-length-preserving
+bijection on $S_4(n,h)$ satisfying $\mathrm{GC}(\tau(x)) = n - \mathrm{GC}(x)$.
+Tracking symbol and run length in the $4h$-state primitive transfer matrix
+$B_h(\eta)$ tilted by $e^{\eta\mathbf{1}[c \in \{\mathsf{G},\mathsf{C}\}]}$,
+symmetry $\sum_{x \in S_4(n,h)} e^{\eta\mathrm{GC}(x)} = e^{\eta n}\sum_x
+e^{-\eta\mathrm{GC}(x)}$ implies $\rho(B_h(\eta)) = e^{\eta}\rho(B_h(-\eta))$,
+so $\frac{d}{d\eta}\ln\rho(B_h(\eta))\big|_{\eta=0} = \frac{1}{2}$; Cram\'er's
+method therefore bounds both tails $\mathrm{GC}(x) < \alpha n$ and
+$\mathrm{GC}(x) > \beta n$ by $O(e^{-c' n}|S_4(n,h)|)$ ($c' > 0$). Restriction
+via Proposition~\ref{prop:lp} gives the upper bound $(1 + o(1))t!\,(C^*_{4,h})^t
+|S_4(n,h)|/n^t$, while intersecting the primal typical set $T_n$ of
+Theorem~\ref{thm:tdel-lp-limit}(3) with $S_4(n,h,[\alpha n,\beta n])$ retains
+$(1 - o(1))|S_4(n,h)|$ strings at $t = 1$ (and Tenengolts coset intersection
+retains $(1 - o(1))|S_4(n,h)|/(4n)$).
 \end{proof}
 
 \section{LP dominance}
@@ -2150,16 +2798,25 @@ Every claim in this manuscript is synchronized 1-to-1 with
 \texttt{CERTIFIED} (zero-gap exact solver, full-hypergraph dual LP, or
 full-$N{\times}N$ Cholesky SDP certificate),
 \texttt{BEST-FOUND} (feasible lower bound), \texttt{CONJECTURE}, and
-\texttt{TODO} (now \textbf{zero} open \texttt{TODO} items). Five standalone
-pure Lean~4.36.0 Core modules in \texttt{lean\_proofs/} (\texttt{WindowedChannel.lean},
-\texttt{EditDistance.lean}, \texttt{CounterexampleAndTightness.lean},
-\texttt{Necessity.lean}, and \texttt{ConstrainedIndels.lean}) compile cleanly
-with zero \texttt{sorry} and only standard Lean axioms, machine-checking
-Theorem~\ref{thm:ball}, Theorem~\ref{thm:fullread} (prefix equivalence and
-necessity direction), Theorem~\ref{thm:necessity} (Theorem~A),
-Theorem~\ref{thm:counterexample} (\texttt{AACAC}/\texttt{ACGAA} $\to$ \texttt{AACGA} by \texttt{decide}),
-Theorem~\ref{thm:4t1} (concrete $\lev \ge 4t+1$ sufficiency and universal
-$n \ge 4t$ tightness), and Lemmas~\ref{lem:ballsize}--\ref{lem:merge}.
+\texttt{TODO} (now \textbf{zero} open \texttt{TODO} items). Seven standalone
+pure Lean~4.36.0 Core modules in \texttt{lean\_proofs/}
+(\texttt{WindowedChannel.lean}, \texttt{EditDistance.lean},
+\texttt{CounterexampleAndTightness.lean}, \texttt{Necessity.lean},
+\texttt{ConstrainedIndels.lean}, \texttt{ChannelCriteria.lean}, and
+\texttt{LiftingAndSafeDel.lean}) compile cleanly with zero \texttt{sorry} and
+only standard Lean axioms, machine-checking Theorem~\ref{thm:ball},
+Theorem~\ref{thm:readball-id}, the full $3$-way equivalence of
+Theorem~\ref{thm:fullread} and Corollary~\ref{cor:bb-decoder},
+Theorem~\ref{thm:necessity} (Theorem~A), Theorem~\ref{thm:counterexample}
+($n{=}4$ and $n{=}5$ witnesses), Lemma~\ref{lem:fourbranch} (including strict
+net-insertion $|x_u|, |x_v| > n$), Theorem~\ref{thm:4t1} (concrete $\lev \ge
+4t{+}1$ sufficiency and universal $n \ge 4t$ tightness),
+Theorem~\ref{thm:3t1} ($\SL \ge 3t{+}1$ sufficiency), Theorem~\ref{thm:dpbox}
+($\dbox$ sufficiency and dominance), Theorem~\ref{thm:dpexact}(2) ($\delta_{\mathrm{win}}$
+split at $t{=}2$), Theorem~\ref{thm:prefix-pad}(1), Theorem~\ref{thm:suffix-lift}(1)
+and Theorem~\ref{thm:constr-lift}(1) ($L{=}2t{+}1$ disjoint-alphabet suffix
+lifting), Lemmas~\ref{lem:ballsize}--\ref{lem:merge}, and
+Theorem~\ref{thm:safe-elem} ($r_{\mathrm{safe}}(x) \ge \lceil n/(h{+}2)\rceil$).
 
 \begin{center}
 \footnotesize
@@ -2168,22 +2825,22 @@ $n \ge 4t$ tightness), and Lemmas~\ref{lem:ballsize}--\ref{lem:merge}.
 Claim & Status & Regime & Evidence \\
 \midrule
 Thm.~\ref{thm:ball} (window decodable $\iff$ disjoint $\ball_t$) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:window}; \texttt{WindowedChannel.lean} \\
-Thm.~\ref{thm:readball-id} ($\ball_t(w) = \{\SL \le t\}$; $\mathrm{FreeDiv}=\SL$) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:window}; \texttt{result\_channel\_theorems.json} \\
-Thm.~\ref{thm:fullread} \& Cor.~\ref{cor:bb-decoder} (full-read $\iff \SL \ge 2t{+}1$) & \texttt{PROVED} & all $q,t$, any lengths & \S\ref{sec:bbcompare}; \texttt{result\_channel\_theorems.json} \\
-Thm.~\ref{thm:necessity} (Thm.~A: disjoint $\ball_t \Rightarrow \SL \ge 2t{+}1$) & \texttt{PROVED} & all $q,n,t$ (one-way) & \S\ref{sec:bbcompare}; \texttt{result\_channel\_theorems.json} \\
-Thm.~\ref{thm:counterexample} \& Lem.~\ref{lem:fourbranch} (SL unsound; 4-branch) & \texttt{PROVED} & $n_{\min}$ table + all $q,n,t$ & \S\ref{sec:insufficiency}; \texttt{result\_channel\_theorems.json} \\
-Thm.~\ref{thm:4t1} (Thm.~B: $\lev \ge 4t{+}1$, tight $\min(n,4t)$, $A_{\mathrm{CF}}$) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:threetier}; \texttt{result\_channel\_theorems.json} \\
+Thm.~\ref{thm:readball-id} ($\ball_t(w) = \{\SL \le t\}$; $\mathrm{FreeDiv}=\SL$) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:window}; \texttt{ChannelCriteria.lean} \\
+Thm.~\ref{thm:fullread} \& Cor.~\ref{cor:bb-decoder} (full-read $\iff \SL \ge 2t{+}1$) & \texttt{PROVED} & all $q,t$, any lengths & \S\ref{sec:bbcompare}; \texttt{ChannelCriteria.lean} \\
+Thm.~\ref{thm:necessity} (Thm.~A: disjoint $\ball_t \Rightarrow \SL \ge 2t{+}1$) & \texttt{PROVED} & all $q,n,t$ (one-way) & \S\ref{sec:bbcompare}; \texttt{Necessity.lean} \\
+Thm.~\ref{thm:counterexample} \& Lem.~\ref{lem:fourbranch} (SL unsound; 4-branch) & \texttt{PROVED} & $n_{\min}$ table + all $q,n,t$ & \S\ref{sec:insufficiency}; \texttt{ChannelCriteria.lean} \\
+Thm.~\ref{thm:4t1} (Thm.~B: $\lev \ge 4t{+}1$, tight $\min(n,4t)$, $A_{\mathrm{CF}}$) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:threetier}; \texttt{CounterexampleAndTightness.lean} \\
 Prop.~\ref{prop:cf-ldd} (Clarke--Ferreira $\mathrm{LD}_d$ vs.\ $\ball_s^{\mathrm{indel}}$) & \texttt{PROVED} & all $q,n,s$ ($n{\le}7$ checked) & \S\ref{sec:threetier}; \texttt{result\_hawkins\_audit.json} \\
-Thm.~\ref{thm:3t1}--\ref{thm:dpexact} (Thms.~C--E: $\SL{\ge}3t{+}1$, $\dbox$, $O(nt^3)$ DP) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:threetier}; \texttt{result\_channel\_theorems.json} \\
-Thm.~\ref{thm:prefix-pad} (Thm.~F: prefix-pad; $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$) & \texttt{PROVED} & all $q,n,t$ (+ $S_q(n,h)$) & \S\ref{sec:asymptotics}; \texttt{result\_asymptotics.json} \\
-Thm.~\ref{thm:suffix-lift} (Thm.~G: sharp $1^t 0^{t+1}$ lift; $\alpha_{\mathrm{ball}}{=}\Theta(A_t^{\mathrm{edit}})$) & \texttt{PROVED} & all $q \ge 2, t \ge 1$ & \S\ref{sec:asymptotics}; \texttt{result\_asymptotics.json} \\
+Thm.~\ref{thm:3t1}--\ref{thm:dpexact} (Thms.~C--E: $\SL{\ge}3t{+}1$, $\dbox$, $O(nt^3)$ DP) & \texttt{PROVED} & all $q,n,t$ & \S\ref{sec:threetier}; \texttt{ChannelCriteria.lean} \\
+Thm.~\ref{thm:prefix-pad} (Thm.~F: prefix-pad; $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$) & \texttt{PROVED} & all $q,n,t$ (+ $S_q(n,h)$) & \S\ref{sec:asymptotics}; \texttt{ChannelCriteria.lean} \\
+Thm.~\ref{thm:suffix-lift} (Thm.~G: sharp $1^t 0^{t+1}$ lift; $\alpha_{\mathrm{ball}}{=}\Theta(A_t^{\mathrm{edit}})$) & \texttt{PROVED} & all $q \ge 2, t \ge 1$ & \S\ref{sec:asymptotics}; \texttt{LiftingAndSafeDel.lean} \\
 Thm.~\ref{thm:asymp-sep} (Thm.~H: $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega_{q,t}(\ln n)$; bin.\ $\Omega(n)$) & \texttt{PROVED} & all $q \ge 2, t \ge 1$ & \S\ref{sec:asymptotics}; \texttt{result\_asymptotics.json} \\
 Thm.~\ref{thm:b1-exact} (Thms.~W.1--W.2: exact $|\ball_1|$; $1/(3(q{-}1))$ LP; $\le 2/3$) & \texttt{PROVED} & all $q \ge 2, n \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
 Thm.~\ref{thm:bt-packing} (Thms.~W.3--W.4: exact $1/c_t(q)$ LP; $S_q(n,h)$ UBs) & \texttt{PROVED} & $(q,h)\ne(2,1)$, fixed $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
-Thm.~\ref{thm:constr-lift} (Thms.~W.5--W.6: $S_q(n,h)$ lifting \& $\Omega(\ln n)$ sep.) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
+Thm.~\ref{thm:constr-lift} (Thms.~W.5--W.6: $S_q(n,h)$ lifting \& $\Omega(\ln n)$ sep.) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{LiftingAndSafeDel.lean} \\
 Thm.~\ref{thm:adapt-vt} (Thm.~W.7/Prop.~W.8: $2\times$ adapt.\ 2-bit \& DNA VT) & \texttt{PROVED} & $n \ge 3$ ($h \ge 2$ zero-loss) & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
-Lem.~\ref{lem:ballsize}--\ref{lem:h1-binom}, Prop.~\ref{prop:spectral-bug} (runs, gap, degrees) & \texttt{PROVED} & all $q,h,n$ & \S\ref{sec:constrained}; \texttt{result\_constrained\_bounds.json} \\
-Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets} (+ $2\times$ bin.\ VT; D-VT) & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{result\_asymptotics.json} \\
+Lem.~\ref{lem:ballsize}--\ref{lem:h1-binom}, Prop.~\ref{prop:spectral-bug} (runs, gap, degrees) & \texttt{PROVED} & all $q,h,n$ & \S\ref{sec:constrained}; \texttt{ConstrainedIndels.lean} \\
+Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets} (+ $2\times$ bin.\ VT; D-VT) & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{LiftingAndSafeDel.lean} \\
 Lem.~\ref{lem:safe-tdel}, Thm.~\ref{thm:tdel-lp-limit}, Prop.~\ref{prop:t-ge-2-gc} ($d{=}3$ LB; exact $t!(C^*_{q,h})^t$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Thm.~\ref{thm:constr-gv-shearer} (constrained GV via $\mu_{\mathrm{sub}}$ \& Shearer $\Omega(\ln n)$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Prop.~\ref{prop:lp} (LP dominance, constrained, all $t$) & \texttt{PROVED} & $1 \le t \le n$, all $S$ & \S\ref{sec:lp} \\

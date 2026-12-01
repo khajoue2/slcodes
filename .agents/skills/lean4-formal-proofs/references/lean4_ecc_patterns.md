@@ -42,17 +42,20 @@ If `x_u` is a prefix of `x_v` (`x_v = x_u ++ r`), pick context `z_u = r ++ z` an
 ### Finite Decidable Witnesses (`decide`)
 For concrete DNA counterexamples (such as `AACAC` and `ACGAA` both mapping to `AACGA` at `t = 1` with `d_SL = 3`) or `d_L = 4t` tightness checks at fixed `t`, implement computable `lev` and `seqlev` over `List (Fin 4)` and discharge equality goals with `by decide`!
 
-## 2. Roadmap of Theorems to Formalize in Lean 4
+## 2. Compiled Zero-`sorry` Modules in `lean_proofs/` (Lean 4.36.0 Core)
 
-1. **Tier 1 (Pure Lean 4, minutes):**
-   - Theorem 1: Exact decodability ⇔ pairwise disjoint read balls
-   - Proposition 2: Full-read decodability ⇔ no prefix-compatible corruptions
-   - Corollary: Window decodability ⇒ full-read decodability
-   - Theorem B (abstract + concrete): `d_L ≥ 4t + 1` sufficiency + universal `d_L = 4t` tightness family
-   - Theorem 2: Concrete SL counterexample (`AACAC` / `ACGAA` → `AACGA`, `d_SL = 3`) by `decide`
-2. **Tier 2 (Pure Lean 4, moderate effort):**
-   - Theorem A: Necessity (`B_t(u) ∩ B_t(v) = ∅ ⇒ d_SL(u, v) ≥ 2t + 1`) via right-invariance / edit-script splitting
-   - Lemmas 1–3: Single-deletion ball size (`|D_1(x)| = runs(x)`), `runs(x) ≥ ⌈n/h⌉`, and run-merge (`D_1(S(n, h)) ⊆ S(n-1, 2h)`)
-3. **Tier 3 (Mathlib):**
-   - Theorem 2/3 (Constrained packing upper bound & Tenengolts pigeonhole lower bound using `Finset.card`)
-   - LP dominance (`FractionalMatchingLP` duality)
+All Tier 1 and Tier 2 targets—plus general-$t$ channel criteria, $L=2t+1$ suffix lifting, and elementary safe-deletion bounds—are **already formalized and verified** (`4,743` lines, `190` `theorem`/`lemma` declarations, `0` `sorry`, standard axioms only):
+
+| File | Key Formalized Theorems |
+|---|---|
+| `WindowedChannel.lean` | `thm1_window_decodable_iff_disjoint` ($C \neq \emptyset$), `window_decodable_implies_fullread_decodable`, abstract `dL_ge_4t_plus_1_implies_disjoint` |
+| `EditDistance.lean` | Computable `lev`, `lev_refl`, `lev_symm`, `lev_triangle`, `concrete_thm_B_sufficiency` |
+| `CounterexampleAndTightness.lean` | `thm2_sl_insufficient_witness` (`AACAC`/`ACGAA`), `thm_B_tightness_universal` ($d_L = 4t$), `thm_C_tightness_ternary` ($d_{\mathrm{SL}} = 3t$), `binary_minimal_separation_n6` |
+| `Necessity.lean` | `thm_A_necessity` ($\mathcal{B}_t(u) \cap \mathcal{B}_t(v) = \emptyset \implies d_{\mathrm{SL}}(u, v) \ge 2t + 1$ for all $n, t$) |
+| `ConstrainedIndels.lean` | `del1_eq_runReps` ($|D_1(x)| = r(x)$), `runs_ge_ceil_div`, `del1_maxRun_le_two_mul`, `run_merge_tight` |
+| `ChannelCriteria.lean` | `lev_prefix_restriction`, `thm_readball_iff_seqlev` (Thm 2), `thm_fullread_iff` & `cor_bb_decoder_zero_error` (Thm 3, Cor 1), `thm_bb_table2_counterexample` (Thm 5), `lem_fourbranch` & `lem_unsound_strictly_net_insertion` (Lem 1), `thm_3t1_sufficient` (Thm 7), `thm_dpbox_sufficient` & `thm_dpbox_dominates` (Thm 8), `thm_delta_win_strict_t2` (Thm 9(2)), `thm_prefix_pad` (Thm 10) |
+| `LiftingAndSafeDel.lean` | `lev_reverse_eq`, `lev_append_right_cancel`, `lev_split_row`, `thm_disjoint_alphabet_suffix_lift` & `cor_unconstrained_suffix_lift_1t_0t1` (Thms 11 & 15(1)), `thm_safe_runs_ge_ceil` (Thm 17: $r_{\mathrm{safe}}(x) \ge \lceil n/(h+2)\rceil$ for $h \ge 2$) |
+
+### Next Formalization Candidates (Optional Tier 3)
+- Universal binary $d_{\mathrm{SL}} = 3t$ tightness (`Theorem 7(2)` for $n \ge 6t$) and $L = 6t$ ternary $h = 1$ suffix lift (`Theorem 15(1)`) in pure Lean 4 Core using `lev_split_row` from `LiftingAndSafeDel.lean`.
+- Asymptotic Perron–Frobenius / LP duality (`Theorems 12, 13, 18, 20`) via Mathlib (`lake exe cache get`).
