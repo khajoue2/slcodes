@@ -9,7 +9,7 @@
 | Component | Status | Where to Look |
 |---|---|---|
 | **Manuscript (`slcodes.tex` / `slcodes.pdf`)** | Complete & cleanly compiled (39 pp., 22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 proofs; 0 warnings/errors) | [`project_files/slcodes.pdf`](slcodes.pdf), [`slcodes.tex`](slcodes.tex) |
-| **Non-Technical HTML Report** | Standalone interactive visual report for non-technical viewers (zero external dependencies) | [`docs/report.html`](../docs/report.html) |
+| **Non-Technical Reports** | Live interactive web report ([GitHub Pages](https://khajoue2.github.io/slcodes/)) & GitHub-native plain-language summary | [`docs/EXECUTIVE_SUMMARY.md`](../docs/EXECUTIVE_SUMMARY.md), [`docs/index.html`](../docs/index.html) |
 | **Lean 4 Formalization** | 7 standalone Lean 4.36.0 Core modules (4,743 lines, 190 theorems/lemmas, zero `sorry`, no Mathlib needed) | [`lean_proofs/`](../lean_proofs/) ([README](../lean_proofs/README.md)) |
 | **Verification & Solver Suite** | All 10 JSON checkpoints verified; 184/184 automated JSON-to-LaTeX parity checks passing (`ALL_OK = True`) | [`new_checks_2026-11-21/`](../new_checks_2026-11-21/) |
 | **Whitelist Audit & Repair CLI** | Pure Python 3.12 stdlib toolkit tested across 7 commercial/public assays + unit/integration test suite | [`src/whitelist_cli.py`](../src/whitelist_cli.py), [`results/whitelist_audits/`](../results/whitelist_audits/) |

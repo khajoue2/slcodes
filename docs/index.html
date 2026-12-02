@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plain-language interactive report on why DNA barcodes silently collide under fixed-window extraction, how real single-cell platforms perform, and how slcodes fixes it." />
+  <meta property="og:title" content="Why DNA Barcodes Silently Collide — Interactive Report (slcodes)" />
+  <meta property="og:description" content="Interactive barcode collision simulator, real-world single-cell whitelist audits (10x Genomics, BD Rhapsody, SPLiT-seq, inDrop, Quartz-Seq2, Hawkins), and 4x–5x capacity gains." />
+  <title>Why DNA Barcodes Silently Collide — Non-Technical Report (slcodes)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #7c3aed;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+        --accent-border: #1d4ed8;
+        --green: #34d399;
+        --green-soft: #064e3b;
+        --amber: #fbbf24;
+        --amber-soft: #451a03;
+        --red: #f87171;
+        --red-soft: #450a0a;
+        --purple: #a78bfa;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --accent-border: #1d4ed8;
+      --green: #34d399;
+      --green-soft: #064e3b;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --red: #f87171;
+      --red-soft: #450a0a;
+      --purple: #a78bfa;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-row strong { color: var(--text); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .c-red { color: var(--red); }
+    .c-green { color: var(--green); }
+    .c-blue { color: var(--accent); }
+    .c-purple { color: var(--purple); }
+
+    /* Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .lead {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 15.5px;
+    }
+
+    /* Analogy Box */
+    .analogy {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 22px;
+      font-size: 14.5px;
+    }
+
+    /* Controls / Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Interactive Collision Simulator */
+    .sim-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .sim-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-safe { background: var(--green-soft); color: var(--green); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); }
+    .badge-danger { background: var(--red-soft); color: var(--red); }
+
+    .sim-track {
+      display: grid;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .barcode-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .barcode-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .barcode-note { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+    .seq-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .base {
+      width: 30px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .base-A { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; }
+    .base-C { background: rgba(5, 150, 105, 0.14); color: #047857; }
+    .base-G { background: rgba(217, 119, 6, 0.16); color: #b45309; }
+    .base-T { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
+    :root[data-theme="dark"] .base-A { color: #93c5fd; }
+    :root[data-theme="dark"] .base-C { color: #6ee7b7; }
+    :root[data-theme="dark"] .base-G { color: #fcd34d; }
+    :root[data-theme="dark"] .base-T { color: #fca5a5; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .base-A { color: #93c5fd; }
+      :root:not([data-theme="light"]) .base-C { color: #6ee7b7; }
+      :root:not([data-theme="light"]) .base-G { color: #fcd34d; }
+      :root:not([data-theme="light"]) .base-T { color: #fca5a5; }
+    }
+
+    .base-inserted {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
+      transform: translateY(-2px);
+    }
+    .base-cut {
+      opacity: 0.35;
+      text-decoration: line-through;
+      border: 1.5px dashed var(--red);
+    }
+    .cut-divider {
+      width: 2px;
+      height: 36px;
+      background: var(--red);
+      margin: 0 4px;
+      position: relative;
+      border-radius: 2px;
+    }
+    .sim-result {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sim-result.ok { background: var(--green-soft); color: var(--text); border: 1px solid rgba(5, 150, 105, 0.3); }
+    .sim-result.warn { background: var(--amber-soft); color: var(--text); border: 1px solid rgba(217, 119, 6, 0.3); }
+    .sim-result.danger { background: var(--red-soft); color: var(--text); border: 1px solid rgba(220, 38, 38, 0.35); }
+    .sim-step-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    /* Bar Charts */
+    .chart-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 10px;
+    }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 185px 1fr 86px;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      .bar-item { grid-template-columns: 1fr; gap: 4px; }
+      .bar-val { text-align: left !important; }
+    }
+    .bar-name { font-weight: 700; }
+    .bar-sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+    .bar-track {
+      height: 22px;
+      background: var(--surface-alt);
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.35s ease, background 0.25s ease;
+    }
+    .bar-val {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .callout {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14px;
+    }
+    .callout h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+    .callout p { margin: 0; color: var(--muted); }
+
+    /* Four-tier Ladder */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier-card.highlight {
+      background: var(--green-soft);
+      border-color: rgba(5, 150, 105, 0.45);
+    }
+    .tier-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .tier-title { font-size: 15.5px; font-weight: 700; margin: 0; }
+    .tier-desc { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+    /* Capacity Chart */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .cap-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .cap-card.best {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .cap-val {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .cap-bar-bg {
+      height: 10px;
+      background: var(--surface);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+      border: 1px solid var(--border);
+    }
+    .cap-bar-fg {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Action & Verification Lists */
+    .action-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .action-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--surface-alt);
+    }
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .action-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .action-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>slcodes — Plain-Language Research Report</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://github.com/khajoue2/slcodes/blob/main/project_files/slcodes.pdf" target="_blank" rel="noopener">Read Full Paper (PDF)</a>
+        <a class="btn" href="https://github.com/khajoue2/slcodes" target="_blank" rel="noopener">GitHub Repo</a>
+        <button class="btn" id="themeToggle" type="button">Toggle Theme</button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="pill">DNA Sequencing &amp; Single-Cell Genomics</div>
+      <h1>Why DNA Barcodes Silently Collide — And How to Fix Them</h1>
+      <p class="hero-sub">
+        DNA barcodes act like tiny molecular name tags that sort millions of sequencing reads back to individual cells or samples.
+        Our research shows that standard barcode design rules overlook how real analysis software actually reads barcodes—causing
+        <strong>silent misassignments</strong> across major sequencing platforms—and provides a proven, higher-capacity fix.
+      </p>
+      <div class="meta-row">
+        <div><strong>Author:</strong> Farzaneh Khajouei (Broad Institute of MIT and Harvard)</div>
+        <div><strong>Verification:</strong> 190 machine-checked Lean 4 theorems + 184 automated data checks</div>
+        <div><strong>Toolkit:</strong> Free zero-dependency Python auditor &amp; repair CLI</div>
+      </div>
+    </header>
+
+    <!-- HEADLINE KPIs -->
+    <section class="kpi-grid" aria-label="Headline findings">
+      <div class="kpi">
+        <div class="kpi-num c-red">49% – 100%</div>
+        <div class="kpi-label">Barcodes with fixed-window 1-edit collisions across BD Rhapsody, SPLiT-seq, inDrop, and sampled 10x 3' v2–v4 whitelists</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num c-green">0 Collisions</div>
+        <div class="kpi-label">Across <strong>1.78 billion</strong> verified barcode pairs in all 42 published Hawkins <code>freebarcodes</code> lists &amp; Quartz-Seq2</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num c-blue">4× – 5×+</div>
+        <div class="kpi-label">More safe barcodes packed via exact fixed-window design compared to conservative edit-distance rules</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num c-purple">190 Proofs</div>
+        <div class="kpi-label">Core theorems &amp; lemmas computer-verified in Lean 4 with zero unproved gaps (<code>0 sorry</code>)</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE COLLISION SIMULATOR -->
+    <section class="card">
+      <div class="sec-kicker">1. The Core Discovery</div>
+      <h2>How Two "Safe" Barcodes Turn Into the Exact Same Read</h2>
+      <p class="lead">
+        Most single-cell pipelines (such as <strong>STARsolo</strong> and <strong>UMI-tools</strong>) do not search the entire DNA read for a barcode.
+        Instead, they slice off a <strong>fixed-length window</strong> from the very start of the read (for example, the first 8, 9, or 16 letters).
+      </p>
+
+      <div class="analogy">
+        <strong>Everyday analogy:</strong> Imagine sorting mail by reading only the first 4 digits of a ZIP code.
+        If a single extra digit gets typed near the front, the last digit falls off the right edge of the 4-digit box—making two completely different addresses look identical.
+      </div>
+
+      <div class="tab-row" id="exampleTabs" role="tablist" aria-label="Choose a real barcode collision example">
+        <button class="tab-btn active" data-ex="classic" type="button">Classic 4-Letter Example (ACAC vs CGAA)</button>
+        <button class="tab-btn" data-ex="bd" type="button">BD Rhapsody (9-bp real pair)</button>
+        <button class="tab-btn" data-ex="splitseq" type="button">SPLiT-seq (8-bp real pair)</button>
+        <button class="tab-btn" data-ex="tenx" type="button">10x Genomics GEM-X v4 (16-bp real pair)</button>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-meta">
+          <div id="simTitle" style="font-weight:700;"></div>
+          <div id="simBadges"></div>
+        </div>
+
+        <div class="sim-track">
+          <div class="barcode-row">
+            <div class="barcode-label">
+              <span>Barcode A</span>
+              <span class="barcode-note" id="noteA"></span>
+            </div>
+            <div class="seq-strip" id="seqA"></div>
+          </div>
+
+          <div class="barcode-row">
+            <div class="barcode-label">
+              <span>Barcode B</span>
+              <span class="barcode-note" id="noteB"></span>
+            </div>
+            <div class="seq-strip" id="seqB"></div>
+          </div>
+        </div>
+
+        <div id="simResult" class="sim-result ok"></div>
+
+        <div class="sim-step-bar">
+          <button class="tab-btn active" data-step="0" type="button">Step 1: Original Barcodes</button>
+          <button class="tab-btn" data-step="1" type="button">Step 2: 1 Random Insertion</button>
+          <button class="tab-btn" data-step="2" type="button">Step 3: Fixed Window Cut</button>
+          <button class="tab-btn" data-step="3" type="button">Step 4: Silent Collision!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: REAL-WORLD ASSAY AUDIT CHART -->
+    <section class="card">
+      <div class="sec-kicker">2. Real-World Impact</div>
+      <h2>How Popular Sequencing Whitelists Perform Under Real Extraction</h2>
+      <p class="lead">
+        We built a fast, zero-dependency auditing tool and tested seven widely used single-cell barcode lists (plus all 42 published Hawkins <code>freebarcodes</code> lists) for 1-error safety.
+        Switch views below to see how much risk traditional substitution-only checks miss.
+      </p>
+
+      <div class="tab-row" id="metricTabs" role="tablist" aria-label="Choose collision metric">
+        <button class="tab-btn active" data-metric="windowed" type="button">Fixed-Window Collisions (Real Pipeline)</button>
+        <button class="tab-btn" data-metric="silent" type="button">Silent Window-Only Collisions (Hidden Trap)</button>
+        <button class="tab-btn" data-metric="hamming" type="button">Traditional Substitution Check (Hamming)</button>
+      </div>
+
+      <p id="metricExplain" style="font-size:14px; color:var(--muted); margin: 0 0 14px;"></p>
+
+      <div class="chart-list" id="assayChart"></div>
+
+      <div class="callout-grid">
+        <div class="callout">
+          <h3>Safe Design Is Already Proven at Scale</h3>
+          <p>
+            <strong>Quartz-Seq2</strong> (1,536 barcodes) and all <strong>42 Hawkins <code>freebarcodes</code> lists</strong> (187,888 barcodes; 1.78 billion exact pairs checked) achieved <strong>0.00% collisions</strong>. Safe fixed-window design works in practice.
+          </p>
+        </div>
+        <div class="callout">
+          <h3>Minimal-Churn Repair Fixes Existing Kits</h3>
+          <p>
+            Instead of discarding an entire assay's oligo library, our repair tool removes only the minimum colliding barcodes and synthesizes verified drop-in swaps—keeping <strong>71/97</strong> BD Rhapsody barcodes (+26 safe swaps) and <strong>55/96</strong> SPLiT-seq barcodes (+41 safe swaps).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FOUR LEVELS OF PROTECTION -->
+    <section class="card">
+      <div class="sec-kicker">3. Untangling the Rules</div>
+      <h2>The Four Levels of Barcode Protection</h2>
+      <p class="lead">
+        One major contribution of the paper is proving mathematically how the four standard error-correction models fit together—and why choosing the wrong model for your pipeline causes hidden failures.
+      </p>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-num">Level 1 · Weakest</div>
+          <h3 class="tier-title">Substitutions Only (Hamming)</h3>
+          <p class="tier-desc">Catches letter swaps (e.g., A → G), but breaks completely if an extra letter is inserted or dropped.</p>
+          <span class="badge badge-danger">Unsafe for Indels</span>
+        </div>
+        <div class="tier-card">
+          <div class="tier-num">Level 2</div>
+          <h3 class="tier-title">Isolated Edits (Levenshtein)</h3>
+          <p class="tier-desc">Handles insertions and deletions only if the barcode is isolated and you already know its exact start and end.</p>
+          <span class="badge badge-warn">Ignores Flanking DNA</span>
+        </div>
+        <div class="tier-card">
+          <div class="tier-num">Level 3</div>
+          <h3 class="tier-title">Full-Read Rule (d_SL ≥ 2t+1)</h3>
+          <p class="tier-desc"><strong>Proven exact</strong> if the decoder reads the entire downstream DNA sequence—but silently fails when software cuts a fixed window.</p>
+          <span class="badge badge-warn">Full-Read Only</span>
+        </div>
+        <div class="tier-card highlight">
+          <div class="tier-num">Level 4 · Production Reality</div>
+          <h3 class="tier-title">Fixed-Window Safe (B_t-Disjoint)</h3>
+          <p class="tier-desc">Matches how STARsolo, UMI-tools, and real demultiplexers work. Guarantees <strong>zero silent window collisions</strong>.</p>
+          <span class="badge badge-safe">Exact &amp; Safe</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CAPACITY WITHOUT COMPROMISE -->
+    <section class="card">
+      <div class="sec-kicker">4. Capacity vs. Safety</div>
+      <h2>You Don't Have to Sacrifice Capacity to Stay Safe</h2>
+      <p class="lead">
+        A naive way to guarantee fixed-window safety is to force barcodes to be twice as far apart (requiring edit distance <code>d_L ≥ 5</code> instead of 3 for 1 error). That works, but it throws away most of your available barcodes.
+        Exact window-safe design recovers <strong>4× to 5×+ more barcodes</strong> with zero loss of safety.
+      </p>
+
+      <div class="tab-row" id="capTabs" role="tablist" aria-label="Choose certified DNA benchmark">
+        <button class="tab-btn active" data-cap="n5_unc" type="button">5-bp DNA (Unconstrained)</button>
+        <button class="tab-btn" data-cap="n5_h2" type="button">5-bp DNA (No ≥3 Identical Bases)</button>
+        <button class="tab-btn" data-cap="n5_gc" type="button">5-bp DNA (No ≥3 Runs + 40–60% GC)</button>
+        <button class="tab-btn" data-cap="n6_unc" type="button">6-bp DNA (Unconstrained)</button>
+      </div>
+
+      <div class="cap-grid" id="capGrid"></div>
+
+      <p id="capFootnote" style="font-size:13.5px; color:var(--muted); margin: 14px 0 0;"></p>
+    </section>
+
+    <!-- SECTION 5: PRACTICAL TAKEAWAYS -->
+    <section class="card">
+      <div class="sec-kicker">5. What Labs &amp; Tool Builders Can Do Today</div>
+      <h2>Three Practical Actions</h2>
+      <div class="action-list">
+        <div class="action-item">
+          <div class="step-circle">1</div>
+          <h3>Audit Before You Sequence</h3>
+          <p>
+            Run our free zero-dependency CLI (<code>python3 src/whitelist_cli.py audit</code>) on any custom or commercial whitelist to get a complete 4-tier collision and chemistry QC report in seconds.
+          </p>
+        </div>
+        <div class="action-item">
+          <div class="step-circle">2</div>
+          <h3>Repair With Minimal Churn</h3>
+          <p>
+            Don't throw away working primers. Use <code>whitelist_cli.py repair</code> to identify the smallest set of risky barcodes to swap out and automatically generate verified safe replacements.
+          </p>
+        </div>
+        <div class="action-item">
+          <div class="step-circle">3</div>
+          <h3>Build Window-Safe From Day One</h3>
+          <p>
+            For new barcode panels, use exact window-ball checks (or Hawkins <code>freebarcodes</code> lists), or raise the sequence–Levenshtein rule from <code>2t+1</code> to our proven safe drop-in threshold <code>3t+1</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: WHY TRUST THESE RESULTS -->
+    <section class="card">
+      <div class="sec-kicker">6. Built for Scientific Rigor</div>
+      <h2>Three Independent Layers of Verification</h2>
+      <p class="lead">
+        Rather than relying on informal heuristics, every claim in this project is locked across three independent verification layers:
+      </p>
+      <div class="action-list">
+        <div class="action-item">
+          <h3>Layer 1 · Complete Mathematical Proofs</h3>
+          <p>
+            The manuscript (<code>project_files/slcodes.pdf</code>) contains 22 theorems, 6 lemmas, 4 propositions, and 30 complete self-contained proofs covering arbitrary alphabet sizes, lengths, and error budgets.
+          </p>
+        </div>
+        <div class="action-item">
+          <h3>Layer 2 · Machine-Checked in Lean 4</h3>
+          <p>
+            Seven standalone Lean 4.36.0 files (4,743 lines, <strong>190 theorems &amp; lemmas</strong>) have been mechanically checked by computer with zero unproved gaps (<code>0 sorry</code>) and zero external library dependencies.
+          </p>
+        </div>
+        <div class="action-item">
+          <h3>Layer 3 · Reproducible Open Data</h3>
+          <p>
+            Every table and figure in the paper is automatically verified against 10 saved JSON data checkpoints via <strong>184 automated parity checks</strong> in pure Python—no paid solvers or third-party packages required.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>slcodes</strong> · Farzaneh Khajouei · Data Sciences Platform, Broad Institute of MIT and Harvard<br />
+      Source code, proofs, and full manuscript available at <a href="https://github.com/khajoue2/slcodes">github.com/khajoue2/slcodes</a>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const cur = root.getAttribute('data-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (!cur) {
+        root.setAttribute('data-theme', prefersDark ? 'light' : 'dark');
+      } else {
+        root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      }
+    });
+
+    // Section 1: Interactive Collision Simulator (all verified real witnesses)
+    const EXAMPLES = {
+      classic: {
+        title: 'Classic 4-bp Example (from Buschmann & Bystrykh 2013 Table 2)',
+        badges: ['Hamming = 3 (Pass)', 'Levenshtein = 3 (Pass)', 'Full-Read d_SL = 3 (Pass)'],
+        a: 'ACAC',
+        b: 'CGAA',
+        insA: { pos: 2, ch: 'G' },
+        insB: { pos: 0, ch: 'A' },
+        win: 'ACGA',
+        descA: 'Insert G at position 3, trailing C falls outside the 4-bp window',
+        descB: 'Insert A at position 1, trailing A falls outside the 4-bp window'
+      },
+      bd: {
+        title: 'Real Assay Pair: BD Rhapsody CLS1 (9-bp barcodes)',
+        badges: ['Hamming = 4 (Pass)', 'Levenshtein = 3 (Pass)', 'Full-Read d_SL = 3 (Pass)'],
+        a: 'AGCCCAATC',
+        b: 'GAGCCAATA',
+        insA: { pos: 0, ch: 'G' },
+        insB: { pos: 3, ch: 'C' },
+        win: 'GAGCCCAAT',
+        descA: 'Insert G at position 1, trailing C falls outside the 9-bp window',
+        descB: 'Insert C at position 4, trailing A falls outside the 9-bp window'
+      },
+      splitseq: {
+        title: 'Real Assay Pair: SPLiT-seq Round 1 (8-bp barcodes)',
+        badges: ['Hamming = 4 (Pass)', 'Levenshtein = 3 (Pass)', 'Full-Read d_SL = 3 (Pass)'],
+        a: 'CAGATCTG',
+        b: 'CAAGACTA',
+        insA: { pos: 1, ch: 'A' },
+        insB: { pos: 5, ch: 'T' },
+        win: 'CAAGATCT',
+        descA: 'Insert A at position 2, trailing G falls outside the 8-bp window',
+        descB: 'Insert T at position 6, trailing A falls outside the 8-bp window'
+      },
+      tenx: {
+        title: 'Real Assay Pair: 10x Genomics GEM-X 3\' v4 (16-bp barcodes)',
+        badges: ['Hamming = 4 (Pass)', 'Levenshtein = 3 (Pass)', 'Full-Read d_SL = 3 (Pass)'],
+        a: 'ACAACTTAGGAGTACG',
+        b: 'ACAACTTAGGGTCACT',
+        insA: { pos: 13, ch: 'C' },
+        insB: { pos: 10, ch: 'A' },
+        win: 'ACAACTTAGGAGTCAC',
+        descA: 'Insert C at position 14, trailing G falls outside the 16-bp window',
+        descB: 'Insert A at position 11, trailing T falls outside the 16-bp window'
+      }
+    };
+
+    let currentEx = 'classic';
+    let currentStep = 0;
+
+    function buildSeqHTML(seq, ins, step) {
+      const n = seq.length;
+      if (step === 0) {
+        return seq.split('').map(c => `<span class="base base-${c}">${c}</span>`).join('');
+      }
+      const arr = seq.slice(0, ins.pos).split('')
+        .concat([{ ch: ins.ch, inserted: true }])
+        .concat(seq.slice(ins.pos).split(''));
+
+      let html = '';
+      arr.forEach((item, idx) => {
+        const ch = typeof item === 'string' ? item : item.ch;
+        const isIns = typeof item !== 'string' && item.inserted;
+        if (step >= 2 && idx === n) {
+          html += `<span class="cut-divider" title="Fixed ${n}-bp window cutoff"></span>`;
+        }
+        const cls = ['base', `base-${ch}`];
+        if (isIns && step <= 2) cls.push('base-inserted');
+        if (idx >= n && step >= 2) cls.push('base-cut');
+        if (step === 3 && idx >= n) return;
+        html += `<span class="${cls.join(' ')}">${ch}</span>`;
+      });
+      return html;
+    }
+
+    function renderSim() {
+      const ex = EXAMPLES[currentEx];
+      const n = ex.a.length;
+      document.getElementById('simTitle').textContent = ex.title;
+      document.getElementById('simBadges').innerHTML = ex.badges
+        .map(b => `<span class="badge badge-safe" style="margin-left:6px;">${b}</span>`).join('');
+
+      document.getElementById('seqA').innerHTML = buildSeqHTML(ex.a, ex.insA, currentStep);
+      document.getElementById('seqB').innerHTML = buildSeqHTML(ex.b, ex.insB, currentStep);
+
+      const noteA = document.getElementById('noteA');
+      const noteB = document.getElementById('noteB');
+      const res = document.getElementById('simResult');
+
+      if (currentStep === 0) {
+        noteA.textContent = `Original ${n}-bp barcode`;
+        noteB.textContent = `Original ${n}-bp barcode`;
+        res.className = 'sim-result ok';
+        res.innerHTML = `<span><strong>Step 1:</strong> Both barcodes look completely safe under Hamming, Levenshtein, and Full-Read rules.</span><span class="badge badge-safe">Marked Safe</span>`;
+      } else if (currentStep === 1) {
+        noteA.textContent = `1 insertion (+${ex.insA.ch}) → length ${n + 1}`;
+        noteB.textContent = `1 insertion (+${ex.insB.ch}) → length ${n + 1}`;
+        res.className = 'sim-result warn';
+        res.innerHTML = `<span><strong>Step 2:</strong> A single routine sequencing insertion occurs inside each barcode (highlighted in purple).</span><span class="badge badge-warn">1 Edit Each</span>`;
+      } else if (currentStep === 2) {
+        noteA.textContent = ex.descA;
+        noteB.textContent = ex.descB;
+        res.className = 'sim-result warn';
+        res.innerHTML = `<span><strong>Step 3:</strong> The demultiplexer slices off the first <strong>${n} bases</strong> (red line). The last base of each barcode is discarded.</span><span class="badge badge-warn">Window Cut</span>`;
+      } else {
+        noteA.textContent = `Observed ${n}-bp window: ${ex.win}`;
+        noteB.textContent = `Observed ${n}-bp window: ${ex.win}`;
+        res.className = 'sim-result danger';
+        res.innerHTML = `<span><strong>Step 4 — Silent Collision!</strong> Both reads yield the <em>exact same</em> window <code>${ex.win}</code>. No decoder can tell which cell the read came from.</span><span class="badge badge-danger">100% Ambiguous</span>`;
+      }
+    }
+
+    document.querySelectorAll('#exampleTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#exampleTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentEx = btn.dataset.ex;
+        renderSim();
+      });
+    });
+
+    document.querySelectorAll('.sim-step-bar .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-step-bar .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentStep = Number(btn.dataset.step);
+        renderSim();
+      });
+    });
+
+    // Section 2: Commercial Assay Chart (exact verified audit_report.json values)
+    const ASSAYS = [
+      { name: 'Hawkins freebarcodes', sub: '42 lists · 187,888 barcodes', windowed: 0.00, silent: 0.00, hamming: 0.00 },
+      { name: 'Quartz-Seq2', sub: '15 bp · 1,536 barcodes', windowed: 0.00, silent: 0.00, hamming: 0.00 },
+      { name: 'BD Rhapsody (CLS1)', sub: '9 bp · 97 barcodes', windowed: 49.48, silent: 4.12, hamming: 0.00 },
+      { name: '10x GEM-X 3\' v4', sub: '16 bp · 50K sample', windowed: 63.57, silent: 9.29, hamming: 29.91 },
+      { name: '10x Chromium 3\' v3', sub: '16 bp · 50K sample', windowed: 69.66, silent: 10.38, hamming: 28.30 },
+      { name: 'SPLiT-seq (Round 1)', sub: '8 bp · 96 barcodes', windowed: 88.54, silent: 10.42, hamming: 0.00 },
+      { name: '10x Chromium 3\' v2', sub: '16 bp · 50K sample', windowed: 92.78, silent: 17.69, hamming: 61.08 },
+      { name: 'inDrop (Barcode 2)', sub: '8 bp · 384 barcodes', windowed: 100.00, silent: 60.16, hamming: 46.09 }
+    ];
+
+    const METRIC_INFO = {
+      windowed: 'Percentage of barcodes involved in at least one 1-edit fixed-window collision (what actually happens in STARsolo / UMI-tools).',
+      silent: 'Percentage of barcodes that PASS standard full-read sequence–Levenshtein checks (d_SL ≥ 3) yet STILL collide under fixed-window extraction.',
+      hamming: 'Percentage of barcodes flagged by traditional substitution-only checks (d_H ≤ 2). Notice how BD Rhapsody and SPLiT-seq appear 0.00% clean here despite high real-world window collision rates!'
+    };
+
+    let currentMetric = 'windowed';
+
+    function renderAssays() {
+      document.getElementById('metricExplain').textContent = METRIC_INFO[currentMetric];
+      const container = document.getElementById('assayChart');
+      container.innerHTML = ASSAYS.map(a => {
+        const val = a[currentMetric];
+        let color = 'var(--green)';
+        if (val > 50) color = 'var(--red)';
+        else if (val > 10) color = 'var(--amber)';
+        else if (val > 0) color = 'var(--accent)';
+        const width = val === 0 ? 0 : Math.max(2, val);
+        return `
+          <div class="bar-item">
+            <div class="bar-name">${a.name}<span class="bar-sub">${a.sub}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${width}%; background:${color};"></div></div>
+            <div class="bar-val" style="color:${val === 0 ? 'var(--green)' : 'var(--text)'}">${val.toFixed(2)}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#metricTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#metricTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMetric = btn.dataset.metric;
+        renderAssays();
+      });
+    });
+
+    // Section 4: Certified Capacity Benchmarks
+    const CAP_DATA = {
+      n5_unc: {
+        max: 23,
+        cards: [
+          { title: 'Conservative Rule (d_L ≥ 5)', val: '4', pct: 4 / 23 * 100, status: 'Safe, but wastes capacity', badge: 'badge-warn', color: 'var(--amber)', best: false },
+          { title: 'Exact Window-Safe (This Work)', val: '16', pct: 16 / 23 * 100, status: '100% Safe · Certified Exact (4.0× gain)', badge: 'badge-safe', color: 'var(--green)', best: true },
+          { title: 'Full-Read Rule (d_SL ≥ 3)', val: '17–23', pct: 17 / 23 * 100, status: 'Unsafe under fixed windows (9 collisions)', badge: 'badge-danger', color: 'var(--red)', best: false }
+        ],
+        note: 'At length 5 (all 1,024 DNA strings, 1-edit budget), exact window-safe design fits 16 certified barcodes—an exact 4.00× improvement over the conservative d_L ≥ 5 rule (4 barcodes).'
+      },
+      n5_h2: {
+        max: 15,
+        cards: [
+          { title: 'Conservative Rule (d_L ≥ 5)', val: '4', pct: 4 / 15 * 100, status: 'Safe, but wastes capacity', badge: 'badge-warn', color: 'var(--amber)', best: false },
+          { title: 'Exact Window-Safe (This Work)', val: '13', pct: 13 / 15 * 100, status: '100% Safe · Certified Exact (3.25× gain)', badge: 'badge-safe', color: 'var(--green)', best: true },
+          { title: 'Full-Read Rule (d_SL ≥ 3)', val: '15', pct: 100, status: 'Certified Exact, but silently collides', badge: 'badge-danger', color: 'var(--red)', best: false }
+        ],
+        note: 'With realistic synthesis filtering (no homopolymer runs of 3+ identical letters like AAA), all three optima are certified exact: 4 < 13 < 15.'
+      },
+      n5_gc: {
+        max: 13,
+        cards: [
+          { title: 'Conservative Rule (d_L ≥ 5)', val: '4', pct: 4 / 13 * 100, status: 'Safe, but wastes capacity', badge: 'badge-warn', color: 'var(--amber)', best: false },
+          { title: 'Exact Window-Safe (This Work)', val: '12', pct: 12 / 13 * 100, status: '100% Safe · Certified Exact (3.0× gain)', badge: 'badge-safe', color: 'var(--green)', best: true },
+          { title: 'Full-Read Rule (d_SL ≥ 3)', val: '13', pct: 100, status: 'Certified Exact, but silently collides', badge: 'badge-danger', color: 'var(--red)', best: false }
+        ],
+        note: 'With full bio-filtering (no runs ≥ 3 and 40–60% GC content), exact window-safe design reaches 12 barcodes (certified exact). Hawkins et al.\'s published 5-bp list achieves 10 of these 12 (83.3% of optimal).'
+      },
+      n6_unc: {
+        max: 73,
+        cards: [
+          { title: 'Conservative Rule (d_L ≥ 5)', val: '8', pct: 8 / 73 * 100, status: 'Certified Exact — severe bottleneck', badge: 'badge-warn', color: 'var(--amber)', best: false },
+          { title: 'Exact Window-Safe (This Work)', val: '41–73', pct: 41 / 73 * 100, status: '100% Safe · At least 5.1× gain!', badge: 'badge-safe', color: 'var(--green)', best: true },
+          { title: 'Asymptotic Trend (Longer Barcodes)', val: 'Grows → ∞', pct: 100, status: 'Advantage over d_L ≥ 5 grows without bound', badge: 'badge-safe', color: 'var(--accent)', best: false }
+        ],
+        note: 'At length 6 (4,096 DNA strings), the conservative rule is certified capped at just 8 barcodes, while we already construct 41 verified window-safe barcodes (≥ 5.125× larger)—and our theorems prove this multiplier grows without bound as barcodes get longer.'
+      }
+    };
+
+    let currentCap = 'n5_unc';
+
+    function renderCap() {
+      const d = CAP_DATA[currentCap];
+      document.getElementById('capGrid').innerHTML = d.cards.map(c => `
+        <div class="cap-card ${c.best ? 'best' : ''}">
+          <div style="font-size:13px; font-weight:700;">${c.title}</div>
+          <div class="cap-val">${c.val}</div>
+          <div class="cap-bar-bg"><div class="cap-bar-fg" style="width:${Math.max(5, c.pct)}%; background:${c.color};"></div></div>
+          <span class="badge ${c.badge}">${c.status}</span>
+        </div>
+      `).join('');
+      document.getElementById('capFootnote').textContent = d.note;
+    }
+
+    document.querySelectorAll('#capTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#capTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCap = btn.dataset.cap;
+        renderCap();
+      });
+    });
+
+    // Initial render
+    renderSim();
+    renderAssays();
+    renderCap();
+  </script>
+</body>
+</html>

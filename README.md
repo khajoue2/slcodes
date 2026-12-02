@@ -4,7 +4,7 @@
 
 It accompanies the research manuscript:
 > **Exact Decodability of DNA Barcodes under Fixed-Window Extraction: Unifying Full-Read and Windowed Channels, Sharp Constrained Bounds, and Certified Optimal Separations**
-> *Farzaneh Khajouei* — [**Read the Paper (PDF)**](project_files/slcodes.pdf) · [LaTeX Source](project_files/slcodes.tex) · [**Non-Technical Visual Report (HTML)**](docs/report.html)
+> *Farzaneh Khajouei* — [**Interactive Web Report**](https://khajoue2.github.io/slcodes/) · [**Plain-Language Summary**](docs/EXECUTIVE_SUMMARY.md) · [**Full Paper (PDF)**](project_files/slcodes.pdf) · [LaTeX Source](project_files/slcodes.tex)
 
 ---
 
@@ -113,7 +113,7 @@ For a friendly narrative walkthrough of all results and lessons learned, see [`W
 
 | Path | Description |
 |---|---|
-| [`docs/report.html`](docs/report.html) | Self-contained, interactive plain-language HTML report for non-technical viewers (works offline in any browser) |
+| [`docs/EXECUTIVE_SUMMARY.md`](docs/EXECUTIVE_SUMMARY.md), [`docs/index.html`](docs/index.html) | Plain-language summary (renders natively on GitHub) & interactive web report ([live site](https://khajoue2.github.io/slcodes/)) |
 | [`project_files/slcodes.pdf`](project_files/slcodes.pdf), [`slcodes.tex`](project_files/slcodes.tex) | Compiled 39-page manuscript PDF & LaTeX source (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 complete proofs) |
 | [`src/whitelist_cli.py`](src/whitelist_cli.py), [`src/whitelist_audit/`](src/whitelist_audit/) | Pure Python 3.12 CLI & library for auditing and minimally repairing DNA barcode whitelists |
 | [`results/whitelist_audits/`](results/whitelist_audits/) | Saved JSON/TSV audit reports and patched whitelists for 7 real sequencing assays |
