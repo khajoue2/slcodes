@@ -1,0 +1,88 @@
+[
+ {
+  "q": 4,
+  "n": 6,
+  "t": 1,
+  "mode": "window",
+  "backend": "numpy",
+  "status": "HEURISTIC (greedy lower bound)",
+  "filters": {
+   "max_run": 2,
+   "gc_min": 0.4,
+   "gc_max": 0.6
+  },
+  "salt": 0,
+  "pool_size": 1160,
+  "size": 17,
+  "maximal": true,
+  "passes": [
+   {
+    "pass": 0,
+    "added": 17,
+    "size": 17,
+    "elapsed_sec": 0.0
+   },
+   {
+    "pass": 1,
+    "added": 0,
+    "size": 17,
+    "elapsed_sec": 0.0
+   }
+  ],
+  "gc_count_range": [
+   3,
+   3
+  ],
+  "sub_batch": 16,
+  "elapsed_sec": 0.0,
+  "verification": {
+   "engine_colliding_pairs": 0,
+   "engine_elapsed_sec": 0.0,
+   "distinct": true
+  },
+  "whitelist_file": "whitelist_window_n6_run2_t1.txt.gz"
+ },
+ {
+  "q": 4,
+  "n": 8,
+  "t": 1,
+  "mode": "window",
+  "backend": "numpy",
+  "status": "HEURISTIC (greedy lower bound)",
+  "filters": {
+   "max_run": 2,
+   "gc_min": 0.4,
+   "gc_max": 0.6
+  },
+  "salt": 0,
+  "pool_size": 14696,
+  "size": 133,
+  "maximal": true,
+  "passes": [
+   {
+    "pass": 0,
+    "added": 133,
+    "size": 133,
+    "elapsed_sec": 0.1
+   },
+   {
+    "pass": 1,
+    "added": 0,
+    "size": 133,
+    "elapsed_sec": 0.1
+   }
+  ],
+  "gc_count_range": [
+   4,
+   4
+  ],
+  "sub_batch": 16,
+  "elapsed_sec": 0.1,
+  "verification": {
+   "engine_colliding_pairs": 0,
+   "engine_elapsed_sec": 0.0,
+   "distinct": true
+  },
+  "whitelist_file": "whitelist_window_n8_run2_t1.txt.gz"
+ }
+]

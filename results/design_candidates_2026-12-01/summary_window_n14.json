@@ -1,0 +1,51 @@
+[
+ {
+  "q": 4,
+  "n": 14,
+  "t": 1,
+  "mode": "window",
+  "backend": "gpu",
+  "status": "HEURISTIC (greedy lower bound)",
+  "filters": {
+   "max_run": 2,
+   "gc_min": 0.4,
+   "gc_max": 0.6
+  },
+  "salt": 0,
+  "pool_size": 90005880,
+  "size": 164561,
+  "maximal": true,
+  "passes": [
+   {
+    "pass": 0,
+    "added": 164527,
+    "size": 164527,
+    "elapsed_sec": 16.6
+   },
+   {
+    "pass": 1,
+    "added": 34,
+    "size": 164561,
+    "elapsed_sec": 21.4
+   },
+   {
+    "pass": 2,
+    "added": 0,
+    "size": 164561,
+    "elapsed_sec": 26.3
+   }
+  ],
+  "gc_count_range": [
+   6,
+   8
+  ],
+  "sub_batch": 65536,
+  "elapsed_sec": 26.3,
+  "verification": {
+   "engine_colliding_pairs": 0,
+   "engine_elapsed_sec": 1.4,
+   "distinct": true
+  },
+  "whitelist_file": "whitelist_window_n14_run2_t1.txt.gz"
+ }
+]
