@@ -1,0 +1,66 @@
+{
+ "definitions": {
+  "ball_mismatches_q4_n6_all_words_vs_engine_and_slcode": 0,
+  "dsl_mismatches_20000_binary_pairs": 0
+ },
+ "results": [
+  {
+   "case": "DNA n=6 t=1 fixed-window, unconstrained",
+   "allowed_words": 4096,
+   "cliques_listed": 100,
+   "clique_image_pairs_checked": 3792936,
+   "pairs_not_adjacent (must be 0)": 0,
+   "bound_exact": "89676910708816/1333333333333",
+   "bound_float": 67.25768303162882,
+   "upper_bound": 67,
+   "claimed_upper_bound": 67,
+   "codebook_size": 44,
+   "codebook_distinct": true,
+   "codebook_all_allowed": true,
+   "codebook_colliding_pairs (must be 0)": 0
+  },
+  {
+   "case": "DNA n=6 t=1 fixed-window, max run <= 2",
+   "allowed_words": 3276,
+   "cliques_listed": 90,
+   "clique_image_pairs_checked": 2925648,
+   "pairs_not_adjacent (must be 0)": 0,
+   "bound_exact": "474347923219856/7999999999997",
+   "bound_float": 59.29349040250423,
+   "upper_bound": 59,
+   "claimed_upper_bound": 59,
+   "codebook_size": 36,
+   "codebook_distinct": true,
+   "codebook_all_allowed": true,
+   "codebook_colliding_pairs (must be 0)": 0
+  },
+  {
+   "case": "binary n=10 t=1, graph=ball",
+   "cliques_listed": 840,
+   "distinct_pairs_checked": 98083,
+   "pairs_not_adjacent (must be 0)": 0,
+   "bound_float": 39.825048578728136,
+   "upper_bound": 39,
+   "claimed_upper_bound": 39,
+   "codebook_size": 26,
+   "codebook_distinct": true,
+   "codebook_conflicting_pairs_under_own_criterion (must be 0)": 0,
+   "codebook_fixed_window_collisions": 0
+  },
+  {
+   "case": "binary n=10 t=1, graph=sl",
+   "cliques_listed": 912,
+   "distinct_pairs_checked": 93974,
+   "pairs_not_adjacent (must be 0)": 0,
+   "bound_float": 43.821312271475094,
+   "upper_bound": 43,
+   "claimed_upper_bound": 43,
+   "codebook_size": 26,
+   "codebook_distinct": true,
+   "codebook_conflicting_pairs_under_own_criterion (must be 0)": 0,
+   "codebook_fixed_window_collisions": 5
+  }
+ ],
+ "ALL_OK": true,
+ "elapsed_sec": 6.6
+}

@@ -8,12 +8,15 @@ Verifies:
 4. Exact window_overlap_dp at t=1 and t=2 on canonical silent-window and boundary witnesses.
 5. Exact Minimum Vertex Cover + bio-penalty tie-breaking vs brute-force subset enumeration.
 6. End-to-end repair + re-audit round-trip across all 4 channel modes and exported files.
+7. Optional array backends (`accel.py`: numpy, gpu/CuPy) against brute force, the stdlib engine and
+   each other; printed as SKIP (not a failure) when numpy / CuPy are not installed.
 """
 from __future__ import annotations
 
 import itertools
 import os
 import random
+import subprocess
 import sys
 import tempfile
 
@@ -22,6 +25,7 @@ if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
 from whitelist_audit.bio_qc import resolve_bio_policy
+from whitelist_audit import accel
 from whitelist_audit.engine import (
     _process_bucket_batch,
     dna_to_int,
@@ -32,6 +36,7 @@ from whitelist_audit.engine import (
     hamming_ball_ints_t2,
     hamming_str,
     int_to_dna,
+    run_channel_audit,
     window_ball_ints_t1,
     window_overlap_dp,
     window_two_hop_ball_ints_t1,
@@ -236,7 +241,182 @@ def test_end_to_end_repair_roundtrip() -> None:
     print("[PASS] End-to-end repair, export, reload & independent re-audit clean across all 4 channels")
 
 
+def _accel_test_pool(rng: random.Random, n: int, count: int) -> list:
+    """Random barcodes plus deliberate head/tail 1-edit, 2-edit and silent-window neighbours."""
+    pool_set = set()
+    while len(pool_set) < count:
+        pool_set.add("".join("ACGT"[rng.randrange(4)] for _ in range(n)))
+    for s in sorted(pool_set)[: count // 3]:
+        pool_set.add(("C" if s[0] != "C" else "G") + s[1:])
+        pool_set.add(s[1:] + "A")
+        pool_set.add("T" + s[:-1])
+        pool_set.add(s[:-2] + ("A" if s[-2] != "A" else "T") + s[-1])
+        pool_set.add(("G" if s[0] != "G" else "A") + s[1:-1] + ("C" if s[-1] != "C" else "T"))
+        mid = n // 2
+        pool_set.add(s[:mid] + s[mid + 1 :] + "G")
+    if n == 5:
+        pool_set.update(("AACAC", "ACGAA"))
+    return sorted(pool_set)
+
+
+def test_default_import_is_stdlib_only() -> None:
+    """Importing the package (and running a default audit) must not import numpy or cupy."""
+    code = (
+        "import sys; sys.path.insert(0, %r); import whitelist_audit; "
+        "from whitelist_audit.engine import run_channel_audit; "
+        "run_channel_audit(['AACAC', 'ACGAA', 'TTTTT']); "
+        "bad = [m for m in ('numpy', 'cupy') if m in sys.modules]; "
+        "assert not bad, bad"
+    ) % _SRC_DIR
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    print("[PASS] Default import + default audit path load neither numpy nor cupy")
+
+
+def test_backend_fallback() -> None:
+    """Unavailable array backends resolve to the stdlib engine with an explanatory message."""
+    assert accel.resolve_backend("cpu") == ("cpu", None)
+    for name in ("numpy", "gpu"):
+        effective, note = accel.resolve_backend(name)
+        if accel.backend_available(name):
+            assert (effective, note) == (name, None)
+        else:
+            assert effective == "cpu" and note and name in note and "falling back" in note
+    auto, auto_note = accel.resolve_backend("auto")
+    assert auto in ("cpu", "numpy", "gpu") and auto_note is None
+    if not accel.backend_available("numpy"):
+        res = audit_and_repair_barcodes(["AACACGTCGA", "AACACGTCGT", "TGCATGCATG"], do_repair=False, backend="gpu")
+        assert res["report"]["parameters"]["backend"] == "cpu"
+        assert res["report"]["channel_audit_summary"]["tier_summary"]["windowed"]["colliding_pairs"] == 1
+    print(f"[PASS] Backend resolution and clean fallback (auto -> {auto})")
+
+
+def test_accel_backends_vs_bruteforce() -> None:
+    """Array backends must reproduce the brute-force pair set, distances and tier counts exactly."""
+    backends = [b for b in ("numpy", "gpu") if accel.backend_available(b)]
+    for b in ("numpy", "gpu"):
+        if b not in backends:
+            print(f"[SKIP] accel backend '{b}' not available in this interpreter ({sys.executable})")
+    if not backends:
+        return
+
+    rng = random.Random(2026_12_01)
+    cases = 0
+    # n=30..32 with enough barcodes forces the two-key lexsort path (2n + idx_bits > 64);
+    # a tiny sort budget forces multi-partition scans (1, 4, 16, ... window-prefix partitions).
+    for n, count in [(4, 60), (5, 150), (6, 200), (8, 250), (12, 250), (16, 300), (24, 200), (30, 200), (32, 200)]:
+        barcodes = _accel_test_pool(rng, n, count)
+        m = len(barcodes)
+        ints = [dna_to_int(s) for s in barcodes]
+        balls = [window_ball_ints_t1(w, n) for w in ints]
+        truth = {
+            (i, j)
+            for i in range(m)
+            for j in range(i + 1, m)
+            if not balls[i].isdisjoint(balls[j])
+        }
+        stdlib_pairs = find_window_collisions_t1_exact(barcodes)
+        assert set(stdlib_pairs) == truth
+        cpu_audit = run_channel_audit(barcodes, t=1)
+
+        per_backend = {}
+        for b in backends:
+            xp = accel._xp(b)
+            packed = accel.pack_barcodes(barcodes)
+            assert packed.tolist() == ints
+            assert accel.unpack_to_strings(packed, n) == barcodes == [int_to_dna(w, n) for w in ints]
+            # Vectorised ball generation == reference ball, row by row
+            mat = accel._to_host(xp, accel.ball_windows_t1(xp, xp.asarray(packed), n))
+            for r in range(m):
+                assert set(mat[r].tolist()) == balls[r], f"ball mismatch backend={b} n={n} row={r}"
+
+            ref_arrays = None
+            for budget in (None, 24 * n * m // 3, 24 * n * m // 40):
+                stats = {}
+                i_arr, j_arr, win = accel.find_window_collisions_t1_arrays(
+                    barcodes, backend=b, sort_budget=budget, chunk=97, stats=stats
+                )
+                got = list(zip(i_arr.tolist(), j_arr.tolist()))
+                assert len(got) == len(set(got)) and got == sorted(got)
+                assert set(got) == truth, (
+                    f"pair-set mismatch backend={b} n={n} budget={budget}: "
+                    f"missing={len(truth - set(got))} extra={len(set(got) - truth)}"
+                )
+                for (i, j), w in zip(got, win.tolist()):
+                    assert w == min(balls[i] & balls[j]), f"witness not the minimal shared window ({b}, n={n})"
+                if budget is not None and n >= 6:
+                    assert stats["partitions"] > 1
+                arrays = (i_arr.tolist(), j_arr.tolist(), win.tolist())
+                assert ref_arrays is None or arrays == ref_arrays
+                ref_arrays = arrays
+                cases += 1
+            assert accel.find_window_collisions_t1(barcodes, backend=b).keys() == truth
+
+            i_arr, j_arr, win, dh, dl, dsl, dbox = accel.scan_and_classify_t1(barcodes, b)
+            for k in range(len(i_arr)):
+                u, v = barcodes[int(i_arr[k])], barcodes[int(j_arr[k])]
+                assert int(dh[k]) == hamming_str(u, v)
+                assert (int(dl[k]), int(dsl[k]), int(dbox[k])) == dp_distances(u, v, 1)
+            # Distances on ALL pairs (not only colliding ones) and at t=2, small n only
+            if n <= 8:
+                all_i = [i for i in range(m) for j in range(i + 1, m)][:4000]
+                all_j = [j for i in range(m) for j in range(i + 1, m)][:4000]
+                for t in (1, 2):
+                    d = accel.pair_distances(packed, n, accel._load_numpy().array(all_i), accel._load_numpy().array(all_j), t=t, backend=b)
+                    for k in range(len(all_i)):
+                        u, v = barcodes[all_i[k]], barcodes[all_j[k]]
+                        assert int(d[0][k]) == hamming_str(u, v)
+                        assert (int(d[1][k]), int(d[2][k]), int(d[3][k])) == dp_distances(u, v, t)
+
+            summ = accel.tier_summary_from_arrays(m, i_arr, j_arr, dh, dl, dsl, t=1)
+            assert summ["tier_summary"] == cpu_audit["tier_summary"], f"tier summary mismatch ({b}, n={n})"
+            assert summ["min_observed_among_collisions"] == cpu_audit["min_observed_among_collisions"]
+            assert accel.run_channel_summary(barcodes, backend=b)["tier_summary"] == cpu_audit["tier_summary"]
+
+            acc_audit = run_channel_audit(barcodes, t=1, backend=b)
+            assert acc_audit["tier_summary"] == cpu_audit["tier_summary"]
+            assert sorted(acc_audit["target_edges"]) == sorted(cpu_audit["target_edges"])
+            strip = lambda r: {k: v for k, v in r.items() if not k.startswith(("colliding_window", "edit_"))}
+            assert sorted((strip(r) for r in acc_audit["pair_records"]), key=lambda r: (r["i"], r["j"])) == sorted(
+                (strip(r) for r in cpu_audit["pair_records"]), key=lambda r: (r["i"], r["j"])
+            )
+            for r in acc_audit["pair_records"]:
+                assert r["edit_u_to_window"] != "multi-edit(>1)" and r["edit_v_to_window"] != "multi-edit(>1)"
+            per_backend[b] = (i_arr.tolist(), j_arr.tolist(), win.tolist(), dh.tolist(), dl.tolist(), dsl.tolist(), dbox.tolist())
+
+        if len(per_backend) == 2:
+            assert per_backend["numpy"] == per_backend["gpu"], f"numpy and gpu outputs differ at n={n}"
+
+    # Degenerate sizes
+    for b in backends:
+        assert accel.find_window_collisions_t1([], backend=b) == {}
+        assert accel.find_window_collisions_t1(["ACGT"], backend=b) == {}
+        assert accel.run_channel_summary(["ACGTAC", "TGCATG"], backend=b)["tier_summary"]["windowed"]["safe"] is True
+
+    # End-to-end pipeline: same removals/tier counts through the array backend
+    barcodes = _accel_test_pool(random.Random(7), 10, 300)
+    policy = resolve_bio_policy("none")
+    base = audit_and_repair_barcodes(barcodes, policy=policy, max_suggestions=5, seed=5)
+    for b in backends:
+        other = audit_and_repair_barcodes(barcodes, policy=policy, max_suggestions=5, seed=5, backend=b)
+        assert other["report"]["parameters"]["backend"] == b
+        assert (
+            other["report"]["channel_audit_summary"]["tier_summary"]
+            == base["report"]["channel_audit_summary"]["tier_summary"]
+        )
+        assert other["report"]["repair_summary"]["replacements_verified_safe"] is True
+        assert other["report"]["repair_summary"]["component_size_histogram"] == base["report"]["repair_summary"]["component_size_histogram"]
+
+    print(
+        f"[PASS] accel backends {backends} match brute force, stdlib engine and each other "
+        f"(n=4..32, {cases} scan configurations incl. partitioned and lexsort paths, 0 errors)"
+    )
+
+
 def main() -> None:
+    test_default_import_is_stdlib_only()
+    test_backend_fallback()
+    test_accel_backends_vs_bruteforce()
     test_two_hop_symmetry_exhaustive_n4()
     test_prefix_partitioned_exact_vs_bruteforce()
     test_dp_and_witnesses()

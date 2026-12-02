@@ -9,7 +9,7 @@ from typing import List, Optional
 
 from .bio_qc import BIO_PROFILES, check_barcode_bio, gc_fraction, max_homopolymer_run, resolve_bio_policy
 from .engine import CHANNELS, classify_pair, window_overlap_dp
-from .pipeline import run_whitelist_pipeline
+from .pipeline import run_summary_pipeline, run_whitelist_pipeline
 from .registry import PRESET_ALIASES, fetch_preset, list_presets
 
 
@@ -46,6 +46,7 @@ def _add_common_source_and_bio_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--right-flank", type=str, default=None, help="Known 3' flanking sequence immediately after barcode (e.g. linker/poly-T).")
     p.add_argument("--max-flank-overlap", type=int, default=None, help="Flag barcodes sharing >=k bp with flanking boundary.")
     p.add_argument("--workers", "-j", type=int, default=max(1, min(4, os.cpu_count() or 1)), help="Parallel worker processes for large t=1 scans.")
+    _add_backend_arg(p, default="cpu")
     p.add_argument("--sample", type=int, default=None, help="Optional reproducible random sample size for quick exploratory runs.")
     p.add_argument("--column", type=int, default=None, help="0-based column index for TSV/CSV/multi-column files.")
     p.add_argument("--has-header", action="store_true", default=None, help="Force treating first line as header.")
@@ -55,11 +56,40 @@ def _add_common_source_and_bio_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--max-pairs-tsv", type=int, default=250_000, help="Max rows written to collision_pairs.tsv.")
 
 
+def _add_backend_arg(p: argparse.ArgumentParser, default: str) -> None:
+    p.add_argument(
+        "--backend",
+        choices=("auto", "cpu", "numpy", "gpu"),
+        default=default,
+        help=(
+            f"Engine for the t=1 window scan and pair distances (default: {default}). 'cpu' is the pure-stdlib "
+            "engine; 'numpy' and 'gpu' (CuPy) need those packages and give the same pair set and tier counts; "
+            "'auto' picks gpu, then numpy, then cpu. An unavailable backend falls back to cpu with a message."
+        ),
+    )
+
+
+def _print_tier_lines(ch: dict) -> None:
+    tiers = ch["tier_summary"]
+    for tier_name in ("hamming", "isolated", "full-read", "windowed"):
+        td = tiers[tier_name]
+        status = "SAFE" if td["safe"] else "COLLISIONS"
+        print(
+            f"  {tier_name:10s}: {td['colliding_pairs']:>10,} pairs | "
+            f"{td['affected_barcodes']:>9,} affected ({td['affected_pct']:>6.2f}%)  [{status}]"
+        )
+    sw = tiers["silent_window_only"]
+    print(
+        f"  silent-win: {sw['colliding_pairs']:>10,} pairs | "
+        f"{sw['affected_barcodes']:>9,} affected ({sw['affected_pct']:>6.2f}%)  "
+        f"[pass d_SL>={2*ch['t']+1}, FAIL fixed-window]"
+    )
+
+
 def _print_report_summary(report: dict, written: Optional[dict] = None) -> None:
     src = report["source"]
     bio = report["bio_qc_summary"]
     ch = report["channel_audit_summary"]
-    tiers = ch["tier_summary"]
 
     print("=" * 76)
     label = src.get("preset") or src.get("local_path") or "in_memory"
@@ -86,19 +116,7 @@ def _print_report_summary(report: dict, written: Optional[dict] = None) -> None:
     )
     print("-" * 76)
     print("MULTI-TIER CHANNEL COLLISIONS:")
-    for tier_name in ("hamming", "isolated", "full-read", "windowed"):
-        td = tiers[tier_name]
-        status = "SAFE" if td["safe"] else "COLLISIONS"
-        print(
-            f"  {tier_name:10s}: {td['colliding_pairs']:>10,} pairs | "
-            f"{td['affected_barcodes']:>9,} affected ({td['affected_pct']:>6.2f}%)  [{status}]"
-        )
-    sw = tiers["silent_window_only"]
-    print(
-        f"  silent-win: {sw['colliding_pairs']:>10,} pairs | "
-        f"{sw['affected_barcodes']:>9,} affected ({sw['affected_pct']:>6.2f}%)  "
-        f"[pass d_SL>={2*ch['t']+1}, FAIL fixed-window]"
-    )
+    _print_tier_lines(ch)
     if ch["sample_witnesses"]:
         w0 = ch["sample_witnesses"][0]
         print(
@@ -175,6 +193,22 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     p_rep.add_argument("--gzip-output", action="store_true", help="Write patched_whitelist.txt.gz instead of plain text.")
 
+    # summary
+    p_sum = sub.add_parser(
+        "summary",
+        help="Counts-only exact t=1 four-tier audit on an array backend (numpy/gpu) for very large whitelists; no pair TSV, no repair.",
+    )
+    p_sum.add_argument("source", help="Preset name, URL, or local file path.")
+    p_sum.add_argument("--out-dir", "-o", required=True, help="Output directory for summary_report.json.")
+    p_sum.add_argument("--bio-profile", choices=sorted(BIO_PROFILES.keys()), default="none")
+    _add_backend_arg(p_sum, default="auto")
+    p_sum.add_argument("--sample", type=int, default=None, help="Optional reproducible random sample size.")
+    p_sum.add_argument("--column", type=int, default=None)
+    p_sum.add_argument("--has-header", action="store_true", default=None)
+    p_sum.add_argument("--cache-dir", type=str, default=None)
+    p_sum.add_argument("--refresh", action="store_true")
+    p_sum.add_argument("--seed", type=int, default=202611)
+
     # check-pair
     p_pair = sub.add_parser("check-pair", help="Forensic distance, window-collision, and bio-QC check on 2+ specific barcodes.")
     p_pair.add_argument("barcodes", nargs="+", help="Two or more DNA barcodes of equal length.")
@@ -243,6 +277,35 @@ def main(argv: Optional[List[str]] = None) -> int:
                     )
         return 0
 
+    if args.command == "summary":
+        try:
+            res = run_summary_pipeline(
+                source=args.source,
+                out_dir=args.out_dir,
+                bio_profile=args.bio_profile,
+                backend=args.backend,
+                sample_size=args.sample,
+                column=args.column,
+                has_header=args.has_header,
+                cache_dir=args.cache_dir,
+                refresh=args.refresh,
+                seed=args.seed,
+            )
+        except RuntimeError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        ch = res["report"]["channel_audit_summary"]
+        print("=" * 76)
+        print(
+            f"WHITELIST SUMMARY: {ch['barcode_count']:,} barcodes (n={ch['n']}) | {ch['scan_mode']} | "
+            f"{ch['total_elapsed_sec']}s {ch['backend_timings_sec']}"
+        )
+        _print_tier_lines(ch)
+        for k, p in res.get("written_files", {}).items():
+            print(f"  {k:26s}: {p}")
+        print("=" * 76)
+        return 0
+
     if args.command in ("audit", "repair"):
         motifs = [m.strip() for m in args.forbid_motifs.split(",")] if args.forbid_motifs else None
         res = run_whitelist_pipeline(
@@ -272,6 +335,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             seed=args.seed,
             gzip_output=getattr(args, "gzip_output", False),
             max_pairs_tsv=args.max_pairs_tsv,
+            backend=args.backend,
         )
         _print_report_summary(res["report"], res.get("written_files"))
         return 0

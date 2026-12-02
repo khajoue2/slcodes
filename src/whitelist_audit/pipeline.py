@@ -5,6 +5,7 @@ import csv
 import gzip
 import json
 import os
+import sys
 import time
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
@@ -56,12 +57,24 @@ def audit_and_repair_barcodes(
     max_suggestions: Optional[int] = None,
     seed: int = 202611,
     max_witnesses_in_json: int = 50,
+    backend: str = "cpu",
 ) -> Dict[str, object]:
     """Full library entry point: audit bio QC + 4-tier channel collisions + optional minimal-churn repair."""
     if target_channel not in CHANNELS:
         raise ValueError(f"Unsupported target_channel={target_channel!r}; expected one of {CHANNELS}")
     if policy is None:
         policy = resolve_bio_policy("standard")
+
+    backend_note: Optional[str] = None
+    if backend != "cpu":
+        from . import accel  # lazy: numpy/cupy are only needed for non-default backends
+
+        requested_backend = backend
+        backend, backend_note = accel.resolve_backend(backend)
+        if backend_note:
+            print(f"[whitelist_audit] {backend_note}", file=sys.stderr)
+    else:
+        requested_backend = "cpu"
 
     t_start = time.perf_counter()
 
@@ -79,6 +92,7 @@ def audit_and_repair_barcodes(
         workers=workers,
         hamming_only_fast=hamming_only_fast,
         max_witnesses_in_json=max_witnesses_in_json,
+        backend=backend,
     )
 
     pair_records: List[Dict[str, object]] = chan_res["pair_records"]  # type: ignore[assignment]
@@ -271,6 +285,8 @@ def audit_and_repair_barcodes(
             "max_suggestions": max_suggestions,
             "workers": workers,
             "seed": seed,
+            "backend_requested": requested_backend,
+            "backend": backend,
         },
         "bio_qc_summary": {
             k: v
@@ -326,6 +342,7 @@ def run_whitelist_pipeline(
     seed: int = 202611,
     gzip_output: bool = False,
     max_pairs_tsv: int = 250_000,
+    backend: str = "cpu",
 ) -> Dict[str, object]:
     """Load a whitelist from a preset/URL/file, run full audit (+ optional repair), and write outputs."""
     policy = resolve_bio_policy(
@@ -360,6 +377,7 @@ def run_whitelist_pipeline(
         repair_bio=repair_bio,
         max_suggestions=max_suggestions,
         seed=seed,
+        backend=backend,
     )
     if out_dir:
         written = export_artifacts(
@@ -369,6 +387,69 @@ def run_whitelist_pipeline(
             max_pairs_tsv=max_pairs_tsv,
         )
         result["written_files"] = written
+    return result
+
+
+def run_summary_pipeline(
+    source: str,
+    out_dir: Optional[str] = None,
+    bio_profile: str = "none",
+    backend: str = "auto",
+    sample_size: Optional[int] = None,
+    column: Optional[int] = None,
+    has_header: Optional[bool] = None,
+    cache_dir: Optional[str] = None,
+    refresh: bool = False,
+    seed: int = 202611,
+) -> Dict[str, object]:
+    """Counts-only exact t=1 four-tier audit for whitelists too large for per-pair records.
+
+    Needs an array backend (numpy or gpu); writes `summary_report.json` (no pair TSV, no repair).
+    """
+    from . import accel  # lazy: numpy/cupy are only needed here
+
+    effective, note = accel.resolve_backend(backend)
+    if note:
+        print(f"[whitelist_audit] {note}", file=sys.stderr)
+    if effective == "cpu":
+        raise RuntimeError(
+            "The counts-only summary needs NumPy (or CuPy); neither is importable in this interpreter. "
+            "Use the 'audit' command with --sample for the pure-stdlib path."
+        )
+    t_start = time.perf_counter()
+    barcodes, source_meta = load_source(
+        source=source,
+        cache_dir=cache_dir,
+        refresh=refresh,
+        column=column,
+        has_header=has_header,
+        sample_size=sample_size,
+        seed=seed,
+    )
+    policy = resolve_bio_policy(bio_profile)
+    bio_res = audit_bio_qc(barcodes, policy)
+    clean_barcodes, _orig_by_clean, _clean_by_orig = _extract_clean_modal_barcodes(bio_res)
+    chan = accel.run_channel_summary(clean_barcodes, backend=effective)
+    report = {
+        "schema_version": "1.0.0-summary",
+        "source": source_meta,
+        "parameters": {"t": 1, "backend_requested": backend, "backend": effective, "seed": seed},
+        "bio_qc_summary": {
+            k: v
+            for k, v in bio_res.items()
+            if k not in ("normalized", "bio_flags_by_idx", "duplicate_indices", "invalid_indices", "wrong_length_indices")
+        },
+        "channel_audit_summary": chan,
+        "total_pipeline_elapsed_sec": round(time.perf_counter() - t_start, 3),
+    }
+    result: Dict[str, object] = {"report": report}
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, "summary_report.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2)
+            f.write("\n")
+        result["written_files"] = {"summary_report_json": os.path.abspath(path)}
     return result
 
 

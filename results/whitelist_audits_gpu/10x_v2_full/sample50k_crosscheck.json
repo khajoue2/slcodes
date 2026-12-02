@@ -1,0 +1,44 @@
+{
+  "preset": "10x-3p-v2",
+  "full_barcodes": 737280,
+  "full_colliding_pairs": 14694741,
+  "sample_size": 50000,
+  "sample_seed": 202611,
+  "pairs_with_both_ends_in_sample": 67629,
+  "reference_report": "results/whitelist_audits/10x_v2_sample50k/audit_report.json",
+  "tier_summary_restricted_to_sample": {
+    "hamming": {
+      "colliding_pairs": 23489,
+      "affected_barcodes": 30541,
+      "affected_pct": 61.082,
+      "safe": false
+    },
+    "isolated": {
+      "colliding_pairs": 30754,
+      "affected_barcodes": 35440,
+      "affected_pct": 70.88,
+      "safe": false
+    },
+    "full-read": {
+      "colliding_pairs": 62678,
+      "affected_barcodes": 45714,
+      "affected_pct": 91.428,
+      "safe": false
+    },
+    "windowed": {
+      "colliding_pairs": 67629,
+      "affected_barcodes": 46390,
+      "affected_pct": 92.78,
+      "safe": false
+    },
+    "silent_window_only": {
+      "description": "Pairs passing d_SL >= 2t+1 (full-read safe) yet silently colliding under fixed-window extraction.",
+      "colliding_pairs": 4951,
+      "affected_barcodes": 8847,
+      "affected_pct": 17.694
+    }
+  },
+  "tier_summary_equals_reference": true,
+  "min_distances_equal_reference": true,
+  "full_pair_list_identical_to_stdlib_engine_workers2": true
+}

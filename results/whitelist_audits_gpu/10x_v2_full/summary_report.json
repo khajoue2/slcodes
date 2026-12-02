@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0-summary",
+  "source": {
+    "preset": "10x-3p-v2",
+    "assay": "10x Genomics Chromium Single Cell 3' / 5'",
+    "chemistry": "3' v2 / 5' v1-v2 (737K-august-2016)",
+    "source_type": "public_repo_cached",
+    "source_url": "https://raw.githubusercontent.com/Teichlab/scg_lib_structs/master/data/10X-Genomics/737K-august-2016.txt.gz",
+    "local_path": "data/whitelist_cache/10x-3p-v2__737K-august-2016.txt.gz",
+    "sha256": "d4a852c07f6f8d117ebf980a2a5cbaba0df50b5f411d1834ab38c11936f628da",
+    "size_bytes": 2237432,
+    "flank_notes": "R1: [16bp CB][10bp UMI][poly-dT] \u2014 uncontrolled UMI bases sit immediately at the right window boundary.",
+    "file_format": "txt",
+    "is_gzip": true,
+    "total_in_file": 737280,
+    "loaded_count": 737280,
+    "sampled": false,
+    "sample_seed": null
+  },
+  "parameters": {
+    "t": 1,
+    "backend_requested": "gpu",
+    "backend": "gpu",
+    "seed": 202611
+  },
+  "bio_qc_summary": {
+    "policy": {
+      "name": "10x",
+      "max_run": 4,
+      "gc_min": 0.2,
+      "gc_max": 0.8,
+      "forbid_motifs": [],
+      "self_revcomp_len": 0,
+      "left_flank": "",
+      "right_flank": "",
+      "max_flank_overlap": 0
+    },
+    "total_barcodes": 737280,
+    "modal_length": 16,
+    "length_histogram": {
+      "16": 737280
+    },
+    "unique_valid_modal_count": 737280,
+    "duplicate_count": 0,
+    "invalid_alphabet_count": 0,
+    "wrong_length_count": 0,
+    "bio_flagged_count": 0,
+    "bio_flagged_pct": 0.0,
+    "flag_category_counts": {},
+    "telemetry": {
+      "homopolymer_run_histogram": {
+        "1": 16525,
+        "2": 425431,
+        "3": 288028,
+        "4": 7296
+      },
+      "gc_min": 0.3125,
+      "gc_max": 0.6875,
+      "gc_mean": 0.5069,
+      "ggc_motif_count": 115347,
+      "ggc_motif_pct": 15.64,
+      "self_revcomp_4bp_count": 100486,
+      "self_revcomp_4bp_pct": 13.63
+    }
+  },
+  "channel_audit_summary": {
+    "tier_summary": {
+      "hamming": {
+        "colliding_pairs": 5130048,
+        "affected_barcodes": 737280,
+        "affected_pct": 100.0,
+        "safe": false
+      },
+      "isolated": {
+        "colliding_pairs": 6673214,
+        "affected_barcodes": 737280,
+        "affected_pct": 100.0,
+        "safe": false
+      },
+      "full-read": {
+        "colliding_pairs": 13620992,
+        "affected_barcodes": 737280,
+        "affected_pct": 100.0,
+        "safe": false
+      },
+      "windowed": {
+        "colliding_pairs": 14694741,
+        "affected_barcodes": 737280,
+        "affected_pct": 100.0,
+        "safe": false
+      },
+      "silent_window_only": {
+        "description": "Pairs passing d_SL >= 2t+1 (full-read safe) yet silently colliding under fixed-window extraction.",
+        "colliding_pairs": 1073749,
+        "affected_barcodes": 666720,
+        "affected_pct": 90.4297
+      }
+    },
+    "min_observed_among_collisions": {
+      "d_H": 2,
+      "d_L": 2,
+      "d_SL": 1
+    },
+    "n": 16,
+    "t": 1,
+    "barcode_count": 737280,
+    "total_unordered_pairs": 271790530560,
+    "scan_mode": "exact_B1_sorted_windows(backend=gpu)",
+    "backend_timings_sec": {
+      "pack_sec": 0.061,
+      "scan_sec": 2.459,
+      "merge_sec": 1.553,
+      "partitions": 16,
+      "packed_sort_key": true,
+      "classify_sec": 0.16
+    },
+    "total_elapsed_sec": 4.718
+  },
+  "total_pipeline_elapsed_sec": 8.447
+}

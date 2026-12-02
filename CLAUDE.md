@@ -26,6 +26,14 @@ python3 src/whitelist_cli.py list-presets
 python3 src/whitelist_cli.py repair bd-cls1 -o <out_dir> --bio-profile standard --target-channel windowed
 python3 src/whitelist_cli.py check-pair AACAC ACGAA --t 1
 
+# Optional accelerated backends (need .venv; default stays pure stdlib and gives identical pairs and counts)
+.venv/bin/python src/whitelist_cli.py audit 10x-3p-v3 -o <out_dir> --sample 500000 --backend gpu     # or numpy
+.venv/bin/python src/whitelist_cli.py summary 10x-3p-v2 -o <out_dir> --backend gpu                   # counts only, full list
+
+# Design helpers
+python3 src/verify_design_rules.py                                        # exhaustive t=1 checks of the decoder/guard rules
+.venv/bin/python src/design_capacity_gpu.py --n 12 --verify --out-dir <dir>   # greedy fixed-window-safe whitelist
+
 # Manuscript (two passes)
 cd project_files && pdflatex -interaction=nonstopmode slcodes.tex && pdflatex -interaction=nonstopmode slcodes.tex
 grep -iE "undefined|multiply|^!" slcodes.log || echo clean
@@ -71,7 +79,7 @@ Within `new_checks_2026-11-21/`, some scripts import helpers from others (`audit
 
 The engine has two regimes: at `t = 1` a prefix-partitioned exact `B_1` hash (windows bucketed by `k`-base prefix, parallelised over buckets with `ProcessPoolExecutor`) that scales to million-barcode lists; at `t ≥ 2` pairwise tests via the `d_L ≥ 4t+1` fast path, DP-box, and the exact `O(n·t³)` DP (`window_overlap_dp`). `repair` relies on the two-hop symmetry `B_1(u) ∩ B_1(v) ≠ ∅ ⇔ v ∈ B_1(B_1(u))`, which the test suite checks exhaustively at `n = 4`; the tests validate every fast path against brute force, so extend them when touching the engine.
 
-`results/whitelist_audits/*/audit_report.json` are the source for the audit table in `README.md`. The 10x rows are 50K samples, not full whitelists.
+`results/whitelist_audits/*/audit_report.json` are the source for the audit table in `README.md`. The 10x rows are 50K samples, not full whitelists. `results/whitelist_audits_gpu/` holds complete-whitelist counts from the array backends, and `results/design_candidates_2026-12-01/` holds generated candidate whitelists (greedy lower bounds, each re-verified by the stdlib engine). `src/whitelist_audit/accel.py` is the optional NumPy/CuPy backend; it is imported lazily, covers `t = 1` only, and must keep returning the same pair set as `engine.py` (the test suite compares them when NumPy/CuPy are present).
 
 ### Subagents
 

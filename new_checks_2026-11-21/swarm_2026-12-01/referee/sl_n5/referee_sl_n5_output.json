@@ -1,0 +1,79 @@
+{
+ "args": {
+  "workers": 3,
+  "no_s3": false,
+  "all_blocks": false,
+  "sample": 3000,
+  "seed": 20261201,
+  "out": "new_checks_2026-11-21/swarm_2026-12-01/referee/sl_n5/referee_sl_n5_output.json"
+ },
+ "S1a_graph": {
+  "ok": true,
+  "detail": "1024 vertices, 167538 edges from slcode.seqlev; seqlev vs from-scratch prefix-Levenshtein mismatches (4000 random n=5 pairs + all pairs of lengths <=3 x 3): 0"
+ },
+ "S1b_symmetry": {
+  "ok": true,
+  "detail": "alphabet permutations that are automorphisms 24/24; reversal automorphism: False; reversal witness (u, v, d_SL, d_SL of reversals): ('CAAAA', 'AGGAA', 3, 2)"
+ },
+ "S2_blocks": {
+  "ok": true,
+  "detail": "independent sets by size, block A: [1, 256, 12618, 138464, 307355, 74952, 348, 0]; blocks C,G,T identical: True; no 7-set in any block: True"
+ },
+ "S3_lower_bound": {
+  "ok": true,
+  "detail": "17 distinct words; min pairwise d_SL = 3 (slcode.seqlev), 3 (from scratch)"
+ },
+ "S4_search_sanity": {
+  "ok": true,
+  "detail": "decision procedure vs brute-force alpha on 400 random induced subgraphs (8-30 vertices): 0 disagreements; positive control: 17-code has 5 words in block G, search finds the 12-extension and rejects 13: True"
+ },
+ "S5_six_sets": {
+  "ok": true,
+  "detail": "ALL 1392 independent 6-sets of all four blocks (no symmetry; 58 S_3-orbits in block A): cases whose residual has an independent 12-set: 0; nodes 884908; max residual 191; 6.5s"
+ },
+ "S6_five_sets": {
+  "ok": true,
+  "detail": "one representative per S_3-orbit of independent 5-sets of block A: 12492 cases; residual has an independent 13-set in 0; nodes 29766642; max residual 340; 190.6s"
+ },
+ "S6b_sample_other_blocks": {
+  "ok": true,
+  "detail": "3000 random independent 5-sets from blocks C,G,T (no symmetry): 13-set extensions 0; nodes 7116474; 37.4s"
+ },
+ "S6c_control_need12": {
+  "ok": true,
+  "detail": "same pipeline with need 12 on first 1500 5-set reps: 1 cases extend (must be > 0, else the pipeline could not detect a 17-code); 52.2s"
+ },
+ "compare_author": {
+  "author_counts": [
+   1,
+   256,
+   12618,
+   138464,
+   307355,
+   74952,
+   348,
+   0
+  ],
+  "referee_counts": [
+   1,
+   256,
+   12618,
+   138464,
+   307355,
+   74952,
+   348,
+   0
+  ],
+  "five_orbits_author": 12492,
+  "five_orbits_referee": 12492,
+  "same_orbit_sets_5": true,
+  "six_orbits_author": 58,
+  "six_orbits_referee": 58,
+  "same_orbit_sets_6": true,
+  "edges_author": 167538,
+  "edges_referee": 167538,
+  "author_codebook_equals_CODE17": true
+ },
+ "ALL_OK": true,
+ "elapsed_seconds": 298.4
+}

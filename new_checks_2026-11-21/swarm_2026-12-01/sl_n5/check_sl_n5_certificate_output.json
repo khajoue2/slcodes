@@ -1,0 +1,46 @@
+{
+ "certificate": "result_sl_n5_exact.json",
+ "ALL_OK": true,
+ "verified_statement": "alpha_SL(q=4,n=5,t=1) = 17",
+ "checks": {
+  "C1_graph": {
+   "ok": true,
+   "detail": "1024 vertices, 167538 edges by edit generation; mismatches vs slcode.seqlev over all 523776 pairs: 0; certificate edge count 167538"
+  },
+  "C2_symmetry": {
+   "ok": true,
+   "detail": "alphabet permutations that are automorphisms: 24/24; reversal is automorphism: False"
+  },
+  "C3_codebook": {
+   "ok": true,
+   "detail": "17 distinct words, min pairwise d_SL = 3 (slcode.seqlev) and no edge in the generated graph"
+  },
+  "C4_block_A": {
+   "ok": true,
+   "detail": "independent sets of B_A by size [1, 256, 12618, 138464, 307355, 74952, 348, 0] (no 7-set); matches certificate: True"
+  },
+  "C5_covering": {
+   "ok": true,
+   "detail": "independent 5-/6-sets of B_A not S_3-equivalent to a listed representative: 0 (of 74952 + 348); listed: 12492 + 58"
+  },
+  "C6_six_set_cases": {
+   "ok": true,
+   "detail": "58 cases, need 12: cases with an extension 0; nodes 3653; 0.6s"
+  },
+  "C7_five_set_cases": {
+   "ok": true,
+   "detail": "12492 cases, need 13: cases with an extension 0; nodes 2825523; 15.4s"
+  },
+  "C8_positive_control": {
+   "ok": true,
+   "detail": "known code relabelled so block A holds 5 words; its 12 other words lie in the residual: True; decision procedure finds size 12: True; size 13: False"
+  },
+  "C9_arithmetic": {
+   "ok": true,
+   "detail": "target 18: max block count in [ceil(18/4), block alpha] = [5, 6]; needs (12, 13); certificate bounds [17, 17]"
+  }
+ },
+ "workers": 3,
+ "elapsed_seconds": 20.77,
+ "python": "3.12.3"
+}
