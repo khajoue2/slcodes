@@ -27,6 +27,12 @@ project_files/pass2.stdout.txt
 *.c
 *.trace
 
+# Local reference papers (keep out of public repo; keep project_files/slcodes.pdf tracked)
+reference_papers/
+*.pdf
+*.PDF
+!project_files/slcodes.pdf
+
 # OS & editor clutter
 .DS_Store
 Thumbs.db
