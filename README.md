@@ -4,7 +4,7 @@
 
 It accompanies the research manuscript:
 > **Exact Decodability of DNA Barcodes under Fixed-Window Extraction: Unifying Full-Read and Windowed Channels, Sharp Constrained Bounds, and Certified Optimal Separations**
-> *Farzaneh Khajouei* ([`project_files/slcodes.tex`](project_files/slcodes.tex))
+> *Farzaneh Khajouei* — [**Read the Paper (PDF)**](project_files/slcodes.pdf) · [LaTeX Source](project_files/slcodes.tex) · [**Non-Technical Visual Report (HTML)**](docs/report.html)
 
 ---
 
@@ -113,10 +113,11 @@ For a friendly narrative walkthrough of all results and lessons learned, see [`W
 
 | Path | Description |
 |---|---|
+| [`docs/report.html`](docs/report.html) | Self-contained, interactive plain-language HTML report for non-technical viewers (works offline in any browser) |
+| [`project_files/slcodes.pdf`](project_files/slcodes.pdf), [`slcodes.tex`](project_files/slcodes.tex) | Compiled 39-page manuscript PDF & LaTeX source (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 complete proofs) |
 | [`src/whitelist_cli.py`](src/whitelist_cli.py), [`src/whitelist_audit/`](src/whitelist_audit/) | Pure Python 3.12 CLI & library for auditing and minimally repairing DNA barcode whitelists |
 | [`results/whitelist_audits/`](results/whitelist_audits/) | Saved JSON/TSV audit reports and patched whitelists for 7 real sequencing assays |
 | [`data/whitelist_cache/`](data/whitelist_cache/) | Cached public assay barcode whitelists (10x v2/v3/v4, BD, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq) |
-| [`project_files/slcodes.tex`](project_files/slcodes.tex) | Complete LaTeX manuscript (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 complete proofs) |
 | [`project_files/CLAIMS.md`](project_files/CLAIMS.md) | 1-to-1 manifest mapping all 37 manuscript claims to epistemic tags, proofs, Lean modules, and JSON checkpoints |
 | [`project_files/THEORETICAL_PROBLEMS.md`](project_files/THEORETICAL_PROBLEMS.md) | Structured overview of the 7 theoretical problem tracks (`P0`–`P6`) and open questions |
 | [`project_files/PROGRESS.md`](project_files/PROGRESS.md) | Project status summary and full script-by-script reproduction commands |

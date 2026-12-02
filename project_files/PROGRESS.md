@@ -8,7 +8,8 @@
 
 | Component | Status | Where to Look |
 |---|---|---|
-| **Manuscript (`slcodes.tex`)** | Complete (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 self-contained proofs; zero open `TODO` items) | [`project_files/slcodes.tex`](slcodes.tex) |
+| **Manuscript (`slcodes.tex` / `slcodes.pdf`)** | Complete & cleanly compiled (39 pp., 22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 proofs; 0 warnings/errors) | [`project_files/slcodes.pdf`](slcodes.pdf), [`slcodes.tex`](slcodes.tex) |
+| **Non-Technical HTML Report** | Standalone interactive visual report for non-technical viewers (zero external dependencies) | [`docs/report.html`](../docs/report.html) |
 | **Lean 4 Formalization** | 7 standalone Lean 4.36.0 Core modules (4,743 lines, 190 theorems/lemmas, zero `sorry`, no Mathlib needed) | [`lean_proofs/`](../lean_proofs/) ([README](../lean_proofs/README.md)) |
 | **Verification & Solver Suite** | All 10 JSON checkpoints verified; 184/184 automated JSON-to-LaTeX parity checks passing (`ALL_OK = True`) | [`new_checks_2026-11-21/`](../new_checks_2026-11-21/) |
 | **Whitelist Audit & Repair CLI** | Pure Python 3.12 stdlib toolkit tested across 7 commercial/public assays + unit/integration test suite | [`src/whitelist_cli.py`](../src/whitelist_cli.py), [`results/whitelist_audits/`](../results/whitelist_audits/) |
@@ -32,9 +33,8 @@ Recall the three-tier codebook hierarchy: $A_{\mathrm{CF}}(d_L \ge 4t+1) \le \al
 
 ## Pre-Submission & Future Work Checklist
 
-1. **Rebuild `slcodes.pdf`:** Run `pdflatex` twice on [`project_files/slcodes.tex`](slcodes.tex) on a TeX-equipped machine and confirm zero warnings/errors in `slcodes.log`.
-2. **Independent human refereeing:** Submit for peer review (all 30 proofs are complete; core channel, necessity, tightness, lifting, and safe-deletion results are already machine-checked in Lean 4).
-3. **Optional future extensions:** Exact $\alpha_{\mathrm{SL}}(4, 5, 1) \in [17, 23]$; exact $\alpha_{\mathrm{ball}}(4, 6, 1)$; smallest $n \ge 10$ for unconstrained binary $t = 1$ separation; classical $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
+1. **Independent human refereeing:** Submit for peer review (all 30 proofs are complete and compiled in [`slcodes.pdf`](slcodes.pdf); core channel, necessity, tightness, lifting, and safe-deletion results are already machine-checked in Lean 4).
+2. **Optional future extensions:** Exact $\alpha_{\mathrm{SL}}(4, 5, 1) \in [17, 23]$; exact $\alpha_{\mathrm{ball}}(4, 6, 1)$; smallest $n \ge 10$ for unconstrained binary $t = 1$ separation; classical $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
 
 ---
 
