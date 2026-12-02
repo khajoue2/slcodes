@@ -1,0 +1,124 @@
+{
+ "problem": {
+  "q": 2,
+  "n": 10,
+  "t": 1,
+  "constraint": "none",
+  "symmetry_used": "bit-complement only"
+ },
+ "alpha_ball": {
+  "lower_bound": 26,
+  "lower_bound_status": "BEST-FOUND (codebook re-verified by brute force; unchanged from result_open_problems.json)",
+  "upper_bound": 39,
+  "upper_bound_status": "CERTIFIED (exact rational clique-weight dual, independent checker)",
+  "exact_frac_upper_bound": 39.825048578728136,
+  "certificate_file": "cert_ball_clique_lp.json",
+  "certificate_check": {
+   "check": "cert",
+   "criterion": "ball",
+   "file": "cert_ball_clique_lp.json",
+   "num_cliques": 840,
+   "clique_pairs_tested": 273830,
+   "distinct_pairs_tested": 98083,
+   "words_covered": 1024,
+   "sum_weights": 39.8250665,
+   "min_cover": 1.00000045,
+   "exact_frac_upper_bound": 39.825048578728136,
+   "CERTIFIED_UPPER_BOUND": 39,
+   "matches_file_upper_bound": true,
+   "VALID": true,
+   "seconds": 0.2
+  },
+  "codebook_file": "seed_ball26.json",
+  "codebook_check": {
+   "check": "code",
+   "criterion": "ball",
+   "file": "seed_ball26.json",
+   "size": 26,
+   "pairs_tested": 325,
+   "conflicting_pairs": 0,
+   "VALID": true
+  },
+  "lp_method": {
+   "name": "clique-cut LP, dense tableau primal/dual simplex in complement-orbit space, greedy weighted clique separation",
+   "seed": 1,
+   "time_limit_seconds": 400.0,
+   "separation_converged_heuristically": true,
+   "time_limit_hit": false,
+   "pivots": 7192,
+   "rounds": 48,
+   "cuts_generated": 1562
+  },
+  "lp_elapsed_seconds": 303.05,
+  "search_for_27": {
+   "result": "not found",
+   "graph": "ball",
+   "seed": 11,
+   "best_size": 26,
+   "failed_target_k": 27,
+   "moves": 5443008,
+   "elapsed_seconds": 480.04,
+   "time_limit_hit": true,
+   "log": []
+  }
+ },
+ "alpha_SL": {
+  "lower_bound": 26,
+  "lower_bound_status": "BEST-FOUND (codebook re-verified by brute force; unchanged from result_open_problems.json)",
+  "upper_bound": 43,
+  "upper_bound_status": "CERTIFIED (exact rational clique-weight dual, independent checker)",
+  "exact_frac_upper_bound": 43.821312271475094,
+  "certificate_file": "cert_sl_clique_lp.json",
+  "certificate_check": {
+   "check": "cert",
+   "criterion": "sl",
+   "file": "cert_sl_clique_lp.json",
+   "num_cliques": 912,
+   "clique_pairs_tested": 248418,
+   "distinct_pairs_tested": 93974,
+   "words_covered": 1024,
+   "sum_weights": 43.8213298,
+   "min_cover": 1.0000004,
+   "exact_frac_upper_bound": 43.821312271475094,
+   "CERTIFIED_UPPER_BOUND": 43,
+   "matches_file_upper_bound": true,
+   "VALID": true,
+   "seconds": 1.44
+  },
+  "codebook_file": "seed_sl26.json",
+  "codebook_check": {
+   "check": "code",
+   "criterion": "sl",
+   "file": "seed_sl26.json",
+   "size": 26,
+   "pairs_tested": 325,
+   "conflicting_pairs": 0,
+   "VALID": true,
+   "silent_ball_collisions_in_sl_code": 5
+  },
+  "lp_method": {
+   "name": "clique-cut LP, dense tableau primal/dual simplex in complement-orbit space, greedy weighted clique separation",
+   "seed": 1,
+   "time_limit_seconds": 230.0,
+   "separation_converged_heuristically": false,
+   "time_limit_hit": true,
+   "pivots": 4185,
+   "rounds": 0,
+   "cuts_generated": 806
+  },
+  "lp_elapsed_seconds": 346.89,
+  "search_for_27": {
+   "result": "not found",
+   "graph": "sl",
+   "seed": 12,
+   "best_size": 26,
+   "failed_target_k": 27,
+   "moves": 5481920,
+   "elapsed_seconds": 480.02,
+   "time_limit_hit": true,
+   "log": []
+  }
+ },
+ "separation_at_n10_decided": false,
+ "status": "BEST-FOUND"
+}

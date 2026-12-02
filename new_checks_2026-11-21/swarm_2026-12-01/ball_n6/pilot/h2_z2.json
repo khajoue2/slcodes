@@ -1,0 +1,65 @@
+{
+ "problem": {
+  "q": 4,
+  "n": 6,
+  "t": 1,
+  "max_h": 2,
+  "mode": "windowed ball-disjoint (sl_ball)"
+ },
+ "method": {
+  "name": "ARW-style ILS on quotient conflict graph",
+  "group": "z2",
+  "group_generators": [
+   [
+    1,
+    0,
+    3,
+    2
+   ]
+  ],
+  "seed": 7,
+  "time_limit": 40.0,
+  "iterations": 1781770
+ },
+ "status": "BEST-FOUND",
+ "lower_bound": 36,
+ "elapsed_seconds": 40.88,
+ "codebook": [
+  "AACGCG",
+  "AATCAA",
+  "ACCAGG",
+  "ACTGAT",
+  "AGAACC",
+  "AGCATT",
+  "AGGTGT",
+  "ATAGTT",
+  "ATTGCC",
+  "CAACTT",
+  "CAGTCG",
+  "CCATAT",
+  "CCGACC",
+  "CGCTGG",
+  "CGGTAA",
+  "CTACGG",
+  "CTCCAA",
+  "CTTGTG",
+  "GAATGG",
+  "GACGTA",
+  "GCACAA",
+  "GCCTCG",
+  "GGAGAG",
+  "GGCGCC",
+  "GTATCC",
+  "GTGCTT",
+  "GTTGAA",
+  "TAAGAT",
+  "TACACC",
+  "TCATGC",
+  "TCCGTT",
+  "TGCGAA",
+  "TGGTCC",
+  "TGTAGG",
+  "TTATAA",
+  "TTCTCT"
+ ]
+}

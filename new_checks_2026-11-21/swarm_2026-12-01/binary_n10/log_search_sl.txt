@@ -1,0 +1,1 @@
+{"graph": "sl", "seed": 12, "best_size": 26, "failed_target_k": 27, "moves": 5481920, "elapsed_seconds": 480.02, "time_limit_hit": true, "log": []}

@@ -1,0 +1,10 @@
+{
+ "graph": "ball",
+ "seed": 11,
+ "best_size": 26,
+ "failed_target_k": 27,
+ "moves": 5443008,
+ "elapsed_seconds": 480.04,
+ "time_limit_hit": true,
+ "log": []
+}

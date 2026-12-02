@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/farzaneh/projects/slcodes/new_checks_2026-11-21/swarm_2026-12-01/ball_n6/search_lb.py", line 216, in <module>
+    main()
+  File "/home/farzaneh/projects/slcodes/new_checks_2026-11-21/swarm_2026-12-01/ball_n6/search_lb.py", line 192, in main
+    assert sum(wts[k] for k in init) == len(cw), "init code is not a union of valid orbits"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: init code is not a union of valid orbits
+case=unc group=z2 quotient_vertices=1994

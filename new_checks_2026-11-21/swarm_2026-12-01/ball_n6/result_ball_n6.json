@@ -1,0 +1,98 @@
+{
+ "problem": {
+  "q": 4,
+  "n": 6,
+  "t": 1,
+  "mode": "windowed ball-disjoint (slcode.sl_ball)"
+ },
+ "cases": {
+  "unconstrained": {
+   "max_h": null,
+   "lower_bound": 44,
+   "lower_bound_status": "BEST-FOUND (codebook independently verified)",
+   "lower_bound_file": "code_lb_unc.json",
+   "lower_bound_method": {
+    "name": "ARW-style ILS on quotient conflict graph",
+    "group": "z4",
+    "group_generators": [
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    "seed": 11,
+    "time_limit": 150.0,
+    "iterations": 10865709
+   },
+   "upper_bound": 67,
+   "upper_bound_frac": 67.25768303162882,
+   "upper_bound_status": "CERTIFIED (exact integer clique-cover certificate independently checked)",
+   "upper_bound_file": "cert_ub_unc.json",
+   "base_window_lp": 91.20843616,
+   "status": "BEST-FOUND",
+   "codebook_check": {
+    "command": "python3 verify_codebook.py code_lb_unc.json",
+    "exit_code": 0,
+    "stdout": [
+     "file=code_lb_unc.json max_h=None size=44 pairs_checked=946 collisions=0 union_of_balls=1832 VERIFIED=True"
+    ],
+    "seconds": 0.03
+   },
+   "certificate_check": {
+    "command": "python3 check_ub_certificate.py cert_ub_unc.json",
+    "exit_code": 0,
+    "stdout": [
+     "file=cert_ub_unc.json max_h=None words=4096 conflict_edges=1246734 cliques=100 clique_images_checked=2400",
+     "total_weight=1614184392758688 min_cover=23999999999994 exact_ratio=1614184392758688/23999999999994 ~ 67.25768303  floor=67  claimed=67  CERTIFICATE_VALID=True  (6.6s)"
+    ],
+    "seconds": 6.67
+   }
+  },
+  "h_le_2": {
+   "max_h": 2,
+   "lower_bound": 36,
+   "lower_bound_status": "BEST-FOUND (codebook independently verified)",
+   "lower_bound_file": "code_lb_h2.json",
+   "lower_bound_method": {
+    "name": "ARW-style ILS on quotient conflict graph",
+    "group": "z4",
+    "group_generators": [
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    "seed": 11,
+    "time_limit": 150.0,
+    "iterations": 13655162
+   },
+   "upper_bound": 59,
+   "upper_bound_frac": 59.29349040250423,
+   "upper_bound_status": "CERTIFIED (exact integer clique-cover certificate independently checked)",
+   "upper_bound_file": "cert_ub_h2.json",
+   "base_window_lp": 75.83377406,
+   "status": "BEST-FOUND",
+   "codebook_check": {
+    "command": "python3 verify_codebook.py code_lb_h2.json",
+    "exit_code": 0,
+    "stdout": [
+     "file=code_lb_h2.json max_h=2 size=36 pairs_checked=630 collisions=0 union_of_balls=1620 VERIFIED=True"
+    ],
+    "seconds": 0.02
+   },
+   "certificate_check": {
+    "command": "python3 check_ub_certificate.py cert_ub_h2.json",
+    "exit_code": 0,
+    "stdout": [
+     "file=cert_ub_h2.json max_h=2 words=3276 conflict_edges=939006 cliques=90 clique_images_checked=2160",
+     "total_weight=1423043769659568 min_cover=23999999999991 exact_ratio=1423043769659568/23999999999991 ~ 59.29349040  floor=59  claimed=59  CERTIFICATE_VALID=True  (4.4s)"
+    ],
+    "seconds": 4.47
+   }
+  }
+ }
+}

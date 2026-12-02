@@ -1,0 +1,6 @@
+DONE case=h2 group=z4 lower_bound=36 iters=13655162 elapsed=150.9s -> runs/lb_h2_z4_s11.json
+DONE case=unc group=z4 lower_bound=44 iters=10865709 elapsed=151.3s -> runs/lb_unc_z4_s11.json
+DONE case=unc group=z4 lower_bound=44 iters=8134041 elapsed=151.4s -> runs/lb_unc_z4_s12.json
+DONE case=h2 group=z4 lower_bound=36 iters=10445049 elapsed=151.0s -> runs/lb_h2_z4_s12.json
+DONE case=h2 group=v4 lower_bound=36 iters=9492686 elapsed=151.5s -> runs/lb_h2_v4_s13.json
+DONE case=unc group=d4 lower_bound=32 iters=17515521 elapsed=151.7s -> runs/lb_unc_d4_s13.json

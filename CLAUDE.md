@@ -88,4 +88,4 @@ The engine has two regimes: at `t = 1` a prefix-partitioned exact `B_1` hash (wi
 ### Other
 
 - `.agents/skills/` holds domain skills (proof patterns, LP/MILP bounds, Lean idioms, LaTeX/claims checklists) written for another agent harness; they are useful reference reading before theory, Lean, or manuscript work but are not auto-loaded as Claude Code skills.
-- The root PDFs are the prior-work papers the manuscript compares against (Buschmann–Bystrykh 2013, Clarke–Ferreira, Hawkins 2018, Schoeny 2017, Song 2022).
+- The prior-work papers the manuscript compares against (Buschmann–Bystrykh 2013, Clarke–Ferreira, Hawkins 2018, Schoeny 2017, Song 2022) are local-only PDFs. They are git-ignored (`*.pdf`, `*.PDF`, `reference_papers/`; only `project_files/slcodes.pdf` is tracked) and were purged from the public history on 2026-12-02 by a history rewrite. Never `git add -f` them, and never merge or push a pre-rewrite ref: if a clone still has old history, re-anchor it on `origin/<branch>` instead of pulling.

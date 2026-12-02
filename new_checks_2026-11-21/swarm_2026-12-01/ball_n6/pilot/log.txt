@@ -1,0 +1,10 @@
+DONE case=h2 group=none lower_bound=36 iters=670633 elapsed=40.1s -> pilot/h2_none.json
+DONE case=h2 group=z2 lower_bound=36 iters=1781770 elapsed=40.9s -> pilot/h2_z2.json
+DONE case=h2 group=z3 lower_bound=36 iters=2620739 elapsed=40.8s -> pilot/h2_z3.json
+DONE case=unc group=z3 lower_bound=43 iters=2056298 elapsed=41.3s -> pilot/unc_z3.json
+DONE case=h2 group=t2 lower_bound=32 iters=2042014 elapsed=40.7s -> pilot/h2_t2.json
+DONE case=unc group=t2 lower_bound=38 iters=1566185 elapsed=41.1s -> pilot/unc_t2.json
+DONE case=h2 group=v4 lower_bound=36 iters=4039151 elapsed=41.3s -> pilot/h2_v4.json
+DONE case=unc group=z4 lower_bound=44 iters=3376204 elapsed=41.3s -> pilot/unc_z4.json
+DONE case=h2 group=s3 lower_bound=18 iters=9105641 elapsed=40.9s -> pilot/h2_s3.json
+DONE case=unc group=s3 lower_bound=28 iters=6255947 elapsed=41.3s -> pilot/unc_s3.json

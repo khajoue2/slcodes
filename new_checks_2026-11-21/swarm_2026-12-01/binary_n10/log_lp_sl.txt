@@ -1,0 +1,4 @@
+initial rows 806 build seconds 0.3
+primal pivots 4185
+{'stage': 'initial', 'rows': 806, 'lp': 43.821285, 'seconds': 346.9}
+frac_ub 43.821312271475094 int_ub 43 cliques 912 elapsed 346.89 converged False

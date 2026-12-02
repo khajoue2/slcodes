@@ -1,0 +1,1 @@
+{"graph": "ball", "T0": 16, "complete": true, "nodes": 116888339, "leaf_solutions_by_size": {"16": 2}, "seconds": 26.2}

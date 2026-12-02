@@ -1,0 +1,11 @@
+[perfect codes] {'q': 3, 'n': 2, 'number_of_perfect_codes': 7, 'truncated': False, 'by_size': {'2': 6, '3': 1}, 'seconds': 0.0}
+[perfect partition] {'q': 3, 'n': 2, 'k=(q-1)n+1': 5, 'partition_into_perfect_codes_exists': False, 'exhaustive': True, 'verified_from_definition': None, 'class_sizes': None, 'stats': {'levels': 8, 'classes_tried': 7, 'cover_nodes': 16}, 'seconds': 0.0}
+[perfect codes] {'q': 3, 'n': 3, 'number_of_perfect_codes': 17, 'truncated': False, 'by_size': {'3': 2, '4': 12, '5': 3}, 'seconds': 0.0}
+[perfect partition] {'q': 3, 'n': 3, 'k=(q-1)n+1': 7, 'partition_into_perfect_codes_exists': True, 'exhaustive': True, 'verified_from_definition': True, 'class_sizes': [5, 4, 4, 4, 4, 3, 3], 'stats': {'levels': 8, 'classes_tried': 7, 'cover_nodes': 38}, 'seconds': 0.0}
+[perfect codes] {'q': 4, 'n': 2, 'number_of_perfect_codes': 25, 'truncated': False, 'by_size': {'2': 12, '3': 12, '4': 1}, 'seconds': 0.0}
+[perfect partition] {'q': 4, 'n': 2, 'k=(q-1)n+1': 7, 'partition_into_perfect_codes_exists': True, 'exhaustive': True, 'verified_from_definition': True, 'class_sizes': [4, 2, 2, 2, 2, 2, 2], 'stats': {'levels': 8, 'classes_tried': 7, 'cover_nodes': 16}, 'seconds': 0.0}
+[perfect codes] {'q': 5, 'n': 2, 'number_of_perfect_codes': 81, 'truncated': False, 'by_size': {'3': 60, '4': 20, '5': 1}, 'seconds': 0.0}
+[perfect partition] {'q': 5, 'n': 2, 'k=(q-1)n+1': 9, 'partition_into_perfect_codes_exists': False, 'exhaustive': True, 'verified_from_definition': None, 'class_sizes': None, 'stats': {'levels': 1642, 'classes_tried': 1641, 'cover_nodes': 7066}, 'seconds': 0.01}
+[perfect codes] {'q': 6, 'n': 2, 'number_of_perfect_codes': 331, 'truncated': False, 'by_size': {'3': 120, '4': 180, '5': 30, '6': 1}, 'seconds': 0.0}
+[perfect partition] {'q': 6, 'n': 2, 'k=(q-1)n+1': 11, 'partition_into_perfect_codes_exists': True, 'exhaustive': True, 'verified_from_definition': True, 'class_sizes': [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], 'stats': {'levels': 12, 'classes_tried': 11, 'cover_nodes': 36}, 'seconds': 0.0}
+[perfect codes] {'q': 7, 'n': 2, 'number_of_perfect_codes': 1303, 'truncated': False, 'by_size': {'4': 840, '5': 420, '6': 42, '7': 1}, 'seconds': 0.0}
