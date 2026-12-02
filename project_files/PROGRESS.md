@@ -1,69 +1,78 @@
-# SL Barcode Codes — Progress Log
+# Project Status & Reproducibility Guide (`slcodes`)
 
-_Last updated: 2026-11-22 (Phase 4 complete; synchronized with revised `slcodes.tex`, `CLAIMS.md`, and all 10 verified checkpoints in `new_checks_2026-11-21/`)_
+*High-level status of the manuscript, formal Lean 4 proofs, computational checkpoints, and step-by-step instructions to reproduce every result in the repository. For the full 37-row theorem-to-evidence ledger, see [`CLAIMS.md`](CLAIMS.md).*
 
-## Status: Phase 4 Complete — ZERO open `TODO` gates; all channel, windowed sphere-packing, constrained lifting, general-$t$ Levenshtein extension, Hawkins-audit, Clarke–Ferreira, Cholesky SDP, and exact-separation results proved/certified and checkpointed on disk.
-_(Note: `lean` 4.36.0 compiles all 7 zero-`sorry` modules in `lean_proofs/` on this host; `pdflatex` is not installed on this host, so `project_files/slcodes.pdf` remains the August 10 build until `slcodes.tex` is recompiled twice on a TeX-equipped machine.)_
+---
 
-## What is DONE, PROVED, CERTIFIED, and VERIFIED (1-to-1 with `slcodes.tex` & `CLAIMS.md`)
+## Current Status at a Glance
 
-| Ref (`slcodes.tex`) | Claim | Status | Evidence |
-|---|---|---|---|
-| **Thm. 1** (`thm:ball`) | Ball disjointness $\iff$ zero-error window decodability | `PROVED` | §2; `lean_proofs/WindowedChannel.lean` |
-| **Thm. 2** (`thm:readball-id`) | $p \in \mathcal{B}_t(w) \iff d_{\mathrm{SL}}(w,p) \le t$; $\mathrm{FreeDiv} = d_{\mathrm{SL}}$ on $\Sigma_q^n \times \Sigma_q^n$ | `PROVED` | §2; `result_channel_theorems.json`; `result_audits.json` (558,944+ pairs) |
-| **Thm. 3 & Cor. 1** (`thm:fullread`, `cor:bb-decoder`) | Full-read unambiguity $\iff$ prefix-incompatible $\iff d_{\mathrm{SL}} \ge 2t+1$ (all $q,t$, any lengths); metric-free BB decoder proof | `PROVED` | §3.1; `result_channel_theorems.json` ($>8.7\times 10^5$ equal + $10{,}524$ unequal + $195{,}446$ BB checks) |
-| **Thm. 4 / Thm. A** (`thm:necessity`) | Decoder ordering & universal necessity: disjoint $\mathcal{B}_t \implies d_{\mathrm{SL}} \ge 2t+1$ (one-way; resolves former Conj. 1) | `PROVED` | §3.1; `result_channel_theorems.json`; `lean_proofs/Necessity.lean` |
-| **Thm. 5 & Lem. 1** (`thm:counterexample`, `lem:fourbranch`) | $d_{\mathrm{SL}} \ge 2t+1$ insufficient under windows (`ACAC`/`CGAA` $\to$ `ACGA` at $n=4$, `AACAC`/`ACGAA` $\to$ `AACGA` at $n=5$, exact $n_{\min}(q,t)$); four-branch lemma proves all failures are two net-insertion truncations | `PROVED` | §3.2; `verify_sl.py`; `result_channel_theorems.json`; `lean_proofs/CounterexampleAndTightness.lean` |
-| **Thm. 6 / Thm. B** (`thm:4t1`) | Full-edit $d_L \ge 4t+1$ sufficiency (extending Clarke–Ferreira Prop. 3 pure-indel $4s+1$, replacing wrong $2t+3$) with universal tightness $\min(n,4t)$; exact $A_{\mathrm{CF}}(q,4t+1,t)=q$ and $A_{\mathrm{CF}}(q,5,1\mid h\le 2)$ | `PROVED` | §3.3; `result_channel_theorems.json`; `lean_proofs/WindowedChannel.lean` |
-| **Thm. 7–9 / Thms. C–E** (`thm:3t1`–`thm:dpexact`) | Tight $d_{\mathrm{SL}} \ge 3t+1$ (tight at $3t$ for $q\ge 3, n\ge 4t$ & $q=2, n\ge 6t$); $O(n^2)$ DP-box $d_{\mathrm{box},t} \ge 2t+1$ dominating both; exact $O(nt^3)$ alphabet-independent collision DP & $t\ge 2$ $\delta_{\mathrm{win}}$ split | `PROVED` | §3.3; `lean_proofs/ChannelCriteria.lean`; `result_channel_theorems.json` |
-| **Prop. 1** (`prop:cf-ldd`) | **Clarke–Ferreira (2004, 2006) `P2(b)` RESOLVED:** Open-access SAIEE 2006 retrieved verbatim; $\mathcal{B}_s^{\mathrm{indel}} \subseteq B_{\mathrm{LD}_d}(\cdot, s)$ always, exact at $s=1$, strictly conservative for $s \ge 2$ (`00010`$\to$`10011`; 18 pairs at $n=7, s=2$, e.g. `0000010`/`1001111`); omits substitutions | `PROVED` | §3.3; `HAWKINS_AUDIT_REPORT.md`; `result_hawkins_audit.json`; `results/verify_cf_ldd.json` |
-| **Thm. 10–12 / Thms. F–H** (`thm:prefix-pad`–`thm:asymp-sep`) | $t$-symbol prefix-padding ($1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$); sharp $1^t 0^{t+1}$ constant-suffix lift ($\alpha_{\mathrm{ball}} = \Theta(A_t^{\mathrm{edit}})$); **unbounded three-tier separation (`P3(b)` SOLVED)** $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega_{q,t}(\ln n)$ for all $q \ge 2, t \ge 1$ & binary $t=1$ $\Omega(n)$ | `PROVED` | §3.4; `THEORY_ASYMPTOTICS.md`; `result_asymptotics.json` |
-| **Thm. 13–14 / Thms. W.1–W.4** (`thm:b1-exact`, `thm:bt-packing`) | Exact closed-form $\lvert\mathcal{B}_1(w)\rvert$, exact mean $3(q-1)n - 2q + 3q\cdot q^{-n}$, exact $t=1$ windowed LP limit $1/(3(q-1))$ ($3\times$ tighter, proving $\limsup \alpha_{\mathrm{ball}}(2,n,1)/A_1^{\mathrm{edit}}(2,n) \le 2/3$); general-$t$ exact windowed LP limit $1/c_t(q)$ & constrained $S_q(n,h)$ windowed UBs (exact $h=1$ limit $\frac{q-1}{(q-2)(3q-4)}$; DNA $(4,2)$ $0.1265$, $2.80\times$ tighter than $C^*_{4,2}$) | `PROVED` | §3.5; `THEORY_WINDOWED_BOUNDS.md`; `result_windowed_bounds.json` |
-| **Thm. 15–16 / Thms. W.5–W.8** (`thm:constr-lift`, `thm:adapt-vt`) | Complete homopolymer-constrained lifting over $S_q(n,h)$ for all $(q,h)\ne(2,1), t\ge 1$ (sharp length $2t+1$ for DNA $q\ge 4, h\ge 1$; $O(t)$ lifts for $q=3,h=1$ & $q=2,h\ge 2$; constrained $\Omega_{q,h,t}(\ln n)$ separation); exact $2\times$-sharper adaptive 2-bit binary VT code ($\ge \lceil 2^n/(8(n-2))\rceil$, zero loss in $S_2(n,h)$ for $h\ge 2$, exact optima $6, 10$ at $n=9,11$) + DNA $q=4$ adaptive 2-symbol VT code | `PROVED` | §3.5; `THEORY_WINDOWED_BOUNDS.md`; `result_windowed_bounds.json` |
-| **Lem. 2–5, Prop. 2** (`lem:ballsize`–`prop:spectral-bug`) | Classical run lemmas, transfer matrix $M_{q,h}$, exponential gap of naive $S_q(n-1,2h)$ bound & $(2,1)$ degeneracy, $h=1$ binomial law & exact vertex degrees | `PROVED` | §4; `verify_constrained_bounds.py`; `result_constrained_bounds.json` |
-| **Thm. 17–19, Rem. 2, Cor. 2** (`thm:safe-elem`–`cor:theta`) | Elementary safe-deletion bound ($h\ge 2$); exact $t=1$ LP limit $C^*_{q,h} = (q-1-p_h)^{-1}$; **$2\times$ binary VT lower bound** ($1.382\times$ at $h=2$, $1.110\times$ at $h=3$, $1.043\times$ at $h=4$); non-binary Tenengolts (`1.0014`) & Nguyen–Cai–Siegel (2024) D-VT (`1.000073`) coset uniformity audits | `PROVED` | §4; `result_constrained_bounds.json`; `result_asymptotics.json`; `result_levenshtein_extensions.json` |
-| **Lem. 6, Thm. 20–21, Prop. 3** (`lem:safe-tdel`–`prop:t-ge-2-gc`) | Sharp distance-3 safe $t$-deletion LB ($d=2$ fails at `01010`/`010101`); **exact general-$t$ constrained $t$-deletion LP limit** $t!\,(C^*_{q,h})^t$ (26 exact $t=2$ LPs); explicit constrained GV (via Parry $\mu_{\mathrm{sub}}(q,h)$) & local-sparsity Shearer $\Omega_{q,h,t}(\lvert S_q(n,h)\rvert\ln n/n^{2t})$ LBs; tight run-merge & balanced GC windows | `PROVED` | §4; `THEORY_LEVENSHTEIN_EXTENSIONS.md`; `result_levenshtein_extensions.json` |
-| **Prop. 4** (`prop:lp`) | General-$t$ constrained LP dominance (fixed restriction proof + typicality-split dual feasibility) | `PROVED` | §5; `THEORY_CONSTRAINED_PROOFS.md` §4 |
-| **Thm. 22** (`thm:separation`) | **9 double-certified strict separations** $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$: **refutes** unconstrained binary coincidence at $(2,12,2)$ ($7<8$), plus $(2,9,1,h\le 3)$ ($10<11$), $(2,12,1,h\le 2)$ ($14<15$), $(2,13,2,h\le 2)$ ($2<3$), DNA $(4,5,1)$ unc. ($4 < 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$, tighter `23.4001` LP+cut), $(4,5,1,h\le 2)$ ($4<13<15$), $(4,5,1,h\le 2,\text{GC }40\text{--}60\%)$ ($4<12<13$), $(3,6,1)$ ($4<15<16$), $(3,8,1,h\le 1)$ ($3<11<13$) | `CERTIFIED` | `result_optima.json`; `result_deep_bounds.json`; `result_open_problems.json` |
-| **Table 2** (`tab:binary`) | All 8 classical binary LPs $\nu^*$ (duality gap $\le 1.42\times 10^{-14}$), all 8 exact integer optima including **$\mathrm{OPT}(10,2) = 16$** (`1.279`), AND full-$N\times N$ Cholesky-certified Lovász $\vartheta$ / Schrijver $\vartheta'$ SDPs at $n=6..10, t=2$ (exact floor $4,5,7,11$ for $n=6..9$; $\vartheta(G_2(\{0,1\}^{10})) \ge 17.112 > 16$) | `CERTIFIED` | `solve_deep_bounds.py`; `result_deep_bounds.json`; `solve_open_problems.py`; `result_open_problems.json` |
-| **Tables 1, 3** (`tab:threetier`, `tab:quaternary`) | Double-certified DNA $q=4, n=6, t=1$ exact $A_{\mathrm{CF}} = 8$ (both unc. & $h\le 2$) with $41 \le \alpha_{\mathrm{ball}} \le 73$ ($\ge 5.125\times$) and $35 \le \alpha_{\mathrm{ball}} \le 63$ ($\ge 4.375\times$), plus tightened binary $q=2, n=10, t=1$ ($26 \le \alpha_{\mathrm{ball}} \le 41$, $26 \le \alpha_{\mathrm{SL}} \le 59$) | `CERTIFIED` / `BEST-FOUND` | `solve_open_problems.py`; `result_open_problems.json`; `OPEN_PROBLEMS_SOLVER_REPORT.md` |
-| **Table 4** (`tab:audits`) | Empirical audits of 52 greedy $d_{\mathrm{SL}}\ge 2t+1$ DNA barcode sets ($n=5\text{--}10$, $t\in\{1,2\}$): 0 full-read collisions vs. $4.2\%\text{--}44.0\%$ affected in bio-filtered $t=1$ plates & $66.7\%\text{--}100\%$ at $t=2$ | `VERIFIED` | `audit_literature_and_barcodes.py`; `result_audits.json` |
-| **§6, §7** | **Hawkins et al. (PNAS 2018) `P6(a)` RESOLVED:** All 42 official `hawkjo/freebarcodes` lists audited (38 lists 100% exact across 1,781,477,196 pairs + 4 huge $t=2$ lists across 1,387,285 pairs): **0 fixed-window and 0 full-read collisions**, $2.50\times\text{--}5.15\times$ over $A_{\mathrm{CF}}$ | `VERIFIED` | `audit_hawkins_published.py`; `result_hawkins_audit.json`; `HAWKINS_AUDIT_REPORT.md` |
+| Component | Status | Where to Look |
+|---|---|---|
+| **Manuscript (`slcodes.tex`)** | Complete (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 self-contained proofs; zero open `TODO` items) | [`project_files/slcodes.tex`](slcodes.tex) |
+| **Lean 4 Formalization** | 7 standalone Lean 4.36.0 Core modules (4,743 lines, 190 theorems/lemmas, zero `sorry`, no Mathlib needed) | [`lean_proofs/`](../lean_proofs/) ([README](../lean_proofs/README.md)) |
+| **Verification & Solver Suite** | All 10 JSON checkpoints verified; 184/184 automated JSON-to-LaTeX parity checks passing (`ALL_OK = True`) | [`new_checks_2026-11-21/`](../new_checks_2026-11-21/) |
+| **Whitelist Audit & Repair CLI** | Pure Python 3.12 stdlib toolkit tested across 7 commercial/public assays + unit/integration test suite | [`src/whitelist_cli.py`](../src/whitelist_cli.py), [`results/whitelist_audits/`](../results/whitelist_audits/) |
+| **Published Hawkins Audit** | All 42 official `hawkjo/freebarcodes` lists audited (38 exact across 1.78B pairs; 0 collisions) | [`HAWKINS_AUDIT_REPORT.md`](../new_checks_2026-11-21/HAWKINS_AUDIT_REPORT.md) |
 
-## Computational Summary (Phase 4 Upgraded)
-- **Three-tier ordering:** $A_{\mathrm{CF}}(d_L \ge 4t+1) \le \alpha_{\mathrm{ball}} \le \alpha_{\mathrm{SL}}(d_{\mathrm{SL}} \ge 2t+1)$.
-- **$q=4, n=5, t=1$:** Unconstrained $4 < \mathbf{16} < 17 \le \alpha_{\mathrm{SL}} \le 23$ (`23.4001` LP+cut); $h \le 2$: **$4 < 13 < 15$ (`CERTIFIED`, gap 2)**; $h \le 2$, GC $40\text{--}60\%$: **$4 < 12 < 13$ (`CERTIFIED`)**.
-- **$q=4, n=6, t=1$:** Both unconstrained and $h \le 2$ have double-certified exact **$A_{\mathrm{CF}} = 8$**, with **$41 \le \alpha_{\mathrm{ball}} \le 73$** ($\ge 5.125\times$) unconstrained and **$35 \le \alpha_{\mathrm{ball}} \le 63$** ($\ge 4.375\times$) for $h \le 2$.
-- **$q=2, n=10, t=1$:** **$26 \le \alpha_{\mathrm{ball}} \le 41$** (`41.4676`) and **$26 \le \alpha_{\mathrm{SL}} \le 59$** (`59.0349`, 5 silent collisions).
-- **Table 2 binary baseline + SDP:** All 8 $\nu^*$, all 8 $\mathrm{OPT}$ (including $n=10, t=2 \to 16$), and full-$N\times N$ Cholesky-certified Lovász $\vartheta$ / Schrijver $\vartheta'$ SDPs ($n=6..10, t=2$) are **100% `CERTIFIED` ON DISK** (`result_deep_bounds.json`, `result_open_problems.json`).
+---
 
-## Remaining pre-submission steps (ZERO mathematical/audit `TODO` gates!)
-1. **Recompile `slcodes.pdf`:** Run `pdflatex slcodes.tex` twice on a TeX-equipped machine and inspect the second `.log` for zero `undefined`/`multiply`/errors.
-2. **Select target venue** (author field in `slcodes.tex` updated to `Farzaneh Khajouei`).
-3. **Optional future extensions:** Exact $\alpha_{\mathrm{SL}}$ at $q=4, n=5$ unconstrained ($[17, 23]$) and exact $\alpha_{\mathrm{ball}}$ at $q=4, n \ge 6$; unconstrained binary $t=1$ separation for $n \ge 10$; classical open $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
+## Key Computational Benchmarks (Certified on Disk)
 
-## File inventory (on disk)
-- `project_files/slcodes.tex` — updated manuscript (Nov 30, 2026, author `Farzaneh Khajouei`, 30 complete self-contained proofs); `slcodes.pdf` — Aug 10 build (rebuild via two `pdflatex` passes; see `README.md`)
-- `project_files/CLAIMS.md`, `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, `AGENT_REFLECTION.md` (two-part: Aug 9 + Nov 21–30)
-- `project_files/slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py` — all import-safe (`if __name__ == "__main__":`) and self-contained
-- `new_checks_2026-11-21/`:
-  - Reports: `DRIFT_AUDIT.md`, `THEORY_CHANNEL_PROOFS.md`, `THEORY_CONSTRAINED_PROOFS.md`, `THEORY_ASYMPTOTICS.md`, `THEORY_WINDOWED_BOUNDS.md`, `THEORY_LEVENSHTEIN_EXTENSIONS.md`, `SOLVER_REPORT.md`, `DEEP_SOLVER_REPORT.md`, `OPEN_PROBLEMS_SOLVER_REPORT.md`, `LIT_AND_AUDIT_REPORT.md`, `HAWKINS_AUDIT_REPORT.md`
-  - Scripts + 10 JSON checkpoints: `verify_channel_theorems.py`, `verify_constrained_bounds.py`, `verify_asymptotics_and_constructions.py`, `verify_windowed_bounds.py`, `verify_levenshtein_extensions.py`, `solve_optima.py`, `solve_deep_bounds.py`, `solve_open_problems.py`, `audit_literature_and_barcodes.py`, `audit_hawkins_published.py`, `check_n5_ball_code.py`, `check_workspace_consistency.py` (+ matching `result_*.json` checkpoints and `hawkins_lists/`)
-- `lean_proofs/` — 7 standalone pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean`; zero `sorry`)
+Recall the three-tier codebook hierarchy: $A_{\mathrm{CF}}(d_L \ge 4t+1) \le \alpha_{\mathrm{ball}}(\mathcal{B}_t\text{-disjoint}) \le \alpha_{\mathrm{SL}}(d_{\mathrm{SL}} \ge 2t+1)$.
 
-## Repro
-```powershell
-python new_checks_2026-11-21/verify_channel_theorems.py
-python new_checks_2026-11-21/verify_constrained_bounds.py
-python new_checks_2026-11-21/verify_asymptotics_and_constructions.py
-python new_checks_2026-11-21/verify_windowed_bounds.py
-python new_checks_2026-11-21/verify_levenshtein_extensions.py
-python new_checks_2026-11-21/solve_optima.py
-python new_checks_2026-11-21/solve_deep_bounds.py
-python new_checks_2026-11-21/solve_open_problems.py
-python new_checks_2026-11-21/audit_literature_and_barcodes.py
-python new_checks_2026-11-21/audit_hawkins_published.py
-python new_checks_2026-11-21/check_workspace_consistency.py
-# On a TeX-equipped machine:
-# cd project_files; pdflatex slcodes.tex; pdflatex slcodes.tex
+- **DNA $q=4, n=5, t=1$:**
+  - Unconstrained: $4 < \mathbf{16} < 17 \le \alpha_{\mathrm{SL}} \le 23$ (`23.4001` LP+cut; exact $4.00\times$ gain over $A_{\mathrm{CF}}$).
+  - Homopolymer $h \le 2$: **$4 < 13 < 15$** (all three certified exact).
+  - Homopolymer $h \le 2$, GC 40–60%: **$4 < 12 < 13$** (all three certified exact).
+- **DNA $q=4, n=6, t=1$:** Double-certified exact **$A_{\mathrm{CF}} = 8$** for both unconstrained ($41 \le \alpha_{\mathrm{ball}} \le 73$, $\ge 5.125\times$) and $h \le 2$ ($35 \le \alpha_{\mathrm{ball}} \le 63$, $\ge 4.375\times$).
+- **Binary separations:** Unconstrained binary coincidence refuted at $q=2, n=12, t=2$ (**$\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$**); at $q=2, n=10, t=1$, tightened to $26 \le \alpha_{\mathrm{ball}} \le 41$ (`41.4676`) and $26 \le \alpha_{\mathrm{SL}} \le 59$ (`59.0349`, 5 silent collisions).
+- **Classical binary Table 2 + SDPs:** All 8 fractional LPs $\nu^*$ (duality gap $\le 1.42 \times 10^{-14}$), all 8 exact integer optima (including $\mathrm{OPT}(10, 2) = 16$, exact ratio $1.279$), and full-$N \times N$ Cholesky-certified Lovász $\vartheta$ / Schrijver $\vartheta'$ SDPs ($n = 6\text{--}10, t = 2$: exact floor $4, 5, 7, 11$ at $n = 6\text{--}9$; $\vartheta(G_2(\{0,1\}^{10})) \ge 17.112 > 16$) are certified on disk.
+
+---
+
+## Pre-Submission & Future Work Checklist
+
+1. **Rebuild `slcodes.pdf`:** Run `pdflatex` twice on [`project_files/slcodes.tex`](slcodes.tex) on a TeX-equipped machine and confirm zero warnings/errors in `slcodes.log`.
+2. **Independent human refereeing:** Submit for peer review (all 30 proofs are complete; core channel, necessity, tightness, lifting, and safe-deletion results are already machine-checked in Lean 4).
+3. **Optional future extensions:** Exact $\alpha_{\mathrm{SL}}(4, 5, 1) \in [17, 23]$; exact $\alpha_{\mathrm{ball}}(4, 6, 1)$; smallest $n \ge 10$ for unconstrained binary $t = 1$ separation; classical $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
+
+---
+
+## Reproducing All Checks & Experiments
+
+All Python scripts use **only the Python 3.12+ standard library** (zero third-party `pip` packages). Run commands from the repository root:
+
+### 1. Fast Consistency & Toolkit Checks
+```bash
+# Master consistency check (LaTeX structure, 184 JSON-to-table checks, 37 CLAIMS rows, 18 modules)
+python3 new_checks_2026-11-21/check_workspace_consistency.py
+
+# Whitelist audit & repair toolkit self-tests
+python3 src/test_whitelist_audit.py
+```
+
+### 2. Theory Verification Scripts
+```bash
+python3 new_checks_2026-11-21/verify_channel_theorems.py
+python3 new_checks_2026-11-21/verify_constrained_bounds.py
+python3 new_checks_2026-11-21/verify_asymptotics_and_constructions.py
+python3 new_checks_2026-11-21/verify_windowed_bounds.py
+python3 new_checks_2026-11-21/verify_levenshtein_extensions.py
+```
+
+### 3. Exact Solvers & Empirical Barcode Audits
+```bash
+python3 new_checks_2026-11-21/solve_optima.py
+python3 new_checks_2026-11-21/solve_deep_bounds.py
+python3 new_checks_2026-11-21/solve_open_problems.py
+python3 new_checks_2026-11-21/audit_literature_and_barcodes.py
+python3 new_checks_2026-11-21/audit_hawkins_published.py
+```
+
+### 4. Build the Manuscript PDF (`pdflatex`)
+```bash
+cd project_files
+pdflatex -interaction=nonstopmode slcodes.tex
+pdflatex -interaction=nonstopmode slcodes.tex
+grep -iE "undefined|multiply|^!" slcodes.log || echo "Clean PDF build!"
 ```

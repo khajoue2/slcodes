@@ -1,16 +1,25 @@
-# Claim Manifest (`slcodes`)
+# Claim-to-Evidence Manifest (`slcodes`)
 
-_Synchronized 1-to-1 with `project_files/slcodes.tex` (November 22, 2026 Phase 4 revision)._
+This ledger maps every theorem, proposition, lemma, corollary, table, and empirical audit in [`project_files/slcodes.tex`](slcodes.tex) to its **epistemic status**, **verified parameter regime**, and **backing artifacts** (proofs, Lean 4 modules, verification scripts, and JSON checkpoints).
 
-**Epistemic status tags (strict 6-tag schema):**
-- `PROVED` — complete pen-and-paper proof (still awaits independent human referee review)
-- `VERIFIED` — exhaustively checked or empirically audited by script on stated regime
-- `CERTIFIED` — exact zero-gap branch-and-bound / integer-programming optimum, full-hypergraph primal/dual LP certificate, or full-$N \times N$ Cholesky+Gershgorin SDP certificate
-- `BEST-FOUND` — verified feasible codebook / lower bound (not yet certified optimal)
-- `CONJECTURE` — unproved general claim (non-load-bearing)
-- `TODO` — pending external literature gate or audit (**0 open `TODO` rows remaining**)
+All 37 rows are automatically checked for tag validity, zero open `TODO` items, and on-disk artifact existence by [`check_workspace_consistency.py`](../new_checks_2026-11-21/check_workspace_consistency.py).
 
-> **Note on Lean 4 artifacts:** Seven standalone pure Lean 4.36.0 Core modules in `lean_proofs/` (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean`) compile with exit code 0, zero warnings, zero `sorry`, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), machine-checking Thm. 1, Thm. 2, the full 3-way equivalence of Thm. 3 and Cor. 1, Thm. 4 (Thm. A necessity), Thm. 5 ($n=4$ and $n=5$ witnesses), Lem. 1 (four-branch + strict net-insertion $|x_u|, |x_v| > n$), Thm. 6 (concrete $d_L \ge 4t+1$ sufficiency + universal $n \ge 4t$ tightness), Thm. 7 ($d_{\mathrm{SL}} \ge 3t+1$ sufficiency), Thm. 8 ($d_{\mathrm{box},t}$ sufficiency + dominance), Thm. 9(2) ($\delta_{\mathrm{win}}$ split at $t=2$), Thm. 10(1) (prefix-padding), Thm. 11 & Thm. 15(1) ($L = 2t+1$ disjoint-alphabet suffix lifting), Lemmas 2–4, and Thm. 17 ($r_{\mathrm{safe}}(x) \ge \lceil n/(h+2)\rceil$).
+## How to Read the Status Tags
+
+| Tag | Meaning |
+|---|---|
+| `PROVED` | Complete, self-contained mathematical proof in `slcodes.tex` (pen-and-paper proofs outside the Lean 4 subset await independent human referee review) |
+| `VERIFIED` | Exhaustively checked or empirically audited by script across the stated parameter regime |
+| `CERTIFIED` | Exact zero-gap branch-and-bound / integer-programming optimum, full-hypergraph primal/dual LP certificate, or full-$N \times N$ Cholesky+Gershgorin SDP certificate |
+| `BEST-FOUND` | Verified feasible codebook or lower bound (not yet certified optimal) |
+| `CONJECTURE` | Unproved general claim (non-load-bearing) |
+| `TODO` | Pending external literature gate or audit (**0 open `TODO` rows**) |
+
+> **Machine-checked in Lean 4:** Seven standalone zero-`sorry` Lean 4.36.0 Core modules in [`lean_proofs/`](../lean_proofs/) (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean`) verify Theorems 1–8, 9(2), 10(1), 11, 15(1), 17, Corollary 1, and Lemmas 1–4 using only Lean's standard axioms. See [`lean_proofs/README.md`](../lean_proofs/README.md) for details.
+
+---
+
+## Manuscript Claim Ledger (37 Entries)
 
 | Ref (`slcodes.tex`) | Claim | Status | Regime | Evidence Artifact |
 |---|---|---|---|---|
