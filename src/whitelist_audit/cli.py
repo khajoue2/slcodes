@@ -63,7 +63,7 @@ def _print_report_summary(report: dict, written: Optional[dict] = None) -> None:
 
     print("=" * 76)
     label = src.get("preset") or src.get("local_path") or "in_memory"
-    print(f"WHITELIST AUDIT REPORT: {label}")
+    print(f"SAFEMUX WHITELIST AUDIT REPORT: {label}")
     if src.get("assay"):
         print(f"  Assay:      {src['assay']} — {src.get('chemistry', '')}")
     print(
@@ -140,8 +140,8 @@ def _print_report_summary(report: dict, written: Optional[dict] = None) -> None:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="whitelist_cli",
-        description="Audit DNA assay barcode whitelists (10x v2/v3/v4, BD, SPLiT-seq, custom) for channel & bio issues and synthesize verified minimal-churn replacements.",
+        prog="safemux",
+        description="safeMux: Uncover and repair silent fixed-window barcode collisions and biological QC issues in sequencing whitelists (10x v2/v3/v4, BD Rhapsody, SPLiT-seq, inDrop, custom).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

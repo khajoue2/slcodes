@@ -1,9 +1,9 @@
-# `slcodes` — DNA Barcode Error Correction under Fixed-Window Extraction
+# `safeMux` — Uncovering and Repairing Silent Fixed-Window Barcode Collisions in Sequencing Whitelists
 
-**`slcodes`** is a mathematical theory, formal Lean 4 proof suite, and zero-dependency Python toolkit for designing, auditing, and repairing error-correcting DNA barcode whitelists used in single-cell and high-throughput sequencing pipelines.
+**`safeMux`** is a zero-dependency Python toolkit, unified coding-theory framework, and formal Lean 4 proof suite for uncovering, auditing, and minimally repairing silent fixed-window collisions in DNA barcode whitelists used in single-cell and high-throughput sequencing pipelines.
 
 It accompanies the research manuscript:
-> **Exact Decodability of DNA Barcodes under Fixed-Window Extraction: Unifying Full-Read and Windowed Channels, Sharp Constrained Bounds, and Certified Optimal Separations**
+> **safeMux: Uncovering and Repairing Silent Fixed-Window Barcode Collisions in Sequencing Whitelists**
 > *Farzaneh Khajouei* — [**Interactive Web Report**](https://khajoue2.github.io/slcodes/) · [**Plain-Language Summary**](docs/EXECUTIVE_SUMMARY.md) · [**Full Paper (PDF)**](project_files/slcodes.pdf) · [LaTeX Source](project_files/slcodes.tex)
 
 ---
@@ -23,13 +23,13 @@ Barcode B:  CGAA   ──(insert A at pos 0)──▶  ACGAA  ──(4-bp window
 - Every classical 1-error distance check—including the `DNABarcodes` / Buschmann–Bystrykh full-read rule—marks this pair as safe.
 - Yet a single insertion in either barcode produces the **exact same 4-base window `ACGA`**, making unambiguous window decoding impossible.
 
-This repository explains exactly why this happens, gives exact algorithms and tight design criteria to prevent it, proves sharp capacity bounds (many machine-checked in Lean 4), and provides a fast CLI tool to audit and repair real sequencing whitelists.
+This repository explains exactly why this happens, gives exact algorithms and tight design criteria to prevent it, proves sharp capacity bounds (many machine-checked in Lean 4), and provides the **`safeMux`** CLI to audit and repair real sequencing whitelists.
 
 ---
 
-## Quick Start: Audit & Repair a Barcode Whitelist
+## Quick Start: Audit & Repair a Barcode Whitelist with `safeMux`
 
-The **`whitelist_audit`** CLI ([`src/whitelist_cli.py`](src/whitelist_cli.py)) requires **only Python 3.12+ standard library** (no `pip install` needed). It evaluates any public or custom barcode list across **all four decoder tiers simultaneously**:
+The **`safeMux`** CLI ([`src/safemux.py`](src/safemux.py), also aliased as [`src/whitelist_cli.py`](src/whitelist_cli.py)) requires **only Python 3.12+ standard library** (no `pip install` needed). It evaluates any public or custom barcode list across **all four decoder tiers simultaneously**:
 
 1. **Hamming ($d_H \le 2t$):** substitutions only.
 2. **Isolated Levenshtein ($d_L \le 2t$):** indels + substitutions with known barcode boundaries.
@@ -41,17 +41,17 @@ It also checks biological and sequencing chemistry QC (homopolymer runs, GC boun
 ```bash
 # 1. List all 22 built-in public assay presets
 #    (10x Genomics v1–v4 / 5' v3 / ATAC / Multiome, BD Rhapsody, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq, Hawkins FREE)
-python3 src/whitelist_cli.py list-presets
+python3 src/safemux.py list-presets
 
 # 2. Forensically inspect any pair (or set) of barcodes
-python3 src/whitelist_cli.py check-pair ACAC CGAA --t 1
-python3 src/whitelist_cli.py check-pair AAACGTAAGCATTAAC AAACGTAAGCATTACG --t 1 --bio-profile 10x
+python3 src/safemux.py check-pair ACAC CGAA --t 1
+python3 src/safemux.py check-pair AAACGTAAGCATTAAC AAACGTAAGCATTACG --t 1 --bio-profile 10x
 
 # 3. Audit a whitelist (preset name, URL, or local .txt/.txt.gz/.tsv/.csv/.json file)
-python3 src/whitelist_cli.py audit bd-cls1 -o results/my_bd_audit --bio-profile standard
+python3 src/safemux.py audit bd-cls1 -o results/my_bd_audit --bio-profile standard
 
 # 4. Audit + minimal-churn repair with verified drop-in replacement barcodes
-python3 src/whitelist_cli.py repair 10x-3p-v4 -o results/my_10x_v4 --bio-profile 10x --target-channel windowed --workers 4
+python3 src/safemux.py repair 10x-3p-v4 -o results/my_10x_v4 --bio-profile 10x --target-channel windowed --workers 4
 
 # 5. Run the toolkit's self-verification suite
 python3 src/test_whitelist_audit.py
@@ -63,7 +63,7 @@ Each `audit` / `repair` run writes clean machine- and human-readable outputs to 
 
 ## Real-World Assay Audits (`t = 1`)
 
-Using `whitelist_audit`, we audited seven widely used single-cell barcode whitelists (full JSON/TSV artifacts in [`results/whitelist_audits/`](results/whitelist_audits/)):
+Using `safeMux`, we audited seven widely used single-cell barcode whitelists (full JSON/TSV artifacts in [`results/whitelist_audits/`](results/whitelist_audits/)):
 
 | Whitelist | Tested ($n$) | Bio QC Flags | Hamming ($d_H \le 2$) | Isolated ($d_L \le 2$) | Full-Read ($d_{\mathrm{SL}} \le 2$) | Fixed-Window ($\mathcal{B}_1$) | Silent Window-Only | Minimal-Churn Repair |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -113,9 +113,9 @@ For a friendly narrative walkthrough of all results and lessons learned, see [`W
 
 | Path | Description |
 |---|---|
-| [`docs/EXECUTIVE_SUMMARY.md`](docs/EXECUTIVE_SUMMARY.md), [`docs/index.html`](docs/index.html) | Plain-language summary (renders natively on GitHub) & interactive web report ([live site](https://khajoue2.github.io/slcodes/)) |
+| [`docs/EXECUTIVE_SUMMARY.md`](docs/EXECUTIVE_SUMMARY.md), [`docs/index.html`](docs/index.html) | Plain-language summary (renders natively on GitHub) & interactive `safeMux` web report ([live site](https://khajoue2.github.io/slcodes/)) |
 | [`project_files/slcodes.pdf`](project_files/slcodes.pdf), [`slcodes.tex`](project_files/slcodes.tex) | Compiled 39-page manuscript PDF & LaTeX source (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 complete proofs) |
-| [`src/whitelist_cli.py`](src/whitelist_cli.py), [`src/whitelist_audit/`](src/whitelist_audit/) | Pure Python 3.12 CLI & library for auditing and minimally repairing DNA barcode whitelists |
+| [`src/safemux.py`](src/safemux.py), [`src/whitelist_audit/`](src/whitelist_audit/) | Pure Python 3.12 **`safeMux`** CLI & library for auditing and minimally repairing DNA barcode whitelists (also aliased at [`src/whitelist_cli.py`](src/whitelist_cli.py)) |
 | [`results/whitelist_audits/`](results/whitelist_audits/) | Saved JSON/TSV audit reports and patched whitelists for 7 real sequencing assays |
 | [`data/whitelist_cache/`](data/whitelist_cache/) | Cached public assay barcode whitelists (10x v2/v3/v4, BD, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq) |
 | [`project_files/CLAIMS.md`](project_files/CLAIMS.md) | 1-to-1 manifest mapping all 37 manuscript claims to epistemic tags, proofs, Lean modules, and JSON checkpoints |
@@ -137,7 +137,7 @@ Everything in this repository is self-contained and verified with zero third-par
 # 37 CLAIMS.md rows, stale-claim guards, and import safety across all 18 Python modules:
 python3 new_checks_2026-11-21/check_workspace_consistency.py
 
-# Runs the whitelist_audit unit and integration test suite:
+# Runs the safeMux (whitelist_audit) unit and integration test suite:
 python3 src/test_whitelist_audit.py
 ```
 
@@ -164,12 +164,12 @@ See [`lean_proofs/README.md`](lean_proofs/README.md) for Windows PowerShell comm
 
 ## Citation
 
-If you use this theory, dataset audit, or the `whitelist_audit` toolkit in your work, please cite the accompanying manuscript:
+If you use this theory, dataset audit, or the `safeMux` toolkit in your work, please cite the accompanying manuscript:
 
 ```bibtex
-@unpublished{khajouei2026slcodes,
+@unpublished{khajouei2026safemux,
   author = {Khajouei, Farzaneh},
-  title  = {Exact Decodability of DNA Barcodes under Fixed-Window Extraction: Unifying Full-Read and Windowed Channels, Sharp Constrained Bounds, and Certified Optimal Separations},
+  title  = {safeMux: Uncovering and Repairing Silent Fixed-Window Barcode Collisions in Sequencing Whitelists},
   year   = {2026},
   note   = {Manuscript and formal verification repository: https://github.com/khajoue2/slcodes}
 }

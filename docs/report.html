@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Plain-language interactive report on why DNA barcodes silently collide under fixed-window extraction, how real single-cell platforms perform, and how slcodes fixes it." />
-  <meta property="og:title" content="Why DNA Barcodes Silently Collide — Interactive Report (slcodes)" />
+  <meta name="description" content="Plain-language interactive report on why DNA barcodes silently collide under fixed-window extraction, how real single-cell platforms perform, and how safeMux fixes it." />
+  <meta property="og:title" content="safeMux: Uncovering and Repairing Silent Fixed-Window Barcode Collisions in Sequencing Whitelists" />
   <meta property="og:description" content="Interactive barcode collision simulator, real-world single-cell whitelist audits (10x Genomics, BD Rhapsody, SPLiT-seq, inDrop, Quartz-Seq2, Hawkins), and 4x–5x capacity gains." />
-  <title>Why DNA Barcodes Silently Collide — Non-Technical Report (slcodes)</title>
+  <title>safeMux — Uncovering and Repairing Silent Fixed-Window Barcode Collisions</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -583,7 +583,7 @@
     <div class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>slcodes — Plain-Language Research Report</span>
+        <span>safeMux — Plain-Language Research Report</span>
       </div>
       <div class="top-actions">
         <a class="btn btn-primary" href="https://github.com/khajoue2/slcodes/blob/main/project_files/slcodes.pdf" target="_blank" rel="noopener">Read Full Paper (PDF)</a>
@@ -595,7 +595,7 @@
     <!-- HERO -->
     <header class="hero">
       <div class="pill">DNA Sequencing &amp; Single-Cell Genomics</div>
-      <h1>Why DNA Barcodes Silently Collide — And How to Fix Them</h1>
+      <h1>safeMux: Uncovering and Repairing Silent Fixed-Window Barcode Collisions</h1>
       <p class="hero-sub">
         DNA barcodes act like tiny molecular name tags that sort millions of sequencing reads back to individual cells or samples.
         Our research shows that standard barcode design rules overlook how real analysis software actually reads barcodes—causing
@@ -604,7 +604,7 @@
       <div class="meta-row">
         <div><strong>Author:</strong> Farzaneh Khajouei (Broad Institute of MIT and Harvard)</div>
         <div><strong>Verification:</strong> 190 machine-checked Lean 4 theorems + 184 automated data checks</div>
-        <div><strong>Toolkit:</strong> Free zero-dependency Python auditor &amp; repair CLI</div>
+        <div><strong>Toolkit:</strong> Free zero-dependency <code>safeMux</code> Python auditor &amp; repair CLI</div>
       </div>
     </header>
 
@@ -785,14 +785,14 @@
           <div class="step-circle">1</div>
           <h3>Audit Before You Sequence</h3>
           <p>
-            Run our free zero-dependency CLI (<code>python3 src/whitelist_cli.py audit</code>) on any custom or commercial whitelist to get a complete 4-tier collision and chemistry QC report in seconds.
+            Run our free zero-dependency <code>safeMux</code> CLI (<code>python3 src/safemux.py audit</code>) on any custom or commercial whitelist to get a complete 4-tier collision and chemistry QC report in seconds.
           </p>
         </div>
         <div class="action-item">
           <div class="step-circle">2</div>
           <h3>Repair With Minimal Churn</h3>
           <p>
-            Don't throw away working primers. Use <code>whitelist_cli.py repair</code> to identify the smallest set of risky barcodes to swap out and automatically generate verified safe replacements.
+            Don't throw away working primers. Use <code>safemux.py repair</code> to identify the smallest set of risky barcodes to swap out and automatically generate verified safe replacements.
           </p>
         </div>
         <div class="action-item">
@@ -835,7 +835,7 @@
     </section>
 
     <footer>
-      <strong>slcodes</strong> · Farzaneh Khajouei · Data Sciences Platform, Broad Institute of MIT and Harvard<br />
+      <strong>safeMux</strong> · Farzaneh Khajouei · Data Sciences Platform, Broad Institute of MIT and Harvard<br />
       Source code, proofs, and full manuscript available at <a href="https://github.com/khajoue2/slcodes">github.com/khajoue2/slcodes</a>
     </footer>
   </div>

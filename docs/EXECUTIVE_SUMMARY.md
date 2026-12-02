@@ -1,4 +1,6 @@
-# Why DNA Barcodes Silently Collide — Plain-Language Executive Summary
+# `safeMux`: Uncovering and Repairing Silent Fixed-Window Barcode Collisions in Sequencing Whitelists
+
+*Plain-Language Executive Summary*
 
 > **Interactive web version:** [**Open the live interactive report →**](https://khajoue2.github.io/slcodes/)  
 > **Full technical paper:** [**Read the 39-page manuscript (PDF) →**](../project_files/slcodes.pdf)
@@ -87,11 +89,11 @@ And mathematically, we prove that this capacity advantage over conservative rule
 
 ## Three Practical Steps for Labs & Tool Builders
 
-1. **Audit existing whitelists before sequencing** using our free, zero-dependency Python CLI:
+1. **Audit existing whitelists before sequencing** using our free, zero-dependency `safeMux` Python CLI:
    ```bash
-   python3 src/whitelist_cli.py audit bd-cls1 -o results/my_audit
+   python3 src/safemux.py audit bd-cls1 -o results/my_audit
    ```
-2. **Repair instead of rebuilding from scratch:** `whitelist_cli.py repair` removes the minimum number of colliding barcodes and generates independently verified safe drop-in replacements—preserving most of your existing oligos.
+2. **Repair instead of rebuilding from scratch:** `safemux.py repair` removes the minimum number of colliding barcodes and generates independently verified safe drop-in replacements—preserving most of your existing oligos.
 3. **Design window-safe from day one:** Use exact window-ball checks (or Hawkins `freebarcodes` lists), or raise the sequence–Levenshtein threshold from `2t + 1` to our proven safe drop-in threshold `3t + 1`.
 
 ---

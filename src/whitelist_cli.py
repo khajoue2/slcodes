@@ -1,10 +1,10 @@
-"""Top-level CLI launcher for DNA assay whitelist auditing & minimal-churn repair.
+"""Backwards-compatible CLI alias for safeMux (`src/safemux.py`).
 
-Usage:
-    python src/whitelist_cli.py list-presets
-    python src/whitelist_cli.py audit 10x-3p-v2 -o results/audit_10x_v2 --bio-profile 10x
-    python src/whitelist_cli.py repair bd-cls1 -o results/repair_bd_cls1 --bio-profile standard
-    python src/whitelist_cli.py check-pair AACAC ACGAA --t 1
+Primary usage:
+    python3 src/safemux.py list-presets
+    python3 src/safemux.py audit 10x-3p-v2 -o results/audit_10x_v2 --bio-profile 10x
+    python3 src/safemux.py repair bd-cls1 -o results/repair_bd_cls1 --bio-profile standard
+    python3 src/safemux.py check-pair ACAC CGAA --t 1
 """
 from __future__ import annotations
 
