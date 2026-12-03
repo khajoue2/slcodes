@@ -176,3 +176,13 @@ If you use this theory, dataset audit, or the `safeMux` toolkit in your work, pl
   note   = {Manuscript and formal verification repository: https://github.com/khajoue2/slcodes}
 }
 ```
+
+---
+
+## License
+
+Copyright © 2026 Farzaneh Khajouei.
+
+This repository is dual-licensed:
+- **Open-source (Academic / AGPLv3-compatible use):** Available under the **GNU Affero General Public License v3.0 (AGPL-3.0-or-later)** — see [`LICENSE`](LICENSE). Note that under AGPL-3.0, modifications and network-accessible services (SaaS / web pipelines) must release corresponding source code under AGPL-3.0.
+- **Commercial / Proprietary use:** A separate commercial license is required to embed `safeMux`, its algorithms, or derived codebooks in closed-source products, commercial sequencing kits, or proprietary cloud/SaaS offerings — see [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
