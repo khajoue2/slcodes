@@ -21,14 +21,14 @@ python3 src/test_whitelist_audit.py
 # Single test (the suite is plain functions called from main(), not pytest/unittest)
 python3 -c "import sys; sys.path.insert(0,'src'); import test_whitelist_audit as t; t.test_dp_and_witnesses()"
 
-# Whitelist CLI
-python3 src/whitelist_cli.py list-presets
-python3 src/whitelist_cli.py repair bd-cls1 -o <out_dir> --bio-profile standard --target-channel windowed
-python3 src/whitelist_cli.py check-pair AACAC ACGAA --t 1
+# safeMux / Whitelist CLI (src/safemux.py is primary; src/whitelist_cli.py is a backward-compatible alias)
+python3 src/safemux.py list-presets
+python3 src/safemux.py repair bd-cls1 -o <out_dir> --bio-profile standard --target-channel windowed
+python3 src/safemux.py check-pair AACAC ACGAA --t 1
 
 # Optional accelerated backends (need .venv; default stays pure stdlib and gives identical pairs and counts)
-.venv/bin/python src/whitelist_cli.py audit 10x-3p-v3 -o <out_dir> --sample 500000 --backend gpu     # or numpy
-.venv/bin/python src/whitelist_cli.py summary 10x-3p-v2 -o <out_dir> --backend gpu                   # counts only, full list
+.venv/bin/python src/safemux.py audit 10x-3p-v3 -o <out_dir> --sample 500000 --backend gpu     # or numpy
+.venv/bin/python src/safemux.py summary 10x-3p-v2 -o <out_dir> --backend gpu                   # counts only, full list
 
 # Design helpers
 python3 src/verify_design_rules.py                                        # exhaustive t=1 checks of the decoder/guard rules
@@ -71,15 +71,15 @@ They are intentionally independent (cross-checking), so a fix in one does not pr
 
 Within `new_checks_2026-11-21/`, some scripts import helpers from others (`audit_hawkins_published.py` ← `verify_channel_theorems.py`; `verify_levenshtein_extensions.py` ← `verify_constrained_bounds.py`; `solve_open_problems.py` ← `solve_deep_bounds.py`), so signature changes there have downstream callers.
 
-### `src/whitelist_audit/` package
+### `src/whitelist_audit/` package & `docs/`
 
-`src/whitelist_cli.py` is a thin launcher that puts `src/` on `sys.path` and calls `whitelist_audit.cli.main`. Data flow:
+`src/safemux.py` (with backward-compatible alias `src/whitelist_cli.py`) is a thin launcher that puts `src/` on `sys.path` and calls `whitelist_audit.cli.main`. Data flow:
 
 `registry` (preset table of public assay whitelists, download + SHA-256 cache in `data/whitelist_cache/`, universal txt/tsv/csv/json/gz loader) → `bio_qc` (`BioPolicy` profiles `standard`/`10x`/`strict`/`none`; flags and a penalty score used as tie-breaker) → `engine.run_channel_audit` (finds the exact windowed collision graph, then `classify_pair` labels every edge with all four tiers) → `repair` (vertex cover per connected component: exact BnB up to 22 vertices, greedy above; then synthesizes replacement barcodes and independently re-verifies them) → `pipeline.export_artifacts` (`audit_report.json`, `collision_pairs.tsv`, `problematic_barcodes.tsv`, `replacement_mapping.tsv`, `patched_whitelist.txt`).
 
 The engine has two regimes: at `t = 1` a prefix-partitioned exact `B_1` hash (windows bucketed by `k`-base prefix, parallelised over buckets with `ProcessPoolExecutor`) that scales to million-barcode lists; at `t ≥ 2` pairwise tests via the `d_L ≥ 4t+1` fast path, DP-box, and the exact `O(n·t³)` DP (`window_overlap_dp`). `repair` relies on the two-hop symmetry `B_1(u) ∩ B_1(v) ≠ ∅ ⇔ v ∈ B_1(B_1(u))`, which the test suite checks exhaustively at `n = 4`; the tests validate every fast path against brute force, so extend them when touching the engine.
 
-`results/whitelist_audits/*/audit_report.json` are the source for the audit table in `README.md`. The 10x rows are 50K samples, not full whitelists. `results/whitelist_audits_gpu/` holds complete-whitelist counts from the array backends, and `results/design_candidates_2026-12-01/` holds generated candidate whitelists (greedy lower bounds, each re-verified by the stdlib engine). `src/whitelist_audit/accel.py` is the optional NumPy/CuPy backend; it is imported lazily, covers `t = 1` only, and must keep returning the same pair set as `engine.py` (the test suite compares them when NumPy/CuPy are present).
+`results/whitelist_audits/*/audit_report.json` are the source for the audit table in `README.md`. The 10x rows are 50K samples, not full whitelists. `results/whitelist_audits_gpu/` holds complete-whitelist counts from the array backends, and `results/design_candidates_2026-12-01/` holds generated candidate whitelists (greedy lower bounds, each re-verified by the stdlib engine). `src/whitelist_audit/accel.py` is the optional NumPy/CuPy backend; it is imported lazily, covers `t = 1` only, and must keep returning the same pair set as `engine.py` (the test suite compares them when NumPy/CuPy are present). `docs/` contains the GitHub Pages interactive report (`docs/index.html`, mirrored at `docs/report.html`, with `docs/.nojekyll`) and `docs/EXECUTIVE_SUMMARY.md`.
 
 ### Subagents
 

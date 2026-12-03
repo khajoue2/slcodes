@@ -1,4 +1,4 @@
-"""Commercial-grade DNA assay barcode whitelist auditing and minimal-churn repair toolkit.
+"""safeMux (`whitelist_audit`): DNA barcode whitelist auditing and minimal-churn repair toolkit.
 
 Pure Python 3.12 standard library only. Zero external dependencies, zero import side effects.
 """
