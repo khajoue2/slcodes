@@ -1,6 +1,12 @@
 # Swarm Handoff Briefing (`slcodes`, 2026-12-02)
 
-This document captures the exact state of the multi-agent research swarm under `new_checks_2026-11-21/swarm_2026-12-01/` after the previous Claude Code swarm session hit its spend limit (~12:28 CST, 2026-12-02), including background jobs that finished on disk after the session paused.
+> **Status (2026-12-03):** All referee and integration steps listed below are now **completed and merged into `main`**:
+> - `referee/binary_n10/REFEREE_REPORT.md` certified $\alpha_{\mathrm{ball}}(2,10,1) = 26 < 27 \le \alpha_{\mathrm{SL}}(2,10,1) \le 43$;
+> - `referee/ball_n6/REFEREE_REPORT.md` certified Schrijver $\vartheta'$ bounds $44 \le \alpha_{\mathrm{ball}}(4,6,1) \le 62$ unc. and $37 \le \alpha_{\mathrm{ball}}(4,6,1 \mid h\le 2) \le 54$;
+> - `referee/qary_gap/REFEREE_REPORT.md` completed the `qary_gap` synthesis and literature audit (applied to `qary_gap/REPORT.md`);
+> - `project_files/slcodes.tex`, `project_files/slcodes.pdf`, `project_files/CLAIMS.md`, `check_workspace_consistency.py`, and top-level docs have been updated and verified.
+
+This document captures the historical state of the multi-agent research swarm under `new_checks_2026-11-21/swarm_2026-12-01/` after the previous Claude Code swarm session hit its spend limit (~12:28 CST, 2026-12-02), including background jobs that finished on disk after the session paused.
 
 ---
 

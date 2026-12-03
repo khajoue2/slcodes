@@ -26,10 +26,10 @@ Every mathematical or empirical claim must carry one explicit tag and an evidenc
 ## 2. Reproducibility & Anti-Drift Rules
 
 1. **Always run the automated consistency gatekeeper** after editing `slcodes.tex` or `CLAIMS.md`:
-   ```powershell
-   python new_checks_2026-11-21/check_workspace_consistency.py
+   ```bash
+   python3 new_checks_2026-11-21/check_workspace_consistency.py
    ```
-   Confirm `ALL_OK = True` (checks static LaTeX balance, 53 labels, 23 bibitems, 184 JSON-to-table parity checks across all 10 `result_*.json` files, banned stale-claim regexes, 37 `CLAIMS.md` rows with `0` `TODO`s, and import-safety of all 18 Python scripts).
+   Confirm `ALL_OK = True` (checks static LaTeX balance, 54 labels, 37 bibitems, 205 JSON-to-table parity checks across all 10 `result_*.json` + refereed `swarm_2026-12-01/` + `results/` checkpoints, banned stale-claim regexes, 38 `CLAIMS.md` rows with `0` `TODO`s, and import-safety of all 18 Python scripts).
 2. **Trust JSON over prose.** Never copy numbers from old prose, abstracts, or chat notes into tables. Generate or verify every table entry directly from saved `result_*.json` checkpoints.
 3. **Never re-introduce historical archive bugs (fixed in `slcodes.tex`):**
    - Keep `d_L ≥ 4t + 1` (tight for all `t`, Theorem 6; `2t + 3` is false for `t ≥ 2`).

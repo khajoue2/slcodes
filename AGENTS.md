@@ -3,10 +3,10 @@
 This file provides workspace-level instructions automatically loaded by agents and agent swarms operating in this project.
 
 ## Orientation (Read First)
-1. `README.md` — workspace map, `whitelist_audit` CLI quickstart, Phase 1–4 + proof-overhaul summary, and cross-platform **New Computer Setup & Verification** instructions.
+1. `README.md` — workspace map, `whitelist_audit` CLI quickstart, Phase 1–4 + Dec 2026 swarm integration summary, and cross-platform setup & verification instructions.
 2. `project_files/CLAIMS.md` — ground-truth manifest of all 38 manuscript claims (`0` open `TODO` rows), Lean 4 modules, and backing JSON checkpoints.
 3. `WHAT_WE_LEARNED.md` — consolidated results (`[VERIFIED ON DISK]` vs. `[NOTES ONLY]`), remaining open research problems, and method lessons.
-4. `project_files/AGENT_REFLECTION.md` — two-part candid process postmortem (Part I: Aug 9, 2026 initial draft; Part II: Nov 21–30, 2026 Phases 1–4, whitelist toolkit, and referee-grade proof & Lean 4 overhaul).
+4. `project_files/AGENT_REFLECTION.md` — candid process postmortem (Part I: Aug 9, 2026 initial draft; Part II: Nov 21–30, 2026 Phases 1–4, whitelist toolkit, proof & Lean 4 overhaul, and Dec 1–3 swarm updates).
 
 ## Current Manuscript & Three-Layer Verification Stack
 - **Manuscript (`project_files/slcodes.tex`):** Author `Farzaneh Khajouei`; contains 22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 4 tables, and 30 complete self-contained `\begin{proof}...\end{proof}` environments (`0` `[Proof sketch]` blocks).
@@ -19,7 +19,7 @@ This file provides workspace-level instructions automatically loaded by agents a
 
 ## Historical Errata Guardrails (Fixed in `slcodes.tex` — Never Re-Introduce)
 - Do **not** propagate `d_L ≥ 2t+3` for `t ≥ 2` (true tight threshold is `4t+1`, Theorem 6; `2t+3` matches only at `t = 1`).
-- Do **not** cite `α(ball) = 6` or `+50%` at `q=4, n=5, t=1` (double-certified exact DNA optima are `α_ball = 16` unconstrained [`4.00×` over `A_CF = 4`], `13 < 15` for `h ≤ 2`, and `12 < 13` for `h ≤ 2`, GC `40–60%`).
+- Do **not** cite `α(ball) = 6` or `+50%` at `q=4, n=5, t=1` (certified exact DNA optima are `A_CF = 4 < α_ball = 16 < α_SL = 17` unconstrained [`4.00×`], `4 < 13 < 15` for `h ≤ 2`, and `4 < 12 < 13` for `h ≤ 2`, GC `40–60%`).
 - Do **not** derive constrained capacity from naive run-merge packing `|S_q(n-1, 2h)| / ⌈n/h⌉` (exponential spectral gap `λ_{q,2h} > λ_{q,h}`, Proposition 2, plus `(q, h) = (2, 1)` degeneracy); use safe deletions `D_t(x) ∩ S_q(n-t, h)` and Parry constant `C*_{q,h} = (q - 1 - p_h)^{-1}` (Theorems 17–19).
 - Do **not** use fixed-`M` equal-length periodic suffixes `(A·B)^M·A` for binary `h = 2` constant-suffix lifting at large `t` (fails self-shift at `m = 3·4^{M-1}, g = 3`; use the dyadic halving-block suffix of Theorem 15).
 - Anything tagged `[NOTES ONLY]` in `WHAT_WE_LEARNED.md` (`framecodes` v0.1.0) is **not** in this archive and must be derived and verified from scratch before citing.

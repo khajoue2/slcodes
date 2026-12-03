@@ -55,14 +55,14 @@ python src/test_whitelist_audit.py
   4. **Hawkins et al. (PNAS 2018) published lists (`P6(a)` RESOLVED):** Audited all 42 official `hawkjo/freebarcodes` lists (187,888 barcodes; 38 lists verified 100% exact across 1,781,477,196 pairs + 4 huge $t=2$ lists across 1,387,285 pairs): **0 fixed-window and 0 full-read collisions** (`HAWKINS_AUDIT_REPORT.md`, `result_hawkins_audit.json`).
   5. **General-$t$ constrained Levenshtein capacity, D-VT audit, & $q$-ary small-$n$ barrier (`THEORY_CONSTRAINED_PROOFS.md`, `THEORY_LEVENSHTEIN_EXTENSIONS.md`, `swarm_2026-12-01/qary_gap/`):** Fixed exponential spectral gap and $(2,1)$ degeneracy via safe deletions; proved sharp distance-3 safe $t$-deletion LB, **exact general-$t$ constrained $t$-deletion LP limit** $t!\,(C^*_{q,h})^t = t!/(q-1-p_h)^t$ (26 exact $t=2$ LPs), sharp constrained GV & Shearer $\Omega(\ln n)$ LBs, $2\times$ binary VT improvement ($1.382\times$ at $h=2$), audited D-VT coset uniformity (`1.000073` at $(4,2,12)$), triple-certified exact $A_3(2..5)=3,5,11,24$ and $A_4(2..4)=4,8,24$, and proved the $q\ge 3$ sum-class partition barrier & chromatic separation ($12 \le \chi(G_3(5)) \le 15$).
   6. **Script hygiene:** All scripts in `project_files/` and `new_checks_2026-11-21/` are import-safe (`if __name__ == "__main__":`) and pure Python 3.12 stdlib.
-- **Build status:** All 7 Lean 4.36.0 modules in `lean_proofs/` compile cleanly with zero `sorry` (`leanprover/lean4:v4.36.0` pinned in `lean_proofs/lean-toolchain`). In `project_files/slcodes.tex`, the author name (`Farzaneh Khajouei`), all 30 complete self-contained proofs, and all December 2026 refereed swarm & design updates are integrated.
+- **Build status:** All 7 Lean 4.36.0 modules in `lean_proofs/` compile cleanly with zero `sorry` (`leanprover/lean4:v4.36.0` pinned in `lean_proofs/lean-toolchain`). `project_files/slcodes.tex` and the compiled `project_files/slcodes.pdf` (42 pages, zero TeX errors) reflect all 30 complete self-contained proofs and all December 2026 refereed swarm & design updates.
 - **Historical absent files (no longer needed for any manuscript claim):** `del_lp.py`, `strengthen.py`, `milp10.log` (all Table 2 LP values, $\mathrm{OPT}(10,2)=16$, and Cholesky SDPs are now fully self-contained and certified on disk in `result_deep_bounds.json` and `result_open_problems.json`); `framecodes` v0.1.0 and `RESEARCH_NOTES_construction.md` (not part of the `slcodes.tex` manuscript).
 
 ## Transferring to a New Computer — Setup & Verification Guide
 
 ### 1. What to Copy
-- Copy this entire folder (`slcodes_project_archive_2026-11-21/`) as-is, **including hidden dotfiles** (`.agents/` and `.gitignore`) so all 8 agent skills and Git rules transfer intact.
-- **Zero external state lies outside this folder:** all 10 JSON checkpoints, cached public barcode whitelists (`data/whitelist_cache/`), Hawkins lists (`new_checks_2026-11-21/hawkins_lists/`), Python scripts, Lean proofs, and LaTeX source are self-contained inside this directory.
+- Clone or copy this repository (`slcodes/`), **including hidden dotfiles** (`.agents/`, `.claude/`, and `.gitignore`) so all 9 domain skills, 4 subagent definitions, and Git ignore rules transfer intact. (Note: local `reference_papers/` PDFs are intentionally gitignored and must be copied separately if needed.)
+- **Zero external state lies outside this folder:** all JSON checkpoints, cached public barcode whitelists (`data/whitelist_cache/`), Hawkins lists (`new_checks_2026-11-21/hawkins_lists/`), Python/C certifiers, Lean proofs, and LaTeX source are self-contained inside this directory.
 
 ### 2. Instant Sanity Check (Python 3.12+ Stdlib Only — Zero `pip install`)
 ```bash
@@ -96,10 +96,11 @@ done
 cd ..
 ```
 
-### 5. Recommended First Step on the New Machine: Initialize Git
+### 5. Git Setup & Agent Integration
+This workspace is already a Git repository on `main` (with `.gitignore` keeping `reference_papers/` and third-party PDFs untracked while tracking `project_files/slcodes.pdf`). If exporting a fresh copy:
 ```bash
 git init
 git add .
-git commit -m "Baseline verified slcodes workspace (Nov 30, 2026)"
+git commit -m "Baseline verified slcodes workspace (Dec 3, 2026)"
 ```
-Opening this folder in Antigravity (or another agentic IDE) will automatically load `AGENTS.md` and all 8 domain skills in `.agents/skills/`.
+Opening this folder in Antigravity or Claude Code will automatically load `AGENTS.md` / `CLAUDE.md` and all 9 domain skills in `.agents/skills/`.

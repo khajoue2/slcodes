@@ -43,27 +43,31 @@ _(Note: `lean` 4.36.0 compiles all 7 zero-`sorry` modules in `lean_proofs/` and 
 3. **Optional future extensions:** Exact $\alpha_{\mathrm{SL}}(2,10,1) \in [27, 43]$ and exact $\alpha_{\mathrm{ball}}$ at $q=4, n \ge 6$ ($[44, 62]$ unc., $[37, 54]$ $h\le 2$); classical open $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
 
 ## File inventory (on disk)
-- `project_files/slcodes.tex` — updated manuscript (Nov 30, 2026, author `Farzaneh Khajouei`, 30 complete self-contained proofs); `slcodes.pdf` — Aug 10 build (rebuild via two `pdflatex` passes; see `README.md`)
-- `project_files/CLAIMS.md`, `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, `AGENT_REFLECTION.md` (two-part: Aug 9 + Nov 21–30)
+- `project_files/slcodes.tex` — updated manuscript (Dec 3, 2026, author `Farzaneh Khajouei`, 30 complete self-contained proofs); `project_files/slcodes.pdf` — clean Dec 3, 2026 build (`42` pages, `0` errors)
+- `project_files/CLAIMS.md` (38 rows, 0 `TODO`s), `PROGRESS.md`, `THEORETICAL_PROBLEMS.md`, `AGENT_REFLECTION.md`
 - `project_files/slcode.py`, `verify_sl.py`, `verify_fullread.py`, `route2d.py`, `audit_free.py` — all import-safe (`if __name__ == "__main__":`) and self-contained
 - `new_checks_2026-11-21/`:
   - Reports: `DRIFT_AUDIT.md`, `THEORY_CHANNEL_PROOFS.md`, `THEORY_CONSTRAINED_PROOFS.md`, `THEORY_ASYMPTOTICS.md`, `THEORY_WINDOWED_BOUNDS.md`, `THEORY_LEVENSHTEIN_EXTENSIONS.md`, `SOLVER_REPORT.md`, `DEEP_SOLVER_REPORT.md`, `OPEN_PROBLEMS_SOLVER_REPORT.md`, `LIT_AND_AUDIT_REPORT.md`, `HAWKINS_AUDIT_REPORT.md`
   - Scripts + 10 JSON checkpoints: `verify_channel_theorems.py`, `verify_constrained_bounds.py`, `verify_asymptotics_and_constructions.py`, `verify_windowed_bounds.py`, `verify_levenshtein_extensions.py`, `solve_optima.py`, `solve_deep_bounds.py`, `solve_open_problems.py`, `audit_literature_and_barcodes.py`, `audit_hawkins_published.py`, `check_n5_ball_code.py`, `check_workspace_consistency.py` (+ matching `result_*.json` checkpoints and `hawkins_lists/`)
+  - Refereed Dec 2026 swarm (`swarm_2026-12-01/`): `sl_n5/`, `binary_n10/`, `ball_n6/`, `qary_gap/`, `lit_synthesis/`, `referee/`
+- `src/` & `results/` — production `whitelist_audit` CLI (`src/whitelist_cli.py`, optional GPU/NumPy `accel.py`, `src/test_whitelist_audit.py`), design-rule & candidate tools (`src/verify_design_rules.py`, `src/design_capacity_gpu.py`), and JSON/TSV checkpoints (`results/whitelist_audits/`, `results/whitelist_audits_gpu/`, `results/design_candidates_2026-12-01/`)
 - `lean_proofs/` — 7 standalone pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean`; zero `sorry`)
 
 ## Repro
-```powershell
-python new_checks_2026-11-21/verify_channel_theorems.py
-python new_checks_2026-11-21/verify_constrained_bounds.py
-python new_checks_2026-11-21/verify_asymptotics_and_constructions.py
-python new_checks_2026-11-21/verify_windowed_bounds.py
-python new_checks_2026-11-21/verify_levenshtein_extensions.py
-python new_checks_2026-11-21/solve_optima.py
-python new_checks_2026-11-21/solve_deep_bounds.py
-python new_checks_2026-11-21/solve_open_problems.py
-python new_checks_2026-11-21/audit_literature_and_barcodes.py
-python new_checks_2026-11-21/audit_hawkins_published.py
-python new_checks_2026-11-21/check_workspace_consistency.py
-# On a TeX-equipped machine:
-# cd project_files; pdflatex slcodes.tex; pdflatex slcodes.tex
+```bash
+python3 new_checks_2026-11-21/verify_channel_theorems.py
+python3 new_checks_2026-11-21/verify_constrained_bounds.py
+python3 new_checks_2026-11-21/verify_asymptotics_and_constructions.py
+python3 new_checks_2026-11-21/verify_windowed_bounds.py
+python3 new_checks_2026-11-21/verify_levenshtein_extensions.py
+python3 new_checks_2026-11-21/solve_optima.py
+python3 new_checks_2026-11-21/solve_deep_bounds.py
+python3 new_checks_2026-11-21/solve_open_problems.py
+python3 new_checks_2026-11-21/audit_literature_and_barcodes.py
+python3 new_checks_2026-11-21/audit_hawkins_published.py
+python3 new_checks_2026-11-21/check_workspace_consistency.py
+python3 src/test_whitelist_audit.py
+python3 src/verify_design_rules.py
+# Rebuild PDF:
+# cd project_files && pdflatex -interaction=nonstopmode slcodes.tex && pdflatex -interaction=nonstopmode slcodes.tex
 ```

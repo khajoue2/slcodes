@@ -22,7 +22,7 @@ description: >-
 - Remove stale hedges (e.g., "we will compare with X before submission") only after the corresponding audit is actually completed.
 
 ## 3. Automated Parity Gatekeeper & Build Verification
-1. Always run `python new_checks_2026-11-21/check_workspace_consistency.py` first (`ALL_OK = True` verifies 53 labels, 23 bibitems, 184 JSON-to-table parity checks, banned stale-claim regexes, 37 `CLAIMS.md` rows, and 18 Python modules).
+1. Always run `python3 new_checks_2026-11-21/check_workspace_consistency.py` first (`ALL_OK = True` verifies 54 labels, 37 bibitems, 205 JSON-to-table parity checks, banned stale-claim regexes, 38 `CLAIMS.md` rows, and 18 Python modules).
 2. When `pdflatex` is available (ensure `slcodes.pdf` is not open/locked in a PDF viewer):
    - Run `pdflatex` **twice** in non-stop mode so references and citations resolve:
      ```powershell
