@@ -1,0 +1,10 @@
+launch 20 pool 124757 nodes 18092872200 sec 24.1 rate_M/s 749.9
+launch 40 pool 327208 nodes 133883541833 sec 155.2 rate_M/s 862.8
+launch 60 pool 94009 nodes 228780278278 sec 257.8 rate_M/s 887.6
+launch 80 pool 29993 nodes 256064893750 sec 300.1 rate_M/s 853.2
+launch 100 pool 138564 nodes 261009540541 sec 309.6 rate_M/s 843.1
+launch 120 pool 35224 nodes 262600921169 sec 312.1 rate_M/s 841.3
+launch 140 pool 3240 nodes 262858579721 sec 312.7 rate_M/s 840.6
+launch 160 pool 9 nodes 262875299272 sec 312.9 rate_M/s 840.1
+launch 164 pool 0 nodes 262875330447 sec 312.9 rate_M/s 840.1
+{"graph": "ball", "n": 10, "T": 27, "need0": 14, "exists_code_of_size_T": false, "complete": true, "time_limit_hit": false, "total_nodes": 262875330447, "launches": 164, "pending_nodes_left": 0, "solution": null, "device": "GPU (cupy RawKernel)", "threads": 32768, "elapsed_seconds": 312.92}

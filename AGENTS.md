@@ -4,7 +4,7 @@ This file provides workspace-level instructions automatically loaded by agents a
 
 ## Orientation (Read First)
 1. `README.md` — workspace map, `whitelist_audit` CLI quickstart, Phase 1–4 + proof-overhaul summary, and cross-platform **New Computer Setup & Verification** instructions.
-2. `project_files/CLAIMS.md` — ground-truth manifest of all 37 manuscript claims, epistemic statuses (`0` open `TODO` rows), Lean 4 modules, and backing JSON checkpoints.
+2. `project_files/CLAIMS.md` — ground-truth manifest of all 38 manuscript claims (`0` open `TODO` rows), Lean 4 modules, and backing JSON checkpoints.
 3. `WHAT_WE_LEARNED.md` — consolidated results (`[VERIFIED ON DISK]` vs. `[NOTES ONLY]`), remaining open research problems, and method lessons.
 4. `project_files/AGENT_REFLECTION.md` — two-part candid process postmortem (Part I: Aug 9, 2026 initial draft; Part II: Nov 21–30, 2026 Phases 1–4, whitelist toolkit, and referee-grade proof & Lean 4 overhaul).
 
@@ -12,7 +12,7 @@ This file provides workspace-level instructions automatically loaded by agents a
 - **Manuscript (`project_files/slcodes.tex`):** Author `Farzaneh Khajouei`; contains 22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 4 tables, and 30 complete self-contained `\begin{proof}...\end{proof}` environments (`0` `[Proof sketch]` blocks).
   - *PDF rebuild note:* Close any PDF viewer holding a file lock on `project_files/slcodes.pdf`, remove any temporary `project_files/slcodes_new.*` artifacts, and run `pdflatex -interaction=nonstopmode slcodes.tex` **twice**, checking the second `slcodes.log` for zero `undefined`, `multiply`, or `!` errors.
 - **Python 3.12 verification, solvers, & consistency gatekeeper (zero third-party `pip` dependencies):**
-  - Always run `python new_checks_2026-11-21/check_workspace_consistency.py` after editing `slcodes.tex` or `CLAIMS.md` (`ALL_OK = True` checks static LaTeX balance, 53 labels, 23 bibitems, 184 JSON-to-table parity checks across all 10 `result_*.json` checkpoints, stale-claim regexes, 37 `CLAIMS.md` rows, and import-safety of all 18 Python scripts).
+  - Always run `python3 new_checks_2026-11-21/check_workspace_consistency.py` after editing `slcodes.tex` or `CLAIMS.md` (`ALL_OK = True` checks static LaTeX balance, 54 labels, 37 bibitems, 205 JSON-to-table parity checks across all 10 `result_*.json` + refereed `swarm_2026-12-01/` + `results/` checkpoints, stale-claim regexes, 38 `CLAIMS.md` rows, and import-safety of all 18 Python scripts).
   - Production commercial barcode whitelist auditor & minimal-churn repair CLI: `src/whitelist_cli.py` and `src/whitelist_audit/` (self-test: `python src/test_whitelist_audit.py`).
 - **Lean 4 formalization (`lean_proofs/`):**
   - Seven standalone zero-`sorry` pure Lean 4.36.0 Core modules (`WindowedChannel.lean`, `EditDistance.lean`, `CounterexampleAndTightness.lean`, `Necessity.lean`, `ConstrainedIndels.lean`, `ChannelCriteria.lean`, `LiftingAndSafeDel.lean` — 4,743 lines, 190 `theorem`/`lemma` declarations, zero Mathlib download needed). Toolchain pinned in `lean_proofs/lean-toolchain` (`leanprover/lean4:v4.36.0`).

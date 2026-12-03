@@ -1,0 +1,203 @@
+{
+  "workstream": "ball_n6",
+  "problem": {
+    "q": 4,
+    "n": 6,
+    "t": 1,
+    "alphabet": "ACGT",
+    "channel": "fixed-window read ball B_1(w)"
+  },
+  "referee_date": "2026-12-02",
+  "verdict_summary": {
+    "unconstrained": {
+      "prior_interval": [44, 67],
+      "refereed_interval": [44, 62],
+      "lower_bound": 44,
+      "lower_bound_codebook_verdict": "CERTIFIED",
+      "lower_bound_optimality_tag": "BEST-FOUND",
+      "lower_bound_file": "ball_n6/code_lb_unc.json",
+      "upper_bound": 62,
+      "upper_bound_exact_rational": "263015269/4194304",
+      "upper_bound_float": 62.70772671699524,
+      "upper_bound_verdict": "CERTIFIED",
+      "upper_bound_file": "ball_n6/theta_runs/cert_thetap_unc.json",
+      "interval_verdict": "BEST-FOUND (LB 44 certified valid; UB 62 certified by Schrijver theta' SDP; exact alpha open in [44, 62])"
+    },
+    "h_le_2": {
+      "prior_interval": [36, 59],
+      "refereed_interval": [37, 54],
+      "lower_bound": 37,
+      "lower_bound_codebook_verdict": "CERTIFIED",
+      "lower_bound_optimality_tag": "BEST-FOUND",
+      "lower_bound_file": "ball_n6/runs/code_h2_37.json",
+      "upper_bound": 54,
+      "upper_bound_exact_rational": "458418297/8388608",
+      "upper_bound_float": 54.647719502449036,
+      "upper_bound_verdict": "CERTIFIED",
+      "upper_bound_file": "ball_n6/theta_runs/cert_thetap_h2.json",
+      "interval_verdict": "BEST-FOUND (LB 37 certified valid, +1 over prior 36; UB 54 certified by Schrijver theta' SDP; exact alpha open in [37, 54])"
+    },
+    "conditional_theta_logs": {
+      "thetac_unc_M62": {
+        "file": "ball_n6/theta_runs/thetac_unc_M62.log",
+        "target_M": 62,
+        "status": "STALLED_NO_IMPROVEMENT",
+        "last_logged_iteration": "r5 it=500 (7686 cuts)",
+        "last_dual_y0": 62.454425,
+        "last_valid_bound": 62.723724,
+        "certificate_written": false
+      },
+      "thetac_h2_M54": {
+        "file": "ball_n6/theta_runs/thetac_h2_M54.log",
+        "target_M": 54,
+        "status": "FAILED_NO_IMPROVEMENT",
+        "final_cuts": 3804,
+        "final_1_plus_D_over_S": 54.50949305,
+        "success": false,
+        "certificate_written": false
+      }
+    }
+  },
+  "independent_verification": {
+    "layer1_pure_stdlib": {
+      "script": "referee/ball_n6/verify_ball_n6_theta.py",
+      "output_file": "referee/ball_n6/stdlib_verification_output.json",
+      "interpreter": "python3 (Python 3.12 stdlib only, zero third-party deps, zero code shared with ball_n6/)",
+      "elapsed_seconds": 7.04,
+      "primitives_cross_check": {
+        "words_checked": 4096,
+        "mismatches_vs_slcode": 0,
+        "mismatches_vs_slcodes_lib": 0,
+        "mismatches_max_run": 0
+      },
+      "symmetries": {
+        "s4_automorphisms_verified": "24/24",
+        "reversal_is_automorphism": false,
+        "reversal_witness": {
+          "u": "AAAAAC",
+          "v": "AAAGGA",
+          "conflict_uv": true,
+          "conflict_rev_uv": false
+        }
+      },
+      "s4_wedderburn_decomposition": {
+        "method": "Explicit rational W_lambda-orthogonal irreps (Hadamard integer orthogonal for std/std_sign; diag(2,6)-orthogonal on pairings for two)",
+        "homomorphism_and_W_orthogonality_exact": true,
+        "matrix_unit_576_products_exact": true,
+        "partition_of_unity_exact": true
+      },
+      "codebooks": {
+        "unconstrained_44": {
+          "size": 44,
+          "distinct": true,
+          "all_length_6_ACGT": true,
+          "max_run_observed": 6,
+          "pairs_checked": 946,
+          "collisions": 0,
+          "sum_ball_sizes_equals_union": "1832 == 1832",
+          "slcodes_lib_valid": true
+        },
+        "h_le_2_37": {
+          "size": 37,
+          "distinct": true,
+          "all_length_6_ACGT": true,
+          "max_run_observed": 2,
+          "pairs_checked": 666,
+          "collisions": 0,
+          "sum_ball_sizes_equals_union": "1674 == 1674",
+          "slcodes_lib_valid": true
+        },
+        "h_le_2_36_prior": {
+          "size": 36,
+          "distinct": true,
+          "max_run_observed": 2,
+          "pairs_checked": 630,
+          "collisions": 0,
+          "sum_ball_sizes_equals_union": "1620 == 1620",
+          "slcodes_lib_valid": true
+        }
+      },
+      "certificates_exact_integer_psd": {
+        "unconstrained": {
+          "N": 4096,
+          "orbits": 187,
+          "undirected_edges": 1246734,
+          "undirected_nonedges": 7139826,
+          "rep_pairs_checked": 765765,
+          "inconsistent_orbit_entries": 0,
+          "symmetry_violations": 0,
+          "nonedge_violations": 0,
+          "min_A_on_nonedge_exact": "1/1",
+          "scale": 16777216,
+          "D": 1035283860,
+          "block_sizes": {"triv": 187, "sign": 155, "two": 341, "std": 528, "std_sign": 496},
+          "sum_dim_times_block_size": 4096,
+          "cholesky_rounding_kbits": 32,
+          "min_block_safety_ratio_delta_over_res": 11248700.99,
+          "max_block_res_over_4k": 0.0029130474745892236,
+          "M_lam_min_certified_exact_lb": 2730.6665428578744,
+          "all_blocks_psd_exact": true
+        },
+        "h_le_2": {
+          "N": 3276,
+          "orbits": 143,
+          "undirected_edges": 939006,
+          "undirected_nonedges": 4425444,
+          "rep_pairs_checked": 468325,
+          "inconsistent_orbit_entries": 0,
+          "symmetry_violations": 0,
+          "nonedge_violations": 0,
+          "min_A_on_nonedge_exact": "1/1",
+          "scale": 16777216,
+          "D": 900059378,
+          "block_sizes": {"triv": 143, "sign": 130, "two": 273, "std": 416, "std_sign": 403},
+          "sum_dim_times_block_size": 3276,
+          "cholesky_rounding_kbits": 32,
+          "min_block_safety_ratio_delta_over_res": 15247779.25,
+          "max_block_res_over_4k": 0.0020743994440386064,
+          "M_lam_min_certified_exact_lb": 5461.332975160957,
+          "all_blocks_psd_exact": true
+        }
+      },
+      "negative_controls": {
+        "tampered_D_minus_20000_rejected": true,
+        "tampered_nonedge_plus_1_rejected": true
+      }
+    },
+    "layer2_full_matrix_cross_check": {
+      "script": "referee/ball_n6/verify_full_matrix.py",
+      "output_file": "referee/ball_n6/full_matrix_cross_check_output.json",
+      "interpreter": ".venv/bin/python (NumPy/SciPy, ZERO symmetry reduction for PSD)",
+      "elapsed_seconds": 44.87,
+      "unconstrained": {
+        "matrix_shape": [4096, 4096],
+        "entries_checked": 16777216,
+        "nonedge_violations": 0,
+        "max_M_on_nonedge": -16777216,
+        "cholesky_shift_delta": 16000,
+        "empirical_fro_residual": 3.302615179840821e-05,
+        "rigorous_higham_fro_ub": 0.5275736831919139,
+        "M_lam_min_rigorous_lb": 15999.472426316808,
+        "M_lam_min_eigvalsh": 16778.160021812964,
+        "M_lam_max_eigvalsh": 54133578766.51876,
+        "safety_ratio_delta_over_higham_ub": 30327.52,
+        "ok": true
+      },
+      "h_le_2": {
+        "matrix_shape": [3276, 3276],
+        "entries_checked": 10732176,
+        "nonedge_violations": 0,
+        "max_M_on_nonedge": -16777216,
+        "cholesky_shift_delta": 16000,
+        "empirical_fro_residual": 2.1328504095891545e-05,
+        "rigorous_higham_fro_ub": 0.3391671743373804,
+        "M_lam_min_rigorous_lb": 15999.660832825663,
+        "M_lam_min_eigvalsh": 16778.17983812123,
+        "M_lam_max_eigvalsh": 40362095695.669685,
+        "safety_ratio_delta_over_higham_ub": 47174.38,
+        "ok": true
+      }
+    }
+  },
+  "ALL_OK": true
+}

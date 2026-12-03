@@ -1,0 +1,16 @@
+{
+ "graph": "ball",
+ "n": 10,
+ "T": 30,
+ "need0": 15,
+ "exists_code_of_size_T": false,
+ "complete": true,
+ "time_limit_hit": false,
+ "total_nodes": 7169441545,
+ "launches": 119,
+ "pending_nodes_left": 0,
+ "solution": null,
+ "device": "GPU (cupy RawKernel)",
+ "threads": 32768,
+ "elapsed_seconds": 11.55
+}

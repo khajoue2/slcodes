@@ -25,6 +25,7 @@ project_files/pass2.stdout.txt
 *.olean
 *.ilean
 *.c
+!new_checks_2026-11-21/swarm_2026-12-01/referee/binary_n10/*.c
 *.trace
 
 # Local reference papers (keep out of public repo; keep project_files/slcodes.pdf tracked)
@@ -39,6 +40,7 @@ Thumbs.db
 Desktop.ini
 *.swp
 *~
+*:Zone.Identifier
 
 # Optional GPU/NumPy virtualenv (not required by the stdlib verification path)
 .venv/

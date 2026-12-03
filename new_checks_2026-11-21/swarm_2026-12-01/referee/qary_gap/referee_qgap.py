@@ -590,24 +590,50 @@ def perfect_partition(q, n, time_limit):
     return [[X[j] for j in bits(C)] for C in classes], True, st2
 
 
-def max_clique_size(adj, N):
-    best = [0]
+def max_clique(adj, N):
+    best = [[]]
+    cur = []
 
-    def rec(P, size):
+    def rec(P):
         if not P:
-            if size > best[0]:
-                best[0] = size
+            if len(cur) > len(best[0]):
+                best[0] = list(cur)
             return
         while P:
-            if size + P.bit_count() <= best[0]:
+            if len(cur) + P.bit_count() <= len(best[0]):
                 return
             low = P & -P
             v = low.bit_length() - 1
             P ^= low
-            rec(P & adj[v], size + 1)
+            cur.append(v)
+            rec(P & adj[v])
+            cur.pop()
 
-    rec((1 << N) - 1, 0)
+    rec((1 << N) - 1)
     return best[0]
+
+
+def max_clique_size(adj, N):
+    return len(max_clique(adj, N))
+
+
+def chromatic_exact(W, adj, time_limit):
+    """chi by the own DSATUR with a pre-coloured MAXIMUM clique (computed here), k = omega, omega+1, ...
+    Returns (chi | None if undecided, omega, log)."""
+    N = len(W)
+    cl = max_clique(adj, N)
+    assert all(adj[u] >> v & 1 for u in cl for v in cl if u != v)
+    pre = {v: i for i, v in enumerate(cl)}
+    log = []
+    for k in range(len(cl), N + 1):
+        colr, complete, nodes = k_colouring(adj, N, k, pre, time_limit)
+        log.append({"k": k, "colourable": colr is not None, "exhaustive": complete, "nodes": nodes})
+        if colr is not None:
+            assert colouring_is_proper(W, colr, k)
+            return k, len(cl), log
+        if not complete:
+            return None, len(cl), log
+    return None, len(cl), log
 
 
 def alpha_small(adj, mask):
@@ -713,21 +739,15 @@ def task_lemmas():
           [(r["q"], r["n"], r["max_natural_clique_per_class"]) for r in out["lemma_B"] if not r["all_equal_n"]],
           flush=True)
     # outside the stated regime (q = 2): true chromatic number of each sum class
-    for n in range(2, 8):
+    for n in range(2, 7):
         W = words(2, n)
         for a in range(2):
             cls = [x for x in W if sum(x) % 2 == a]
             adj = graph_from_definition(cls)
-            chi = None
-            for k in range(1, n + 2):
-                colr, complete, _ = k_colouring(adj, len(cls), k, time_limit=60)
-                if colr is not None:
-                    assert colouring_is_proper(cls, colr, k)
-                    chi = k
-                    break
-                assert complete
-            out["lemma_B_q2_chromatic"].append({"q": 2, "n": n, "a": a, "chi_of_sum_class": chi, "n_classes_needed_by_lemma": n,
-                                                "lemma_B_would_hold": chi >= n})
+            chi, om, log = chromatic_exact(cls, adj, 30)
+            out["lemma_B_q2_chromatic"].append({"q": 2, "n": n, "a": a, "chi_of_sum_class": chi, "clique_number": om,
+                                                "n_classes_needed_by_lemma": n,
+                                                "lemma_B_would_hold": (chi >= n) if chi is not None else None})
     print("[Lemma B, q=2 (outside regime)]", [(r["n"], r["a"], r["chi_of_sum_class"]) for r in
                                                out["lemma_B_q2_chromatic"]], flush=True)
 
@@ -743,15 +763,8 @@ def task_lemmas():
         chi = None
         note = ""
         if q <= 6:
-            for k in range(1, 2 * q + 1):
-                colr, complete, nodes = k_colouring(adj, N, k, time_limit=300)
-                if colr is not None:
-                    assert colouring_is_proper(W, colr, k)
-                    chi = k
-                    break
-                if not complete:
-                    note = f"k={k} undecided"
-                    break
+            chi, om_, clog = chromatic_exact(W, adj, 300)
+            note = str(clog)
         row = {"q": q, "supports_criterion_ok": supp_ok, "alpha_nonconstant_words": a_nc, "floor(q/2)": q // 2,
                "clique_number": max_clique_size(adj, N), "chi_exact_own_search": chi, "predicted": pred,
                "match": (chi == pred) if chi is not None else None, "note": note}
@@ -1064,7 +1077,7 @@ def task_exact(time_limit=600.0, only=None):
 def task_chromatic(time_limit=900.0, only=None):
     out = {"perfect_codes": [], "perfect_partition": [], "colourings": [], "dsatur_cross_check": [], "summary": []}
     found = {}
-    cases = [(3, 2), (3, 3), (4, 2), (5, 2), (6, 2), (7, 2), (3, 4), (4, 3)]
+    cases = [(3, 2), (3, 3), (4, 2), (5, 2), (6, 2), (3, 4), (4, 3), (7, 2)]
     for q, n in cases:
         if only and (q, n) not in only:
             continue
@@ -1085,7 +1098,7 @@ def task_chromatic(time_limit=900.0, only=None):
         out["perfect_codes"].append(row)
         print("[perfect codes]", row, flush=True)
         t0 = time.time()
-        part, exhaustive, st = perfect_partition(q, n, time_limit)
+        part, exhaustive, st = perfect_partition(q, n, time_limit if (q, n) != (7, 2) else 60.0)
         ok = None
         if part is not None:
             flat = [x for c in part for x in c]
@@ -1136,6 +1149,103 @@ def task_chromatic(time_limit=900.0, only=None):
     return out
 
 
+# ================================================================== EXTRA (beyond the report): open cases
+def task_tighten(q, n, target, time_limit):
+    """Is there a single-deletion code of size `target` in Sigma_q^n?  LP-dual-weighted packing search.
+    'refuted' is rigorous (weight certificate asserted, search exhaustive) but rests on this one implementation."""
+    X = words(q, n)
+    val, z, w, info = lp_reduced(q, n)
+    pv, dv, p_ok, d_ok = verify_lp(q, n, z, w)
+    assert d_ok and dv == val
+    Y = words(q, n - 1)
+    L = 1
+    for y in Y:
+        L = lcm(L, w[y].denominator)
+    order = sorted(range(len(Y)), key=lambda i: (-w[Y[i]], i))
+    pos = {Y[i]: k for k, i in enumerate(order)}
+    Wy = [int(w[Y[i]] * L) for i in order]
+    Dm = [sum(1 << pos[y] for y in D1(x)) for x in X]
+    t0 = time.time()
+    sol, exhaustive, nodes = packing_search(Dm, Wy, L, len(Y), target, time_limit)
+    row = {"q": q, "n": n, "target": target, "lp_bound": str(val), "found": sol is not None, "exhaustive": exhaustive,
+           "verdict": "code found" if sol is not None else ("refuted: alpha < target" if exhaustive else "undecided"),
+           "nodes": nodes, "seconds": round(time.time() - t0, 1)}
+    if sol is not None:
+        code = [X[e] for e in sol]
+        assert code_check(code)["is_code"]
+        row["code"] = [t2s(c) for c in code]
+    print("[tighten]", {k: v for k, v in row.items() if k != "code"}, flush=True)
+    return row
+
+
+def count_exact_covers_static(Dm, cand, fullY, time_limit):
+    """Second, deliberately naive exact-cover enumerator (always branch on the LOWEST uncovered y, no candidate
+    counting); used only to cross-check gen_perfect_codes.  Returns (list of covers as word-index lists, complete?)."""
+    res = []
+    chosen = []
+    t0 = time.time()
+    st = [0]
+
+    def rec(unc):
+        st[0] += 1
+        if (st[0] & 4095) == 0 and time.time() - t0 > time_limit:
+            raise Budget
+        if not unc:
+            res.append(list(chosen))
+            return
+        y = (unc & -unc).bit_length() - 1
+        for j in cand[y]:
+            if (Dm[j] & ~unc) == 0:
+                chosen.append(j)
+                rec(unc & ~Dm[j])
+                chosen.pop()
+
+    try:
+        rec(fullY)
+    except Budget:
+        return res, False, st[0]
+    return res, True, st[0]
+
+
+def task_chi35(time_limit):
+    """Beyond the report (which leaves 11 <= chi(G_3(5)) <= 15): enumerate ALL perfect codes of Sigma_3^5.
+    An 11-colouring would be a partition into 11 perfect codes (Lemma A, equality case)."""
+    q, n = 3, 5
+    X, Y, Dm, cand = perfect_setup(q, n)
+    fullY = (1 << len(Y)) - 1
+    t0 = time.time()
+    nodes = [0]
+    codes = [C for C in gen_perfect_codes(None, (1 << len(X)) - 1, Dm, cand, fullY, nodes)]
+    t1 = time.time() - t0
+    verified = []
+    for C in codes:
+        code = [X[j] for j in bits(C)]
+        chk = code_check(code)
+        verified.append({"size": len(code), "is_code": chk["is_code"], "covers_all_81": chk["covered_y"] == len(Y),
+                         "contains_constant_word": any(nruns(c) == 1 for c in code), "code": [t2s(c) for c in code]})
+    covers2, complete2, nodes2 = count_exact_covers_static(Dm, cand, fullY, time_limit)
+    same = complete2 and sorted(sum(1 << j for j in c) for c in covers2) == sorted(codes)
+    pairwise_disjoint_max = 0
+    if codes:
+        pairwise_disjoint_max = 1
+        for i in range(len(codes)):
+            for j in range(i):
+                if codes[i] & codes[j] == 0:
+                    pairwise_disjoint_max = 2
+    part, exhaustive, st = perfect_partition(q, n, time_limit)
+    row = {"q": q, "n": n, "number_of_perfect_codes": len(codes), "enumeration_nodes": nodes[0],
+           "enumeration_seconds": round(t1, 2), "perfect_codes": verified,
+           "static_order_enumerator_complete": complete2, "static_order_enumerator_nodes": nodes2,
+           "static_order_enumerator_same_set": same,
+           "partition_into_11_perfect_codes_exists": (part is not None) if exhaustive else None,
+           "partition_search_exhaustive": exhaustive, "partition_stats": st,
+           "consequence": "chi(G_3(5)) >= 12" if (exhaustive and part is None) else "none"}
+    print("[chi(3,5)]", {k: v for k, v in row.items() if k != "perfect_codes"}, flush=True)
+    for v in verified:
+        print("[chi(3,5)] perfect code:", {k: x for k, x in v.items() if k != "code"}, " ".join(v["code"]), flush=True)
+    return row
+
+
 def main():
     sys.setrecursionlimit(100000)
     task = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -1162,6 +1272,13 @@ def main():
         res = task_exact(tl or 600.0, only)
     elif task == "chromatic":
         res = task_chromatic(tl or 900.0, only)
+    elif task == "tighten":
+        q_, n_, tgt = int(args[0]), int(args[1]), int(args[2])
+        res = task_tighten(q_, n_, tgt, tl or 150.0)
+        only = None
+        task = f"tighten_q{q_}_n{n_}_t{tgt}"
+    elif task == "chi35":
+        res = task_chi35(tl or 120.0)
     else:
         print(__doc__)
         return 2

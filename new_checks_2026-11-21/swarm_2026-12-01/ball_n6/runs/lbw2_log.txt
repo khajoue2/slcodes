@@ -1,0 +1,4 @@
+DONE case=h2 group=none lower_bound=37 iters=4810566 elapsed=300.1s -> runs/lbw2_h2_none_s31.json
+DONE case=unc group=none lower_bound=44 iters=3759099 elapsed=300.1s -> runs/lbw2_unc_none_s32.json
+DONE case=h2 group=none lower_bound=37 iters=4694209 elapsed=300.1s -> runs/lbw2_h2_none_s33.json
+DONE case=unc group=none lower_bound=44 iters=3592489 elapsed=300.1s -> runs/lbw2_unc_none_s34.json

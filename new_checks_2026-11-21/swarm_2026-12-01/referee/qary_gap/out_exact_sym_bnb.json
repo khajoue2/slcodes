@@ -1,0 +1,542 @@
+{
+ "method": "LP-free pure-stdlib vertex BnB with verified S_q x <reversal> root orbit reduction and ascending-degree greedy clique-cover bound",
+ "cases": [
+  {
+   "q": 3,
+   "n": 4,
+   "claimed_A": 11,
+   "group_order": 12,
+   "automorphism_group_verified": true,
+   "num_orbits": 10,
+   "ub_target_tested": 12,
+   "ub_refuted_exhaustively": true,
+   "ub_nodes": 56,
+   "ub_seconds": 0.001,
+   "lb_found_and_verified": true,
+   "lb_nodes": 13,
+   "lb_seconds": 0.001,
+   "certified_exact": true,
+   "total_seconds": 0.003,
+   "orbit_ub_logs": [
+    {
+     "orbit_idx": 0,
+     "rep": "0000",
+     "orbit_size": 3,
+     "subproblem_vertices": 72,
+     "nodes": 29,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 1,
+     "rep": "0011",
+     "orbit_size": 6,
+     "subproblem_vertices": 62,
+     "nodes": 15,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 2,
+     "rep": "0001",
+     "orbit_size": 12,
+     "subproblem_vertices": 58,
+     "nodes": 5,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 3,
+     "rep": "0010",
+     "orbit_size": 12,
+     "subproblem_vertices": 44,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 4,
+     "rep": "0110",
+     "orbit_size": 6,
+     "subproblem_vertices": 33,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 5,
+     "rep": "0112",
+     "orbit_size": 6,
+     "subproblem_vertices": 27,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 6,
+     "rep": "0012",
+     "orbit_size": 12,
+     "subproblem_vertices": 24,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 7,
+     "rep": "0101",
+     "orbit_size": 6,
+     "subproblem_vertices": 12,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 8,
+     "rep": "0102",
+     "orbit_size": 12,
+     "subproblem_vertices": 6,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 9,
+     "rep": "0120",
+     "orbit_size": 6,
+     "subproblem_vertices": 2,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    }
+   ],
+   "witness_code": [
+    "0000",
+    "2102",
+    "1201",
+    "2211",
+    "1122",
+    "2200",
+    "1100",
+    "0022",
+    "0011",
+    "2222",
+    "1111"
+   ]
+  },
+  {
+   "q": 4,
+   "n": 4,
+   "claimed_A": 24,
+   "group_order": 48,
+   "automorphism_group_verified": true,
+   "num_orbits": 11,
+   "ub_target_tested": 25,
+   "ub_refuted_exhaustively": true,
+   "ub_nodes": 715729,
+   "ub_seconds": 7.061,
+   "lb_found_and_verified": true,
+   "lb_nodes": 1873,
+   "lb_seconds": 0.016,
+   "certified_exact": true,
+   "total_seconds": 7.082,
+   "orbit_ub_logs": [
+    {
+     "orbit_idx": 0,
+     "rep": "0000",
+     "orbit_size": 4,
+     "subproblem_vertices": 243,
+     "nodes": 631119,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 1,
+     "rep": "0011",
+     "orbit_size": 12,
+     "subproblem_vertices": 228,
+     "nodes": 55384,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 2,
+     "rep": "0001",
+     "orbit_size": 24,
+     "subproblem_vertices": 218,
+     "nodes": 22731,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 3,
+     "rep": "0010",
+     "orbit_size": 24,
+     "subproblem_vertices": 190,
+     "nodes": 5945,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 4,
+     "rep": "0110",
+     "orbit_size": 12,
+     "subproblem_vertices": 165,
+     "nodes": 327,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 5,
+     "rep": "0112",
+     "orbit_size": 24,
+     "subproblem_vertices": 153,
+     "nodes": 204,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 6,
+     "rep": "0012",
+     "orbit_size": 48,
+     "subproblem_vertices": 134,
+     "nodes": 15,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 7,
+     "rep": "0101",
+     "orbit_size": 12,
+     "subproblem_vertices": 86,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 8,
+     "rep": "0102",
+     "orbit_size": 48,
+     "subproblem_vertices": 71,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 9,
+     "rep": "0120",
+     "orbit_size": 24,
+     "subproblem_vertices": 32,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 10,
+     "rep": "0123",
+     "orbit_size": 24,
+     "subproblem_vertices": 14,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    }
+   ],
+   "witness_code": [
+    "0000",
+    "3210",
+    "3023",
+    "2132",
+    "1021",
+    "1203",
+    "2301",
+    "0312",
+    "0130",
+    "3322",
+    "3131",
+    "2233",
+    "2211",
+    "1133",
+    "1122",
+    "3300",
+    "2020",
+    "1100",
+    "0033",
+    "0022",
+    "0011",
+    "3333",
+    "2222",
+    "1111"
+   ]
+  },
+  {
+   "q": 3,
+   "n": 5,
+   "claimed_A": 24,
+   "group_order": 12,
+   "automorphism_group_verified": true,
+   "num_orbits": 25,
+   "ub_target_tested": 25,
+   "ub_refuted_exhaustively": true,
+   "ub_nodes": 927453,
+   "ub_seconds": 9.024,
+   "lb_found_and_verified": true,
+   "lb_nodes": 22906,
+   "lb_seconds": 0.172,
+   "certified_exact": true,
+   "total_seconds": 9.201,
+   "orbit_ub_logs": [
+    {
+     "orbit_idx": 0,
+     "rep": "00000",
+     "orbit_size": 3,
+     "subproblem_vertices": 232,
+     "nodes": 578760,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 1,
+     "rep": "00001",
+     "orbit_size": 12,
+     "subproblem_vertices": 221,
+     "nodes": 213526,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 2,
+     "rep": "00011",
+     "orbit_size": 12,
+     "subproblem_vertices": 209,
+     "nodes": 64671,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 3,
+     "rep": "00100",
+     "orbit_size": 6,
+     "subproblem_vertices": 193,
+     "nodes": 41114,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 4,
+     "rep": "00010",
+     "orbit_size": 12,
+     "subproblem_vertices": 190,
+     "nodes": 24204,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 5,
+     "rep": "00122",
+     "orbit_size": 6,
+     "subproblem_vertices": 171,
+     "nodes": 2557,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 6,
+     "rep": "01110",
+     "orbit_size": 6,
+     "subproblem_vertices": 169,
+     "nodes": 1292,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 7,
+     "rep": "01112",
+     "orbit_size": 6,
+     "subproblem_vertices": 165,
+     "nodes": 685,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 8,
+     "rep": "00012",
+     "orbit_size": 12,
+     "subproblem_vertices": 162,
+     "nodes": 518,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 9,
+     "rep": "00110",
+     "orbit_size": 12,
+     "subproblem_vertices": 145,
+     "nodes": 67,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 10,
+     "rep": "00112",
+     "orbit_size": 12,
+     "subproblem_vertices": 135,
+     "nodes": 34,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 11,
+     "rep": "00101",
+     "orbit_size": 12,
+     "subproblem_vertices": 123,
+     "nodes": 12,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 12,
+     "rep": "00102",
+     "orbit_size": 12,
+     "subproblem_vertices": 109,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 13,
+     "rep": "00121",
+     "orbit_size": 12,
+     "subproblem_vertices": 99,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 14,
+     "rep": "01001",
+     "orbit_size": 12,
+     "subproblem_vertices": 88,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 15,
+     "rep": "01002",
+     "orbit_size": 12,
+     "subproblem_vertices": 78,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 16,
+     "rep": "00120",
+     "orbit_size": 12,
+     "subproblem_vertices": 65,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 17,
+     "rep": "01102",
+     "orbit_size": 12,
+     "subproblem_vertices": 54,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 18,
+     "rep": "01120",
+     "orbit_size": 12,
+     "subproblem_vertices": 45,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 19,
+     "rep": "01010",
+     "orbit_size": 6,
+     "subproblem_vertices": 33,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 20,
+     "rep": "01012",
+     "orbit_size": 12,
+     "subproblem_vertices": 25,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 21,
+     "rep": "01020",
+     "orbit_size": 6,
+     "subproblem_vertices": 17,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 22,
+     "rep": "01210",
+     "orbit_size": 6,
+     "subproblem_vertices": 10,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 23,
+     "rep": "01021",
+     "orbit_size": 12,
+     "subproblem_vertices": 9,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    },
+    {
+     "orbit_idx": 24,
+     "rep": "01201",
+     "orbit_size": 6,
+     "subproblem_vertices": 3,
+     "nodes": 1,
+     "exhaustive": true,
+     "found": false
+    }
+   ],
+   "witness_code": [
+    "00000",
+    "12020",
+    "10102",
+    "22012",
+    "01212",
+    "21022",
+    "02021",
+    "20101",
+    "10211",
+    "21210",
+    "11201",
+    "02100",
+    "00120",
+    "21112",
+    "02220",
+    "01110",
+    "22211",
+    "11222",
+    "22000",
+    "11000",
+    "00022",
+    "00011",
+    "22222",
+    "11111"
+   ]
+  }
+ ],
+ "elapsed_seconds": 16.287
+}

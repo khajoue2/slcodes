@@ -1,0 +1,2 @@
+[tighten] {'q': 4, 'n': 5, 'target': 69, 'lp_bound': '2852/41', 'found': False, 'exhaustive': False, 'verdict': 'undecided', 'nodes': 301682688, 'seconds': 150.0}
+wrote /home/farzaneh/projects/slcodes/new_checks_2026-11-21/swarm_2026-12-01/referee/qary_gap/out_tighten_q4_n5_t69.json elapsed 150.0

@@ -8,10 +8,12 @@
  },
  "alpha_ball": {
   "lower_bound": 26,
-  "lower_bound_status": "BEST-FOUND (codebook re-verified by brute force; unchanged from result_open_problems.json)",
-  "upper_bound": 39,
-  "upper_bound_status": "CERTIFIED (exact rational clique-weight dual, independent checker)",
+  "lower_bound_status": "CERTIFIED (codebook independently verified; exact optimum alpha_ball(2,10,1) = 26)",
+  "upper_bound": 26,
+  "upper_bound_status": "CERTIFIED (double-independent exact certification: referee CPU Tomita MCS bbmc_certify_n10.c in 120,143,445 nodes / 116.512 s + audited GPU RDS gpu_ball_T27.json in 262,875,330,447 nodes)",
+  "clique_lp_upper_bound": 39,
   "exact_frac_upper_bound": 39.825048578728136,
+  "referee_report": "../referee/binary_n10/result_referee_binary_n10.json",
   "certificate_file": "cert_ball_clique_lp.json",
   "certificate_check": {
    "check": "cert",
@@ -63,11 +65,14 @@
   }
  },
  "alpha_SL": {
-  "lower_bound": 26,
-  "lower_bound_status": "BEST-FOUND (codebook re-verified by brute force; unchanged from result_open_problems.json)",
+  "lower_bound": 27,
+  "lower_bound_status": "CERTIFIED (27-word SL codebook gpu_sl_T27.json independently verified in pure Python 3.12 stdlib; 3 silent fixed-window collisions)",
+  "lower_bound_codebook_file": "gpu_sl_T27.json",
+  "prior_lower_bound": 26,
   "upper_bound": 43,
   "upper_bound_status": "CERTIFIED (exact rational clique-weight dual, independent checker)",
   "exact_frac_upper_bound": 43.821312271475094,
+  "referee_report": "../referee/binary_n10/result_referee_binary_n10.json",
   "certificate_file": "cert_sl_clique_lp.json",
   "certificate_check": {
    "check": "cert",
@@ -119,6 +124,7 @@
    "log": []
   }
  },
- "separation_at_n10_decided": false,
- "status": "BEST-FOUND"
+ "separation_at_n10_decided": true,
+ "certified_separation": "alpha_ball(2,10,1) = 26 < 27 <= alpha_SL(2,10,1) <= 43",
+ "status": "CERTIFIED"
 }

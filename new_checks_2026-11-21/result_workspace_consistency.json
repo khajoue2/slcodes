@@ -1,7 +1,7 @@
 {
   "latex_structure": {
     "ok": true,
-    "label_count": 53,
+    "label_count": 54,
     "duplicate_labels": [],
     "undefined_refs": [],
     "unused_labels": [
@@ -10,7 +10,7 @@
       "sec:counter",
       "sec:intro"
     ],
-    "bibitem_count": 23,
+    "bibitem_count": 37,
     "undefined_cites": [],
     "unused_bibitems": [],
     "env_errors": [],
@@ -20,7 +20,7 @@
   },
   "json_table_parity": {
     "ok": true,
-    "total_checks": 184,
+    "total_checks": 205,
     "failed_checks": []
   },
   "stale_claims": {
@@ -29,7 +29,7 @@
   },
   "claims_manifest": {
     "ok": true,
-    "row_count": 37,
+    "row_count": 38,
     "bad_tags": [],
     "todo_rows": [],
     "tex_todo_rows": [],
@@ -43,144 +43,144 @@
         "file": "new_checks_2026-11-21/audit_hawkins_published.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0215,
-        "stdout": "OK 0.0097",
+        "elapsed_s": 0.0256,
+        "stdout": "OK 0.0095",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/audit_literature_and_barcodes.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0198,
-        "stdout": "OK 0.0071",
+        "elapsed_s": 0.0214,
+        "stdout": "OK 0.0075",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/check_n5_ball_code.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0162,
-        "stdout": "OK 0.0046",
+        "elapsed_s": 0.0194,
+        "stdout": "OK 0.0050",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/check_workspace_consistency.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0218,
-        "stdout": "OK 0.0102",
+        "elapsed_s": 0.024,
+        "stdout": "OK 0.0103",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/slcode.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0114,
-        "stdout": "OK 0.0001",
+        "elapsed_s": 0.015,
+        "stdout": "OK 0.0003",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/solve_deep_bounds.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0304,
-        "stdout": "OK 0.0165",
+        "elapsed_s": 0.0319,
+        "stdout": "OK 0.0162",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/solve_open_problems.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0296,
-        "stdout": "OK 0.0163",
+        "elapsed_s": 0.0332,
+        "stdout": "OK 0.0170",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/solve_optima.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0259,
-        "stdout": "OK 0.0130",
+        "elapsed_s": 0.0332,
+        "stdout": "OK 0.0156",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/verify_asymptotics_and_constructions.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0218,
-        "stdout": "OK 0.0100",
+        "elapsed_s": 0.0266,
+        "stdout": "OK 0.0113",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/verify_channel_theorems.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0213,
-        "stdout": "OK 0.0089",
+        "elapsed_s": 0.023,
+        "stdout": "OK 0.0086",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/verify_constrained_bounds.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0235,
-        "stdout": "OK 0.0097",
+        "elapsed_s": 0.0244,
+        "stdout": "OK 0.0099",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/verify_levenshtein_extensions.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0238,
-        "stdout": "OK 0.0102",
+        "elapsed_s": 0.0253,
+        "stdout": "OK 0.0106",
         "stderr": ""
       },
       {
         "file": "new_checks_2026-11-21/verify_windowed_bounds.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.021,
-        "stdout": "OK 0.0083",
+        "elapsed_s": 0.0245,
+        "stdout": "OK 0.0094",
         "stderr": ""
       },
       {
         "file": "project_files/audit_free.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0185,
-        "stdout": "OK 0.0073",
+        "elapsed_s": 0.0212,
+        "stdout": "OK 0.0074",
         "stderr": ""
       },
       {
         "file": "project_files/route2d.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0181,
-        "stdout": "OK 0.0071",
+        "elapsed_s": 0.0219,
+        "stdout": "OK 0.0074",
         "stderr": ""
       },
       {
         "file": "project_files/slcode.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0113,
-        "stdout": "OK 0.0001",
+        "elapsed_s": 0.0138,
+        "stdout": "OK 0.0002",
         "stderr": ""
       },
       {
         "file": "project_files/verify_fullread.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0192,
-        "stdout": "OK 0.0067",
+        "elapsed_s": 0.022,
+        "stdout": "OK 0.0076",
         "stderr": ""
       },
       {
         "file": "project_files/verify_sl.py",
         "ok": true,
         "returncode": 0,
-        "elapsed_s": 0.0122,
-        "stdout": "OK 0.0006",
+        "elapsed_s": 0.0143,
+        "stdout": "OK 0.0003",
         "stderr": ""
       }
     ]

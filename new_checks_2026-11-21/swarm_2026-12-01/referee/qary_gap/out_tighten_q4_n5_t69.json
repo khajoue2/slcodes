@@ -1,0 +1,12 @@
+{
+ "q": 4,
+ "n": 5,
+ "target": 69,
+ "lp_bound": "2852/41",
+ "found": false,
+ "exhaustive": false,
+ "verdict": "undecided",
+ "nodes": 301682688,
+ "seconds": 150.0,
+ "elapsed_seconds": 150.0
+}

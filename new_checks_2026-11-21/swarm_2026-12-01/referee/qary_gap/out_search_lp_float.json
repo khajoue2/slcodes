@@ -1,0 +1,119 @@
+[
+ {
+  "q": 3,
+  "n": 2,
+  "highs_lp_value": 3.0,
+  "report_exact": "3",
+  "report_float": 3.0,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 3,
+  "n": 3,
+  "highs_lp_value": 5.0,
+  "report_exact": "5",
+  "report_float": 5.0,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 3,
+  "n": 4,
+  "highs_lp_value": 12.0,
+  "report_exact": "12",
+  "report_float": 12.0,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 3,
+  "n": 5,
+  "highs_lp_value": 24.85714285714287,
+  "report_exact": "174/7",
+  "report_float": 24.857142857142858,
+  "abs_diff": 1.0658141036401503e-14,
+  "seconds": 0.01
+ },
+ {
+  "q": 3,
+  "n": 6,
+  "highs_lp_value": 62.88501742160289,
+  "report_exact": "18048/287",
+  "report_float": 62.88501742160279,
+  "abs_diff": 9.947598300641403e-14,
+  "seconds": 0.09
+ },
+ {
+  "q": 3,
+  "n": 7,
+  "highs_lp_value": 153.59781157220087,
+  "report_exact": "15029450980671/97849382272",
+  "report_float": 153.5978115722018,
+  "abs_diff": 9.379164112033322e-13,
+  "seconds": 3.44
+ },
+ {
+  "q": 4,
+  "n": 2,
+  "highs_lp_value": 4.0,
+  "report_exact": "4",
+  "report_float": 4.0,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 4,
+  "n": 3,
+  "highs_lp_value": 8.0,
+  "report_exact": "8",
+  "report_float": 8.0,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 4,
+  "n": 4,
+  "highs_lp_value": 25.0,
+  "report_exact": "25",
+  "report_float": 25.0,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 4,
+  "n": 5,
+  "highs_lp_value": 69.56097560975599,
+  "report_exact": "2852/41",
+  "report_float": 69.5609756097561,
+  "abs_diff": 1.1368683772161603e-13,
+  "seconds": 0.21
+ },
+ {
+  "q": 4,
+  "n": 6,
+  "highs_lp_value": 231.9976699029114,
+  "report_exact": "597394/2575",
+  "report_float": 231.99766990291263,
+  "abs_diff": 1.2221335055073723e-12,
+  "seconds": 82.77
+ },
+ {
+  "q": 2,
+  "n": 7,
+  "highs_lp_value": 17.15,
+  "report_exact": "343/20",
+  "report_float": 17.15,
+  "abs_diff": 0.0,
+  "seconds": 0.0
+ },
+ {
+  "q": 2,
+  "n": 8,
+  "highs_lp_value": 30.3230728870622,
+  "report_exact": "693519/22871",
+  "report_float": 30.323072887062217,
+  "abs_diff": 1.7763568394002505e-14,
+  "seconds": 0.01
+ }
+]

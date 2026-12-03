@@ -359,6 +359,52 @@ def check_json_table_parity(tex_path: Path) -> dict:
     assert_in_tex("open_p:bin10:sl_ub", str(bin10["alpha_SL"]["certified_upper_bound"]))
     assert_in_tex("open_p:bin10:sl_frac", f"{bin10['alpha_SL']['lp_cut_certificate']['final_dual_frac_ub']:.4f}")
 
+    # 11. Dec 2026 Refereed Swarm Improvements (sl_n5, binary_n10, ball_n6, qary_gap, src design/audits)
+    swarm = CHECKS / "swarm_2026-12-01"
+    sl_n5 = json.loads((swarm / "sl_n5/result_sl_n5_exact.json").read_text(encoding="utf-8"))
+    assert sl_n5["status"] == "CERTIFIED" and sl_n5["lower_bound"] == 17 and sl_n5["upper_bound"] == 17
+    assert_in_tex("swarm:sl_n5:exact_17", str(sl_n5["upper_bound"]))
+
+    bin10_ref = json.loads((swarm / "referee/binary_n10/result_referee_binary_n10.json").read_text(encoding="utf-8"))
+    bin10_sum = json.loads((swarm / "binary_n10/result_binary_n10_t1.json").read_text(encoding="utf-8"))
+    assert bin10_sum["separation_at_n10_decided"] is True
+    assert bin10_sum["alpha_ball"]["lower_bound"] == 26 and bin10_sum["alpha_ball"]["upper_bound"] == 26
+    assert bin10_sum["alpha_SL"]["lower_bound"] == 27 and bin10_sum["alpha_SL"]["upper_bound"] == 43
+    assert_in_tex("swarm:bin10:ball_opt", str(bin10_sum["alpha_ball"]["upper_bound"]))
+    assert_in_tex("swarm:bin10:sl_lb", str(bin10_sum["alpha_SL"]["lower_bound"]))
+    assert_in_tex("swarm:bin10:sl_ub", str(bin10_sum["alpha_SL"]["upper_bound"]))
+    assert_in_tex("swarm:bin10:bbmc_nodes", str(bin10_ref["cpu_certification_runs"]["bbmc_mcs_T27"]["total_nodes"]))
+    assert_in_tex("swarm:bin10:gpu_nodes", str(bin10_ref["cpu_certification_runs"]["bbmc_mcs_T27"]["gpu_ball_T27_nodes"]))
+
+    ball6_ref = json.loads((swarm / "referee/ball_n6/result_referee_ball_n6.json").read_text(encoding="utf-8"))
+    assert ball6_ref["ALL_OK"] is True
+    b6_u = ball6_ref["verdict_summary"]["unconstrained"]
+    b6_h = ball6_ref["verdict_summary"]["h_le_2"]
+    assert_in_tex("swarm:ball_n6_unc:lb", str(b6_u["lower_bound"]))
+    assert_in_tex("swarm:ball_n6_unc:ub", str(b6_u["upper_bound"]))
+    assert_in_tex("swarm:ball_n6_unc:ub_float", f"{b6_u['upper_bound_float']:.3f}")
+    assert_in_tex("swarm:ball_n6_h2:lb", str(b6_h["lower_bound"]))
+    assert_in_tex("swarm:ball_n6_h2:ub", str(b6_h["upper_bound"]))
+    assert_in_tex("swarm:ball_n6_h2:ub_float", f"{b6_h['upper_bound_float']:.3f}")
+
+    qgap = json.loads((swarm / "qary_gap/result_qary_gap_slow.json").read_text(encoding="utf-8"))
+    qcases = {(c["q"], c["n"]): c for c in qgap["cases"]}
+    qlps = {(l["q"], l["n"]): l for l in qgap["lp"]}
+    assert qcases[(3, 5)]["A_exact"] == 24 and qcases[(4, 4)]["A_exact"] == 24
+    assert_in_tex("swarm:qgap:q3_n6_lb", str(qcases[(3, 6)]["A_lower_best_found"]))
+    assert_in_tex("swarm:qgap:q3_n7_lb", str(qcases[(3, 7)]["A_lower_best_found"]))
+    assert_in_tex("swarm:qgap:q3_n7_ub", str(qlps[(3, 7)]["floor_nu_star"]))
+    assert_in_tex("swarm:qgap:q4_n5_lb", str(qcases[(4, 5)]["A_lower_best_found"]))
+    assert_in_tex("swarm:qgap:q4_n6_lb", str(qcases[(4, 6)]["A_lower_best_found"]))
+    assert_in_tex("swarm:qgap:q4_n6_ub", str(qlps[(4, 6)]["floor_nu_star"]))
+
+    d16 = json.loads((ROOT / "results/design_candidates_2026-12-01/summary_window_n16.json").read_text(encoding="utf-8"))
+    assert d16[0]["verification"]["engine_colliding_pairs"] == 0
+    assert_in_tex("src:design_n16:size", str(d16[0]["size"]))
+    v2_full = json.loads((ROOT / "results/whitelist_audits_gpu/10x_v2_full/summary_report.json").read_text(encoding="utf-8"))
+    assert_in_tex("src:10x_v2_full:total", str(v2_full["source"]["loaded_count"]))
+    assert_in_tex("src:10x_v2_full:silent_pct", f"{v2_full['channel_audit_summary']['tier_summary']['silent_window_only']['affected_pct']:.2f}")
+
     failed = [c for c in checks if not c["ok"]]
     return {
         "ok": len(failed) == 0,

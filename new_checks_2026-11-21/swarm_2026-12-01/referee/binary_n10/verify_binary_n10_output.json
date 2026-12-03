@@ -1,0 +1,209 @@
+{
+  "codebooks": {
+    "gpu_sl_T27": {
+      "name": "gpu_sl_T27.json",
+      "size": 27,
+      "unique_count": 27,
+      "valid_binary_n10": true,
+      "h0_count": 13,
+      "h1_count": 14,
+      "pairs_checked": 351,
+      "min_d_SL": 3,
+      "min_d_L": 3,
+      "min_d_H": 3,
+      "sl_collision_count": 0,
+      "ball_collision_count": 3,
+      "silent_ball_collision_count": 3,
+      "ball_collisions": [
+        {
+          "u": "0000101110",
+          "v": "0100001111",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 1,
+          "example_window": "0100010111"
+        },
+        {
+          "u": "0011001000",
+          "v": "1001001001",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 1,
+          "example_window": "1001100100"
+        },
+        {
+          "u": "1110011000",
+          "v": "1110101001",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 2,
+          "example_window": "1110010100"
+        }
+      ],
+      "matches_slcodes_lib_balls": true,
+      "slcodes_lib_dsl_mismatches": 0,
+      "valid_sl_code": true,
+      "valid_ball_code": false
+    },
+    "seed_ball26": {
+      "name": "seed_ball26.json",
+      "size": 26,
+      "unique_count": 26,
+      "valid_binary_n10": true,
+      "h0_count": 14,
+      "h1_count": 12,
+      "pairs_checked": 325,
+      "min_d_SL": 3,
+      "min_d_L": 3,
+      "min_d_H": 3,
+      "sl_collision_count": 0,
+      "ball_collision_count": 0,
+      "silent_ball_collision_count": 0,
+      "ball_collisions": [],
+      "matches_slcodes_lib_balls": true,
+      "slcodes_lib_dsl_mismatches": 0,
+      "valid_sl_code": true,
+      "valid_ball_code": true
+    },
+    "seed_sl26": {
+      "name": "seed_sl26.json",
+      "size": 26,
+      "unique_count": 26,
+      "valid_binary_n10": true,
+      "h0_count": 13,
+      "h1_count": 13,
+      "pairs_checked": 325,
+      "min_d_SL": 3,
+      "min_d_L": 3,
+      "min_d_H": 3,
+      "sl_collision_count": 0,
+      "ball_collision_count": 5,
+      "silent_ball_collision_count": 5,
+      "ball_collisions": [
+        {
+          "u": "0110011110",
+          "v": "1100011111",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 1,
+          "example_window": "0110001111"
+        },
+        {
+          "u": "0111001100",
+          "v": "1110010101",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 5,
+          "num_shared_windows": 1,
+          "example_window": "0111001010"
+        },
+        {
+          "u": "0111100000",
+          "v": "1011100001",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 2,
+          "example_window": "0101110000"
+        },
+        {
+          "u": "1000101000",
+          "v": "1010001001",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 1,
+          "example_window": "1010010100"
+        },
+        {
+          "u": "1001110111",
+          "v": "1010110110",
+          "d_SL": 3,
+          "d_L": 3,
+          "d_H": 3,
+          "num_shared_windows": 2,
+          "example_window": "1001011011"
+        }
+      ],
+      "matches_slcodes_lib_balls": true,
+      "slcodes_lib_dsl_mismatches": 0,
+      "valid_sl_code": true,
+      "valid_ball_code": false
+    }
+  },
+  "graphs": {
+    "n": 10,
+    "num_vertices": 1024,
+    "pairs_tested_exact": 523776,
+    "ball_edges": 106137,
+    "sl_edges": 102523,
+    "silent_window_only_pairs": 3614,
+    "sl_subset_of_ball": true,
+    "all_1024_balls_match_slcodes_lib": true,
+    "ball_windows_count": 1024,
+    "seconds_ball_graph": 0.02,
+    "seconds_sl_graph": 1.98
+  },
+  "symmetries": {
+    "complement_automorphism_ball": true,
+    "complement_automorphism_sl": true,
+    "reversal_automorphism_ball": false,
+    "reversal_automorphism_sl": false,
+    "flip_msb_automorphism_ball": false,
+    "flip_msb_automorphism_sl": false,
+    "h0_h1_shift_isomorphic_ball": true,
+    "h0_h1_shift_isomorphic_sl": true,
+    "h0_h1_shift_diff_vertices_ball": 0
+  },
+  "cap64_audit": {
+    "ball_h0": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "ball_h1": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "ball_h1_matches_tables_json": true,
+    "sl_h0": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sl_h1": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "sl_h1_matches_tables_json": true,
+    "tables_ball_c0_equals_c1": true,
+    "tables_sl_c0_equals_c1": true
+  },
+  "elapsed_seconds": 2.15
+}

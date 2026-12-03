@@ -14,6 +14,7 @@ import common
 GROUPS = {
     "none": [],
     "z2": [(1, 0, 3, 2)],
+    "z2b": [(2, 3, 0, 1)],          # the involution inside the cyclic group "z4"
     "t2": [(1, 0, 2, 3)],
     "z4": [(1, 2, 3, 0)],
     "v4": [(1, 0, 3, 2), (2, 3, 0, 1)],

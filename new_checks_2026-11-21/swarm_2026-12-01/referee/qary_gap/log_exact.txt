@@ -33,3 +33,5 @@
 [sum class] q=3 n=5 a=2 |A_a|=81 LP inside class=19 (~19.000) alpha=19 exact log=[{'target': 19, 'found': True, 'exhaustive': True, 'nodes': 22, 'seconds': 0.0}] t=0.0
 [sum class] {'q': 3, 'n': 5, 'alpha_inside_sum_class_mine': [19, 19, 19], 'report': [19, 19, 19], 'agree': True, 'lp_inside_class': ['19', '19', '19'], 'q^(n-1)/n': 16.2, 'q^n/((q-1)n)': 24.3}
 [exact, KK weights] {'q': 3, 'n': 4, 'weights': '1/r(y)', 'weight_bound': '13', 'target': 12, 'found': False, 'exhaustive': True, 'nodes': 4051, 'seconds': 0.0}
+[exact, KK weights] {'q': 4, 'n': 4, 'weights': '1/r(y)', 'weight_bound': '28', 'target': 25, 'found': False, 'exhaustive': False, 'nodes': 817737728, 'seconds': 240.0}
+wrote /home/farzaneh/projects/slcodes/new_checks_2026-11-21/swarm_2026-12-01/referee/qary_gap/out_exact.json elapsed 240.7

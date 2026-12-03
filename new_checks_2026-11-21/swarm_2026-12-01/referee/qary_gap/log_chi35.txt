@@ -1,0 +1,2 @@
+[chi(3,5) perfect partition] {'q': 3, 'n': 5, 'k': 11, 'partition_found': False, 'exhaustive': True, 'stats': {'levels': 1, 'classes_tried': 0, 'cover_nodes': 9949}, 'seconds': 0.1}
+wrote /home/farzaneh/projects/slcodes/new_checks_2026-11-21/swarm_2026-12-01/referee/qary_gap/out_chi35.json elapsed 0.1

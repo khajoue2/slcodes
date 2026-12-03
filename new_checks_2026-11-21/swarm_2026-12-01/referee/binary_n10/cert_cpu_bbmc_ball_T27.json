@@ -1,0 +1,12 @@
+{
+  "solver": "bbmc_certify_n10 (Tomita MCS clique-cover + re-coloring)",
+  "graph": "ball", "n": 10, "T": 27, "need0": 14,
+  "conflict_edges": 106137, "graph_fnv1a": "47dd53096b0e167e", "complement_automorphism": true,
+  "alpha_H0_certified": 16, "alpha_H1_certified": 16, "nodes_H0_17": 1717926, "nodes_H1_17": 1717926,
+  "verify_cliques_assertions": false,
+  "root_jobs": 253, "exists_code_of_size_T": false, "complete": true,
+  "certified_upper_bound": 26,
+  "solution_verified_in_orig_graph": null,
+  "total_nodes": 120143445, "threads": 2,
+  "sec_setup": 0.009, "sec_alpha_halves": 4.024, "sec_search": 112.479, "sec_total": 116.512
+}

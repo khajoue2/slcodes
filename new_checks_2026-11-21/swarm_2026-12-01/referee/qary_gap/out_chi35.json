@@ -1,0 +1,79 @@
+{
+ "q": 3,
+ "n": 5,
+ "number_of_perfect_codes": 2,
+ "enumeration_nodes": 43380,
+ "enumeration_seconds": 0.6,
+ "perfect_codes": [
+  {
+   "size": 21,
+   "is_code": true,
+   "covers_all_81": true,
+   "contains_constant_word": false,
+   "code": [
+    "00100",
+    "00212",
+    "01112",
+    "01210",
+    "02011",
+    "02020",
+    "02221",
+    "10002",
+    "10101",
+    "10122",
+    "11020",
+    "11211",
+    "12021",
+    "12220",
+    "20001",
+    "20102",
+    "21110",
+    "21200",
+    "21212",
+    "22022",
+    "22101"
+   ]
+  },
+  {
+   "size": 21,
+   "is_code": true,
+   "covers_all_81": true,
+   "contains_constant_word": false,
+   "code": [
+    "00121",
+    "00200",
+    "01010",
+    "01022",
+    "01112",
+    "02120",
+    "02221",
+    "10002",
+    "10201",
+    "11011",
+    "11202",
+    "12100",
+    "12121",
+    "12220",
+    "20001",
+    "20202",
+    "20211",
+    "21012",
+    "21110",
+    "22010",
+    "22122"
+   ]
+  }
+ ],
+ "static_order_enumerator_complete": true,
+ "static_order_enumerator_nodes": 774329,
+ "static_order_enumerator_same_set": true,
+ "partition_into_11_perfect_codes_exists": false,
+ "partition_search_exhaustive": true,
+ "partition_stats": {
+  "levels": 1,
+  "classes_tried": 0,
+  "cover_nodes": 9949
+ },
+ "consequence": "chi(G_3(5)) >= 12",
+ "elapsed_seconds": 1.2
+}

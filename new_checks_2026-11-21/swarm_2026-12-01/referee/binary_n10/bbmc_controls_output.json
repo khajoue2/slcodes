@@ -1,0 +1,6 @@
+{
+  "fuzz_subgraphs_tested": 200, "fuzz_disagreements": 0,
+  "hidden_seed26_in_250v_found_26": true, "hidden_seed26_valid": true, "nodes_26": 415,
+  "hidden_seed26_in_250v_rejects_27": true, "nodes_27": 579,
+  "verify_cliques_assertions": true, "ALL_CONTROLS_OK": true
+}

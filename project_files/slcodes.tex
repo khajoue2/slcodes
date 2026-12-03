@@ -19,10 +19,10 @@
 Unifying Full-Read and Windowed Channels, Sharp Constrained Bounds,\\
 and Certified Optimal Separations}
 \author{Farzaneh Khajouei\thanks{Data Sciences Platform, Broad Institute of MIT and Harvard.
-Working draft of November 22, 2026 (revised from the August 9, 2026 draft).
+Working draft of December 3, 2026 (revised from the August 9 and November 22, 2026 drafts).
 Verification status of every claim is tabulated in Section~\ref{sec:claims};
 self-contained verification scripts and JSON checkpoints accompany the manuscript in
-\texttt{project\_files/} and \texttt{new\_checks\_2026-11-21/}.}}
+\texttt{project\_files/}, \texttt{new\_checks\_2026-11-21/}, and \texttt{src/}.}}
 \date{}
 
 \begin{document}
@@ -96,24 +96,28 @@ and its DNA $q{=}4$ counterpart.
 
 Fourth, parallel orbit-reduced branch-and-bound with independent
 zero-recoloring double-certification proves strict three-tier separation at the
-\emph{exact optimum itself} across binary, ternary, and DNA alphabets---refuting
-the unconstrained binary coincidence conjecture at $q{=}2, n{=}12, t{=}2$
+\emph{exact optimum itself} across binary, ternary, and DNA alphabets---resolving
+the unconstrained binary separation problem at $q{=}2, n{=}10, t{=}1$
+($\alpha_{\mathrm{ball}} = 26 < 27 \le \alpha_{\mathrm{SL}} \le 43$, pinning
+$n{=}10$ as the minimal separation length for $t{=}1$), refuting the
+unconstrained binary coincidence conjecture at $q{=}2, n{=}12, t{=}2$
 ($\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$, plus three constrained
-binary separations), tightening $q{=}2, n{=}10, t{=}1$ ($26 \le \alpha_{\mathrm{ball}}
-\le 41$, $26 \le \alpha_{\mathrm{SL}} \le 59$), double-certifying exact
-$q{=}4, n{=}5, t{=}1$ DNA optima unconstrained ($A_{\mathrm{CF}} = 4 <
-\alpha_{\mathrm{ball}} = 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$, exact
-$4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$,
-gap~$2$), and under $h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$),
-double-certifying exact $A_{\mathrm{CF}}(4,6,1) = 8$ for both unconstrained
-($41 \le \alpha_{\mathrm{ball}} \le 73$, $\ge 5.125\times$) and $h \le 2$
-($35 \le \alpha_{\mathrm{ball}} \le 63$, $\ge 4.375\times$), alongside $(3,6,1)$
-($4 < 15 < 16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$). Auditing all $42$
+binary separations), certifying all three tiers exact at $q{=}4, n{=}5, t{=}1$
+unconstrained ($A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 <
+\alpha_{\mathrm{SL}} = 17$, exact $4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$),
+under $h \le 2$ ($4 < 13 < 15$, gap~$2$), and under $h \le 2$, GC $40\text{--}60\%$
+($4 < 12 < 13$), tightening $q{=}4, n{=}6, t{=}1$ via certified Schrijver
+$\vartheta'$ SDP bounds ($44 \le \alpha_{\mathrm{ball}} \le 62$ unconstrained,
+$\ge 5.500\times$ over exact $A_{\mathrm{CF}} = 8$; $37 \le \alpha_{\mathrm{ball}}
+\le 54$ for $h \le 2$, $\ge 4.625\times$), alongside $(3,6,1)$ ($4 < 15 < 16$)
+and $(3,8,1), h \le 1$ ($3 < 11 < 13$). Auditing all $42$
 official published \texttt{freebarcodes} lists of Hawkins et al.\ ($187{,}888$
 barcodes; $38$ lists verified $100\%$ exactly across $1.78 \times 10^9$ pairs)
 confirms \textbf{zero} fixed-window and full-read collisions while operating at
 $\min \SL = \min \lev = 2t{+}1 < 4t{+}1$ ($2.5\times\text{--}5.15\times$ over
-$A_{\mathrm{CF}}$).
+$A_{\mathrm{CF}}$), while audits of $7$ deployed commercial/academic assay
+whitelists reveal pervasive silent fixed-window collisions (e.g.\ $90.43\%$ of
+barcodes across the full $737{,}280$-barcode 10x $3'$ v2 whitelist).
 
 Finally, for classical $t$-indel and $t$-edit codes over $q$-ary strings
 $S_q(n,h)$ with homopolymer runs $\le h$, we expose an exponential spectral gap
@@ -151,12 +155,22 @@ The classical theory of deletion- and insertion-correcting codes, initiated by
 Levenshtein~\cite{levenshtein1966}, considers isolated strings: the channel
 receives a codeword and outputs a corrupted string whose length reveals the net
 insertions minus deletions. Barcodes are not isolated strings. In production
-demultiplexing pipelines such as STARsolo~\cite{kaminow2021} and
-UMI-tools~\cite{smith2017}, the extractor hard-cuts a \emph{fixed-length window}
-of $n$ bases from the read; an indel inside the barcode shifts the window
-boundary, either truncating trailing barcode bases (on net insertion) or pulling
-uncontrolled context bases (adapter, UMI, or genomic insert) into the window (on
-net deletion).
+demultiplexing pipelines such as Cell Ranger~\cite{zheng2017},
+STARsolo~\cite{kaminow2021}, and UMI-tools~\cite{smith2017}, the extractor
+hard-cuts a \emph{fixed-length window} of $n$ bases from the read and
+typically corrects only Hamming distance~$1$; an indel inside the barcode
+shifts the window boundary, either truncating trailing barcode bases (on net
+insertion) or pulling uncontrolled context bases (adapter, UMI, or genomic
+insert, as explicitly noted in~\cite{smith2017}) into the window (on net
+deletion). Yet indels and homopolymer errors are empirically substantial:
+on-bead Drop-seq synthesis exhibits roughly $25\%$ deletion prevalence
+(\cite{tambe2019}, citing~\cite{macosko2015}), PCR amplification and long-read
+UMIs face $6.3\%\text{--}13.0\%$ raw error rates and $16\times\text{--}46\times$
+deletion spikes inside $>4$-bp C/G homopolymers~\cite{karst2021}, and UMI
+indel errors induce $50$ to $>300$ false differentially expressed transcripts
+unless mitigated by $3\times$-length homotrimer blocks~\cite{sun2024}, making
+compact fixed-window indel-safe sub-barcodes vital for combinatorial
+split-pool designs~\cite{rosenberg2018}.
 
 Three lines of prior work frame this problem. First, in synchronization coding,
 Clarke and Ferreira~\cite{clarke2004isit,clarke2004,clarke2006} studied
@@ -164,7 +178,14 @@ synchronous fixed-length decoding windows under pure insertions and deletions
 (explicitly assuming no substitution errors), proved that plain Levenshtein
 distance $\lev \ge 2(p{+}i{+}d){+}1$ (hence $\lev \ge 4t{+}1$ for $t$ worst-case
 indels, and $\lev \ge 5$ at $t=1$) suffices but sacrifices rate, and introduced
-the metric ``Levenshtein decoding distance'' ($\mathrm{LD}_d$). Second, for DNA
+the metric ``Levenshtein decoding distance'' ($\mathrm{LD}_d$). In bioinformatics,
+Faircloth and Glenn~\cite{faircloth2012} later depicted the flanking deletion
+shift and suggested that $\lev \ge 3$ mitigates it (missing the $\lev \ge 4t+1 = 5$
+threshold), Kracht and Schober~\cite{kracht2015} designed marker-less
+probabilistic watermark codes, Tambe and Pachter~\cite{tambe2019} introduced a
+$\{-1,0,+1\}$ circularized $k$-mer clustering heuristic for unwhitelisted Drop-seq
+barcodes, and Press~\cite{press2022} simulated fixed-window truncation
+probabilistically for random barcodes. Second, for DNA
 barcodes, Buschmann and Bystrykh~\cite{buschmann2013} introduced the
 \emph{sequence--Levenshtein} (SL) distance $\SL$, which permits free truncation
 at the ends of either string, together with the design rule $\SL \ge 2t+1$
@@ -228,27 +249,29 @@ unbounded separation $\Omega_{q,h,t}(\ln n)$ (Theorem~\ref{thm:constr-lift}),
 and an exact $2\times$-sharper adaptive $2$-bit suffix binary VT code
 (plus its DNA $q{=}4$ counterpart, Theorem~\ref{thm:adapt-vt}).
 
-\item \textbf{Double-certified optimal separations, exact $q{=}4, n{\in}\{5,6\}$ optima, certified SDP bounds, and published \texttt{freebarcodes} audit (Section~\ref{sec:tables}).}
+\item \textbf{Double-certified optimal separations, exact $q{=}4, n{=}5$ and $q{=}2, n{=}10$ certifications, certified SDP bounds, and published audits (Section~\ref{sec:tables}).}
 Orbit-reduced branch-and-bound with independent zero-recoloring verification
-certifies strict optimal separations $A_{\mathrm{CF}} < \alpha_{\mathrm{ball}}
+certifies ten strict optimal separations $A_{\mathrm{CF}} < \alpha_{\mathrm{ball}}
 < \alpha_{\mathrm{SL}}$ across binary, ternary, and DNA regimes
-(Theorem~\ref{thm:separation}): refuting the unconstrained binary coincidence
-conjecture at $q{=}2, n{=}12, t{=}2$ ($7 < 8$, plus three constrained binary
-separations), tightening $q{=}2, n{=}10, t{=}1$ ($[26,41]$ vs.\ $[26,59]$),
-double-certifying exact DNA optima at $q{=}4, n{=}5, t{=}1$ unconstrained
-($4 < 16 < 17 \le \alpha_{\mathrm{SL}} \le 23$, exact $4.00\times$ over
-$A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$, gap~$2$), and under
-$h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$), double-certifying exact
-$A_{\mathrm{CF}}(4,6,1)=8$ both unconstrained ($41 \le \alpha_{\mathrm{ball}}
-\le 73$) and under $h \le 2$ ($35 \le \alpha_{\mathrm{ball}} \le 63$), plus
-$(3,6,1)$ ($4 < 15 < 16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$). We also
-dual-certify all $8$ classical binary LPs and $\mathrm{OPT}(10,2) = 16$ on disk
-alongside full-$N{\times}N$ Cholesky-certified Lov\'asz $\vartheta$ and
+(Theorem~\ref{thm:separation}): resolving the unconstrained binary $t{=}1$
+separation at $q{=}2, n{=}10$ ($\alpha_{\mathrm{ball}} = 26 < 27 \le
+\alpha_{\mathrm{SL}} \le 43$, pinning $n_{\min}^{\mathrm{sep}}(2,1) = 10$),
+refuting the unconstrained binary coincidence conjecture at $q{=}2, n{=}12, t{=}2$
+($7 < 8$, plus three constrained binary separations), double-certifying all
+three tiers exact at $q{=}4, n{=}5, t{=}1$ unconstrained ($4 < 16 < 17$, exact
+$4.00\times$ over $A_{\mathrm{CF}}$), under $h \le 2$ ($4 < 13 < 15$, gap~$2$),
+and under $h \le 2$, GC $40\text{--}60\%$ ($4 < 12 < 13$), double-certifying
+exact $A_{\mathrm{CF}}(4,6,1)=8$ and tightening $\alpha_{\mathrm{ball}}(4,6,1)$
+via Schrijver $\vartheta'$ SDPs to $[44, 62]$ unconstrained and $[37, 54]$ under
+$h \le 2$, plus $(3,6,1)$ ($4 < 15 < 16$) and $(3,8,1), h \le 1$ ($3 < 11 < 13$).
+We also dual-certify all $8$ classical binary LPs and $\mathrm{OPT}(10,2) = 16$
+on disk alongside full-$N{\times}N$ Cholesky-certified Lov\'asz $\vartheta$ and
 Schrijver $\vartheta'$ SDP bounds at $n{=}6\text{--}10, t{=}2$
 (Table~\ref{tab:binary}), confirm pervasive window failures in $52$ greedy
-$\SL \ge 2t+1$ DNA designs (Table~\ref{tab:audits}), and audit all $42$
-published \texttt{freebarcodes} lists of~\cite{hawkins2018} ($38$ exact across
-$1.78 \times 10^9$ pairs: zero window and full-read collisions).
+$\SL \ge 2t+1$ DNA designs (Table~\ref{tab:audits}), audit all $42$ published
+\texttt{freebarcodes} lists of~\cite{hawkins2018} ($38$ exact across
+$1.78 \times 10^9$ pairs: zero window and full-read collisions), and audit $7$
+deployed assay whitelists via \texttt{src/whitelist\_cli.py}.
 
 \item \textbf{Sharp general-$t$ constrained indel/edit capacity and LP dominance (Sections~\ref{sec:constrained}--\ref{sec:lp}).}
 For classical $t$-indel and $t$-edit codes over homopolymer-constrained strings
@@ -1058,37 +1081,49 @@ colliding pairs); and $\lev \ge 5$ has zero violations.
 Replacing an erroneous table in our August draft (which accidentally carried
 the $n=4$ value~$6$ into the $n=5$ row), Table~\ref{tab:threetier} summarizes
 the exact three-tier picture at $n = 5$ and $n = 6$ from
-\texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json}, and
-\texttt{result\_open\_problems.json}. At $n = 5$, parallel $S_4$-orbit
+\texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json},
+\texttt{result\_open\_problems.json}, and the independently refereed swarm
+checkpoints (\texttt{result\_sl\_n5\_exact.json},
+\texttt{result\_referee\_ball\_n6.json}). At $n = 5$, parallel $S_4$-orbit
 branch-and-bound with independent zero-recoloring double-certification
 establishes exact optima across \emph{all three} column domains: unconstrained,
-$A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < 17 \le
-\alpha_{\mathrm{SL}} \le 23$ (exact $4.00\times$ / $+300\%$ over
-$A_{\mathrm{CF}}$); under $h \le 2$, all three tiers are certified exact with
+$S_4$/$S_3$ first-letter orbit decomposition closes the prior LP+cut interval
+$[17, 23]$ (\texttt{23.4001} dual bound) to \textbf{exact}
+$A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < \alpha_{\mathrm{SL}} = 17$
+(exact $4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$, triple-verified across
+all $58$ $S_3$-orbits of $6$-sets and $12{,}492$ $S_3$-orbits of $5$-sets in
+block~$\mathsf{A}$); under $h \le 2$, all three tiers are certified exact with
 gap~$2$: $4 < 13 < 15$; and under $h \le 2$, GC $40\text{--}60\%$, all three
 tiers are certified exact: $4 < 12 < 13$. At $n = 6$, independent
 zero-recoloring double-certification proves exact $A_{\mathrm{CF}}(4,6,1) = 8$
 both unconstrained ($|S|{=}4{,}096$, $2{,}947{,}346$ BBMCX nodes /
 $1{,}963{,}714$ plain BnB nodes) and under $h \le 2$ ($|S|{=}3{,}276$,
-$281{,}590$ / $239{,}049$ nodes, improving the prior lower bound $6 \to 8$),
-while verified ball-disjoint codes and full-graph-verified LP+clique cuts give
-$41 \le \alpha_{\mathrm{ball}}(4,6,1) \le 73$ ($\ge 5.125\times$ / $+412.5\%$
-over exact $A_{\mathrm{CF}} = 8$; base $\nu^*_{\mathrm{ball}} = 91.208 \to
-73.053$) and $35 \le \alpha_{\mathrm{ball}}(4,6,1 \mid h \le 2) \le 63$
-($\ge 4.375\times$ / $+337.5\%$ over exact $A_{\mathrm{CF}} = 8$; base
-$\nu^*_{\mathrm{ball}} = 75.834 \to 63.696$), scaling further via best-found
-codes at $n = 7$ to $6.79\times$ ($95$ vs.\ $14$).
+$281{,}590$ / $239{,}049$ nodes, improving the prior lower bound $6 \to 8$).
+For $\alpha_{\mathrm{ball}}(4,6,1)$, base LPs ($\nu^*_{\mathrm{ball}} = 91.208$
+unconstrained, $75.834$ for $h \le 2$) and clique-LP+cut bounds ($73.053 \to 73$
+and $63.696 \to 63$, then $67.258 \to 67$ and $59.293 \to 59$) are tightened
+further via Schrijver $\vartheta'$ SDPs ($62.708 \to 62$ and $54.648 \to 54$,
+double-certified in pure Python stdlib exact integer arithmetic and full
+$N{\times}N$ matrix checks) alongside independently verified $44$-word and
+$37$-word codebooks, giving $44 \le \alpha_{\mathrm{ball}}(4,6,1) \le 62$
+($\ge 5.500\times$ over exact $A_{\mathrm{CF}} = 8$, vs.\ earlier $41 \to
+\ge 5.125\times$) and $37 \le \alpha_{\mathrm{ball}}(4,6,1 \mid h \le 2) \le 54$
+($\ge 4.625\times$, vs.\ earlier $35 \to \ge 4.375\times$), scaling further via
+best-found codes at $n = 7$ to $6.79\times$ ($95$ vs.\ $14$).
 
 \begin{table}[h]
 \centering
 \caption{Double-certified three-tier separation at $q = 4, t = 1, n \in \{5, 6\}$
-(from \texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json}, and
-\texttt{result\_open\_problems.json}). At $n{=}5$, every $\alpha_{\mathrm{ball}}$
-entry is double-certified exact; at $n{=}6$, both $A_{\mathrm{CF}} = 8$ entries
-are double-certified exact while $\dagger$ marks best-found lower bounds
-bracketed by full-graph-verified LP+cut upper bounds ($23.4001 \to [23]$,
-$73.0533 \to [73]$, $63.6957 \to [63]$). Every $\SL \ge 3$ codebook at $n{=}5$
-contains silent fixed-window collisions ($9$, $5$, and $7$ pairs respectively).}
+(from \texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json},
+\texttt{result\_open\_problems.json}, \texttt{result\_sl\_n5\_exact.json}, and
+\texttt{result\_referee\_ball\_n6.json}). At $n{=}5$, every $\alpha_{\mathrm{ball}}$
+and $\alpha_{\mathrm{SL}}$ entry is certified exact; at $n{=}6$, both
+$A_{\mathrm{CF}} = 8$ entries are double-certified exact while $\dagger$ marks
+verified best-found lower bounds bracketed by exact-integer-certified
+Schrijver $\vartheta'$ SDP upper bounds ($62.708 \to [62]$, $54.648 \to [54]$,
+tightening the prior LP+cut bounds $23.4001 \to [23]$, $73.0533 \to [73]$,
+$63.6957 \to [63]$). Every $\SL \ge 3$ codebook at $n{=}5$ contains silent
+fixed-window collisions ($9$, $5$, and $7$ pairs respectively).}
 \label{tab:threetier}
 \small
 \begin{tabular}{lcccc}
@@ -1096,13 +1131,13 @@ contains silent fixed-window collisions ($9$, $5$, and $7$ pairs respectively).}
 Criterion & Window-sound? & Unconstrained & $h \le 2$ & $h \le 2$, GC $40\text{--}60\%$ \\
 \midrule
 \multicolumn{5}{l}{\emph{Length $n = 5$ ($|S| = 1{,}024 / 864 / 592$):}} \\
-$\SL \ge 3$~\cite{buschmann2013} & No & $17^{\dagger}\;[23]$ (9 coll.) & \textbf{15} (cert., 5 coll.) & \textbf{13} (cert., 7 coll.) \\
+$\SL \ge 3$~\cite{buschmann2013} & No & \textbf{17} (cert., 9 coll.) & \textbf{15} (cert., 5 coll.) & \textbf{13} (cert., 7 coll.) \\
 $\alpha_{\mathrm{ball}}$ (Thm.~\ref{thm:ball}) & \textbf{Yes (exact)} & \textbf{16} (cert., $4.00\times$) & \textbf{13} (cert., $3.25\times$) & \textbf{12} (cert., $3.00\times$) \\
 $\SL \ge 4$ (Thm.~\ref{thm:3t1}) & Yes & \textbf{4} (cert.) & \textbf{4} (cert.) & --- \\
 $\lev \ge 5$ (Thm.~\ref{thm:4t1},~\cite{clarke2006}) & Yes & \textbf{4} (cert.) & \textbf{4} (cert.) & \textbf{4} (cert.) \\
 \midrule
 \multicolumn{5}{l}{\emph{Length $n = 6$ ($|S| = 4{,}096 / 3{,}276$):}} \\
-$\alpha_{\mathrm{ball}}$ (Thm.~\ref{thm:ball}) & \textbf{Yes (exact)} & $41^{\dagger}\;[73]$ ($\ge 5.125\times$) & $35^{\dagger}\;[63]$ ($\ge 4.375\times$) & --- \\
+$\alpha_{\mathrm{ball}}$ (Thm.~\ref{thm:ball}) & \textbf{Yes (exact)} & $44^{\dagger}\;[62]$ ($\ge 5.500\times$) & $37^{\dagger}\;[54]$ ($\ge 4.625\times$) & --- \\
 $\lev \ge 5$ (Thm.~\ref{thm:4t1},~\cite{clarke2006}) & Yes & \textbf{8} (cert.) & \textbf{8} (cert.) & --- \\
 \bottomrule
 \end{tabular}
@@ -1176,6 +1211,27 @@ partitioning fails because deleting a shared suffix can drop $\SL$ below $2t+1$
 (e.g.\ $u'=\mathsf{0011}$, $v'=\mathsf{1000}$, $s=\mathsf{0}$ has
 $\SL(u's,v's)=3$ yet $\SL(u',v')=2$, and similarly at $t=2$).
 \end{proof}
+
+\noindent\emph{Practical design rules.}
+Theorems~\ref{thm:prefix-pad} and~\ref{thm:suffix-lift} immediately yield two
+$O(1)$-base engineering remedies for fixed-window pipelines: (a)~extending the
+extracted window by $+t$ bases ($m+1$ at $t=1$) eliminates the double
+net-insertion truncation collisions of Lemma~\ref{lem:fourbranch} under a
+single minimum-$\SL$ call (unlike Tambe and Pachter's~\cite{tambe2019}
+$\{-1,0,+1\}$ multi-read circularized $k$-mer clustering heuristic for random
+barcodes, no $-1$ branch is needed because $\SL$ natively absorbs pulled-in
+context on deletions, even when edits hit the $+t$ extra bases themselves); and
+(b)~when the window length is strictly locked, appending a payload-independent
+length-$(2t+1)$ constant guard suffix ($3$~bases at $t=1$, vs.\ the internal
+payload-dependent $2$-symbol separator between balanced payloads and trailing
+syndromes for variable-length isolated reads in~\cite{cai2021}, Thm.~7) lifts
+any isolated $\lev \ge 2t+1$ code into a fixed-window code. Exhaustive DNA
+$t=1$ checks (\texttt{src/verify\_design\_rules.py},
+\texttt{results/design\_candidates\_2026-12-01/design\_rule\_checks.json})
+confirm $0$ colliding pairs across all $\SL \ge 3$ prefixes at $m=3,4,5$
+($n=m+1$) and $0/4$ length-$1$, $0/16$ length-$2$, and $48/64$ length-$3$
+constant guards $\{g_1 g_2 g_3 : g_1 \ne g_3\}$ valid through $m=6$ ($24/64$
+also $h=1$-safe as in Theorem~\ref{thm:constr-lift}).
 
 Appending a single constant synchronization buffer of length $2t+1$ (independent
 of $n$, with no pattern avoidance required on codewords) lifts \emph{every}
@@ -2124,7 +2180,44 @@ cosets whose sizes on $S_q(n,h)$ converge even faster to uniformity
 ($\max/\text{avg} = 1.000073$ at $q{=}4, h{=}2, n{=}12$, $|S_4(12,2)| =
 9{,}728{,}748$, and $1.000066$ at $q{=}4, h{=}3, n{=}12$). Indeed, beating the
 $\frac{1}{q}$ constant toward Levenshtein's $\frac{1}{q-1}$ ceiling for
-$q \ge 3$ remains an open classical problem even unconstrained ($h = \infty$).
+$q \ge 3$ remains an open classical problem even unconstrained ($h = \infty$),
+on which we establish a structural partition barrier and exact small-$n$
+separations below (Remark~\ref{rem:qary-gap}).
+\end{remark}
+
+\begin{remark}[$q$-ary single-deletion sum-class barrier, exact small-$n$ optima, and chromatic separation]
+\label{rem:qary-gap}
+For unconstrained $q \ge 3$, $t = 1$ (with results audited in
+\texttt{new\_checks\_2026-11-21/swarm\_2026-12-01/qary\_gap/REPORT.md} and
+\texttt{referee/qary\_gap/REFEREE\_REPORT.md}):
+(i)~\emph{Sum-class partition barrier:} For all $q \ge 3, n \ge 2$ and every
+$a \in \mathbb{Z}_q$, the sum class $A_a := \{x \in \Sig_q^n : \sum_i x_i \equiv
+a \pmod q\}$ contains a deletion clique $I_1(y) \cap A_a$ of size~$n$ (take
+$y = 0^{n-1}$ for $a \ne 0$ and $y = 10^{n-2}$ for $a = 0$, inserting
+$c \equiv a - \sum y_i \pmod q$). Hence any syndrome of the form $f(x) =
+(\sum_i x_i \bmod q, g(x))$ requires $\ge qn$ code classes (average size
+$\le q^n/(qn)$); combined with~\cite{nguyencaisiegel2024} (Lemma~2, where
+$\mathrm{Syn}(\mathrm{Diff}(x)) \equiv \sum x_i \pmod q$), this explains
+structurally why both Tenengolts~\cite{tenengolts1984} and Differential VT
+partitions are trapped at $\ge qn$ classes (note~\cite{nozaki2020}, Thm.~2 and
+Cor.~2 prove every Tenengolts coset has size $\le \frac{q^n}{qn}(1 + O(nq^{-n/2}))$,
+with $T_{0,n/2}$ matching Nozaki's largest coset at even $n$).
+(ii)~\emph{Triple-certified exact $q \ge 3$ optima:} Pure-stdlib B\&B (cross-checked
+across three independent formulations) certifies $A_3(2..5) = 3, 5, 11, 24$ and
+$A_4(2..4) = 4, 8, 24$ (answering Kulkarni and Kiyavash~\cite{kulkarni2013},
+p.~5127 at small~$n$ and beating the largest Tenengolts/D-VT cosets by
+$1.20\times\text{--}1.50\times$), alongside verified maximal lower bounds and
+exact rational orbit-LP~\cite{fazeli2015} bounds (upgrading~\cite{kulkarni2013},
+Table~I) $A_3(6) \in [56, 62]$, $A_3(7) \in [132, 153]$, $A_4(5) \in [64, 69]$,
+and $A_4(6) \in [202, 231]$ (individual sum classes also beat $\max T$, e.g.\
+$19 > 17$ at $(3,5)$).
+(iii)~\emph{Chromatic separation:} For $n=2, q \ge 2$, $\chi(G_q(2)) = 2q$
+(odd~$q$) and $2q{-}1$ (even~$q$); exhaustive coloring proves $\chi(G_q(n)) < qn$
+at $(3,3){:}7, (3,4){:}10, (4,2){:}7, (4,3){:}11$ and strict $\chi > \omega$
+separation at $(5,2)$, $(3,4)$, $(4,3)$, and $(3,5)$ ($12 \le \chi(G_3(5)) \le 15$,
+contrasting with Cullina, Kulkarni, and Kiyavash's~\cite{cullina2012} binary
+$\chi = \omega = n+1$ theorem; note $\omega(G_3(2)) = 6 > 5$). For mixed-indel
+bounds and deletion weight enumerators see~\cite{cullina2014,bibak2019}.
 \end{remark}
 
 \begin{corollary}[Corrected constrained single-indel capacity]
@@ -2487,24 +2580,41 @@ All newly certified integer optima, primal/dual LP bounds, and full-$N{\times}N$
 Cholesky-certified SDP bounds in this section were computed by pure-Python
 bitset branch-and-bound, exact simplex, and $D_2$-block-diagonal ADMM solvers
 (\texttt{solve\_optima.py} / \texttt{result\_optima.json},
-\texttt{solve\_deep\_bounds.py} / \texttt{result\_deep\_bounds.json}, and
-\texttt{solve\_open\_problems.py} / \texttt{result\_open\_problems.json}), using
-strictly verified automorphism groups ($D_2$ for classical isolated binary
-deletion hypergraphs; $S_q$ only---never string reversal---on windowed and SL
-graphs). Every headline separation and exact DNA optimum below was independently
-double-certified by a separate, zero-recoloring plain greedy-coloring
-branch-and-bound checker, and every saved codebook passed independent pairwise
+\texttt{solve\_deep\_bounds.py} / \texttt{result\_deep\_bounds.json},
+\texttt{solve\_open\_problems.py} / \texttt{result\_open\_problems.json}, and
+the independently refereed swarm checkpoints \texttt{result\_sl\_n5\_exact.json},
+\texttt{result\_referee\_binary\_n10.json}, and
+\texttt{result\_referee\_ball\_n6.json}), using strictly verified automorphism
+groups ($D_2$ for classical isolated binary deletion hypergraphs; $S_q$
+only---never string reversal---on windowed and SL graphs). Every headline
+separation and exact optimum below was independently double-certified by a
+separate, zero-recoloring plain greedy-coloring branch-and-bound or independent
+C99 Tomita MCS checker, and every saved codebook passed independent pairwise
 verification.
 
-\begin{theorem}[Double-certified optimal separations $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$, including unconstrained binary]
+\begin{theorem}[Certified optimal separations $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$, including unconstrained binary $t{=}1$ and $t{=}2$]
 \label{thm:separation}
 The failure of the $\SL \ge 2t+1$ design rule is not merely an artifact of
 greedy heuristics: strict separation $\alpha_{\mathrm{ball}} <
 \alpha_{\mathrm{SL}}$ holds at the exact optimum itself across binary, ternary,
-and DNA alphabets---including \emph{unconstrained binary} ($q{=}2$), refuting
-the unconstrained binary coincidence conjecture of our earlier draft:
+and DNA alphabets---including \emph{unconstrained binary} ($q{=}2$) at both
+$t{=}1$ and $t{=}2$, refuting the unconstrained binary coincidence conjecture of
+our earlier draft:
 \begin{enumerate}
-\item \emph{Unconstrained binary ($q{=}2, n{=}12, t{=}2$, $|S|{=}4{,}096$):}
+\item \emph{Unconstrained binary $t{=}1$ ($q{=}2, n{=}10, t{=}1$, $|S|{=}1{,}024$)
+and $t{=}2$ ($q{=}2, n{=}12, t{=}2$, $|S|{=}4{,}096$):}
+At $q{=}2, n{=}10, t{=}1$, double-independent exact certification proves
+$\alpha_{\mathrm{ball}}(2,10,1) = 26 < 27 \le \alpha_{\mathrm{SL}}(2,10,1)
+\le 43$: an independent pure-C99 Tomita MCS clique-cover certifier
+(\texttt{bbmc\_certify\_n10.c}, $120{,}143{,}445$ nodes, $116.5$~s) and an
+audited exhaustive RDS search (\texttt{gpu\_ball\_T27.json},
+$262{,}875{,}330{,}447$ nodes) both refute size~$27$ for $\ball_1$, while a
+verified $27$-word SL code (\texttt{gpu\_sl\_T27.json}) contains $3$ silent
+fixed-window collisions (e.g.\ $\mathsf{0000101110}/\mathsf{0100001111} \to
+\mathsf{0100010111}$), and $S_2$-orbit clique-LP duals tighten earlier LP+cut
+bounds ($41.4676 \to 39.8250$ for ball, $59.0349 \to 43.8213$ for SL). Since
+both tiers coincide for $n \le 9$, $n{=}10$ is the exact minimal separation
+length for unconstrained binary $t{=}1$. At $q{=}2, n{=}12, t{=}2$,
 $\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$ (double-certified
 across all $2{,}048$ verified $S_2$-orbits and independent zero-recoloring plain
 BnB in $99{,}014$ nodes; optimal $8$-word SL code has $6$ silent fixed-window
@@ -2512,21 +2622,17 @@ collisions, e.g.\ $\mathsf{000001100000}/\mathsf{100010100101} \to
 \mathsf{000001010010}$). Three constrained binary separations are also
 certified: $q{=}2, n{=}9, t{=}1, h \le 3$ ($10 < 11$, zero-symmetry
 double-certified), $q{=}2, n{=}12, t{=}1, h \le 2$ ($14 < 15$, both exact), and
-$q{=}2, n{=}13, t{=}2, h \le 2$ ($2 < 3$, double-certified). At unconstrained
-$q{=}2, n{=}10, t{=}1$ ($|S|{=}1{,}024$), verified $S_2$-only LP+cut duals and
-parallel search tighten both tiers to $26 \le \alpha_{\mathrm{ball}} \le 41$
-(fractional $41.4676$) and $26 \le \alpha_{\mathrm{SL}} \le 59$ (fractional
-$59.0349$; the verified $26$-word SL code contains $5$ silent fixed-window
-collisions).
+$q{=}2, n{=}13, t{=}2, h \le 2$ ($2 < 3$, double-certified).
 \item \emph{Unconstrained DNA ($q{=}4, n{=}5, t{=}1$, $|S|{=}1{,}024$):}
-$A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < 17 \le
-\alpha_{\mathrm{SL}} \le 23$ ($\alpha_{\mathrm{ball}} = 16$ double-certified
+$A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 16 < \alpha_{\mathrm{SL}} = 17$
+(all three certified exact: $\alpha_{\mathrm{ball}} = 16$ double-certified
 across $51/51$ $S_4$-orbits and zero-recoloring plain BnB in $2{,}110{,}931$
-nodes, exact $4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$; $S_4$-orbit
-LP+clique/rank-2/rank-3 $K_4$-free cuts tighten the ball LP from $28.815$ to
-$20.275$ [$\le 20$] and tighten the certified SL LP+cut upper bound from
-$23.4979$ to $23.4001$ [$\le 23$]; verified $17$-word SL code has $9$
-silent collisions, e.g.\ $\mathsf{AACGC}/\mathsf{ACTGA} \to \mathsf{AACTG}$).
+nodes, exact $4.00\times$ / $+300\%$ over $A_{\mathrm{CF}}$;
+$\alpha_{\mathrm{SL}} = 17$ triple-certified via $S_4$/$S_3$ first-letter orbit
+decomposition across $58$ $6$-set orbits and $12{,}492$ $5$-set orbits,
+closing the earlier $S_4$-orbit LP+clique/rank-2/rank-3 cut bound
+$23.4979 \to 23.4001$ [$\le 23$]; optimal $17$-word SL code has $9$ silent
+collisions, e.g.\ $\mathsf{AACGC}/\mathsf{ACTGA} \to \mathsf{AACTG}$).
 \item \emph{Homopolymer-constrained DNA, gap~$2$ ($q{=}4, n{=}5, t{=}1,
 h \le 2$, $|S|{=}864$):}
 $A_{\mathrm{CF}} = 4 < \alpha_{\mathrm{ball}} = 13 < \alpha_{\mathrm{SL}} = 15$
@@ -2556,15 +2662,17 @@ code has $4$ silent window collisions).
 Theorem~\ref{thm:separation} resolves both Open Problem~(ii) and Open
 Problem~(iii) of our earlier drafts: $\alpha_{\mathrm{ball}}$ and
 $\alpha_{\mathrm{SL}}$ separate strictly at the optimum across all alphabet
-sizes $q \ge 2$ (even though all $14$ smaller unconstrained binary instances
-tested at $t=1, n \le 9$ and $t=2, n \le 11$ coincide; see
-\texttt{SOLVER\_REPORT.md} and \texttt{DEEP\_SOLVER\_REPORT.md}). Notice also
-the stark Helly contrast for read balls vs.\ classical deletion hypergraphs: at
+sizes $q \ge 2$ (and in fact at $t=1, n=10$ for unconstrained binary, right
+after all $n \le 9$ binary $t=1$ and $n \le 11$ binary $t=2$ instances
+coincide; see \texttt{SOLVER\_REPORT.md}, \texttt{DEEP\_SOLVER\_REPORT.md},
+and \texttt{referee/binary\_n10/REFEREE\_REPORT.md}). Notice also the stark
+Helly contrast for read balls vs.\ classical deletion hypergraphs: at
 $q{=}4, n{=}5, t{=}1$, maximal conflict-clique cuts slash the read-ball LP
 relaxation by ${\approx}\,30\%$ ($28.815 \to 20.277$ unconstrained,
 $24.877 \to 17.816$ for $h \le 2$), and at $q{=}4, n{=}6, t{=}1$ by
 $16\%\text{--}20\%$ ($91.208 \to 73.053$ unconstrained, $75.834 \to 63.696$ for
-$h \le 2$).
+$h \le 2$), before exact Schrijver $\vartheta'$ SDPs tighten them further to
+$62.708$ ($\le 62$) and $54.648$ ($\le 54$).
 
 \begin{table}[h]
 \centering
@@ -2575,13 +2683,13 @@ $D_2$-orbits in $1{,}500{,}737$ nodes) is \textbf{100\% certified on disk}
 in \texttt{result\_deep\_bounds.json} (\texttt{solve\_deep\_bounds.py}), with
 full uncompressed hypergraph primal/dual duality gap $\le 1.42 \times 10^{-14}$
 (reproducing Sloane / Applegate, OEIS A000016~\cite{sloane2002}, and Sloane's
-Challenge Graphs / Butenko et al., OEIS A057591~\cite{sloane2002,butenko2002};
+Challenge Graphs / Butenko et al., OEIS A057591~\cite{sloane2002,butenko2009};
 exact ratio at $n{=}10, t{=}2$ is $20.468179 / 16 = 1.279$, replacing an
 inverted $\ge 1.28$ remark in the August draft). For $t{=}2, n{=}6\text{--}10$,
 the right columns report full uncompressed $N{\times}N$ Cholesky+Gershgorin
 certified intervals ($\rho_d \le 2.71 \times 10^{-14}$) for Lov\'asz
 $\vartheta$~\cite{lovasz1979} and Schrijver
-$\vartheta'$~\cite{schrijver1979} (\texttt{result\_open\_problems.json}):
+$\vartheta'$~\cite{schrijver1979} (cf.~\cite{haemers1979}; \texttt{result\_open\_problems.json}):
 SDP slashes $50\%\text{--}68\%$ of $\nu^* - \mathrm{OPT}$ and certifies exact
 $\lfloor\vartheta\rfloor = \mathrm{OPT}$ at $n{=}6,7,8,9$ ($4,5,7,11$), yet at
 $n{=}10$ the full-$1024{\times}1024$ primal PSD witness proves
@@ -2609,9 +2717,12 @@ $n$ & $t$ & $\nu^*$ (cert.) & $\mathrm{OPT}$ & $\nu^*/\mathrm{OPT}$ & Lov\'asz $
 \centering
 \caption{Windowed-channel optima, certified optimal separations, and tightened
 higher-length bounds ($t \in \{1,2\}$, from \texttt{result\_optima.json},
-\texttt{result\_deep\_bounds.json}, and \texttt{result\_open\_problems.json}).
-Every entry without $\dagger$ is certified exact; $\dagger$ marks best-found
-lower bounds paired with full-graph-verified LP+cut upper bounds in brackets.
+\texttt{result\_deep\_bounds.json}, \texttt{result\_open\_problems.json},
+\texttt{result\_sl\_n5\_exact.json}, \texttt{result\_referee\_binary\_n10.json},
+and \texttt{result\_referee\_ball\_n6.json}).
+Every entry without $\dagger$ is certified exact; $\dagger$ marks verified
+best-found lower bounds paired with certified clique-LP or Schrijver
+$\vartheta'$ SDP upper bounds in brackets.
 Bold rows certify strict optimal separation $\alpha_{\mathrm{ball}} <
 \alpha_{\mathrm{SL}}$ (Theorem~\ref{thm:separation}).}
 \label{tab:quaternary}
@@ -2624,12 +2735,12 @@ $q{=}4, n{=}4, t{=}1$, unconstrained & 256 & 20{,}418 & 20{,}022 & 1 & 6 & 6 \\
 $q{=}4, n{=}4, t{=}1$, $h \le 2$ & 228 & 17{,}682 & 17{,}286 & 1 & 5 & 5 \\
 \textbf{$q{=}4, n{=}5, t{=}1$, $h \le 2$, GC $40\text{--}60\%$} & \textbf{592} & \textbf{71{,}692} & \textbf{68{,}052} & \textbf{4} & \textbf{12} & \textbf{13} \\
 \textbf{$q{=}4, n{=}5, t{=}1$, $h \le 2$} & \textbf{864} & \textbf{141{,}750} & \textbf{134{,}466} & \textbf{4} & \textbf{13} & \textbf{15} \\
-\textbf{$q{=}4, n{=}5, t{=}1$, unconstrained} & \textbf{1{,}024} & \textbf{175{,}254} & \textbf{167{,}538} & \textbf{4} & \textbf{16} & $\mathbf{17^{\dagger}\;[23]}$ \\
-$q{=}4, n{=}6, t{=}1$, $h \le 2$ & 3{,}276 & --- & --- & 8 & $35^{\dagger}\;[63]$ & --- \\
-$q{=}4, n{=}6, t{=}1$, unconstrained & 4{,}096 & --- & --- & 8 & $41^{\dagger}\;[73]$ & --- \\
+\textbf{$q{=}4, n{=}5, t{=}1$, unconstrained} & \textbf{1{,}024} & \textbf{175{,}254} & \textbf{167{,}538} & \textbf{4} & \textbf{16} & \textbf{17} \\
+$q{=}4, n{=}6, t{=}1$, $h \le 2$ & 3{,}276 & --- & --- & 8 & $37^{\dagger}\;[54]$ & --- \\
+$q{=}4, n{=}6, t{=}1$, unconstrained & 4{,}096 & --- & --- & 8 & $44^{\dagger}\;[62]$ & --- \\
 \textbf{$q{=}3, n{=}6, t{=}1$, unconstrained} & \textbf{729} & \textbf{87{,}021} & \textbf{83{,}502} & \textbf{4} & \textbf{15} & \textbf{16} \\
 \textbf{$q{=}3, n{=}8, t{=}1$, $h \le 1$} & \textbf{384} & \textbf{27{,}723} & \textbf{25{,}431} & \textbf{3} & \textbf{11} & \textbf{13} \\
-$q{=}2, n{=}10, t{=}1$, unconstrained & 1{,}024 & 106{,}137 & 102{,}523 & --- & $26^{\dagger}\;[41]$ & $26^{\dagger}\;[59]$ \\
+\textbf{$q{=}2, n{=}10, t{=}1$, unconstrained} & \textbf{1{,}024} & \textbf{106{,}137} & \textbf{102{,}523} & --- & \textbf{26} & $\mathbf{27^{\dagger}\;[43]}$ \\
 \textbf{$q{=}2, n{=}12, t{=}2$, unconstrained} & \textbf{4{,}096} & \textbf{6{,}209{,}932} & \textbf{6{,}106{,}266} & --- & \textbf{7} & \textbf{8} \\
 \textbf{$q{=}2, n{=}9, t{=}1$, $h \le 3$} & \textbf{298} & \textbf{19{,}157} & \textbf{18{,}509} & --- & \textbf{10} & \textbf{11} \\
 \textbf{$q{=}2, n{=}12, t{=}1$, $h \le 2$} & \textbf{466} & \textbf{35{,}653} & \textbf{33{,}639} & --- & \textbf{14} & \textbf{15} \\
@@ -2686,6 +2797,25 @@ filter (Theorem~\ref{thm:dpbox}) certifies $99.89\%$ of pairs in
 \texttt{barcodes10-1.txt} and $99.20\%$ in \texttt{barcodes14-2.txt} without
 invoking the 3-way DP.
 
+Finally, applying our pure-stdlib audit and minimal-churn repair toolkit
+(\texttt{src/whitelist\_cli.py}, plus GPU/NumPy accelerated $t{=}1$ scanning in
+\texttt{src/whitelist\_audit/accel.py}) to $7$ deployed assay whitelists at
+$t{=}1$ (\texttt{results/whitelist\_audits/},
+\texttt{results/whitelist\_audits\_gpu/}) confirms the same mechanism at
+production scale: \texttt{quartzseq2} ($1{,}536$, $15$-bp) has $0\%$
+collisions, whereas fixed-window collision rates reach $49.48\%$ on
+\texttt{bd-cls1} ($97$, $9$-bp), $88.54\%$ on \texttt{splitseq-r1} ($96$,
+$8$-bp), $100\%$ on \texttt{indrop-bc2} ($384$, $8$-bp), and
+$92.78\%/69.66\%/63.57\%$ on $50{,}000$-barcode samples of 10x Chromium $3'$
+v2/v3/v4 ($16$-bp, including $9.29\%\text{--}17.69\%$ silent window-only
+barcodes; across the full $737{,}280$-barcode 10x $3'$ v2 whitelist,
+$666{,}720$ barcodes [$90.43\%$] participate in $1{,}073{,}749$ silent
+window-only colliding pairs). Complementary greedy fixed-window candidate
+whitelists ($h \le 2$, GC $40\text{--}60\%$, $t{=}1$) synthesized via
+\texttt{src/design\_capacity\_gpu.py} scale from $52$ ($n{=}7$) and $15{,}778$
+($n{=}12$) to $1{,}786{,}561$ independently stdlib-verified collision-free
+$16$-mers (\texttt{results/design\_candidates\_2026-12-01/}).
+
 \begin{table}[h]
 \centering
 \caption{Selected empirical audits of bio-filtered ($h \le 2$, GC
@@ -2732,12 +2862,22 @@ pure-indel fixed-window theory: their Proposition~3 already derives
 $\mathrm{LD} \ge 2(|i{-}d|+i+d)+1 \le 4s+1$ without substitutions or tightness,
 while their metric $\mathrm{LD}_d$ matches $\ball_1^{\mathrm{indel}}$ at $s=1$,
 omits substitutions, and is strictly conservative for $s \ge 2$ due to
-step-by-step truncation/fill. For isolated multi-edit and burst-deletion
-channels studied in DNA data storage, Schoeny et al.~\cite{schoeny2017} use
-fractional-transversal LPs and binary run-length-limited VT pigeonhole bounds
-(for growing run limit $f(n) = \log(2n)$, contrasting with our constant-$h$
-setting in Section~\ref{sec:constrained}), Cai et al.~\cite{cai2021} construct
-explicit $q$-ary single-edit codes that lift directly to windowed codes via
+step-by-step truncation/fill. Against the barcode design literature,
+Faircloth and Glenn~\cite{faircloth2012} missed the $\lev \ge 4t+1 = 5$ shift
+threshold, Kracht and Schober~\cite{kracht2015} and Press~\cite{press2022}
+studied probabilistic watermark or random-tag decoders rather than worst-case
+zero-error whitelists, Tambe and Pachter~\cite{tambe2019} used a $+1/-1$
+circularized heuristic for random Drop-seq barcodes rather than a single
+min-$\SL$ window (Theorem~\ref{thm:prefix-pad}), and Cai et al.~\cite{cai2021}
+used an internal payload-dependent $2$-symbol separator under isolated
+variable-length reads rather than a universal terminal constant guard
+(Theorems~\ref{thm:suffix-lift} and~\ref{thm:constr-lift}). For isolated
+multi-edit and burst-deletion channels studied in DNA data storage, Schoeny et
+al.~\cite{schoeny2017} use fractional-transversal LPs and binary
+run-length-limited VT pigeonhole bounds (for growing run limit $f(n) =
+\log(2n)$, contrasting with our constant-$h$ setting in
+Section~\ref{sec:constrained}), Cai et al.~\cite{cai2021} construct explicit
+$q$-ary single-edit codes that lift directly to windowed codes via
 Theorem~\ref{thm:suffix-lift}, and Song et al.~\cite{song2022} construct
 systematic polynomial-time $q$-ary $t$-deletion $s$-substitution codes on
 isolated strings (which likewise lift to fixed-window codes via
@@ -2746,13 +2886,16 @@ Theorem~\ref{thm:constr-lift}---with only $2t+1$ constant buffer symbols rather
 than doubling the edit budget via Theorem~\ref{thm:4t1}). For non-binary single
 deletions, Nguyen, Cai, and Siegel~\cite{nguyencaisiegel2024} replace
 Tenengolts's two-stage binary signature with a single differential VT congruence
-saving encoder redundancy, while our audit (Remark~\ref{rem:vt-cosets}) shows
-their $qn$ cosets remain uniform on $S_q(n,h)$ at rate $1/q$. For classical
-binary multi-deletion relaxations, our full-$N{\times}N$ Cholesky-certified
-evaluation of Lov\'asz $\vartheta$~\cite{lovasz1979} and Schrijver
-$\vartheta'$~\cite{schrijver1979} on $G_2(\{0,1\}^n)$ ($n{=}6\text{--}10$,
-Table~\ref{tab:binary}) quantifies precisely where degree-$2$ SDP closes the LP
-gap and where it first falls short.
+saving encoder redundancy, while Remark~\ref{rem:vt-cosets} and
+Remark~\ref{rem:qary-gap} show why both Tenengolts and Differential VT remain
+trapped at $\ge qn$ cosets ($1/q$ density) alongside Nozaki's~\cite{nozaki2020}
+coset-cardinality bound, Kulkarni and Kiyavash's~\cite{kulkarni2013} LP table,
+and Cullina, Kulkarni, and Kiyavash's~\cite{cullina2012} binary coloring
+baseline. For classical binary multi-deletion relaxations, our
+full-$N{\times}N$ Cholesky-certified evaluation of Lov\'asz
+$\vartheta$~\cite{lovasz1979} and Schrijver $\vartheta'$~\cite{schrijver1979}
+on $G_2(\{0,1\}^n)$ ($n{=}6\text{--}10$, Table~\ref{tab:binary}) quantifies
+precisely where degree-$2$ SDP closes the LP gap and where it first falls short.
 
 \paragraph{Open problems.}
 All major open gates from our earlier drafts are now resolved: general necessity
@@ -2764,29 +2907,26 @@ homopolymer-constrained asymptotic three-tier separation for all $(q,h)\ne(2,1),
 t \ge 1$ (Theorems~\ref{thm:prefix-pad}--\ref{thm:asymp-sep},
 \ref{thm:constr-lift}), exact windowed sphere-packing LP limits
 (Theorems~\ref{thm:b1-exact}--\ref{thm:bt-packing}) and $2\times$-sharper
-adaptive VT codes (Theorem~\ref{thm:adapt-vt}), exact $q=4, n=5, t=1$ ball
-optima and exact $A_{\mathrm{CF}}(4,6,1)=8$ (Table~\ref{tab:threetier}),
-refutation of the unconstrained binary coincidence conjecture at $q=2, n=12,
-t=2$ (Theorem~\ref{thm:separation}), the exact general-$t$ constrained
-$t$-deletion LP limit $t!\,(C^*_{q,h})^t$ and constrained GV/Shearer lower
-bounds (Theorems~\ref{thm:safe-asymp}, \ref{thm:tdel-lp-limit},
+adaptive VT codes (Theorem~\ref{thm:adapt-vt}), exact $q=4, n=5, t=1$ optima
+across all three tiers ($4 < 16 < 17$) and exact $A_{\mathrm{CF}}(4,6,1)=8$
+(Table~\ref{tab:threetier}), unconstrained binary separations at both
+$q=2, n=10, t=1$ ($26 < [27, 43]$) and $q=2, n=12, t=2$ ($7 < 8$,
+Theorem~\ref{thm:separation}), the exact general-$t$ constrained $t$-deletion LP
+limit $t!\,(C^*_{q,h})^t$ and constrained GV/Shearer lower bounds
+(Theorems~\ref{thm:safe-asymp}, \ref{thm:tdel-lp-limit},
 \ref{thm:constr-gv-shearer}), the $2\times$ binary VT improvement
 (Theorem~\ref{thm:tenengolts}), and the Lov\'asz $\vartheta$/Schrijver
 $\vartheta'$ SDP evaluation on $G_2(\{0,1\}^n)$ for $n=6\text{--}10$
 (Table~\ref{tab:binary}). Remaining open problems:
-(i)~certifying exact $\alpha_{\mathrm{SL}}$ at $q=4, n=5, t=1$ unconstrained
-($[17, 23]$) and exact $\alpha_{\mathrm{ball}}$ at $q=4, n=6, t=1$
-($[41, 73]$ unconstrained; $[35, 63]$ for $h \le 2$) and higher $n$;
-(ii)~determining the minimal length $n \ge 10$ (if any) where unconstrained
-binary $t=1$ codes first separate ($\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$;
-known to coincide for $n \le 9$, tightened at $n=10$ to $\alpha_{\mathrm{ball}}
-\in [26, 41]$ vs.\ $\alpha_{\mathrm{SL}} \in [26, 59]$, and already refuted at
-$t=2, n=12$ and for constrained binary $t=1$ at $n=9, h \le 3$ and $n=12, h \le 2$);
-(iii)~closing the remaining $1/q$ vs.\ $C^*_{q,h}$ single-indel constant gap
+(i)~certifying exact $\alpha_{\mathrm{SL}}(2,10,1) \in [27, 43]$ and exact
+$\alpha_{\mathrm{ball}}(4,6,1)$ ($[44, 62]$ unconstrained; $[37, 54]$ for
+$h \le 2$) and higher $n$;
+(ii)~closing the remaining $1/q$ vs.\ $C^*_{q,h}$ single-indel constant gap
 ($1.415\times$ at $q=4, h=2$) for $q \ge 3$ beyond Tenengolts and Differential
-VT cosets (Remark~\ref{rem:vt-cosets}---which reduces as $h \to \infty$ to the
-classical open unconstrained $1/q$ vs.\ $1/(q{-}1)$ problem); and
-(iv)~the classical unconstrained $n^t$ vs.\ $n^{2t}$ multi-deletion gap
+VT cosets (Remarks~\ref{rem:vt-cosets} and~\ref{rem:qary-gap}---which reduces as
+$h \to \infty$ to the classical open unconstrained $1/q$ vs.\ $1/(q{-}1)$
+problem); and
+(iii)~the classical unconstrained $n^t$ vs.\ $n^{2t}$ multi-deletion gap
 (out of scope here; Table~\ref{tab:binary} now scopes out both the LP family
 $\nu^*_t$ and degree-$2$ SDP $\vartheta$/$\vartheta'$ through $n=10$).
 
@@ -2840,16 +2980,16 @@ Thm.~\ref{thm:bt-packing} (Thms.~W.3--W.4: exact $1/c_t(q)$ LP; $S_q(n,h)$ UBs) 
 Thm.~\ref{thm:constr-lift} (Thms.~W.5--W.6: $S_q(n,h)$ lifting \& $\Omega(\ln n)$ sep.) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{LiftingAndSafeDel.lean} \\
 Thm.~\ref{thm:adapt-vt} (Thm.~W.7/Prop.~W.8: $2\times$ adapt.\ 2-bit \& DNA VT) & \texttt{PROVED} & $n \ge 3$ ($h \ge 2$ zero-loss) & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
 Lem.~\ref{lem:ballsize}--\ref{lem:h1-binom}, Prop.~\ref{prop:spectral-bug} (runs, gap, degrees) & \texttt{PROVED} & all $q,h,n$ & \S\ref{sec:constrained}; \texttt{ConstrainedIndels.lean} \\
-Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets} (+ $2\times$ bin.\ VT; D-VT) & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{LiftingAndSafeDel.lean} \\
+Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets}--\ref{rem:qary-gap} & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{LiftingAndSafeDel.lean}; \texttt{result\_qary\_gap.json} \\
 Lem.~\ref{lem:safe-tdel}, Thm.~\ref{thm:tdel-lp-limit}, Prop.~\ref{prop:t-ge-2-gc} ($d{=}3$ LB; exact $t!(C^*_{q,h})^t$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Thm.~\ref{thm:constr-gv-shearer} (constrained GV via $\mu_{\mathrm{sub}}$ \& Shearer $\Omega(\ln n)$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Prop.~\ref{prop:lp} (LP dominance, constrained, all $t$) & \texttt{PROVED} & $1 \le t \le n$, all $S$ & \S\ref{sec:lp} \\
-Thm.~\ref{thm:separation} (9 certified $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ gaps, incl.\ bin.) & \texttt{CERTIFIED} & $q \in \{2,3,4\}, t \in \{1,2\}$ & \texttt{result\_optima.json}; \texttt{result\_deep\_bounds.json} \\
+Thm.~\ref{thm:separation} (10 certified $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ gaps, incl.\ bin.\ $t{=}1,2$) & \texttt{CERTIFIED} & $q \in \{2,3,4\}, t \in \{1,2\}$ & \texttt{result\_optima.json}; \texttt{result\_referee\_binary\_n10.json} \\
 Table~\ref{tab:binary} ($8$ binary LPs $\nu^*$, $\mathrm{OPT}$, \& Cholesky SDP $\vartheta, \vartheta'$) & \texttt{CERTIFIED} & $t{=}1,n{\le}8$; $t{=}2,n{\le}10$ & \texttt{result\_deep\_bounds.json}; \texttt{result\_open\_problems.json} \\
-Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}5$ $\alpha_{\mathrm{ball}}{=}16,13,12$; $n{=}6$ $A_{\mathrm{CF}}{=}8$ unc./$h{\le}2$) & \texttt{CERTIFIED} & $q{=}4, n{\in}\{5,6\}, t{=}1$ & \texttt{result\_deep\_bounds.json}; \texttt{result\_open\_problems.json} \\
-Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($q{=}4,n{=}5$ SL $[17,23]$; $n{=}6$ ball; $q{=}2,n{=}10$) & \texttt{BEST-FOUND} & $q{\in}\{2,4\}, t{=}1, n{\in}\{5..10\}$ & \texttt{result\_open\_problems.json}; \texttt{result\_optima.json} \\
-Falsification ladder ($n{=}5\text{--}7$) & \texttt{VERIFIED} & $q{=}4,t{=}1,n{\in}\{5,6,7\}$ & \texttt{result\_optima.json}; \texttt{route2d.py} \\
-Table~\ref{tab:audits} empirical greedy $\SL$ barcode audits & \texttt{VERIFIED} & 52 sets, $n{=}5\text{--}10$ & \texttt{audit\_literature\_and\_barcodes.py}; \texttt{result\_audits.json} \\
+Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}5$ $\alpha_{\mathrm{SL}}{=}17$; $n{=}6$ $A_{\mathrm{CF}}{=}8$, $\vartheta'{\le}62,54$; $q{\ge}3$ small-$n$) & \texttt{CERTIFIED} & $q{\in}\{2,3,4\}, t{=}1$ & \texttt{result\_sl\_n5\_exact.json}; \texttt{result\_referee\_ball\_n6.json}; \texttt{result\_qary\_gap.json} \\
+Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}6$ $\alpha_{\mathrm{ball}}{\ge}44,37$; $q{=}2,n{=}10$ $\alpha_{\mathrm{SL}}{\ge}27$) & \texttt{BEST-FOUND} & $q{\in}\{2,4\}, t{=}1, n{\in}\{6..10\}$ & \texttt{result\_ball\_n6.json}; \texttt{result\_binary\_n10\_t1.json} \\
+Falsification ladder \& design rules ($n{=}3\text{--}7$, $1.79\text{M}$ $16$-mers) & \texttt{VERIFIED} & $q{=}4,t{=}1$ & \texttt{result\_optima.json}; \texttt{design\_rule\_checks.json} \\
+Table~\ref{tab:audits} empirical greedy $\SL$ \& 7 assay whitelist audits & \texttt{VERIFIED} & 52 sets + 7 assays (10x full v2) & \texttt{result\_audits.json}; \texttt{src/whitelist\_cli.py} \\
 Hawkins published \texttt{freebarcodes} audit ($42$ lists, $0$ coll.) & \texttt{VERIFIED} & 38 exact ($1.78{\times}10^9$ pairs) + 4 samp. & \texttt{audit\_hawkins\_published.py}; \texttt{result\_hawkins\_audit.json} \\
 \bottomrule
 \end{tabular}
@@ -2871,7 +3011,13 @@ JSON checkpoints (\texttt{result\_channel\_theorems.json},
 \texttt{result\_optima.json}, \texttt{result\_deep\_bounds.json},
 \texttt{result\_open\_problems.json}, \texttt{result\_audits.json}, and
 \texttt{result\_hawkins\_audit.json}).
-Legacy archive scripts reside in \texttt{project\_files/}, and all binary
+Legacy archive scripts reside in \texttt{project\_files/}; the commercial
+assay whitelist auditor, design-rule verifiers, and candidate generators reside
+in \texttt{src/} (\texttt{whitelist\_cli.py}, \texttt{verify\_design\_rules.py},
+\texttt{design\_capacity\_gpu.py}); the refereed exact $\alpha_{\mathrm{SL}}(4,5,1)$,
+$\alpha_{\mathrm{ball}}(2,10,1)$, Schrijver $\vartheta'(4,6,1)$, and $q$-ary
+single-deletion solvers and independent referee certificates reside in
+\texttt{new\_checks\_2026-11-21/swarm\_2026-12-01/}; and all binary
 Table~\ref{tab:binary} fractional LP values $\nu^*$, integer optima
 (including $\mathrm{OPT}(10,2)=16$), and full-$N{\times}N$ Cholesky SDP bounds
 ($\vartheta, \vartheta'$) are fully self-contained and dual-certified on disk in
@@ -2933,9 +3079,11 @@ presence of insertions/deletions,'' \emph{SAIEE Africa Research Journal},
 \bibitem{sloane2002} N.~J.~A. Sloane, ``On single-deletion-correcting codes,''
 in \emph{Codes and Designs} (Ohio State Univ., 2000), de Gruyter, pp.~273--291,
 2002 (\texttt{arXiv:math/0207197}); see also OEIS sequences A000016 and A057591.
-\bibitem{butenko2002} S.~Butenko, P.~Pardalos, I.~Sergienko, V.~Shylo, and
+\bibitem{butenko2009} S.~Butenko, P.~Pardalos, I.~Sergienko, V.~Shylo, and
 P.~Stetsyuk, ``Estimating the size of correcting codes using extremal graph
-problems,'' \emph{Optimization}, 2002.
+problems,'' in C.~Pearce and E.~Hunt, eds., \emph{Optimization: Structure and
+Applications}, Springer Optimization and Its Applications, vol.~32,
+pp.~227--243, 2009 (\texttt{DOI:10.1007/978-0-387-98096-6\_12}).
 \bibitem{kaminow2021} B.~Kaminow, D.~Yunusov, and A.~Dobin, ``STARsolo:
 accurate, fast and versatile mapping/quantification of single-cell and
 single-nucleus RNA-seq data,'' \emph{bioRxiv}, 2021.
@@ -2948,6 +3096,61 @@ Inf.\ Theory}, 63(4):1971--1985, 2017.
 \bibitem{song2022} W.~Song, N.~Polyanskii, K.~Cai, and X.~He, ``Systematic
 codes correcting multiple-deletion and multiple-substitution errors,''
 \emph{IEEE Trans.\ Inf.\ Theory}, 68(10):6402--6416, 2022.
+\bibitem{faircloth2012} B.~C. Faircloth and T.~C. Glenn, ``Not all sequence
+tags are created equal: designing and validating sequence identification tags
+robust to indels,'' \emph{PLoS ONE}, 7(8):e42543, 2012
+(\texttt{DOI:10.1371/journal.pone.0042543}).
+\bibitem{kracht2015} D.~Kracht and S.~Schober, ``Insertion and deletion
+correcting DNA barcodes based on watermarks,'' \emph{BMC Bioinformatics},
+16:50, 2015 (\texttt{DOI:10.1186/s12859-015-0482-7}).
+\bibitem{tambe2019} A.~Tambe and L.~Pachter, ``Barcode identification for
+single cell genomics,'' \emph{BMC Bioinformatics}, 20:32, 2019
+(\texttt{DOI:10.1186/s12859-019-2612-0}).
+\bibitem{press2022} W.~H. Press, ``Fast trimer statistics facilitate accurate
+decoding of large random DNA barcode sets even at large sequencing error
+rates,'' \emph{PNAS Nexus}, 1(5):pgac252, 2022
+(\texttt{DOI:10.1093/pnasnexus/pgac252}).
+\bibitem{macosko2015} E.~Z. Macosko \emph{et~al.}, ``Highly parallel
+genome-wide expression profiling of individual cells using nanoliter
+droplets,'' \emph{Cell}, 161(5):1202--1214, May 2015
+(\texttt{DOI:10.1016/j.cell.2015.05.002}).
+\bibitem{zheng2017} G.~X.~Y. Zheng \emph{et~al.}, ``Massively parallel digital
+transcriptional profiling of single cells,'' \emph{Nat.\ Commun.}, 8:14049,
+Jan.\ 2017 (\texttt{DOI:10.1038/ncomms14049}).
+\bibitem{rosenberg2018} A.~B. Rosenberg \emph{et~al.}, ``Single-cell profiling
+of the developing mouse brain and spinal cord with split-pool barcoding,''
+\emph{Science}, 360(6385):176--182, Apr.\ 2018
+(\texttt{DOI:10.1126/science.aam8999}).
+\bibitem{karst2021} S.~M. Karst, R.~M. Ziels, R.~H. Kirkegaard,
+E.~A. S\o{}rensen, D.~McDonald, Q.~Zhu, R.~Knight, and M.~Albertsen,
+``High-accuracy long-read amplicon sequences using unique molecular identifiers
+with Nanopore or PacBio sequencing,'' \emph{Nat.\ Methods}, 18(2):165--169,
+Feb.\ 2021 (\texttt{DOI:10.1038/s41592-020-01041-y}).
+\bibitem{sun2024} J.~Sun \emph{et~al.}, ``Correcting PCR amplification errors
+in unique molecular identifiers to generate accurate numbers of sequencing
+molecules,'' \emph{Nat.\ Methods}, 21(3):401--405, Mar.\ 2024
+(\texttt{DOI:10.1038/s41592-024-02168-y}).
+\bibitem{cullina2012} D.~Cullina, A.~A. Kulkarni, and N.~Kiyavash, ``A coloring
+approach to constructing deletion correcting codes from constant weight
+subgraphs,'' in \emph{Proc.\ IEEE Int.\ Symp.\ Inf.\ Theory (ISIT)},
+pp.~513--517, July 2012 (\texttt{DOI:10.1109/ISIT.2012.6284100}).
+\bibitem{cullina2014} D.~Cullina and N.~Kiyavash, ``An improvement to
+Levenshtein's upper bound on the cardinality of deletion correcting codes,''
+\emph{IEEE Trans.\ Inf.\ Theory}, 60(7):3862--3870, July 2014
+(\texttt{DOI:10.1109/TIT.2014.2317698}).
+\bibitem{bibak2019} K.~Bibak and O.~Milenkovic, ``Explicit formulas for the
+weight enumerators of some classes of deletion correcting codes,'' \emph{IEEE
+Trans.\ Commun.}, 67(3):1809--1816, Mar.\ 2019
+(\texttt{DOI:10.1109/TCOMM.2018.2886354}).
+\bibitem{nozaki2020} T.~Nozaki, ``Weight enumerators for number-theoretic codes
+and cardinalities of Tenengolts' non-binary codes,'' in \emph{Proc.\ IEEE Int.\
+Symp.\ Inf.\ Theory (ISIT)}, pp.~729--733, June 2020
+(\texttt{DOI:10.1109/ISIT44484.2020.9173950}); extended version in \emph{IEEE
+Trans.\ Inf.\ Theory}, 68(11):7165--7173, Nov.\ 2022
+(\texttt{DOI:10.1109/TIT.2022.3184776}).
+\bibitem{haemers1979} W.~Haemers, ``On some problems of Lov\'asz concerning the
+Shannon capacity of a graph,'' \emph{IEEE Trans.\ Inf.\ Theory},
+25(2):231--232, Mar.\ 1979 (\texttt{DOI:10.1109/TIT.1979.1056027}).
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,9 @@
+{
+  "graph": "ball", "n": 10, "T": 30, "need0": 15, "mode": "match",
+  "conflict_edges": 106137, "graph_fnv1a": "47dd53096b0e167e", "complement_automorphism": true,
+  "alpha_H0": 16, "alpha_H1": 16,
+  "exists_code_of_size_T": false, "complete": true,
+  "certified_upper_bound": 29,
+  "frontier_size": 5797, "total_nodes": 7169441545,
+  "threads": 2, "sec_graph": 0.001, "sec_tables": 10.162, "sec_search": 53.228, "sec_total": 63.391
+}

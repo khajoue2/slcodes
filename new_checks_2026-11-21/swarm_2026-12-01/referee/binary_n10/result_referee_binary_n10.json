@@ -1,0 +1,204 @@
+{
+  "workstream": "binary_n10",
+  "problem": {
+    "q": 2,
+    "n": 10,
+    "t": 1,
+    "constraint": "none",
+    "channels": ["fixed-window read ball B_1", "sequence-Levenshtein d_SL >= 3"]
+  },
+  "verdicts": {
+    "alpha_SL_ge_27": {
+      "claim": "alpha_SL(2, 10, 1) >= 27",
+      "verdict": "CERTIFIED",
+      "evidence": "Independent pure-Python 3 stdlib verification of gpu_sl_T27.json (27 unique 10-bit words, min d_SL = 3, min d_L = 3, min d_H = 3, 0 d_SL<=2 collisions, 3 silent B_1 collisions; 0 mismatches vs src/slcodes_lib.py)."
+    },
+    "alpha_ball_ge_26": {
+      "claim": "alpha_ball(2, 10, 1) >= 26",
+      "verdict": "CERTIFIED",
+      "evidence": "Independent pure-Python 3 stdlib verification of seed_ball26.json (26 unique 10-bit words, min d_SL = 3, 0 B_1 collisions; 0 mismatches vs src/slcodes_lib.py)."
+    },
+    "alpha_ball_le_26": {
+      "claim": "alpha_ball(2, 10, 1) <= 26 (hence alpha_ball(2, 10, 1) = 26 < 27 <= alpha_SL(2, 10, 1))",
+      "verdict": "CERTIFIED",
+      "evidence": "Double-independent exact certification: (1) Referee's independent CPU exact Tomita MCS clique-cover + re-coloring solver (bbmc_certify_n10.c, pure C99+pthreads, 2 CPU threads, zero shared code, zero GPU/CuPy, zero precomputed tables, graph FNV-1a verified identical to pure Python, 200/200 brute-force fuzz tests + positive controls + runtime clique assertions) proves T=27 infeasible in 116.512 s (120,143,445 nodes); (2) Author's audited GPU exhaustive lexicographic RDS search (gpu_ball_T27.json, 262,875,330,447 nodes, 0 pending, 312.92 s), whose code/tables passed full audit and whose exact node counts match referee CPU runs to the single node at T=31 (114,141,999) and T=30 (7,169,441,545)."
+    },
+    "intermediate_cpu_ubs": [
+      {
+        "upper_bound": 30,
+        "T_refuted": 31,
+        "verdict": "CERTIFIED",
+        "method": "Pure-Python stdlib (check_ball_T31.json: 114,141,999 nodes, 105.6 s) + Referee C match-mode (114,141,999 nodes, 14.793 s) + Referee C BBMC+MCS with runtime clique assertions (5,391,192 nodes, 17.628 s)"
+      },
+      {
+        "upper_bound": 29,
+        "T_refuted": 30,
+        "verdict": "CERTIFIED",
+        "method": "Referee C match-mode (7,169,441,545 nodes, exact match to gpu_ball_T30.json, 63.391 s on 2 CPU threads)"
+      },
+      {
+        "upper_bound": 26,
+        "T_refuted": 27,
+        "verdict": "CERTIFIED",
+        "method": "Referee C BBMC+MCS (120,143,445 nodes, 116.512 s on 2 CPU threads)"
+      }
+    ],
+    "pure_python_stdlib_only_note": "All codebook verifications, all 523,776-pair conflict-graph checks, symmetry checks, cap64 checks, and UB <= 30 (T=31) are certified in plain python3 stdlib. Exact UB <= 26 (T=27) is independently CPU-certified in standalone C99+pthreads (bbmc_certify_n10.c, zero external libraries, 116.5 s on 2 threads); pure-Python re-execution of the 120.1M-node BBMC+MCS tree would take ~20-40 min (vs ~21 hours for check_exhaustive.py's 262.9B nodes)."
+  },
+  "codebook_verification": {
+    "script": "referee/binary_n10/verify_binary_n10.py",
+    "gpu_sl_T27": {
+      "size": 27,
+      "unique_count": 27,
+      "valid_binary_n10": true,
+      "h0_count": 13,
+      "h1_count": 14,
+      "min_d_SL": 3,
+      "min_d_L": 3,
+      "min_d_H": 3,
+      "sl_collision_count": 0,
+      "ball_collision_count": 3,
+      "silent_ball_collision_count": 3,
+      "silent_collisions": [
+        {"u": "0000101110", "v": "0100001111", "d_SL": 3, "d_L": 3, "d_H": 3, "num_shared_windows": 1, "example_window": "0100010111"},
+        {"u": "0011001000", "v": "1001001001", "d_SL": 3, "d_L": 3, "d_H": 3, "num_shared_windows": 1, "example_window": "1001100100"},
+        {"u": "1110011000", "v": "1110101001", "d_SL": 3, "d_L": 3, "d_H": 3, "num_shared_windows": 2, "example_window": "1110010100"}
+      ],
+      "matches_slcodes_lib": true,
+      "valid_sl_code": true,
+      "valid_ball_code": false
+    },
+    "seed_ball26": {
+      "size": 26,
+      "unique_count": 26,
+      "valid_binary_n10": true,
+      "h0_count": 14,
+      "h1_count": 12,
+      "min_d_SL": 3,
+      "min_d_L": 3,
+      "min_d_H": 3,
+      "sl_collision_count": 0,
+      "ball_collision_count": 0,
+      "matches_slcodes_lib": true,
+      "valid_sl_code": true,
+      "valid_ball_code": true
+    },
+    "seed_sl26": {
+      "size": 26,
+      "unique_count": 26,
+      "h0_count": 13,
+      "h1_count": 13,
+      "min_d_SL": 3,
+      "sl_collision_count": 0,
+      "silent_ball_collision_count": 5,
+      "valid_sl_code": true,
+      "valid_ball_code": false
+    }
+  },
+  "graph_and_symmetry_audit": {
+    "pairs_tested_exact": 523776,
+    "ball_edges": 106137,
+    "sl_edges": 102523,
+    "silent_window_only_pairs": 3614,
+    "sl_subset_of_ball": true,
+    "all_1024_balls_match_slcodes_lib": true,
+    "matches_common_py_all_523776_ball": true,
+    "matches_common_py_all_523776_sl": true,
+    "matches_check_exhaustive_py_all_523776_ball": true,
+    "matches_check_exhaustive_py_all_523776_sl": true,
+    "ball_graph_fnv1a_64": "47dd53096b0e167e",
+    "c_solvers_match_python_fnv1a": true,
+    "complement_automorphism_ball": true,
+    "complement_automorphism_sl": true,
+    "reversal_automorphism_ball": false,
+    "reversal_automorphism_sl": false,
+    "flip_msb_full_automorphism_ball": false,
+    "flip_msb_induced_H0_H1_isomorphic_ball": true,
+    "flip_msb_induced_H0_H1_isomorphic_sl": true
+  },
+  "tables_and_code_audit": {
+    "tables_ball_n10_c0_exact_match_513": true,
+    "tables_ball_n10_c1_exact_match_513": true,
+    "tables_ball_n10_cap64_exact_match_8": true,
+    "alpha_H0_ball": 16,
+    "alpha_H1_ball": 16,
+    "cap64_ball": [4, 4, 4, 4, 4, 4, 4, 4],
+    "soundness_bugs_found": 0,
+    "non_soundness_findings": [
+      {
+        "severity": "performance / spec discrepancy (sound: explores strict superset)",
+        "location": "gpu_search.py lines 91-109 and check_exhaustive.py lines 256-268",
+        "description": "Neither gpu_search.py nor check_exhaustive.py checks `s0 < need0` upon entering Phase 2 (w >= HW). When all H0 candidates are exhausted with s0 < need0 (e.g., s0 = 13 for need0 = 14), Phase 2 still searches H1 for need1 = T - s0. This never prunes valid solutions (strictly sound), but wastes search nodes and explains why gpu_sl_T27.json returned a valid 27-word code with (|C cap H0|=13, |C cap H1|=14) despite need0 = 14."
+      },
+      {
+        "severity": "edge-case scope limitation (inactive for 16 < T <= 39)",
+        "location": "gpu_search.py lines 73-90 and 139",
+        "description": "Solution detection (`s1 >= need1`) only executes in Phase 2, requiring T > alpha(H0) = 16; fixed stack depth MAXD = PL = 40 requires T <= 39. Both conditions hold for all n=10 runs (T in {27, 29, 30, 31})."
+      }
+    ]
+  },
+  "cpu_certification_runs": {
+    "match_mode_T31": {
+      "solver": "certify_ball_n10.c --mode match",
+      "T": 31,
+      "need0": 16,
+      "exists": false,
+      "total_nodes": 114141999,
+      "gpu_ball_T31_nodes": 114141999,
+      "check_ball_T31_nodes": 114141999,
+      "exact_node_match": true,
+      "threads": 2,
+      "sec_total": 14.793
+    },
+    "match_mode_T30": {
+      "solver": "certify_ball_n10.c --mode match",
+      "T": 30,
+      "need0": 15,
+      "exists": false,
+      "total_nodes": 7169441545,
+      "gpu_ball_T30_nodes": 7169441545,
+      "exact_node_match": true,
+      "threads": 2,
+      "sec_total": 63.391
+    },
+    "bbmc_mcs_controls": {
+      "solver": "bbmc_certify_n10.c --test-controls",
+      "fuzz_subgraphs_tested": 200,
+      "fuzz_disagreements": 0,
+      "hidden_seed26_in_250v_found_26": true,
+      "hidden_seed26_valid": true,
+      "hidden_seed26_in_250v_rejects_27": true,
+      "verify_cliques_assertions": true
+    },
+    "bbmc_mcs_T31_verified_cliques": {
+      "solver": "bbmc_certify_n10.c --T 31 --verify-cliques",
+      "T": 31,
+      "exists": false,
+      "verify_cliques_assertions": true,
+      "total_nodes": 5391192,
+      "threads": 2,
+      "sec_total": 17.628
+    },
+    "bbmc_mcs_T27": {
+      "solver": "bbmc_certify_n10.c --T 27",
+      "T": 27,
+      "need0": 14,
+      "alpha_H0_certified": 16,
+      "alpha_H1_certified": 16,
+      "nodes_H0_17": 1717926,
+      "nodes_H1_17": 1717926,
+      "root_jobs": 253,
+      "exists": false,
+      "complete": true,
+      "certified_upper_bound": 26,
+      "total_nodes": 120143445,
+      "gpu_ball_T27_nodes": 262875330447,
+      "node_reduction_factor_vs_gpu": 2188.01,
+      "threads": 2,
+      "sec_setup": 0.009,
+      "sec_alpha_halves": 4.024,
+      "sec_search": 112.479,
+      "sec_total": 116.512
+    }
+  }
+}

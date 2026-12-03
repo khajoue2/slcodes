@@ -184,7 +184,7 @@ Even with strong computational hygiene in Phases 2–4, doing a line-by-line ref
 ## 10. Handoff checklist for the new computer
 
 1. **Run the 5-second master sanity check first:**
-   `python new_checks_2026-11-21/check_workspace_consistency.py` (requires only Python 3.12 stdlib; confirms `ALL_OK = True` across all 184 JSON-to-table checks, 53 LaTeX labels, 37 `CLAIMS.md` rows, and 18 Python modules) and `python src/test_whitelist_audit.py`.
+   `python3 new_checks_2026-11-21/check_workspace_consistency.py` (requires only Python 3.12 stdlib; confirms `ALL_OK = True` across all 205 JSON-to-table checks, 54 LaTeX labels, 37 bibitems, 38 `CLAIMS.md` rows, and 18 Python modules) and `python3 src/test_whitelist_audit.py`.
 2. **Rebuild `project_files/slcodes.pdf`:**
    On the previous Windows machine, `slcodes.pdf` was locked by an open PDF viewer during the final author-name update (`Farzaneh Khajouei` is saved in `slcodes.tex` line 21). On the new machine, delete any leftover `project_files/slcodes_new.*` files, run `pdflatex -interaction=nonstopmode slcodes.tex` **twice** inside `project_files/`, and verify zero `undefined`/`multiply`/`!` lines in `slcodes.log`.
 3. **Optional Lean 4 check:**
@@ -192,7 +192,6 @@ Even with strong computational hygiene in Phases 2–4, doing a line-by-line ref
 4. **Initialize Git before further edits:**
    Run `git init && git add . && git commit -m "Initial snapshot (Nov 30, 2026)"` using the root `.gitignore` so future edits and multi-agent branches have clean rollback points.
 5. **Remaining mathematical frontiers (genuinely open, non-blocking for submission):**
-   - Closing `[17, 23]` for unconstrained $\alpha_{\mathrm{SL}}(4,5,1)$ and tightening $[41, 73]$ / $[35, 63]$ for $\alpha_{\mathrm{ball}}(4,6,1)$.
-   - Determining whether unconstrained binary $t=1$ separates $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ at $n=10$ ($[26,41]$ vs. $[26,59]$) or larger $n$.
+   - Closing `[27, 43]` for unconstrained $\alpha_{\mathrm{SL}}(2,10,1)$ and tightening `[44, 62]` / `[37, 54]` for $\alpha_{\mathrm{ball}}(4,6,1)$ (both $\alpha_{\mathrm{SL}}(4,5,1) = 17$ and unconstrained binary $t=1$ separation $\alpha_{\mathrm{ball}}(2,10,1) = 26 < 27 \le \alpha_{\mathrm{SL}}(2,10,1)$ were certified in the Dec 1–3 swarm & referee campaigns).
    - Determining exact minimal constrained suffix length $L^*(2, 2, t)$ (currently proved $O(t)$ with $L(t) \le 67t + O(\log t)$; $L^*=7$ at $t=2$).
-   - Classical open $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes.
+   - Classical open $1/q$ vs. $1/(q-1)$ constant gap for $q \ge 3$ single-indel codes (small-$n$ optima $A_3(2..5)=3,5,11,24$, $A_4(2..4)=4,8,24$, sum-class barrier, and chromatic separation $12 \le \chi(G_3(5)) \le 15$ now integrated in `slcodes.tex` Remark~\ref{rem:qary-gap}).

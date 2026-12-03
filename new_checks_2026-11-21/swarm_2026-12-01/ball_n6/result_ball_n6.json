@@ -26,10 +26,15 @@
     "time_limit": 150.0,
     "iterations": 10865709
    },
-   "upper_bound": 67,
-   "upper_bound_frac": 67.25768303162882,
-   "upper_bound_status": "CERTIFIED (exact integer clique-cover certificate independently checked)",
-   "upper_bound_file": "cert_ub_unc.json",
+   "upper_bound": 62,
+   "upper_bound_exact_rational": "263015269/4194304",
+   "upper_bound_frac": 62.70772671699524,
+   "upper_bound_status": "CERTIFIED (Schrijver theta' SDP certificate independently verified in pure Python 3.12 stdlib exact integer arithmetic and full 4096x4096 dense cross-check)",
+   "upper_bound_file": "theta_runs/cert_thetap_unc.json",
+   "prior_clique_lp_upper_bound": 67,
+   "prior_clique_lp_upper_bound_frac": 67.25768303162882,
+   "prior_clique_lp_file": "cert_ub_unc.json",
+   "referee_report": "../referee/ball_n6/result_referee_ball_n6.json",
    "base_window_lp": 91.20843616,
    "status": "BEST-FOUND",
    "codebook_check": {
@@ -52,35 +57,34 @@
   },
   "h_le_2": {
    "max_h": 2,
-   "lower_bound": 36,
-   "lower_bound_status": "BEST-FOUND (codebook independently verified)",
+   "lower_bound": 37,
+   "lower_bound_status": "BEST-FOUND (codebook independently verified; +1 over prior 36)",
    "lower_bound_file": "code_lb_h2.json",
    "lower_bound_method": {
     "name": "ARW-style ILS on quotient conflict graph",
-    "group": "z4",
-    "group_generators": [
-     [
-      1,
-      2,
-      3,
-      0
-     ]
-    ],
-    "seed": 11,
-    "time_limit": 150.0,
-    "iterations": 13655162
+    "group": "none",
+    "group_generators": [],
+    "seed": 23,
+    "time_limit": 240.0,
+    "iterations": 3826943,
+    "warm_start": "prior 36-word z4 codebook"
    },
-   "upper_bound": 59,
-   "upper_bound_frac": 59.29349040250423,
-   "upper_bound_status": "CERTIFIED (exact integer clique-cover certificate independently checked)",
-   "upper_bound_file": "cert_ub_h2.json",
+   "upper_bound": 54,
+   "upper_bound_exact_rational": "458418297/8388608",
+   "upper_bound_frac": 54.647719502449036,
+   "upper_bound_status": "CERTIFIED (Schrijver theta' SDP certificate independently verified in pure Python 3.12 stdlib exact integer arithmetic and full 3276x3276 dense cross-check)",
+   "upper_bound_file": "theta_runs/cert_thetap_h2.json",
+   "prior_clique_lp_upper_bound": 59,
+   "prior_clique_lp_upper_bound_frac": 59.29349040250423,
+   "prior_clique_lp_file": "cert_ub_h2.json",
+   "referee_report": "../referee/ball_n6/result_referee_ball_n6.json",
    "base_window_lp": 75.83377406,
    "status": "BEST-FOUND",
    "codebook_check": {
     "command": "python3 verify_codebook.py code_lb_h2.json",
     "exit_code": 0,
     "stdout": [
-     "file=code_lb_h2.json max_h=2 size=36 pairs_checked=630 collisions=0 union_of_balls=1620 VERIFIED=True"
+     "file=code_lb_h2.json max_h=2 size=37 pairs_checked=666 collisions=0 union_of_balls=1674 VERIFIED=True"
     ],
     "seconds": 0.02
    },
