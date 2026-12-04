@@ -3,7 +3,7 @@
 *Plain-Language Executive Summary*
 
 > **Interactive web version:** [**Open the live interactive report →**](https://khajoue2.github.io/slcodes/)  
-> **Full technical paper:** [**Read the 42-page manuscript (PDF) →**](../project_files/slcodes.pdf)
+> **Full technical paper:** [**Read the 46-page manuscript (PDF) →**](../project_files/slcodes.pdf)
 
 *By Farzaneh Khajouei · Data Sciences Platform, Broad Institute of MIT and Harvard*
 
@@ -38,7 +38,7 @@ Both `ACAC` and `CGAA` pass **every traditional 1-error check** (Hamming distanc
 | **Hidden "Silent" Risk** | **4% – 60%** of barcodes pass standard full-read sequence–Levenshtein checks yet *still* collide under fixed-window extraction |
 | **Safe Design Proven at Scale** | **0 collisions** across **Quartz-Seq2** (1,536 barcodes) and all **42 published Hawkins `freebarcodes` lists** (187,888 barcodes; **1.78 billion** exact pairs checked) |
 | **Capacity Without Compromise** | Exact fixed-window design packs **4× to 5×+ more safe barcodes** than conservative edit-distance rules—with zero loss of safety |
-| **Mathematical Certainty** | **190 theorems & lemmas** machine-checked in Lean 4 (`0 sorry`), backed by **205 automated consistency checks** |
+| **Mathematical Certainty** | **330 theorems & lemmas** machine-checked in Lean 4 (`0 sorry`), backed by **223 automated consistency checks** |
 
 ---
 
@@ -83,7 +83,7 @@ A common workaround for fixed-window safety is forcing barcodes to be much farth
 | **5-bp DNA (Bio-filtered, GC 40–60%)** | 4 barcodes | **12 barcodes** *(exact 3.0× gain)* | 13 *(silently collides)* |
 | **6-bp DNA (All sequences)** | 8 barcodes | **44–62 barcodes** *(≥5.5× gain)* | — |
 | **6-bp DNA (No ≥3 identical bases)** | 8 barcodes | **37–54 barcodes** *(≥4.625× gain)* | — |
-| **10-bp Binary (`t = 1` error)** | 14–16 barcodes | **27–43 barcodes** *(vs. 26 classical)* | — |
+| **10-bp Binary (`t = 1` error)** | 8 barcodes | **26 barcodes** *(exact 3.25× gain)* | 27 *(exact; silently collides)* |
 
 And mathematically, we prove that this capacity advantage over conservative rules **grows without bound** as barcodes get longer.
 
@@ -102,6 +102,6 @@ And mathematically, we prove that this capacity advantage over conservative rule
 
 ## Three Layers of Independent Verification
 
-- **Complete Mathematical Proofs:** 22 theorems, 6 lemmas, 4 propositions, and 30 self-contained proofs ([`project_files/slcodes.pdf`](../project_files/slcodes.pdf)).
-- **Machine-Checked in Lean 4:** 7 standalone Lean 4.36.0 files (4,743 lines, **190 theorems & lemmas**) verified by computer with zero unproved gaps (`0 sorry`) and zero Mathlib dependency ([`lean_proofs/`](../lean_proofs/)).
-- **Automated Open Reproducibility:** 205 automated JSON-to-table parity checks across all saved checkpoints using pure Python 3.12 standard library ([`project_files/CLAIMS.md`](../project_files/CLAIMS.md)).
+- **Complete Mathematical Proofs:** 24 theorems, 6 lemmas, 4 propositions, 2 corollaries, and 32 self-contained proofs ([`project_files/slcodes.pdf`](../project_files/slcodes.pdf)).
+- **Machine-Checked in Lean 4:** 8 standalone Lean 4.36.0 files (7,517 lines, **330 theorems & lemmas**) verified by computer with zero unproved gaps (`0 sorry`) and zero Mathlib dependency ([`lean_proofs/`](../lean_proofs/)).
+- **Automated Open Reproducibility:** 223 automated JSON-to-table parity checks across all saved checkpoints using pure Python 3.12 standard library ([`project_files/CLAIMS.md`](../project_files/CLAIMS.md)).

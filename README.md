@@ -90,19 +90,19 @@ For a friendly narrative walkthrough of all results and lessons learned, see [`W
 2. **Tight Sufficiency Rules & Exact Algorithms (Theorems 6–9 & Proposition 1):**
    - Extends Clarke & Ferreira's pure-indel $4t+1$ threshold to **full edits** ($d_L \ge 4t + 1$, universally tight at $\min(n, 4t)$) and proves their metric $\mathrm{LD}_d$ is exact for pure indels at $t=1$ yet strictly conservative for $t \ge 2$.
    - Proves tight **$d_{\mathrm{SL}} \ge 3t + 1$** (a drop-in safe threshold for `DNABarcodes`), a dominating $O(n^2)$ DP-box test $d_{\mathrm{box},t} \ge 2t+1$, and an exact $O(nt^3)$ alphabet-independent collision DP.
-3. **Windowed Capacity, Constrained Lifting, & Certified Separations (Theorems 10–16 & 22):**
+3. **Windowed Capacity, Constrained Lifting, Guard Classifications, & Certified Separations (Theorems 10–16, 22–23):**
    - Derives the exact closed-form size of 1-edit read balls $|\mathcal{B}_1(w)|$ and exact windowed LP limits ($1/(3(q-1))$ at $t=1$, proving a strict $\le 2/3$ binary 1-edit capacity penalty over isolated codes; general-$t$ limit $1/c_t(q)$; plus homopolymer-constrained $S_q(n,h)$ upper bounds).
-   - Proves constant-suffix lifting and unbounded separation $\alpha_{\mathrm{ball}} / A_{\mathrm{CF}} = \Omega(\ln n) \to \infty$ both unconstrained and over every non-degenerate homopolymer-constrained space $S_q(n,h)$, plus a $2\times$-sharper explicit adaptive 2-symbol VT code.
-   - Certifies **10 strict optimal separations** $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ across binary, ternary, and DNA alphabets—including exact DNA optima across all three tiers at $q=4, n=5, t=1$ ($4 < 16 < 17$ unconstrained; $4 < 13 < 15$ for $h \le 2$; $4 < 12 < 13$ with GC 40–60%), exact $A_{\mathrm{CF}}(4,6,1) = 8$ with Schrijver $\vartheta'$ bounds $[44, 62]$ unc. and $[37, 54]$ for $h \le 2$, unconstrained binary $t=1$ separation at $q=2, n=10$ ($\alpha_{\mathrm{ball}} = 26 < 27 \le \alpha_{\mathrm{SL}} \le 43$), and unconstrained binary $t=2$ separation at $q=2, n=12$ ($7 < 8$).
-4. **Constrained Levenshtein Bounds & Classical SDP Limits (Theorems 17–21 & Table 2):**
-   - Resolves homopolymer-constrained $t$-deletion capacity via safe deletions, establishing the exact general-$t$ LP limit $t!\,(C^*_{q,h})^t = t! / (q - 1 - p_h)^t$, sharp constrained Gilbert–Varshamov and Shearer $\Omega(\ln n)$ lower bounds, a $2\times$ binary constrained VT improvement, and the $q \ge 3$ sum-class partition barrier alongside triple-certified small-$n$ optima ($A_3(2..5)=3,5,11,24$; $A_4(2..4)=4,8,24$) and chromatic separations ($12 \le \chi(G_3(5)) \le 15$).
+   - Proves constant-suffix lifting ($s_t = 1^t 0^{t+1}$ and dual $s'_t = 1^{t+1}0^t$), exact universal constant-guard classifications ($N_1(q) = q^2(q-1) \iff g_1 \ne g_3$ at $t=1$, i.e. $48/64$ DNA guards; $N_2(q) = q(q-1)(q^3 - 2q^2 - 2q + 6)$ at $t=2$, i.e. $360/1024$ DNA guards including $24$ non-disjoint-split `abcbd` guards), and unbounded separation $\alpha_{\mathrm{ball}} / A_{\mathrm{CF}} = \Omega(\ln n) \to \infty$ both unconstrained and over every non-degenerate homopolymer-constrained space $S_q(n,h)$, plus a $2\times$-sharper explicit adaptive 2-symbol VT code.
+   - Certifies **10 strict optimal separations** $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ across binary, ternary, and DNA alphabets—including exact DNA optima across all three tiers at $q=4, n=5, t=1$ ($4 < 16 < 17$ unconstrained; $4 < 13 < 15$ for $h \le 2$; $4 < 12 < 13$ with GC 40–60%), exact $A_{\mathrm{CF}}(4,6,1) = 8$ with Schrijver $\vartheta'$ bounds $[44, 62]$ unc. and $[37, 54]$ for $h \le 2$, **exact unconstrained binary $t=1$ separation across all three tiers at $q=2, n=10$ ($A_{\mathrm{CF}} = 8 < \alpha_{\mathrm{ball}} = 26 < \alpha_{\mathrm{SL}} = 27$)**, and unconstrained binary $t=2$ separation at $q=2, n=12$ ($7 < 8$).
+4. **Constrained Levenshtein Bounds, Abelian Syndrome Barriers, & Classical SDP Limits (Theorems 17–21, 24 & Table 2):**
+   - Resolves homopolymer-constrained $t$-deletion capacity via safe deletions, establishing the exact general-$t$ LP limit $t!\,(C^*_{q,h})^t = t! / (q - 1 - p_h)^t$, sharp constrained Gilbert–Varshamov and Shearer $\Omega(\ln n)$ lower bounds, a $2\times$ binary constrained VT improvement, the $q \ge 3$ sum-class partition barrier, **exact minimum abelian-group thresholds $|G|_{\min}(2k,n) = (n+1)k^n$ (DNA $(n+1)2^n$) and $|G|_{\min}(3,n) = 2^{n+1}-1$** for position-linear deletion syndromes, triple-certified small-$n$ optima ($A_3(2..5)=3,5,11,24$; $A_4(2..4)=4,8,24$; $A_3(6) \in [57, 61]$), and chromatic/fractional-chromatic separations ($12 \le \chi(G_3(5)) \le 13$, $\chi_f(G_3(5)) < 12$).
    - Certifies all 8 classical binary Table 2 LPs, integer optima (including $\mathrm{OPT}(10,2)=16$), and full-$N\times N$ Cholesky-certified Lovász $\vartheta$ and Schrijver $\vartheta'$ SDP bounds through $n=10$ (exact floor at $n=6\text{--}9$, yet $\vartheta \ge 17.112 > 16$ at $n=10$).
 
 ---
 
 ## Formal Verification in Lean 4
 
-[`lean_proofs/`](lean_proofs/) contains **seven standalone Lean 4.36.0 Core modules** (4,743 lines, 190 `theorem`/`lemma` declarations) that machine-check the core channel hierarchy, read-ball and full-read equivalences, counterexamples, tightness witnesses, universal necessity, constant-suffix lifting, and safe-deletion bounds.
+[`lean_proofs/`](lean_proofs/) contains **eight standalone Lean 4.36.0 Core modules** (7,517 lines, 330 `theorem`/`lemma` declarations) that machine-check the core channel hierarchy, read-ball and full-read equivalences, counterexamples, tightness witnesses, universal necessity, constant-suffix & dual $(t+1,t)$ lifting, complete $t=1$ constant-guard characterization, adaptive VT homopolymer preservation, $q$-ary sum-class barriers, and safe-deletion bounds.
 
 - **Zero `sorry`, zero `admit`, zero custom axioms** (standard Lean axioms only).
 - **Zero Mathlib dependency:** uses only Lean 4's built-in `Init`/`Std`, so verification requires no large cache downloads.
@@ -115,16 +115,16 @@ For a friendly narrative walkthrough of all results and lessons learned, see [`W
 | Path | Description |
 |---|---|
 | [`docs/EXECUTIVE_SUMMARY.md`](docs/EXECUTIVE_SUMMARY.md), [`docs/index.html`](docs/index.html) | Plain-language summary (renders natively on GitHub) & interactive `safeMux` web report ([live site](https://khajoue2.github.io/slcodes/)) |
-| [`project_files/slcodes.pdf`](project_files/slcodes.pdf), [`slcodes.tex`](project_files/slcodes.tex) | Compiled 42-page manuscript PDF & LaTeX source (22 theorems, 6 lemmas, 4 propositions, 2 corollaries, 30 complete proofs) |
+| [`project_files/slcodes.pdf`](project_files/slcodes.pdf), [`slcodes.tex`](project_files/slcodes.tex) | Compiled 46-page manuscript PDF & LaTeX source (24 theorems, 6 lemmas, 4 propositions, 2 corollaries, 32 complete proofs) |
 | [`src/safemux.py`](src/safemux.py), [`src/whitelist_audit/`](src/whitelist_audit/) | Pure Python 3.12 **`safeMux`** CLI & library for auditing and minimally repairing DNA barcode whitelists (optional GPU/NumPy `accel.py`; alias at [`src/whitelist_cli.py`](src/whitelist_cli.py); design tools [`verify_design_rules.py`](src/verify_design_rules.py), [`design_capacity_gpu.py`](src/design_capacity_gpu.py)) |
 | [`results/whitelist_audits/`](results/whitelist_audits/) | Saved JSON/TSV audit reports and patched whitelists for 7 real sequencing assays, full 10x v2 GPU audit (`whitelist_audits_gpu/`), and fixed-window candidate whitelists up to $1.79\text{M}$ 16-mers (`design_candidates_2026-12-01/`) |
 | [`data/whitelist_cache/`](data/whitelist_cache/) | Cached public assay barcode whitelists (10x v2/v3/v4, BD, SPLiT-seq, inDrop, Quartz-Seq2, PIP-seq) |
-| [`project_files/CLAIMS.md`](project_files/CLAIMS.md) | 1-to-1 manifest mapping all 38 manuscript claims to epistemic tags, proofs, Lean modules, and JSON checkpoints |
+| [`project_files/CLAIMS.md`](project_files/CLAIMS.md) | 1-to-1 manifest mapping all 40 manuscript claims to epistemic tags, proofs, Lean modules, and JSON checkpoints |
 | [`project_files/THEORETICAL_PROBLEMS.md`](project_files/THEORETICAL_PROBLEMS.md) | Structured overview of the 7 theoretical problem tracks (`P0`–`P6`) and open questions |
 | [`project_files/PROGRESS.md`](project_files/PROGRESS.md) | Project status summary and full script-by-script reproduction commands |
 | [`WHAT_WE_LEARNED.md`](WHAT_WE_LEARNED.md) | Accessible summary of key results, open problems, and methodology lessons |
-| [`lean_proofs/`](lean_proofs/) | 7 zero-`sorry` Lean 4.36.0 formalization modules + [`lean_proofs/README.md`](lean_proofs/README.md) |
-| [`new_checks_2026-11-21/`](new_checks_2026-11-21/) | Pure-Python verification scripts, exact solvers, 10 machine-readable `result_*.json` checkpoints, Hawkins lists, technical reports, and refereed Dec 2026 swarm checkpoints (`swarm_2026-12-01/`) |
+| [`lean_proofs/`](lean_proofs/) | 8 zero-`sorry` Lean 4.36.0 formalization modules + [`lean_proofs/README.md`](lean_proofs/README.md) |
+| [`new_checks_2026-11-21/`](new_checks_2026-11-21/) | Pure-Python verification scripts, exact solvers, 10 machine-readable `result_*.json` checkpoints, Hawkins lists, technical reports, and refereed Dec 2026 swarm checkpoints (`swarm_2026-12-01/`, `swarm_2026-12-03/`) |
 
 ---
 
@@ -134,8 +134,8 @@ Everything in this repository is self-contained and verified with zero third-par
 
 ### 1. Run Master Consistency & Toolkit Tests (Python 3.12+)
 ```bash
-# Checks LaTeX integrity (54 labels, 37 bibitems), 205 JSON-to-table parity assertions,
-# 38 CLAIMS.md rows, stale-claim guards, and import safety across all 18 Python modules:
+# Checks LaTeX integrity (57 labels, 43 bibitems), 223 JSON-to-table parity assertions,
+# 40 CLAIMS.md rows, stale-claim guards, and import safety across all 18 Python modules:
 python3 new_checks_2026-11-21/check_workspace_consistency.py
 
 # Runs the safeMux (whitelist_audit) unit/integration test suite and design-rule verifier:
@@ -156,7 +156,7 @@ grep -iE "undefined|multiply|^!" slcodes.log || echo "Clean PDF build!"
 With [`elan`](https://github.com/leanprover/elan) installed, `lean_proofs/lean-toolchain` automatically selects `leanprover/lean4:v4.36.0`:
 ```bash
 cd lean_proofs
-for f in WindowedChannel.lean EditDistance.lean CounterexampleAndTightness.lean Necessity.lean ConstrainedIndels.lean ChannelCriteria.lean LiftingAndSafeDel.lean; do
+for f in WindowedChannel.lean EditDistance.lean CounterexampleAndTightness.lean Necessity.lean ConstrainedIndels.lean ChannelCriteria.lean LiftingAndSafeDel.lean GuardsAndBarriers.lean; do
   echo "Checking $f..." && lean "$f"
 done
 ```

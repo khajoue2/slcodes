@@ -38,8 +38,8 @@ python3 src/verify_design_rules.py                                        # exha
 cd project_files && pdflatex -interaction=nonstopmode slcodes.tex && pdflatex -interaction=nonstopmode slcodes.tex
 grep -iE "undefined|multiply|^!" slcodes.log || echo clean
 
-# Lean (no Lake project: each file is checked standalone; all seven take under 30 s in total here)
-cd lean_proofs && lean ChannelCriteria.lean
+# Lean (no Lake project: each file is checked standalone; seven of eight take under a minute in total, LiftingAndSafeDel.lean ~5m)
+cd lean_proofs && lean GuardsAndBarriers.lean
 ```
 
 The consistency checker rewrites `new_checks_2026-11-21/result_workspace_consistency.json` on every run with per-module timings and OS-specific path separators, so that file shows as modified after a run even when nothing substantive changed. Don't treat that diff as meaningful.
@@ -48,10 +48,10 @@ The consistency checker rewrites `new_checks_2026-11-21/result_workspace_consist
 
 The repo is a math research archive on DNA barcode codes for the fixed-window insertion/deletion channel, plus one production tool derived from it. There are four layers that must agree with each other:
 
-1. **Manuscript** — `project_files/slcodes.tex` is the single source paper. `project_files/CLAIMS.md` is a 38-row manifest mapped 1-to-1 to its theorems, each with a status tag and the evidence artifact (Lean module and/or JSON checkpoint).
-2. **Verification and solver scripts** — `new_checks_2026-11-21/verify_*.py`, `solve_*.py`, `audit_*.py`. Each script, run directly, recomputes its results and writes a `result_*.json` checkpoint next to itself; each also has a companion prose report (`THEORY_*.md`, `*_REPORT.md`). The solvers (`solve_optima.py`, `solve_deep_bounds.py`, `solve_open_problems.py`) are long-running exact BnB/LP/SDP computations with `--task`, `--workers`, and time-limit flags (see each file's `argparse` block). Don't re-run them casually, since they overwrite checkpoints the manuscript depends on.
-3. **Checkpoint → table parity** — `check_workspace_consistency.py` ties the layers together: it parses numbers out of the `.tex` tables and compares them against the `result_*.json`, refereed `swarm_2026-12-01/`, and `results/` files (205 checks), validates LaTeX labels/refs/cites/environments statically (54 labels, 37 bibitems), greps for known stale claims, checks the `CLAIMS.md` row count (38) and zero-`TODO` state, and imports every script in `project_files/` and `new_checks_2026-11-21/` in a subprocess (must import in <2 s with no stdout/stderr, hence the `__main__` guard rule). Changing a number in the paper means changing the JSON via its generating script, not editing either by hand. Adding a script, label, bibitem, or CLAIMS row changes counts the checker and `AGENTS.md`/`README.md` state explicitly.
-4. **Lean 4** — `lean_proofs/*.lean` are seven independent Core-only files (no Mathlib, no imports between them, no lakefile), so shared definitions such as the Levenshtein DP are restated per file. `lean_proofs/README.md` maps each module to manuscript theorems.
+1. **Manuscript** — `project_files/slcodes.tex` is the single source paper. `project_files/CLAIMS.md` is a 40-row manifest mapped 1-to-1 to its theorems, each with a status tag and the evidence artifact (Lean module and/or JSON checkpoint).
+2. **Verification and solver scripts** — `new_checks_2026-11-21/verify_*.py`, `solve_*.py`, `audit_*.py`, plus refereed multi-agent tracks in `swarm_2026-12-01/` and `swarm_2026-12-03/`. Each script, run directly, recomputes its results and writes a `result_*.json` checkpoint next to itself; each also has a companion prose report (`THEORY_*.md`, `*_REPORT.md`). The solvers (`solve_optima.py`, `solve_deep_bounds.py`, `solve_open_problems.py`) are long-running exact BnB/LP/SDP computations with `--task`, `--workers`, and time-limit flags (see each file's `argparse` block). Don't re-run them casually, since they overwrite checkpoints the manuscript depends on.
+3. **Checkpoint → table parity** — `check_workspace_consistency.py` ties the layers together: it parses numbers out of the `.tex` tables and compares them against the `result_*.json`, refereed `swarm_2026-12-01/` + `swarm_2026-12-03/`, and `results/` files (223 checks), validates LaTeX labels/refs/cites/environments statically (57 labels, 43 bibitems), greps for known stale claims, checks the `CLAIMS.md` row count (40) and zero-`TODO` state, and imports every script in `project_files/` and `new_checks_2026-11-21/` in a subprocess (must import in <2 s with no stdout/stderr, hence the `__main__` guard rule). Changing a number in the paper means changing the JSON via its generating script, not editing either by hand. Adding a script, label, bibitem, or CLAIMS row changes counts the checker and `AGENTS.md`/`README.md` state explicitly.
+4. **Lean 4** — `lean_proofs/*.lean` are eight independent Core-only files (no Mathlib, no imports between them, no lakefile), so shared definitions such as the Levenshtein DP are restated per file. `lean_proofs/README.md` maps each module to manuscript theorems.
 
 ### Core concepts used throughout the code
 

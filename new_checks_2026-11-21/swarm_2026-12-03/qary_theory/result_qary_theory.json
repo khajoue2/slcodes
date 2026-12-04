@@ -1,0 +1,3740 @@
+{
+  "meta": {
+    "project": "slcodes",
+    "directory": "new_checks_2026-11-21/swarm_2026-12-03/qary_theory",
+    "date": "2026-12-03",
+    "mission": "Open Problem (ii) \u2014 q-ary Single-Deletion Syndrome Barriers, Chromatic Bounds on G_3(5), and Small-n Optima",
+    "reversal_symmetry_scope": "String reversal is a verified graph automorphism ONLY for isolated single-deletion G_q(n) (D_1 channel); NEVER valid on windowed edit ball B_t or d_SL."
+  },
+  "track1_linear_syndromes": {
+    "theorems": {
+      "ordered_spread_lower_bound": {
+        "status": "PROVED",
+        "regime": "all q >= 2, all n >= 1, all finite abelian groups G",
+        "even_q_formula": "|T_n^(2k)| = (n + 1) * k^n = (n + 1) * (q/2)^n",
+        "odd_q_formula": "|T_n^(2k+1)| = (k + 1)^(n + 1) - k^(n + 1) = ((q+1)/2)^(n+1) - ((q-1)/2)^(n+1)",
+        "asymptotic_base": "ceil(q / 2) >= 2 for all q >= 3"
+      },
+      "quotient_vt_upper_bound": {
+        "status": "PROVED",
+        "regime": "all q >= 2, all n >= 1",
+        "group": "Z_d^(n-1) x Z_{d(n+1)} where d = ceil(q/2)",
+        "order": "(n + 1) * ceil(q/2)^n"
+      },
+      "exact_even_q_abelian_min": {
+        "status": "PROVED",
+        "regime": "all even q = 2k >= 2, all n >= 1",
+        "exact_formula": "|G|_min(2k, n) = (n + 1) * k^n"
+      },
+      "exact_ternary_min": {
+        "status": "PROVED",
+        "regime": "q = 3, all n >= 1",
+        "exact_formula": "|G|_min(3, n) = M_min(3, n) = 2^(n + 1) - 1"
+      },
+      "step_comparison_barrier": {
+        "status": "PROVED",
+        "regime": "all q >= 3, all n >= 2",
+        "single_step_congruence_K1": "Impossible for all finite abelian groups G and all 6 predicates {>=, <, <=, >, !=, =}",
+        "symmetric_g0_neq_eq": "Impossible for all finite (A, G) when sigma in {!=, =} (witness 120^(n-2) vs 210^(n-2))",
+        "symmetric_g0_monotone": "|A| >= q (even for arbitrary unconstrained g_0!) and |G| >= n, hence product codomain cardinality |A x G| = |A|*|G| >= q*n for all star in {>=, <, <=, >} (note: at (q,n)=(4,2) with A=Z_2^2, G=Z_2, g_0(x_1,x_2)=x_1 xor x_2, S_2=1[x_2>=x_1], |A x G|=8 yet nonempty image size |Im(S)|=7 since ((0,0),0) is empty)",
+        "convention": "sigma_star(x_i, x_{i+1}) := 1[x_{i+1} star x_i] for star in {>=, <, <=, >, !=, =}"
+      }
+    },
+    "t1_exhaustive_table": [
+      {
+        "q": 2,
+        "n": 2,
+        "M_min_cyclic": 3,
+        "cyclic_witness_weights": [
+          1,
+          2
+        ],
+        "G_min_abelian": 3,
+        "abelian_group_factors": [
+          1,
+          3
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "T_n_q_lower_bound": 3,
+        "quotient_vt_upper_bound": 3,
+        "le_nguyen_helberg_modulus": 3,
+        "tenengolts_2part_classes": 4,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 2,
+        "n": 3,
+        "M_min_cyclic": 4,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          3
+        ],
+        "G_min_abelian": 4,
+        "abelian_group_factors": [
+          1,
+          1,
+          4
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "T_n_q_lower_bound": 4,
+        "quotient_vt_upper_bound": 4,
+        "le_nguyen_helberg_modulus": 4,
+        "tenengolts_2part_classes": 6,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 2,
+        "n": 4,
+        "M_min_cyclic": 5,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "G_min_abelian": 5,
+        "abelian_group_factors": [
+          1,
+          1,
+          1,
+          5
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "T_n_q_lower_bound": 5,
+        "quotient_vt_upper_bound": 5,
+        "le_nguyen_helberg_modulus": 5,
+        "tenengolts_2part_classes": 8,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 2,
+        "n": 5,
+        "M_min_cyclic": 6,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "G_min_abelian": 6,
+        "abelian_group_factors": [
+          1,
+          1,
+          1,
+          1,
+          6
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "T_n_q_lower_bound": 6,
+        "quotient_vt_upper_bound": 6,
+        "le_nguyen_helberg_modulus": 6,
+        "tenengolts_2part_classes": 10,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 2,
+        "n": 6,
+        "M_min_cyclic": 7,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "G_min_abelian": 7,
+        "abelian_group_factors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          7
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            6
+          ]
+        ],
+        "T_n_q_lower_bound": 7,
+        "quotient_vt_upper_bound": 7,
+        "le_nguyen_helberg_modulus": 7,
+        "tenengolts_2part_classes": 12,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 3,
+        "n": 2,
+        "M_min_cyclic": 7,
+        "cyclic_witness_weights": [
+          1,
+          3
+        ],
+        "G_min_abelian": 7,
+        "abelian_group_factors": [
+          7
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ],
+        "T_n_q_lower_bound": 7,
+        "quotient_vt_upper_bound": 12,
+        "le_nguyen_helberg_modulus": 7,
+        "tenengolts_2part_classes": 6,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 3,
+        "n": 3,
+        "M_min_cyclic": 15,
+        "cyclic_witness_weights": [
+          1,
+          3,
+          7
+        ],
+        "G_min_abelian": 15,
+        "abelian_group_factors": [
+          15
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ]
+        ],
+        "T_n_q_lower_bound": 15,
+        "quotient_vt_upper_bound": 32,
+        "le_nguyen_helberg_modulus": 15,
+        "tenengolts_2part_classes": 9,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 3,
+        "n": 4,
+        "M_min_cyclic": 31,
+        "cyclic_witness_weights": [
+          1,
+          3,
+          7,
+          15
+        ],
+        "G_min_abelian": 31,
+        "abelian_group_factors": [
+          31
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            15
+          ]
+        ],
+        "T_n_q_lower_bound": 31,
+        "quotient_vt_upper_bound": 80,
+        "le_nguyen_helberg_modulus": 31,
+        "tenengolts_2part_classes": 12,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 3,
+        "n": 5,
+        "M_min_cyclic": 63,
+        "cyclic_witness_weights": [
+          1,
+          3,
+          7,
+          15,
+          31
+        ],
+        "G_min_abelian": 63,
+        "abelian_group_factors": [
+          63
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            15
+          ],
+          [
+            31
+          ]
+        ],
+        "T_n_q_lower_bound": 63,
+        "quotient_vt_upper_bound": 192,
+        "le_nguyen_helberg_modulus": 63,
+        "tenengolts_2part_classes": 15,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 3,
+        "n": 6,
+        "M_min_cyclic": 127,
+        "cyclic_witness_weights": [
+          1,
+          3,
+          7,
+          15,
+          31,
+          63
+        ],
+        "G_min_abelian": 127,
+        "abelian_group_factors": [
+          127
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            7
+          ],
+          [
+            15
+          ],
+          [
+            31
+          ],
+          [
+            63
+          ]
+        ],
+        "T_n_q_lower_bound": 127,
+        "quotient_vt_upper_bound": 448,
+        "le_nguyen_helberg_modulus": 127,
+        "tenengolts_2part_classes": 18,
+        "cyclic_method": "exhaustive_c99_and_theorem1",
+        "abelian_status": "PROVED",
+        "cyclic_status": "PROVED"
+      },
+      {
+        "q": 4,
+        "n": 2,
+        "M_min_cyclic": 13,
+        "cyclic_witness_weights": [
+          1,
+          4
+        ],
+        "G_min_abelian": 12,
+        "abelian_group_factors": [
+          2,
+          6
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "T_n_q_lower_bound": 12,
+        "quotient_vt_upper_bound": 12,
+        "le_nguyen_helberg_modulus": 13,
+        "tenengolts_2part_classes": 8,
+        "cyclic_method": "exhaustive_python",
+        "abelian_status": "PROVED",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 4,
+        "n": 3,
+        "M_min_cyclic": 36,
+        "cyclic_witness_weights": [
+          1,
+          20,
+          6
+        ],
+        "G_min_abelian": 32,
+        "abelian_group_factors": [
+          2,
+          2,
+          8
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "T_n_q_lower_bound": 32,
+        "quotient_vt_upper_bound": 32,
+        "le_nguyen_helberg_modulus": 40,
+        "tenengolts_2part_classes": 12,
+        "cyclic_method": "exhaustive_python",
+        "abelian_status": "PROVED",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 4,
+        "n": 4,
+        "M_min_cyclic": 100,
+        "cyclic_witness_weights": [
+          1,
+          19,
+          11,
+          53
+        ],
+        "G_min_abelian": 80,
+        "abelian_group_factors": [
+          2,
+          2,
+          2,
+          10
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "T_n_q_lower_bound": 80,
+        "quotient_vt_upper_bound": 80,
+        "le_nguyen_helberg_modulus": 121,
+        "tenengolts_2part_classes": 16,
+        "cyclic_method": "exhaustive_python_and_c99",
+        "abelian_status": "PROVED",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 4,
+        "n": 5,
+        "M_min_cyclic": 258,
+        "cyclic_witness_weights": [
+          1,
+          37,
+          78,
+          8,
+          88
+        ],
+        "G_min_abelian": 192,
+        "abelian_group_factors": [
+          2,
+          2,
+          2,
+          2,
+          12
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "T_n_q_lower_bound": 192,
+        "quotient_vt_upper_bound": 192,
+        "le_nguyen_helberg_modulus": 364,
+        "tenengolts_2part_classes": 20,
+        "cyclic_method": "exhaustive_c99",
+        "abelian_status": "PROVED",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 5,
+        "n": 2,
+        "M_min_cyclic": 19,
+        "cyclic_witness_weights": [
+          1,
+          8
+        ],
+        "G_min_abelian": 19,
+        "abelian_group_factors": [
+          19
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            8
+          ]
+        ],
+        "T_n_q_lower_bound": 19,
+        "quotient_vt_upper_bound": 27,
+        "le_nguyen_helberg_modulus": 21,
+        "tenengolts_2part_classes": 10,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "VERIFIED(q=5,n=2)",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 5,
+        "n": 3,
+        "M_min_cyclic": 65,
+        "cyclic_witness_weights": [
+          1,
+          35,
+          14
+        ],
+        "G_min_abelian": 65,
+        "abelian_group_factors": [
+          65
+        ],
+        "abelian_witness_weights": [
+          [
+            1
+          ],
+          [
+            35
+          ],
+          [
+            14
+          ]
+        ],
+        "T_n_q_lower_bound": 65,
+        "quotient_vt_upper_bound": 108,
+        "le_nguyen_helberg_modulus": 85,
+        "tenengolts_2part_classes": 15,
+        "cyclic_method": "exhaustive_python_and_theorem1",
+        "abelian_status": "VERIFIED(q=5,n=3)",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 6,
+        "n": 2,
+        "M_min_cyclic": 30,
+        "cyclic_witness_weights": [
+          1,
+          9
+        ],
+        "G_min_abelian": 27,
+        "abelian_group_factors": [
+          3,
+          9
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "T_n_q_lower_bound": 27,
+        "quotient_vt_upper_bound": 27,
+        "le_nguyen_helberg_modulus": 31,
+        "tenengolts_2part_classes": 12,
+        "cyclic_method": "exhaustive_python",
+        "abelian_status": "PROVED",
+        "cyclic_status": "CERTIFIED"
+      },
+      {
+        "q": 6,
+        "n": 3,
+        "M_min_cyclic": 114,
+        "cyclic_witness_weights": [
+          2,
+          42,
+          9
+        ],
+        "G_min_abelian": 108,
+        "abelian_group_factors": [
+          3,
+          3,
+          12
+        ],
+        "abelian_witness_weights": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "T_n_q_lower_bound": 108,
+        "quotient_vt_upper_bound": 108,
+        "le_nguyen_helberg_modulus": 156,
+        "tenengolts_2part_classes": 18,
+        "cyclic_method": "exhaustive_python",
+        "abelian_status": "PROVED",
+        "cyclic_status": "CERTIFIED"
+      }
+    ],
+    "t2_exhaustive_table": [
+      {
+        "q": 2,
+        "n": 3,
+        "t": 2,
+        "M_min_cyclic": 7,
+        "G_min_abelian": 7,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          4
+        ],
+        "helberg_s2_modulus": 7,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 2,
+        "n": 4,
+        "t": 2,
+        "M_min_cyclic": 12,
+        "G_min_abelian": 12,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "helberg_s2_modulus": 12,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 2,
+        "n": 5,
+        "t": 2,
+        "M_min_cyclic": 20,
+        "G_min_abelian": 20,
+        "cyclic_witness_weights": [
+          1,
+          2,
+          4,
+          7,
+          12
+        ],
+        "helberg_s2_modulus": 21,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 3,
+        "n": 3,
+        "t": 2,
+        "M_min_cyclic": 25,
+        "G_min_abelian": 25,
+        "cyclic_witness_weights": [
+          1,
+          3,
+          9
+        ],
+        "helberg_s2_modulus": 25,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 3,
+        "n": 4,
+        "t": 2,
+        "M_min_cyclic": 67,
+        "G_min_abelian": 67,
+        "cyclic_witness_weights": [
+          1,
+          3,
+          38,
+          46
+        ],
+        "helberg_s2_modulus": 69,
+        "status": "CERTIFIED"
+      }
+    ],
+    "family_F1_exhaustive_table": [
+      {
+        "q": 3,
+        "n": 2,
+        "G_min_abelian": 6,
+        "abelian_group": [
+          2,
+          3
+        ],
+        "qn": 6,
+        "chi_G_q_2": 6,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 3,
+        "n": 3,
+        "G_min_abelian": 9,
+        "abelian_group": [
+          9
+        ],
+        "qn": 9,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 3,
+        "n": 4,
+        "G_min_abelian": 12,
+        "abelian_group": [
+          3,
+          4
+        ],
+        "qn": 12,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 3,
+        "n": 5,
+        "G_min_abelian": 15,
+        "abelian_group": [
+          3,
+          5
+        ],
+        "qn": 15,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 3,
+        "n": 6,
+        "G_min_abelian": 18,
+        "abelian_group": [
+          2,
+          9
+        ],
+        "qn": 18,
+        "status": "CERTIFIED"
+      },
+      {
+        "q": 4,
+        "n": 2,
+        "G_min_abelian": 7,
+        "abelian_group": [
+          7
+        ],
+        "qn": 8,
+        "chi_G_q_2": 7,
+        "status": "CERTIFIED",
+        "z7_witness_table": {
+          "0,0": 0,
+          "0,$": 0,
+          "1,0": 1,
+          "2,0": 2,
+          "3,0": 3,
+          "0,1": 0,
+          "0,2": 0,
+          "0,3": 0,
+          "1,$": 2,
+          "2,$": 3,
+          "3,$": 6,
+          "1,1": 1,
+          "2,2": 6,
+          "3,3": 2,
+          "1,2": 1,
+          "1,3": 1,
+          "2,1": 6,
+          "2,3": 3,
+          "3,1": 5,
+          "3,2": 5
+        }
+      },
+      {
+        "q": 4,
+        "n": 3,
+        "G_min_abelian": 12,
+        "abelian_group": [
+          3,
+          4
+        ],
+        "qn": 12,
+        "status": "CERTIFIED"
+      }
+    ]
+  },
+  "track2_exact_computation": {
+    "simplicial_constant_word_lemma": {
+      "status": "PROVED",
+      "regime": "all q >= 2, all n >= 2 (disjoint neighborhoods I_1(c^(n-1)) for n >= 3)",
+      "formula": "A_q(n) = q + alpha(G_q(n)[Sigma_q^n \\ U_{c=0}^{q-1} I_1(c^(n-1))])"
+    },
+    "chromatic_G3_5": {
+      "vertices": 243,
+      "edges": 4029,
+      "clique_number_omega": 11,
+      "independence_number_alpha": 24,
+      "lower_bound": 12,
+      "lower_bound_status": "CERTIFIED",
+      "upper_bound": 13,
+      "upper_bound_status": "CERTIFIED",
+      "previous_interval": [
+        12,
+        15
+      ],
+      "new_interval": [
+        12,
+        13
+      ],
+      "coloring_13_lex_order": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        5,
+        4,
+        10,
+        3,
+        5,
+        9,
+        7,
+        10,
+        8,
+        3,
+        1,
+        4,
+        8,
+        6,
+        8,
+        9,
+        2,
+        6,
+        0,
+        10,
+        11,
+        4,
+        7,
+        2,
+        6,
+        8,
+        12,
+        10,
+        0,
+        1,
+        12,
+        11,
+        0,
+        2,
+        4,
+        1,
+        6,
+        9,
+        11,
+        4,
+        10,
+        6,
+        3,
+        5,
+        9,
+        7,
+        11,
+        2,
+        1,
+        8,
+        4,
+        1,
+        0,
+        7,
+        2,
+        7,
+        5,
+        6,
+        9,
+        3,
+        8,
+        1,
+        2,
+        5,
+        4,
+        12,
+        10,
+        3,
+        1,
+        12,
+        6,
+        10,
+        3,
+        8,
+        0,
+        7,
+        9,
+        6,
+        8,
+        4,
+        5,
+        9,
+        3,
+        7,
+        1,
+        1,
+        11,
+        5,
+        3,
+        7,
+        1,
+        7,
+        8,
+        0,
+        5,
+        10,
+        4,
+        12,
+        4,
+        11,
+        2,
+        9,
+        5,
+        10,
+        12,
+        0,
+        2,
+        6,
+        4,
+        8,
+        3,
+        6,
+        9,
+        5,
+        7,
+        8,
+        3,
+        2,
+        10,
+        0,
+        8,
+        3,
+        1,
+        11,
+        6,
+        12,
+        9,
+        5,
+        10,
+        3,
+        11,
+        8,
+        2,
+        9,
+        2,
+        12,
+        6,
+        0,
+        8,
+        4,
+        7,
+        10,
+        11,
+        10,
+        3,
+        0,
+        5,
+        2,
+        1,
+        3,
+        9,
+        8,
+        1,
+        4,
+        7,
+        11,
+        10,
+        10,
+        7,
+        0,
+        6,
+        1,
+        11,
+        5,
+        3,
+        7,
+        3,
+        5,
+        4,
+        12,
+        3,
+        0,
+        8,
+        10,
+        9,
+        12,
+        9,
+        10,
+        11,
+        8,
+        1,
+        0,
+        4,
+        2,
+        2,
+        0,
+        12,
+        10,
+        9,
+        6,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        0,
+        11,
+        12,
+        2,
+        4,
+        1,
+        7,
+        11,
+        5,
+        3,
+        6,
+        8,
+        12,
+        7,
+        0,
+        9,
+        10,
+        8,
+        2,
+        4,
+        7,
+        4,
+        6,
+        11,
+        5,
+        12,
+        0,
+        7,
+        5,
+        11,
+        10,
+        9,
+        6,
+        6,
+        5,
+        3,
+        1,
+        2,
+        12,
+        9,
+        8,
+        1
+      ],
+      "coloring_13_class_sizes": [
+        19,
+        20,
+        19,
+        21,
+        18,
+        18,
+        19,
+        18,
+        21,
+        19,
+        20,
+        16,
+        15
+      ],
+      "mis_count_lower_bound": 343932929,
+      "k12_core_size": 240,
+      "destructive_13_critical_candidate_core_min_size": 196,
+      "equivariant_12_coloring_unsat": {
+        "Z3_x_rev_order6": "CERTIFIED_UNSAT",
+        "Klein4_swap12_rev_order4": "CERTIFIED_UNSAT"
+      },
+      "fractional_chromatic_certificates": {
+        "orbit_reps": [
+          "00000",
+          "00001",
+          "00010",
+          "00011",
+          "00012",
+          "00100",
+          "00101",
+          "00102",
+          "00110",
+          "00112",
+          "00120",
+          "00121",
+          "00122",
+          "01001",
+          "01002",
+          "01010",
+          "01012",
+          "01020",
+          "01021",
+          "01102",
+          "01110",
+          "01112",
+          "01120",
+          "01201",
+          "01210"
+        ],
+        "lb_sum_V": 118350,
+        "lb_mw_int": 10690,
+        "lb_orbit_weights": [
+          0,
+          154,
+          239,
+          236,
+          386,
+          258,
+          504,
+          469,
+          523,
+          328,
+          540,
+          563,
+          461,
+          676,
+          493,
+          666,
+          654,
+          518,
+          738,
+          578,
+          472,
+          219,
+          693,
+          739,
+          844
+        ],
+        "ub_exact_fraction": "432708685/36670849",
+        "ub_float": 11.79980003,
+        "ub_active_iset_orbits": [
+          {
+            "weight": "60184745/73341698",
+            "iset_rep": [
+              "00000",
+              "00102",
+              "00201",
+              "01011",
+              "01220",
+              "02022",
+              "02110",
+              "10100",
+              "10221",
+              "11012",
+              "11111",
+              "11210",
+              "12001",
+              "12122",
+              "20112",
+              "20200",
+              "21002",
+              "21211",
+              "22021",
+              "22120",
+              "22222"
+            ]
+          },
+          {
+            "weight": "8722418/36670849",
+            "iset_rep": [
+              "00011",
+              "00120",
+              "00222",
+              "01111",
+              "01212",
+              "02021",
+              "02100",
+              "10000",
+              "10102",
+              "10211",
+              "11100",
+              "11201",
+              "11222",
+              "12020",
+              "20002",
+              "20101",
+              "21022",
+              "21112",
+              "21210",
+              "22012",
+              "22200",
+              "22221"
+            ]
+          },
+          {
+            "weight": "8081263/36670849",
+            "iset_rep": [
+              "00100",
+              "00112",
+              "00221",
+              "01110",
+              "01202",
+              "02101",
+              "02220",
+              "10001",
+              "10212",
+              "11002",
+              "11211",
+              "11220",
+              "12010",
+              "12221",
+              "20002",
+              "20121",
+              "21020",
+              "21112",
+              "22001",
+              "22022",
+              "22110"
+            ]
+          },
+          {
+            "weight": "34197624/36670849",
+            "iset_rep": [
+              "00121",
+              "00200",
+              "01010",
+              "01022",
+              "01112",
+              "02120",
+              "02221",
+              "10002",
+              "10201",
+              "11011",
+              "11202",
+              "12100",
+              "12121",
+              "12220",
+              "20001",
+              "20202",
+              "20211",
+              "21012",
+              "21110",
+              "22010",
+              "22122"
+            ]
+          },
+          {
+            "weight": "17128212/36670849",
+            "iset_rep": [
+              "00012",
+              "00110",
+              "00220",
+              "01212",
+              "02021",
+              "02100",
+              "10102",
+              "10211",
+              "10222",
+              "11001",
+              "11120",
+              "11221",
+              "12020",
+              "20000",
+              "20101",
+              "21111",
+              "21210",
+              "22002",
+              "22112",
+              "22201"
+            ]
+          },
+          {
+            "weight": "27833213/36670849",
+            "iset_rep": [
+              "00001",
+              "00222",
+              "01020",
+              "01121",
+              "02002",
+              "02011",
+              "02210",
+              "10021",
+              "10110",
+              "10122",
+              "11000",
+              "11112",
+              "12101",
+              "12202",
+              "20010",
+              "20212",
+              "21102",
+              "21200",
+              "21221",
+              "22111",
+              "22220"
+            ]
+          },
+          {
+            "weight": "13014426/36670849",
+            "iset_rep": [
+              "00021",
+              "00110",
+              "01000",
+              "01012",
+              "01221",
+              "02022",
+              "02120",
+              "10111",
+              "10201",
+              "11120",
+              "12102",
+              "12200",
+              "20020",
+              "20211",
+              "21010",
+              "21121",
+              "21222",
+              "22012",
+              "22210"
+            ]
+          },
+          {
+            "weight": "48738714/36670849",
+            "iset_rep": [
+              "00010",
+              "00122",
+              "00211",
+              "01121",
+              "01200",
+              "02102",
+              "10020",
+              "10110",
+              "11001",
+              "11022",
+              "11112",
+              "12012",
+              "12210",
+              "20002",
+              "20101",
+              "20221",
+              "21120",
+              "21211",
+              "21222",
+              "22020"
+            ]
+          },
+          {
+            "weight": "26790063/36670849",
+            "iset_rep": [
+              "00002",
+              "00101",
+              "00220",
+              "01102",
+              "01221",
+              "02012",
+              "02100",
+              "10120",
+              "10211",
+              "11001",
+              "11110",
+              "11212",
+              "12000",
+              "12202",
+              "20021",
+              "20111",
+              "21022",
+              "21201",
+              "22110",
+              "22200",
+              "22212"
+            ]
+          },
+          {
+            "weight": "1535964/36670849",
+            "iset_rep": [
+              "00102",
+              "00200",
+              "01011",
+              "01212",
+              "02110",
+              "02201",
+              "10100",
+              "10202",
+              "11012",
+              "11211",
+              "11222",
+              "12001",
+              "12210",
+              "20022",
+              "20120",
+              "21021",
+              "22000",
+              "22112",
+              "22202"
+            ]
+          },
+          {
+            "weight": "970653/36670849",
+            "iset_rep": [
+              "00000",
+              "00012",
+              "00211",
+              "01102",
+              "01201",
+              "02020",
+              "02221",
+              "10122",
+              "10210",
+              "11000",
+              "11111",
+              "12002",
+              "12121",
+              "12220",
+              "20111",
+              "20212",
+              "21001",
+              "21120",
+              "22010",
+              "22222"
+            ]
+          },
+          {
+            "weight": "46816698/36670849",
+            "iset_rep": [
+              "00001",
+              "00221",
+              "01020",
+              "01122",
+              "02002",
+              "02101",
+              "10012",
+              "10110",
+              "10222",
+              "11021",
+              "12100",
+              "12112",
+              "12201",
+              "20010",
+              "20121",
+              "20220",
+              "21111",
+              "21202",
+              "22110",
+              "22212"
+            ]
+          },
+          {
+            "weight": "44229477/36670849",
+            "iset_rep": [
+              "00000",
+              "00012",
+              "00210",
+              "01102",
+              "01211",
+              "02122",
+              "02201",
+              "10022",
+              "10101",
+              "10200",
+              "11100",
+              "11121",
+              "11222",
+              "12012",
+              "12210",
+              "20011",
+              "20100",
+              "20202",
+              "21021",
+              "21120",
+              "22111",
+              "22200",
+              "22212"
+            ]
+          },
+          {
+            "weight": "40582837/220025094",
+            "iset_rep": [
+              "00210",
+              "01012",
+              "01110",
+              "01200",
+              "02121",
+              "02220",
+              "10001",
+              "10202",
+              "11021",
+              "12011",
+              "12120",
+              "12221",
+              "20002",
+              "20122",
+              "20201",
+              "21010",
+              "21112",
+              "22102"
+            ]
+          },
+          {
+            "weight": "17561446/110012547",
+            "iset_rep": [
+              "00011",
+              "00022",
+              "00210",
+              "01012",
+              "01110",
+              "01200",
+              "02121",
+              "02220",
+              "10202",
+              "11000",
+              "11021",
+              "11222",
+              "12011",
+              "12120",
+              "20122",
+              "20201",
+              "21010",
+              "21112",
+              "22000",
+              "22102",
+              "22211"
+            ]
+          },
+          {
+            "weight": "5067267/36670849",
+            "iset_rep": [
+              "00100",
+              "00121",
+              "01202",
+              "02001",
+              "02111",
+              "02220",
+              "10020",
+              "10101",
+              "10212",
+              "11102",
+              "11211",
+              "11220",
+              "12100",
+              "12221",
+              "20022",
+              "20112",
+              "20210",
+              "21201",
+              "22000",
+              "22122"
+            ]
+          },
+          {
+            "weight": "775485/36670849",
+            "iset_rep": [
+              "00020",
+              "00121",
+              "01010",
+              "01202",
+              "02111",
+              "02200",
+              "02212",
+              "10201",
+              "11011",
+              "11022",
+              "11120",
+              "12100",
+              "12121",
+              "12222",
+              "20022",
+              "20210",
+              "21012",
+              "21220",
+              "22011"
+            ]
+          },
+          {
+            "weight": "14537739/36670849",
+            "iset_rep": [
+              "00001",
+              "00110",
+              "00220",
+              "01012",
+              "01211",
+              "02021",
+              "02122",
+              "10210",
+              "11001",
+              "11110",
+              "11212",
+              "12000",
+              "12022",
+              "12201",
+              "20120",
+              "21011",
+              "21102",
+              "22002",
+              "22121",
+              "22220"
+            ]
+          },
+          {
+            "weight": "20413725/36670849",
+            "iset_rep": [
+              "00021",
+              "00112",
+              "00200",
+              "01010",
+              "01202",
+              "02121",
+              "02220",
+              "10022",
+              "10201",
+              "11011",
+              "11102",
+              "11222",
+              "12000",
+              "12120",
+              "12211",
+              "20111",
+              "20210",
+              "21012",
+              "21100",
+              "22001",
+              "22122"
+            ]
+          },
+          {
+            "weight": "4299348/36670849",
+            "iset_rep": [
+              "00100",
+              "00202",
+              "00211",
+              "01112",
+              "01210",
+              "02122",
+              "02201",
+              "10012",
+              "10200",
+              "11010",
+              "11022",
+              "11211",
+              "12021",
+              "12220",
+              "20001",
+              "20102",
+              "21011",
+              "21120",
+              "22022",
+              "22100",
+              "22121"
+            ]
+          },
+          {
+            "weight": "8457117/36670849",
+            "iset_rep": [
+              "00011",
+              "00210",
+              "01022",
+              "01120",
+              "02012",
+              "02111",
+              "02200",
+              "10100",
+              "10121",
+              "11101",
+              "12020",
+              "12122",
+              "20000",
+              "20101",
+              "20222",
+              "21002",
+              "21210",
+              "22021",
+              "22112"
+            ]
+          },
+          {
+            "weight": "5600955/36670849",
+            "iset_rep": [
+              "00001",
+              "00202",
+              "01021",
+              "01100",
+              "01222",
+              "02010",
+              "02111",
+              "10011",
+              "10120",
+              "11110",
+              "11212",
+              "12002",
+              "12101",
+              "20212",
+              "21000",
+              "21102",
+              "21221",
+              "22011",
+              "22020"
+            ]
+          },
+          {
+            "weight": "16661424/36670849",
+            "iset_rep": [
+              "00021",
+              "00110",
+              "00122",
+              "01020",
+              "02000",
+              "02101",
+              "02202",
+              "10111",
+              "10212",
+              "11010",
+              "11202",
+              "12001",
+              "12211",
+              "20121",
+              "21002",
+              "21112",
+              "21220",
+              "22010",
+              "22212"
+            ]
+          },
+          {
+            "weight": "36126906/36670849",
+            "iset_rep": [
+              "00001",
+              "00111",
+              "00120",
+              "01002",
+              "02121",
+              "02202",
+              "10110",
+              "10122",
+              "10201",
+              "11121",
+              "11200",
+              "12102",
+              "12211",
+              "20022",
+              "20112",
+              "20210",
+              "21000",
+              "21101",
+              "21220",
+              "22001",
+              "22212"
+            ]
+          }
+        ],
+        "closed_form_lb_fraction": "892/81",
+        "closed_form_lb_float": 11.01234568,
+        "closed_form_lb_formula": "w(v) = 3*|D_1(v)| + 1_{v in {00000,11111,22222}} -> sum_v w(v) = 2676, alpha_w(G_3(5)) = 243 -> 2676/243 = 892/81",
+        "c99_strengthened_lb_fraction": "11835/1069",
+        "c99_strengthened_lb_float": 11.07109448,
+        "c99_strengthened_lb_nodes": 49486790
+      }
+    },
+    "small_n_optima_summary": [
+      {
+        "q": 3,
+        "n": 4,
+        "prev_lb": 11,
+        "prev_ub": 11,
+        "new_lb": 11,
+        "new_ub": 11,
+        "maxT": 8,
+        "ins_lp": "12",
+        "ins_lp_float": 12.0,
+        "ins_lp_floor": 12,
+        "clique_lp": "45/4",
+        "clique_lp_float": 11.25,
+        "clique_lp_floor": 11,
+        "lb_status": "CERTIFIED",
+        "ub_status": "CERTIFIED",
+        "note": "Clique-LP 45/4 = 11.25 closes the 12 -> 11 insertion-LP integrality gap with zero BnB"
+      },
+      {
+        "q": 4,
+        "n": 4,
+        "prev_lb": 24,
+        "prev_ub": 24,
+        "new_lb": 24,
+        "new_ub": 24,
+        "maxT": 20,
+        "ins_lp": "25",
+        "ins_lp_float": 25.0,
+        "ins_lp_floor": 25,
+        "clique_lp": "24",
+        "clique_lp_float": 24.0,
+        "clique_lp_floor": 24,
+        "lb_status": "CERTIFIED",
+        "ub_status": "CERTIFIED",
+        "note": "Exact integer Clique-LP = 24 closes the 25 -> 24 insertion-LP integrality gap with zero BnB"
+      },
+      {
+        "q": 3,
+        "n": 5,
+        "prev_lb": 24,
+        "prev_ub": 24,
+        "new_lb": 24,
+        "new_ub": 24,
+        "maxT": 17,
+        "ins_lp": "174/7",
+        "ins_lp_float": 24.85714286,
+        "ins_lp_floor": 24,
+        "clique_lp": "174/7",
+        "clique_lp_float": 24.85714286,
+        "clique_lp_floor": 24,
+        "lb_status": "CERTIFIED",
+        "ub_status": "CERTIFIED",
+        "note": "Exact 24 = floor(174/7) with zero BnB"
+      },
+      {
+        "q": 3,
+        "n": 6,
+        "prev_lb": 56,
+        "prev_ub": 62,
+        "new_lb": 57,
+        "new_ub": 61,
+        "maxT": 46,
+        "ins_lp": "18048/287",
+        "ins_lp_float": 62.88501742,
+        "ins_lp_floor": 62,
+        "clique_lp": "364914/5831",
+        "clique_lp_float": 62.5817184,
+        "clique_lp_floor": 62,
+        "lb_status": "BEST-FOUND",
+        "ub_status": "CERTIFIED",
+        "note": "Both ends tightened: LB 56->57 (explicit codebook), UB 62->61 double-certified (and independently triple-certified by referee)"
+      },
+      {
+        "q": 4,
+        "n": 5,
+        "prev_lb": 64,
+        "prev_ub": 69,
+        "new_lb": 65,
+        "new_ub": 69,
+        "maxT": 52,
+        "ins_lp": "2852/41",
+        "ins_lp_float": 69.56097561,
+        "ins_lp_floor": 69,
+        "clique_lp": "3400/49",
+        "clique_lp_float": 69.3877551,
+        "clique_lp_floor": 69,
+        "lb_status": "BEST-FOUND",
+        "ub_status": "CERTIFIED",
+        "note": "LB tightened 64->65 (explicit codebook); fractional Clique-LP tightened 69.5610->69.3878"
+      },
+      {
+        "q": 3,
+        "n": 7,
+        "prev_lb": 132,
+        "prev_ub": 153,
+        "new_lb": 134,
+        "new_ub": 153,
+        "maxT": 105,
+        "ins_lp": "15029450980671/97849382272",
+        "ins_lp_float": 153.59781157,
+        "ins_lp_floor": 153,
+        "clique_lp": null,
+        "clique_lp_float": null,
+        "clique_lp_floor": null,
+        "lb_status": "BEST-FOUND",
+        "ub_status": "CERTIFIED",
+        "note": "LB tightened 132->134 (explicit codebook); certified UB 153 = floor(nu*) from result_qary_gap_slow.json"
+      },
+      {
+        "q": 4,
+        "n": 6,
+        "prev_lb": 202,
+        "prev_ub": 231,
+        "new_lb": 204,
+        "new_ub": 231,
+        "maxT": 178,
+        "ins_lp": "597394/2575",
+        "ins_lp_float": 231.9976699,
+        "ins_lp_floor": 231,
+        "clique_lp": null,
+        "clique_lp_float": null,
+        "clique_lp_floor": null,
+        "lb_status": "BEST-FOUND",
+        "ub_status": "CERTIFIED",
+        "note": "LB tightened 202->204 (explicit codebook); certified UB 231 = floor(nu*) from result_qary_gap_slow.json"
+      }
+    ],
+    "codebooks": {
+      "3_4_exact_11": [
+        "0000",
+        "1111",
+        "2222",
+        "0011",
+        "0022",
+        "0120",
+        "1021",
+        "1122",
+        "1100",
+        "2200",
+        "2211"
+      ],
+      "4_4_exact_24": [
+        "0000",
+        "1111",
+        "2222",
+        "3333",
+        "0120",
+        "0011",
+        "0022",
+        "0033",
+        "1100",
+        "2200",
+        "3300",
+        "1122",
+        "1133",
+        "2211",
+        "3311",
+        "2233",
+        "3322",
+        "0213",
+        "1031",
+        "2032",
+        "3123",
+        "1302",
+        "2301",
+        "3210"
+      ],
+      "3_5_exact_24": [
+        "00000",
+        "11111",
+        "22222",
+        "00011",
+        "00022",
+        "11000",
+        "11122",
+        "22000",
+        "22111",
+        "01110",
+        "02220",
+        "12221",
+        "02021",
+        "01212",
+        "10211",
+        "02100",
+        "21022",
+        "10102",
+        "12020",
+        "00120",
+        "20101",
+        "11201",
+        "21210",
+        "22012"
+      ],
+      "3_6_best_57": [
+        "000000",
+        "000011",
+        "000022",
+        "000210",
+        "001100",
+        "001111",
+        "001122",
+        "001201",
+        "002200",
+        "002211",
+        "002222",
+        "010202",
+        "011021",
+        "012000",
+        "012110",
+        "012221",
+        "020212",
+        "021011",
+        "021220",
+        "100012",
+        "102100",
+        "102112",
+        "102201",
+        "110000",
+        "110011",
+        "110022",
+        "111100",
+        "111111",
+        "111122",
+        "111201",
+        "112102",
+        "112200",
+        "112211",
+        "112222",
+        "120021",
+        "120111",
+        "120122",
+        "122120",
+        "200102",
+        "201001",
+        "201120",
+        "202210",
+        "210020",
+        "210222",
+        "211012",
+        "212010",
+        "212121",
+        "220000",
+        "220011",
+        "220022",
+        "221100",
+        "221111",
+        "221122",
+        "222012",
+        "222200",
+        "222211",
+        "222222"
+      ],
+      "4_5_best_65": [
+        "00000",
+        "00022",
+        "00103",
+        "00111",
+        "00230",
+        "00333",
+        "01120",
+        "01223",
+        "01331",
+        "02012",
+        "02100",
+        "02113",
+        "02321",
+        "03132",
+        "03203",
+        "03300",
+        "10001",
+        "10032",
+        "10130",
+        "10220",
+        "10311",
+        "11021",
+        "11100",
+        "11111",
+        "11132",
+        "11333",
+        "12033",
+        "12131",
+        "12221",
+        "12302",
+        "13123",
+        "13210",
+        "13322",
+        "20021",
+        "20310",
+        "20322",
+        "21023",
+        "21122",
+        "21201",
+        "21330",
+        "22003",
+        "22110",
+        "22132",
+        "22222",
+        "22230",
+        "22333",
+        "23000",
+        "23013",
+        "23111",
+        "23312",
+        "30031",
+        "30102",
+        "30222",
+        "30233",
+        "31103",
+        "31200",
+        "31212",
+        "31301",
+        "32011",
+        "32231",
+        "32320",
+        "33032",
+        "33213",
+        "33311",
+        "33333"
+      ],
+      "3_7_best_134": [
+        "0000000",
+        "0000111",
+        "0000122",
+        "0000210",
+        "0001100",
+        "0002211",
+        "0010202",
+        "0011021",
+        "0011111",
+        "0011122",
+        "0012001",
+        "0012210",
+        "0021010",
+        "0021212",
+        "0022002",
+        "0022201",
+        "0022222",
+        "0100121",
+        "0100220",
+        "0102000",
+        "0102111",
+        "0110010",
+        "0110222",
+        "0111002",
+        "0111210",
+        "0112112",
+        "0112201",
+        "0120110",
+        "0120122",
+        "0121020",
+        "0122211",
+        "0122220",
+        "0200102",
+        "0200222",
+        "0201211",
+        "0202021",
+        "0202120",
+        "0210001",
+        "0210112",
+        "0211101",
+        "0211200",
+        "0212202",
+        "0220000",
+        "0220011",
+        "0221102",
+        "0221221",
+        "0222100",
+        "1000112",
+        "1000201",
+        "1001000",
+        "1001110",
+        "1001222",
+        "1010120",
+        "1011011",
+        "1012021",
+        "1020101",
+        "1021002",
+        "1021122",
+        "1021210",
+        "1022012",
+        "1100002",
+        "1101001",
+        "1101102",
+        "1101211",
+        "1102020",
+        "1110212",
+        "1111000",
+        "1111111",
+        "1111122",
+        "1111201",
+        "1112221",
+        "1120012",
+        "1121010",
+        "1121220",
+        "1122000",
+        "1122102",
+        "1122111",
+        "1122222",
+        "1200010",
+        "1200202",
+        "1200211",
+        "1201121",
+        "1201200",
+        "1202221",
+        "1211110",
+        "1212011",
+        "1212022",
+        "1220210",
+        "1221100",
+        "1221212",
+        "1222002",
+        "2000001",
+        "2000212",
+        "2001011",
+        "2001120",
+        "2010002",
+        "2010201",
+        "2011012",
+        "2012212",
+        "2020020",
+        "2021022",
+        "2022010",
+        "2100200",
+        "2101100",
+        "2101220",
+        "2102211",
+        "2102222",
+        "2110011",
+        "2110022",
+        "2110210",
+        "2111202",
+        "2112121",
+        "2120102",
+        "2121000",
+        "2121112",
+        "2122201",
+        "2200221",
+        "2201010",
+        "2202001",
+        "2202112",
+        "2202202",
+        "2210012",
+        "2211111",
+        "2211201",
+        "2211222",
+        "2212020",
+        "2212110",
+        "2220111",
+        "2220122",
+        "2221021",
+        "2222000",
+        "2222120",
+        "2222211",
+        "2222222"
+      ],
+      "4_6_best_204": [
+        "000000",
+        "000022",
+        "000033",
+        "000301",
+        "001010",
+        "001023",
+        "001111",
+        "001133",
+        "001222",
+        "002211",
+        "002230",
+        "002312",
+        "003202",
+        "003213",
+        "003310",
+        "003333",
+        "010201",
+        "010311",
+        "011022",
+        "011030",
+        "011231",
+        "012003",
+        "012113",
+        "012210",
+        "013000",
+        "013013",
+        "013212",
+        "013230",
+        "020121",
+        "021002",
+        "021033",
+        "021112",
+        "021232",
+        "022020",
+        "022031",
+        "022213",
+        "023001",
+        "023022",
+        "023130",
+        "030112",
+        "030303",
+        "031110",
+        "031332",
+        "032010",
+        "032222",
+        "032233",
+        "032311",
+        "033002",
+        "033123",
+        "033220",
+        "100012",
+        "100130",
+        "100200",
+        "100332",
+        "101101",
+        "101132",
+        "101331",
+        "102023",
+        "102120",
+        "102333",
+        "103021",
+        "103103",
+        "103122",
+        "110003",
+        "110102",
+        "110213",
+        "111111",
+        "111122",
+        "111130",
+        "111200",
+        "111333",
+        "112033",
+        "112211",
+        "112223",
+        "112302",
+        "113210",
+        "113300",
+        "113322",
+        "120011",
+        "120100",
+        "120222",
+        "120320",
+        "121031",
+        "121121",
+        "122201",
+        "122300",
+        "122332",
+        "123110",
+        "123123",
+        "123301",
+        "130022",
+        "130031",
+        "130323",
+        "131201",
+        "131311",
+        "132133",
+        "132202",
+        "132321",
+        "133102",
+        "133313",
+        "133320",
+        "200021",
+        "200132",
+        "200203",
+        "200300",
+        "201202",
+        "201233",
+        "201310",
+        "202101",
+        "202321",
+        "203031",
+        "203113",
+        "203330",
+        "210230",
+        "211103",
+        "211220",
+        "211301",
+        "212013",
+        "212212",
+        "213132",
+        "213200",
+        "213211",
+        "213223",
+        "213303",
+        "220010",
+        "220022",
+        "220033",
+        "220112",
+        "221032",
+        "221100",
+        "221111",
+        "221133",
+        "221231",
+        "222200",
+        "222211",
+        "222222",
+        "222233",
+        "222302",
+        "223122",
+        "223203",
+        "223310",
+        "223333",
+        "230103",
+        "230111",
+        "230332",
+        "231000",
+        "231012",
+        "231331",
+        "232021",
+        "232120",
+        "232313",
+        "233020",
+        "233121",
+        "233222",
+        "300011",
+        "300032",
+        "300120",
+        "300233",
+        "301302",
+        "301333",
+        "302013",
+        "302110",
+        "302212",
+        "302320",
+        "303100",
+        "303131",
+        "310231",
+        "310330",
+        "311001",
+        "311032",
+        "311212",
+        "311313",
+        "312002",
+        "312130",
+        "312203",
+        "312322",
+        "313010",
+        "320200",
+        "320312",
+        "321003",
+        "321011",
+        "321022",
+        "321123",
+        "322210",
+        "322301",
+        "323030",
+        "323323",
+        "330000",
+        "330113",
+        "330223",
+        "330321",
+        "331111",
+        "331120",
+        "331303",
+        "332001",
+        "332033",
+        "332132",
+        "332211",
+        "332310",
+        "333012",
+        "333300",
+        "333311",
+        "333322",
+        "333333"
+      ]
+    },
+    "clique_lp_certificates": {
+      "3_4": {
+        "q": 3,
+        "n": 4,
+        "num_x_orbits": 10,
+        "num_clique_orbits": 49,
+        "exact_clique_lp": "45/4",
+        "float_clique_lp": 11.25,
+        "floor_ub": 11,
+        "active_clique_orbits": [
+          {
+            "dual_weight": "3",
+            "clique_rep": [
+              "0000",
+              "0001",
+              "0002",
+              "0010",
+              "0020",
+              "0100",
+              "0200",
+              "1000",
+              "2000"
+            ]
+          },
+          {
+            "dual_weight": "6",
+            "clique_rep": [
+              "0001",
+              "0010",
+              "0011",
+              "0012",
+              "0021",
+              "0101",
+              "0201",
+              "1001",
+              "2001"
+            ]
+          },
+          {
+            "dual_weight": "3/4",
+            "clique_rep": [
+              "0012",
+              "0102",
+              "0112",
+              "0120",
+              "0121",
+              "0122",
+              "0212",
+              "1012",
+              "2012"
+            ]
+          },
+          {
+            "dual_weight": "3/2",
+            "clique_rep": [
+              "0102",
+              "0210",
+              "1020",
+              "1021",
+              "2102"
+            ]
+          }
+        ]
+      },
+      "4_4": {
+        "q": 4,
+        "n": 4,
+        "num_x_orbits": 11,
+        "num_clique_orbits": 74,
+        "exact_clique_lp": "24",
+        "float_clique_lp": 24.0,
+        "floor_ub": 24,
+        "active_clique_orbits": [
+          {
+            "dual_weight": "4",
+            "clique_rep": [
+              "0000",
+              "0001",
+              "0002",
+              "0003",
+              "0010",
+              "0020",
+              "0030",
+              "0100",
+              "0200",
+              "0300",
+              "1000",
+              "2000",
+              "3000"
+            ]
+          },
+          {
+            "dual_weight": "12",
+            "clique_rep": [
+              "0001",
+              "0010",
+              "0011",
+              "0012",
+              "0013",
+              "0021",
+              "0031",
+              "0101",
+              "0201",
+              "0301",
+              "1001",
+              "2001",
+              "3001"
+            ]
+          },
+          {
+            "dual_weight": "6",
+            "clique_rep": [
+              "0012",
+              "0102",
+              "0112",
+              "0120",
+              "0121",
+              "0122",
+              "0123",
+              "0132",
+              "0212",
+              "0312",
+              "1012",
+              "2012",
+              "3012"
+            ]
+          },
+          {
+            "dual_weight": "2",
+            "clique_rep": [
+              "0120",
+              "0130",
+              "0210",
+              "0230",
+              "0310",
+              "0320"
+            ]
+          }
+        ]
+      },
+      "3_5": {
+        "q": 3,
+        "n": 5,
+        "num_x_orbits": 25,
+        "num_clique_orbits": 289,
+        "exact_clique_lp": "174/7",
+        "float_clique_lp": 24.85714286,
+        "floor_ub": 24,
+        "active_clique_orbits": [
+          {
+            "dual_weight": "3",
+            "clique_rep": [
+              "00000",
+              "00001",
+              "00002",
+              "00010",
+              "00020",
+              "00100",
+              "00200",
+              "01000",
+              "02000",
+              "10000",
+              "20000"
+            ]
+          },
+          {
+            "dual_weight": "30/7",
+            "clique_rep": [
+              "00001",
+              "00010",
+              "00011",
+              "00012",
+              "00021",
+              "00101",
+              "00201",
+              "01001",
+              "02001",
+              "10001",
+              "20001"
+            ]
+          },
+          {
+            "dual_weight": "18/7",
+            "clique_rep": [
+              "00010",
+              "00100",
+              "00101",
+              "00102",
+              "00110",
+              "00120",
+              "00210",
+              "01010",
+              "02010",
+              "10010",
+              "20010"
+            ]
+          },
+          {
+            "dual_weight": "27/7",
+            "clique_rep": [
+              "00011",
+              "00101",
+              "00110",
+              "00111",
+              "00112",
+              "00121",
+              "00211",
+              "01011",
+              "02011",
+              "10011",
+              "20011"
+            ]
+          },
+          {
+            "dual_weight": "24/7",
+            "clique_rep": [
+              "00012",
+              "00102",
+              "00112",
+              "00120",
+              "00121",
+              "00122",
+              "00212",
+              "01012",
+              "02012",
+              "10012",
+              "20012"
+            ]
+          },
+          {
+            "dual_weight": "6/7",
+            "clique_rep": [
+              "00101",
+              "01001",
+              "01010",
+              "01011",
+              "01012",
+              "01021",
+              "01101",
+              "01201",
+              "02101",
+              "10101",
+              "20101"
+            ]
+          },
+          {
+            "dual_weight": "12/7",
+            "clique_rep": [
+              "00102",
+              "01002",
+              "01012",
+              "01020",
+              "01021",
+              "01022",
+              "01102",
+              "01202",
+              "02102",
+              "10102",
+              "20102"
+            ]
+          },
+          {
+            "dual_weight": "12/7",
+            "clique_rep": [
+              "00110",
+              "01010",
+              "01100",
+              "01101",
+              "01102",
+              "01110",
+              "01120",
+              "01210",
+              "02110",
+              "10110",
+              "20110"
+            ]
+          },
+          {
+            "dual_weight": "12/7",
+            "clique_rep": [
+              "00112",
+              "01012",
+              "01102",
+              "01112",
+              "01120",
+              "01121",
+              "01122",
+              "01212",
+              "02112",
+              "10112",
+              "20112"
+            ]
+          },
+          {
+            "dual_weight": "12/7",
+            "clique_rep": [
+              "00120",
+              "01020",
+              "01120",
+              "01200",
+              "01201",
+              "01202",
+              "01210",
+              "01220",
+              "02120",
+              "10120",
+              "20120"
+            ]
+          }
+        ]
+      },
+      "3_6": {
+        "q": 3,
+        "n": 6,
+        "num_x_orbits": 70,
+        "num_clique_orbits": 1417,
+        "exact_clique_lp": "364914/5831",
+        "float_clique_lp": 62.5817184,
+        "floor_ub": 62,
+        "active_clique_orbits": [
+          {
+            "dual_weight": "3",
+            "clique_rep": [
+              "000000",
+              "000001",
+              "000002",
+              "000010",
+              "000020",
+              "000100",
+              "000200",
+              "001000",
+              "002000",
+              "010000",
+              "020000",
+              "100000",
+              "200000"
+            ]
+          },
+          {
+            "dual_weight": "31443/5831",
+            "clique_rep": [
+              "000001",
+              "000010",
+              "000011",
+              "000012",
+              "000021",
+              "000101",
+              "000201",
+              "001001",
+              "002001",
+              "010001",
+              "020001",
+              "100001",
+              "200001"
+            ]
+          },
+          {
+            "dual_weight": "18486/5831",
+            "clique_rep": [
+              "000010",
+              "000100",
+              "000101",
+              "000102",
+              "000110",
+              "000120",
+              "000210",
+              "001010",
+              "002010",
+              "010010",
+              "020010",
+              "100010",
+              "200010"
+            ]
+          },
+          {
+            "dual_weight": "38529/5831",
+            "clique_rep": [
+              "000011",
+              "000101",
+              "000110",
+              "000111",
+              "000112",
+              "000121",
+              "000211",
+              "001011",
+              "002011",
+              "010011",
+              "020011",
+              "100011",
+              "200011"
+            ]
+          },
+          {
+            "dual_weight": "18906/5831",
+            "clique_rep": [
+              "000012",
+              "000102",
+              "000112",
+              "000120",
+              "000121",
+              "000122",
+              "000212",
+              "001012",
+              "002012",
+              "010012",
+              "020012",
+              "100012",
+              "200012"
+            ]
+          },
+          {
+            "dual_weight": "8418/5831",
+            "clique_rep": [
+              "000100",
+              "001000",
+              "001001",
+              "001002",
+              "001010",
+              "001020",
+              "001100",
+              "001200",
+              "002100",
+              "010100",
+              "020100",
+              "100100",
+              "200100"
+            ]
+          },
+          {
+            "dual_weight": "9084/5831",
+            "clique_rep": [
+              "000101",
+              "001001",
+              "001010",
+              "001011",
+              "001012",
+              "001021",
+              "001101",
+              "001201",
+              "002101",
+              "010101",
+              "020101",
+              "100101",
+              "200101"
+            ]
+          },
+          {
+            "dual_weight": "15495/5831",
+            "clique_rep": [
+              "000102",
+              "001002",
+              "001012",
+              "001020",
+              "001021",
+              "001022",
+              "001102",
+              "001202",
+              "002102",
+              "010102",
+              "020102",
+              "100102",
+              "200102"
+            ]
+          },
+          {
+            "dual_weight": "22377/5831",
+            "clique_rep": [
+              "000110",
+              "001010",
+              "001100",
+              "001101",
+              "001102",
+              "001110",
+              "001120",
+              "001210",
+              "002110",
+              "010110",
+              "020110",
+              "100110",
+              "200110"
+            ]
+          },
+          {
+            "dual_weight": "23943/5831",
+            "clique_rep": [
+              "000112",
+              "001012",
+              "001102",
+              "001112",
+              "001120",
+              "001121",
+              "001122",
+              "001212",
+              "002112",
+              "010112",
+              "020112",
+              "100112",
+              "200112"
+            ]
+          },
+          {
+            "dual_weight": "12006/5831",
+            "clique_rep": [
+              "000120",
+              "001020",
+              "001120",
+              "001200",
+              "001201",
+              "001202",
+              "001210",
+              "001220",
+              "002120",
+              "010120",
+              "020120",
+              "100120",
+              "200120"
+            ]
+          },
+          {
+            "dual_weight": "8727/5831",
+            "clique_rep": [
+              "000121",
+              "001021",
+              "001121",
+              "001201",
+              "001210",
+              "001211",
+              "001212",
+              "001221",
+              "002121",
+              "010121",
+              "020121",
+              "100121",
+              "200121"
+            ]
+          },
+          {
+            "dual_weight": "11043/5831",
+            "clique_rep": [
+              "000122",
+              "001022",
+              "001122",
+              "001202",
+              "001212",
+              "001220",
+              "001221",
+              "001222",
+              "002122",
+              "010122",
+              "020122",
+              "100122",
+              "200122"
+            ]
+          },
+          {
+            "dual_weight": "12609/5831",
+            "clique_rep": [
+              "001001",
+              "010001",
+              "010010",
+              "010011",
+              "010012",
+              "010021",
+              "010101",
+              "010201",
+              "011001",
+              "012001",
+              "021001",
+              "101001",
+              "201001"
+            ]
+          },
+          {
+            "dual_weight": "10293/5831",
+            "clique_rep": [
+              "001002",
+              "010002",
+              "010012",
+              "010020",
+              "010021",
+              "010022",
+              "010102",
+              "010202",
+              "011002",
+              "012002",
+              "021002",
+              "101002",
+              "201002"
+            ]
+          },
+          {
+            "dual_weight": "1803/5831",
+            "clique_rep": [
+              "001010",
+              "010010",
+              "010100",
+              "010101",
+              "010102",
+              "010110",
+              "010120",
+              "010210",
+              "011010",
+              "012010",
+              "021010",
+              "101010",
+              "201010"
+            ]
+          },
+          {
+            "dual_weight": "10860/5831",
+            "clique_rep": [
+              "001012",
+              "010012",
+              "010102",
+              "010112",
+              "010120",
+              "010121",
+              "010122",
+              "010212",
+              "011012",
+              "012012",
+              "021012",
+              "101012",
+              "201012"
+            ]
+          },
+          {
+            "dual_weight": "4119/5831",
+            "clique_rep": [
+              "001020",
+              "010020",
+              "010120",
+              "010200",
+              "010201",
+              "010202",
+              "010210",
+              "010220",
+              "011020",
+              "012020",
+              "021020",
+              "101020",
+              "201020"
+            ]
+          },
+          {
+            "dual_weight": "14118/5831",
+            "clique_rep": [
+              "001021",
+              "010021",
+              "010121",
+              "010201",
+              "010210",
+              "010211",
+              "010212",
+              "010221",
+              "011021",
+              "012021",
+              "021021",
+              "101021",
+              "201021"
+            ]
+          },
+          {
+            "dual_weight": "15216/5831",
+            "clique_rep": [
+              "001102",
+              "010102",
+              "011002",
+              "011012",
+              "011020",
+              "011021",
+              "011022",
+              "011102",
+              "011202",
+              "012102",
+              "021102",
+              "101102",
+              "201102"
+            ]
+          },
+          {
+            "dual_weight": "10029/5831",
+            "clique_rep": [
+              "001110",
+              "010110",
+              "011010",
+              "011100",
+              "011101",
+              "011102",
+              "011110",
+              "011120",
+              "011210",
+              "012110",
+              "021110",
+              "101110",
+              "201110"
+            ]
+          },
+          {
+            "dual_weight": "1128/833",
+            "clique_rep": [
+              "001112",
+              "010112",
+              "011012",
+              "011102",
+              "011112",
+              "011120",
+              "011121",
+              "011122",
+              "011212",
+              "012112",
+              "021112",
+              "101112",
+              "201112"
+            ]
+          },
+          {
+            "dual_weight": "2202/833",
+            "clique_rep": [
+              "001120",
+              "010120",
+              "011020",
+              "011120",
+              "011200",
+              "011201",
+              "011202",
+              "011210",
+              "011220",
+              "012120",
+              "021120",
+              "101120",
+              "201120"
+            ]
+          },
+          {
+            "dual_weight": "5004/5831",
+            "clique_rep": [
+              "001201",
+              "010201",
+              "011201",
+              "012001",
+              "012010",
+              "012011",
+              "012012",
+              "012021",
+              "012101",
+              "012201",
+              "021201",
+              "101201",
+              "201201"
+            ]
+          },
+          {
+            "dual_weight": "4356/5831",
+            "clique_rep": [
+              "001210",
+              "010210",
+              "011210",
+              "012010",
+              "012100",
+              "012101",
+              "012102",
+              "012110",
+              "012120",
+              "012210",
+              "021210",
+              "101210",
+              "201210"
+            ]
+          },
+          {
+            "dual_weight": "2088/5831",
+            "clique_rep": [
+              "000120",
+              "010010",
+              "010012",
+              "010020",
+              "010120",
+              "100120"
+            ]
+          },
+          {
+            "dual_weight": "1119/5831",
+            "clique_rep": [
+              "001010",
+              "001100",
+              "001101",
+              "001110",
+              "010110",
+              "011010"
+            ]
+          },
+          {
+            "dual_weight": "2361/5831",
+            "clique_rep": [
+              "001021",
+              "010021",
+              "010101",
+              "010102",
+              "010121",
+              "010210",
+              "011021",
+              "101021"
+            ]
+          },
+          {
+            "dual_weight": "183/833",
+            "clique_rep": [
+              "001021",
+              "010021",
+              "010102",
+              "010121",
+              "010210",
+              "010212",
+              "011021",
+              "101021"
+            ]
+          },
+          {
+            "dual_weight": "3072/5831",
+            "clique_rep": [
+              "001100",
+              "001200",
+              "001210",
+              "002100",
+              "012100"
+            ]
+          },
+          {
+            "dual_weight": "5010/5831",
+            "clique_rep": [
+              "001201",
+              "010101",
+              "012001",
+              "012010",
+              "012011",
+              "012101",
+              "020101"
+            ]
+          },
+          {
+            "dual_weight": "2316/5831",
+            "clique_rep": [
+              "001201",
+              "010101",
+              "010201",
+              "011201",
+              "012001",
+              "012010",
+              "012011",
+              "012101",
+              "101201"
+            ]
+          }
+        ]
+      },
+      "4_5": {
+        "q": 4,
+        "n": 5,
+        "num_x_orbits": 31,
+        "num_clique_orbits": 527,
+        "exact_clique_lp": "3400/49",
+        "float_clique_lp": 69.3877551,
+        "floor_ub": 69,
+        "active_clique_orbits": [
+          {
+            "dual_weight": "4",
+            "clique_rep": [
+              "00000",
+              "00001",
+              "00002",
+              "00003",
+              "00010",
+              "00020",
+              "00030",
+              "00100",
+              "00200",
+              "00300",
+              "01000",
+              "02000",
+              "03000",
+              "10000",
+              "20000",
+              "30000"
+            ]
+          },
+          {
+            "dual_weight": "432/49",
+            "clique_rep": [
+              "00001",
+              "00010",
+              "00011",
+              "00012",
+              "00013",
+              "00021",
+              "00031",
+              "00101",
+              "00201",
+              "00301",
+              "01001",
+              "02001",
+              "03001",
+              "10001",
+              "20001",
+              "30001"
+            ]
+          },
+          {
+            "dual_weight": "240/49",
+            "clique_rep": [
+              "00010",
+              "00100",
+              "00101",
+              "00102",
+              "00103",
+              "00110",
+              "00120",
+              "00130",
+              "00210",
+              "00310",
+              "01010",
+              "02010",
+              "03010",
+              "10010",
+              "20010",
+              "30010"
+            ]
+          },
+          {
+            "dual_weight": "372/49",
+            "clique_rep": [
+              "00011",
+              "00101",
+              "00110",
+              "00111",
+              "00112",
+              "00113",
+              "00121",
+              "00131",
+              "00211",
+              "00311",
+              "01011",
+              "02011",
+              "03011",
+              "10011",
+              "20011",
+              "30011"
+            ]
+          },
+          {
+            "dual_weight": "624/49",
+            "clique_rep": [
+              "00012",
+              "00102",
+              "00112",
+              "00120",
+              "00121",
+              "00122",
+              "00123",
+              "00132",
+              "00212",
+              "00312",
+              "01012",
+              "02012",
+              "03012",
+              "10012",
+              "20012",
+              "30012"
+            ]
+          },
+          {
+            "dual_weight": "12/7",
+            "clique_rep": [
+              "00101",
+              "01001",
+              "01010",
+              "01011",
+              "01012",
+              "01013",
+              "01021",
+              "01031",
+              "01101",
+              "01201",
+              "01301",
+              "02101",
+              "03101",
+              "10101",
+              "20101",
+              "30101"
+            ]
+          },
+          {
+            "dual_weight": "384/49",
+            "clique_rep": [
+              "00102",
+              "01002",
+              "01012",
+              "01020",
+              "01021",
+              "01022",
+              "01023",
+              "01032",
+              "01102",
+              "01202",
+              "01302",
+              "02102",
+              "03102",
+              "10102",
+              "20102",
+              "30102"
+            ]
+          },
+          {
+            "dual_weight": "180/49",
+            "clique_rep": [
+              "00110",
+              "01010",
+              "01100",
+              "01101",
+              "01102",
+              "01103",
+              "01110",
+              "01120",
+              "01130",
+              "01210",
+              "01310",
+              "02110",
+              "03110",
+              "10110",
+              "20110",
+              "30110"
+            ]
+          },
+          {
+            "dual_weight": "312/49",
+            "clique_rep": [
+              "00112",
+              "01012",
+              "01102",
+              "01112",
+              "01120",
+              "01121",
+              "01122",
+              "01123",
+              "01132",
+              "01212",
+              "01312",
+              "02112",
+              "03112",
+              "10112",
+              "20112",
+              "30112"
+            ]
+          },
+          {
+            "dual_weight": "312/49",
+            "clique_rep": [
+              "00120",
+              "01020",
+              "01120",
+              "01200",
+              "01201",
+              "01202",
+              "01203",
+              "01210",
+              "01220",
+              "01230",
+              "01320",
+              "02120",
+              "03120",
+              "10120",
+              "20120",
+              "30120"
+            ]
+          },
+          {
+            "dual_weight": "240/49",
+            "clique_rep": [
+              "00123",
+              "01023",
+              "01123",
+              "01203",
+              "01213",
+              "01223",
+              "01230",
+              "01231",
+              "01232",
+              "01233",
+              "01323",
+              "02123",
+              "03123",
+              "10123",
+              "20123",
+              "30123"
+            ]
+          },
+          {
+            "dual_weight": "24/49",
+            "clique_rep": [
+              "00120",
+              "00130",
+              "00210",
+              "00230",
+              "00310",
+              "00320"
+            ]
+          }
+        ]
+      }
+    },
+    "double_certification_A3_6_le_61": {
+      "target_refuted": 62,
+      "certified_upper_bound": 61,
+      "solver_1": {
+        "source": "solve_exact_packing_c99.c",
+        "formulation": "243-point insertion-ball LP dual weights (L=3444, sum_Wy=216576, ratio=62.885017) + mandatory-point unit propagation + simplicial constant words + 66 S_3 x <rev> orbits",
+        "nodes": 26368531,
+        "time_sec": 15.701
+      },
+      "solver_2": {
+        "source": "solve_exact_clique_bnb.c",
+        "formulation": "315-clique full-Clique-LP dual weights (L=23324, sum_Wk=1459656, ratio=364914/5831=62.581718) + mandatory-clique unit propagation + graph-neighborhood bitset pruning + 66 S_3 x <rev> orbits",
+        "nodes": 4794070,
+        "time_sec": 5.377
+      }
+    }
+  }
+}

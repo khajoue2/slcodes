@@ -1,0 +1,630 @@
+{
+  "target_module": "lean_proofs/GuardsAndBarriers.lean",
+  "target_report": "new_checks_2026-11-21/swarm_2026-12-03/lean_notes/REPORT.md",
+  "verdict": "ACCEPT",
+  "static_scan": {
+    "sha256": "47c071421c3bb0d7760fd96a57642ee2e91258867d3947b3761edc98f2205e58",
+    "total_lines": 2774,
+    "total_bytes": 139695,
+    "banned_hits": {
+      "sorry": 0,
+      "sorryAx": 0,
+      "admit": 0,
+      "axiom_space": 0,
+      "axiom_word": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "extern": 0,
+      "native_decide": 0,
+      "set_option_skipKernelTC": 0,
+      "skipKernelTC_any": 0,
+      "partial": 0,
+      "opaque": 0,
+      "csimp": 0,
+      "trustCompiler": 0,
+      "macro_or_elab": 0,
+      "import_stmt": 0
+    },
+    "banned_hit_details": {},
+    "all_banned_zero": true,
+    "counts_by_kind": {
+      "inductive": 4,
+      "def": 58,
+      "theorem": 140
+    },
+    "public_counts_by_kind": {
+      "inductive": 4,
+      "def": 52,
+      "theorem": 122
+    },
+    "private_counts_by_kind": {
+      "theorem": 18,
+      "def": 6
+    },
+    "theorem_count": 140,
+    "lemma_count": 0,
+    "theorem_or_lemma_count": 140,
+    "def_count": 58,
+    "inductive_count": 4,
+    "total_declarations": 202,
+    "kernel_decide_token_uses": 73
+  },
+  "report_parity": {
+    "report_total_lines": 2774,
+    "actual_total_lines": 2774,
+    "lines_match": true,
+    "report_total_declarations": 202,
+    "actual_total_declarations": 202,
+    "total_declarations_match": true,
+    "report_theorem_or_lemma": 140,
+    "actual_theorem_or_lemma": 140,
+    "actual_theorem_only": 140,
+    "actual_lemma_only": 0,
+    "theorem_or_lemma_match": true,
+    "report_sorry_count": 0,
+    "actual_sorry_count": 0,
+    "sorry_match": true,
+    "report_native_decide_count": 0,
+    "actual_native_decide_count": 0,
+    "native_decide_match": true,
+    "report_axiom_table_entries": 30,
+    "all_report_metrics_match": true
+  },
+  "definition_and_statement_fidelity": {
+    "cross_module_definitions_checked": 15,
+    "cross_module_mismatches": [],
+    "all_cross_module_definitions_exact": true,
+    "definition_comparisons": [
+      {
+        "definition": "Del1",
+        "guards_and_barriers_lines": "54-56",
+        "sibling_matches": {
+          "ConstrainedIndels.lean": {
+            "lines": "48-50",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "933-935",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "del1Unique",
+        "guards_and_barriers_lines": "429-436",
+        "sibling_matches": {
+          "ConstrainedIndels.lean": {
+            "lines": "53-60",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "937-944",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "NoDup",
+        "guards_and_barriers_lines": "146-148",
+        "sibling_matches": {
+          "ConstrainedIndels.lean": {
+            "lines": "114-116",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "950-952",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "win",
+        "guards_and_barriers_lines": "777-778",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "40-41",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "33-34",
+            "exact_normalized_match": true
+          },
+          "WindowedChannel.lean": {
+            "lines": "20-21",
+            "exact_normalized_match": true
+          },
+          "EditDistance.lean": {
+            "lines": "21-22",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "ReadBall",
+        "guards_and_barriers_lines": "780-782",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "43-45",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "36-38",
+            "exact_normalized_match": true
+          },
+          "WindowedChannel.lean": {
+            "lines": "25-27",
+            "exact_normalized_match": true
+          },
+          "EditDistance.lean": {
+            "lines": "25-27",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "levStep",
+        "guards_and_barriers_lines": "784-789",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "60-65",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "40-45",
+            "exact_normalized_match": true
+          },
+          "EditDistance.lean": {
+            "lines": "80-85",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "lev",
+        "guards_and_barriers_lines": "791-793",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "67-69",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "47-49",
+            "exact_normalized_match": true
+          },
+          "EditDistance.lean": {
+            "lines": "88-90",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "minTakeRight",
+        "guards_and_barriers_lines": "972-974",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "365-367",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "229-231",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "minTakeLeft",
+        "guards_and_barriers_lines": "976-978",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "369-371",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "233-235",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "seqlev",
+        "guards_and_barriers_lines": "980-981",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "373-374",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "237-238",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "minBoxRow",
+        "guards_and_barriers_lines": "1026-1028",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "746-748",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "284-286",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "minBox",
+        "guards_and_barriers_lines": "1030-1032",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "750-752",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "288-290",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "dbox",
+        "guards_and_barriers_lines": "1034-1036",
+        "sibling_matches": {
+          "ChannelCriteria.lean": {
+            "lines": "755-757",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "292-294",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "headRun",
+        "guards_and_barriers_lines": "1360-1362",
+        "sibling_matches": {
+          "ConstrainedIndels.lean": {
+            "lines": "26-28",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "925-927",
+            "exact_normalized_match": true
+          }
+        }
+      },
+      {
+        "definition": "maxrun",
+        "guards_and_barriers_lines": "1364-1366",
+        "sibling_matches": {
+          "ConstrainedIndels.lean": {
+            "lines": "36-38",
+            "exact_normalized_match": true
+          },
+          "LiftingAndSafeDel.lean": {
+            "lines": "929-931",
+            "exact_normalized_match": true
+          }
+        }
+      }
+    ],
+    "module_specific_definitions": {
+      "insAt": {
+        "lines": "59-62",
+        "normalized": "def insAt {\u03b1 : Type} : List \u03b1 \u2192 Nat \u2192 \u03b1 \u2192 List \u03b1 | y, 0, c => c :: y | [], _ + 1, c => [c] | x :: xs, i + 1, c => x :: insAt xs i c"
+      },
+      "delAt": {
+        "lines": "65-68",
+        "normalized": "def delAt {\u03b1 : Type} : List \u03b1 \u2192 Nat \u2192 List \u03b1 | [], _ => [] | _ :: xs, 0 => xs | x :: xs, i + 1 => x :: delAt xs i"
+      },
+      "Del1Confusable": {
+        "lines": "137-138",
+        "normalized": "def Del1Confusable {\u03b1 : Type} (x\u2081 x\u2082 : List \u03b1) : Prop := \u2203 y, Del1 x\u2081 y \u2227 Del1 x\u2082 y"
+      },
+      "IsSingleDelCode": {
+        "lines": "142-143",
+        "normalized": "def IsSingleDelCode {\u03b1 : Type} (C : List \u03b1 \u2192 Prop) : Prop := \u2200 x\u2081 x\u2082, C x\u2081 \u2192 C x\u2082 \u2192 Del1Confusable x\u2081 x\u2082 \u2192 x\u2081 = x\u2082"
+      },
+      "wordSum": {
+        "lines": "510-512",
+        "normalized": "def wordSum {q : Nat} : List (Fin q) \u2192 Nat | [] => 0 | c :: cs => c.val + wordSum cs"
+      },
+      "sumMod": {
+        "lines": "515-516",
+        "normalized": "def sumMod {q : Nat} (hq : 0 < q) (x : List (Fin q)) : Fin q := \u27e8wordSum x % q, Nat.mod_lt _ hq\u27e9"
+      },
+      "InSumClass": {
+        "lines": "519-520",
+        "normalized": "def InSumClass {q : Nat} (hq : 0 < q) (n : Nat) (a : Fin q) (x : List (Fin q)) : Prop := x.length = n \u2227 sumMod hq x = a"
+      },
+      "sumCliqueBase": {
+        "lines": "537-541",
+        "normalized": "def sumCliqueBase {q : Nat} (hq : 3 \u2264 q) (n : Nat) (a : Fin q) : List (Fin q) := if a.val = 0 then \u27e81, by omega\u27e9 :: List.replicate (n - 2) \u27e80, by omega\u27e9 else List.replicate (n - 1) \u27e80, by omega\u27e9"
+      },
+      "sumCliqueSym": {
+        "lines": "545-546",
+        "normalized": "def sumCliqueSym {q : Nat} (hq : 3 \u2264 q) (a : Fin q) : Fin q := if a.val = 0 then \u27e8q - 1, by omega\u27e9 else a"
+      },
+      "sumCliqueWord": {
+        "lines": "549-550",
+        "normalized": "def sumCliqueWord {q : Nat} (hq : 3 \u2264 q) (n : Nat) (a : Fin q) (i : Fin n) : List (Fin q) := insAt (sumCliqueBase hq n a) i.val (sumCliqueSym hq a)"
+      },
+      "levFast": {
+        "lines": "1234-1235",
+        "normalized": "def levFast {\u03b1 : Type} [DecidableEq \u03b1] (x y : List \u03b1) : Nat := headNat (dpRow x y)"
+      },
+      "dboxFast": {
+        "lines": "1283-1285",
+        "normalized": "def dboxFast {\u03b1 : Type} [DecidableEq \u03b1] (t : Nat) (u v : List \u03b1) : Nat := let lo := u.length - t min (seqlevFast u v) (minBoxFast u v lo (u.length - lo))"
+      },
+      "adaptSuffix": {
+        "lines": "1421-1425",
+        "normalized": "def adaptSuffix {\u03b1 : Type} (comp : \u03b1 \u2192 \u03b1) : List \u03b1 \u2192 List \u03b1 | [] => [] | a :: as => let last := (a :: as).getLast (List.cons_ne_nil a as) (a :: as) ++ [comp last, comp last]"
+      },
+      "adaptSuffixBool": {
+        "lines": "1445-1446",
+        "normalized": "def adaptSuffixBool : List Bool \u2192 List Bool := adaptSuffix (!\u00b7)"
+      },
+      "finComp": {
+        "lines": "1453-1454",
+        "normalized": "def finComp {q : Nat} (c : Fin q) : Fin q := \u27e8q - 1 - c.val, by have hc := c.isLt; omega\u27e9"
+      },
+      "adaptSuffixFin": {
+        "lines": "1468-1469",
+        "normalized": "def adaptSuffixFin {q : Nat} : List (Fin q) \u2192 List (Fin q) := adaptSuffix finComp"
+      },
+      "dnaHi": {
+        "lines": "1488-1488",
+        "normalized": "def dnaHi (c : Fin 4) : Bool := decide (2 \u2264 c.val)"
+      },
+      "dnaLo": {
+        "lines": "1489-1489",
+        "normalized": "def dnaLo (c : Fin 4) : Bool := decide (c.val % 2 = 1)"
+      },
+      "vtSumAux": {
+        "lines": "1593-1595",
+        "normalized": "def vtSumAux : Nat \u2192 List Bool \u2192 Nat | _, [] => 0 | idx, b :: bs => (if b then idx else 0) + vtSumAux (idx + 1) bs"
+      },
+      "vtSum": {
+        "lines": "1597-1598",
+        "normalized": "def vtSum (x : List Bool) : Nat := vtSumAux 1 x"
+      },
+      "adaptVTCoset": {
+        "lines": "1609-1610",
+        "normalized": "def adaptVTCoset (k a : Nat) : List (List Bool) := ((allBoolWords k).filter (fun x => decide (vtSum x % (2 * k) = a))).map adaptSuffixBool"
+      },
+      "adaptVT9_h2": {
+        "lines": "1690-1697",
+        "normalized": "def adaptVT9_h2 : List (List Bool) := [ [false, false, true, false, true, true, false, true, true] , [false, false, true, true, false, false, true, false, false] , [false, true, false, false, true, false, true, false, false] , [true, false, true, true, false, true, false, true, true] , [true, true, false, false, true, true, false, true, true] , [true, true, false, true, false, false, true, false, false] ]"
+      },
+      "dnaAdaptVT5_33": {
+        "lines": "1716-1721",
+        "normalized": "def dnaAdaptVT5_33 : List (List (Fin 4)) := [ [0, 0, 3, 0, 0] , [1, 1, 2, 1, 1] , [2, 2, 1, 2, 2] , [3, 3, 0, 3, 3] ]"
+      },
+      "allDNALen3Guards": {
+        "lines": "2753-2756",
+        "normalized": "def allDNALen3Guards : List (List (Fin 4)) := (finEnum 4).flatMap (fun g\u2081 => (finEnum 4).flatMap (fun g\u2082 => (finEnum 4).map (fun g\u2083 => [g\u2081, g\u2082, g\u2083])))"
+      }
+    },
+    "spot_checks": {
+      "InSumClass_exact": true,
+      "vtSum_1_indexed_exact": true,
+      "dbox_lo_truncating_sub_exact": true,
+      "ReadBall_length_conjunct_exact": true
+    },
+    "all_spot_checks_ok": true,
+    "headline_theorems": [
+      {
+        "theorem": "thm_sum_class_clique",
+        "lines": "581-611",
+        "statement": "theorem thm_sum_class_clique {q n : Nat} (hq : 3 \u2264 q) (hn : 2 \u2264 n) (a : Fin q) : let hq0 : 0 < q := by omega (sumCliqueBase hq n a).length = n - 1 \u2227 (\u2200 i : Fin n, InSumClass hq0 n a (sumCliqueWord hq n a i) \u2227 Del1 (sumCliqueWord hq n a i) (sumCliqueBase hq n a)) \u2227 (\u2200 i j : Fin n, sumCliqueWord hq n a i = sumCliqueWord hq n a j \u2192 i = j)",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_sum_refining_syndrome_ge_qn",
+        "lines": "675-713",
+        "statement": "theorem thm_sum_refining_syndrome_ge_qn {q n K : Nat} (hq : 3 \u2264 q) (hn : 2 \u2264 n) (f : List (Fin q) \u2192 Fin K) (hcode : \u2200 x\u2081 x\u2082, x\u2081.length = n \u2192 x\u2082.length = n \u2192 f x\u2081 = f x\u2082 \u2192 Del1Confusable x\u2081 x\u2082 \u2192 x\u2081 = x\u2082) (hrefine : \u2200 x\u2081 x\u2082, x\u2081.length = n \u2192 x\u2082.length = n \u2192 f x\u2081 = f x\u2082 \u2192 sumMod (by omega) x\u2081 = sumMod (by omega) x\u2082) : q * n \u2264 K",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_lemma_A_syndrome_barrier",
+        "lines": "406-426",
+        "statement": "theorem thm_lemma_A_syndrome_barrier {q n K : Nat} (hq : 1 \u2264 q) (hn : 1 \u2264 n) (f : List (Fin q) \u2192 Fin K) (hcode : \u2200 x\u2081 x\u2082, x\u2081.length = n \u2192 x\u2082.length = n \u2192 f x\u2081 = f x\u2082 \u2192 Del1Confusable x\u2081 x\u2082 \u2192 x\u2081 = x\u2082) : (q - 1) * n + 1 \u2264 K",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_adapt_suffix_maxrun_iff",
+        "lines": "1414-1418",
+        "statement": "theorem thm_adapt_suffix_maxrun_iff {\u03b1 : Type} [DecidableEq \u03b1] {h : Nat} (hh : 2 \u2264 h) (x : List \u03b1) (hx : x \u2260 []) (c : \u03b1) (hc : c \u2260 x.getLast hx) : maxrun (x ++ [c, c]) \u2264 h \u2194 maxrun x \u2264 h",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_adaptSuffixBool_maxrun_iff",
+        "lines": "1448-1450",
+        "statement": "theorem thm_adaptSuffixBool_maxrun_iff {h : Nat} (hh : 2 \u2264 h) (x : List Bool) (hx : x \u2260 []) : maxrun (adaptSuffixBool x) \u2264 h \u2194 maxrun x \u2264 h",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_dna_adapt_bitchannel_safe",
+        "lines": "1551-1568",
+        "statement": "theorem thm_dna_adapt_bitchannel_safe (n t : Nat) (C_hi C_lo : List Bool \u2192 Prop) (h_hi : \u2200 u\u2081 u\u2082, C_hi u\u2081 \u2192 C_hi u\u2082 \u2192 u\u2081 \u2260 u\u2082 \u2192 \u2200 p, ReadBall n t lev u\u2081 p \u2192 ReadBall n t lev u\u2082 p \u2192 False) (h_lo : \u2200 v\u2081 v\u2082, C_lo v\u2081 \u2192 C_lo v\u2082 \u2192 v\u2081 \u2260 v\u2082 \u2192 \u2200 p, ReadBall n t lev v\u2081 p \u2192 ReadBall n t lev v\u2082 p \u2192 False) : \u2200 w\u2081 w\u2082 : List (Fin 4), (C_hi (w\u2081.map dnaHi) \u2227 C_lo (w\u2081.map dnaLo)) \u2192 (C_hi (w\u2082.map dnaHi) \u2227 C_lo (w\u2082.map dnaLo)) \u2192 w\u2081 \u2260 w\u2082 \u2192 \u2200 p, ReadBall n t lev w\u2081 p \u2192 ReadBall n t lev w\u2082 p \u2192 False",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_adapt_vt_n9_h2_opt_size6",
+        "lines": "1703-1712",
+        "statement": "theorem thm_adapt_vt_n9_h2_opt_size6 : NoDup adaptVT9_h2 \u2227 adaptVT9_h2.length = 6 \u2227 (\u2200 w \u2208 adaptVT9_h2, w.length = 9 \u2227 maxrun w \u2264 2 \u2227 vtSum (w.take 7) % 14 = 0 \u2227 w = adaptSuffixBool (w.take 7)) \u2227 (\u2200 u \u2208 adaptVT9_h2, \u2200 v \u2208 adaptVT9_h2, u \u2260 v \u2192 dbox 1 u v \u2265 3 \u2227 (\u2200 p, ReadBall 9 1 lev u p \u2192 ReadBall 9 1 lev v p \u2192 False))",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_disjoint_alphabet_suffix_lift_rev",
+        "lines": "2368-2419",
+        "statement": "theorem thm_disjoint_alphabet_suffix_lift_rev {\u03b1 : Type} [DecidableEq \u03b1] (P : \u03b1 \u2192 Bool) (k t : Nat) (x y B\u2081 B\u2082 : List \u03b1) (hx : x.length = k) (hy : y.length = k) (hB\u2081 : B\u2081.length = t + 1) (hB\u2082 : B\u2082.length = t) (hP\u2081 : \u2200 c \u2208 B\u2081, P c = true) (hP\u2082 : \u2200 c \u2208 B\u2082, P c = false) (hdist : lev x y \u2265 2 * t + 1) : let u := (x ++ B\u2081) ++ B\u2082 let v := (y ++ B\u2081) ++ B\u2082 let n := k + 2 * t + 1 dbox t u v \u2265 2 * t + 1 \u2227 (\u2200 p, ReadBall n t lev u p \u2192 ReadBall n t lev v p \u2192 False)",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_len3_constant_guard_iff",
+        "lines": "2700-2735",
+        "statement": "theorem thm_len3_constant_guard_iff {\u03b1 : Type} [DecidableEq \u03b1] {a\u2080 b\u2080 : \u03b1} (hne : a\u2080 \u2260 b\u2080) (g\u2081 g\u2082 g\u2083 : \u03b1) {m : Nat} (hm : 3 \u2264 m) : let g := [g\u2081, g\u2082, g\u2083] (g\u2081 \u2260 g\u2083 \u2194 \u2200 k (x y : List \u03b1), x.length = k \u2192 y.length = k \u2192 lev x y \u2265 3 \u2192 dbox 1 (x ++ g) (y ++ g) \u2265 3) \u2227 (g\u2081 \u2260 g\u2083 \u2194 \u2200 k (x y : List \u03b1), x.length = k \u2192 y.length = k \u2192 lev x y \u2265 3 \u2192 \u2200 p, ReadBall (k + 3) 1 lev (x ++ g) p \u2192 ReadBall (k + 3) 1 lev (y ++ g) p \u2192 False) \u2227 (g\u2081 \u2260 g\u2083 \u2194 \u2200 x y : List \u03b1, x.length = m \u2192 y.length = m \u2192 lev x y \u2265 3 \u2192 \u2200 p, ReadBall (m + 3) 1 lev (x ++ g) p \u2192 ReadBall (m + 3) 1 lev (y ++ g) p \u2192 False)",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_all_len2_guards_impossible",
+        "lines": "2122-2132",
+        "statement": "theorem thm_all_len2_guards_impossible {\u03b1 : Type} [DecidableEq \u03b1] {a\u2080 b\u2080 : \u03b1} (hne : a\u2080 \u2260 b\u2080) (g\u2081 g\u2082 : \u03b1) {m : Nat} (hm : 3 \u2264 m) : \u2203 x y p : List \u03b1, x.length = m \u2227 y.length = m \u2227 lev x y = 3 \u2227 ReadBall (m + 2) 1 lev (x ++ [g\u2081, g\u2082]) p \u2227 ReadBall (m + 2) 1 lev (y ++ [g\u2081, g\u2082]) p",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_all_palindromic_len3_guards_impossible",
+        "lines": "2184-2194",
+        "statement": "theorem thm_all_palindromic_len3_guards_impossible {\u03b1 : Type} [DecidableEq \u03b1] {a\u2080 b\u2080 : \u03b1} (hne : a\u2080 \u2260 b\u2080) (g\u2081 g\u2082 : \u03b1) {m : Nat} (hm : 3 \u2264 m) : \u2203 x y p : List \u03b1, x.length = m \u2227 y.length = m \u2227 lev x y = 3 \u2227 ReadBall (m + 3) 1 lev (x ++ [g\u2081, g\u2082, g\u2081]) p \u2227 ReadBall (m + 3) 1 lev (y ++ [g\u2081, g\u2082, g\u2081]) p",
+        "has_vacuous_false_premise": false
+      },
+      {
+        "theorem": "thm_dna_48_of_64_len3_guards",
+        "lines": "2762-2772",
+        "statement": "theorem thm_dna_48_of_64_len3_guards : allDNALen3Guards.length = 64 \u2227 (allDNALen3Guards.filter (fun g => match g with | [g\u2081, _, g\u2083] => decide (g\u2081 \u2260 g\u2083) | _ => false)).length = 48 \u2227 (allDNALen3Guards.filter (fun g => match g with | [g\u2081, _, g\u2083] => decide (g\u2081 \u2260 g\u2083 \u2227 maxrun g \u2264 1) | _ => false)).length = 24",
+        "has_vacuous_false_premise": false
+      }
+    ],
+    "zero_vacuous_premises": true
+  },
+  "independent_python_falsification": {
+    "slcode_py_ball_parity_q4_n4_t1": {
+      "words_checked": 256,
+      "mismatches": 0
+    },
+    "pillar1_cliques_and_barriers": {
+      "lemma_A_y_instances_verified": 144,
+      "g3_2_six_clique_verified": true,
+      "lemma_B_sum_clique_instances_verified": 60,
+      "lemma_B_q2_n2_boundary_sharpness_verified": true
+    },
+    "pillar2_adaptive_vt": {
+      "maxrun_iff_instances_verified": 740,
+      "h1_and_odd_q_boundary_failures_confirmed": true,
+      "binary_cosets_operationally_verified_n3_to_n7": 30,
+      "n7_coset0_size": 4,
+      "n9_h2_size6_operational_readball_disjoint": true,
+      "dna_n5_coset33_size4_operational_readball_disjoint": true,
+      "all_3_sharpness_obstructions_confirmed": true
+    },
+    "pillar3_guards_and_lifting": {
+      "rev_disjoint_lift_pairs_verified_t0_t1_t2": 901,
+      "boundary_m1_m2_no_lev3_pairs_confirmed": true,
+      "exhaustive_guard_dichotomy": {
+        "q2_m3": {
+          "lev_ge_3_payload_pairs": 3,
+          "safe_len1": "0/2",
+          "safe_len2": "0/4",
+          "safe_len3": "4/8",
+          "safe_len3_h1": "0/8"
+        },
+        "q2_m4": {
+          "lev_ge_3_payload_pairs": 31,
+          "safe_len1": "0/2",
+          "safe_len2": "0/4",
+          "safe_len3": "4/8",
+          "safe_len3_h1": "0/8"
+        },
+        "q3_m3": {
+          "lev_ge_3_payload_pairs": 87,
+          "safe_len1": "0/3",
+          "safe_len2": "0/9",
+          "safe_len3": "18/27",
+          "safe_len3_h1": "6/27"
+        },
+        "q4_m3": {
+          "lev_ge_3_payload_pairs": 762,
+          "safe_len1": "0/4",
+          "safe_len2": "0/16",
+          "safe_len3": "48/64",
+          "safe_len3_h1": "24/64"
+        }
+      }
+    }
+  },
+  "lean_kernel_verification": {
+    "lean_toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "direct_compile": {
+      "exit_code": 0,
+      "wall_seconds": 6.914,
+      "stdout_empty": true,
+      "stderr_empty": true
+    },
+    "axiom_audit": {
+      "exit_code": 0,
+      "wall_seconds": 8.509,
+      "stderr_empty": true,
+      "theorems_queried": 140,
+      "theorems_parsed": 140,
+      "unparsed_lines": [],
+      "disallowed_axiom_hits": [],
+      "only_standard_axioms_used": true,
+      "report_table_30_rows_exact_match": true,
+      "report_table_mismatches": [],
+      "headline_theorem_axioms": {
+        "thm_sum_class_clique": [
+          "propext",
+          "Quot.sound"
+        ],
+        "thm_sum_refining_syndrome_ge_qn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_lemma_A_syndrome_barrier": [
+          "propext",
+          "Quot.sound"
+        ],
+        "thm_adapt_suffix_maxrun_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_adaptSuffixBool_maxrun_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_dna_adapt_bitchannel_safe": [
+          "propext",
+          "Quot.sound"
+        ],
+        "thm_adapt_vt_n9_h2_opt_size6": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_disjoint_alphabet_suffix_lift_rev": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_len3_constant_guard_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_all_len2_guards_impossible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_all_palindromic_len3_guards_impossible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "thm_dna_48_of_64_len3_guards": [
+          "propext"
+        ]
+      },
+      "tmp_file_removed": true
+    }
+  },
+  "ALL_OK": true,
+  "audit_wall_seconds": 15.834
+}

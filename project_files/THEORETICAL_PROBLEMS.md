@@ -19,8 +19,8 @@
 | **P0** | Channel unification & exact full-read characterization | **Solved** (all $q, n, t$) | Thms. 1–3, 5; Cor. 1; Lem. 1 |
 | **P1** | Universal necessity of $d_{\mathrm{SL}} \ge 2t+1$ for window decodability | **Solved** (all $q, n, t$) | Thm. 4 (`Necessity.lean`) |
 | **P2** | Tight windowed sufficiency rules, exact DP, & Clarke–Ferreira $\mathrm{LD}_d$ | **Solved** (all $q, n, t$) | Thms. 6–10; Prop. 1 |
-| **P3** | Three-tier separation ($A_{\mathrm{CF}} \le \alpha_{\mathrm{ball}} \le \alpha_{\mathrm{SL}}$), windowed packing, & lifting | **Solved** (minor finite gaps remain) | Thms. 10–16, 22; Tables 1, 3 |
-| **P4** | Homopolymer-constrained Levenshtein capacity ($t = 1$ & general $t$) | **Solved** (classical $q \ge 3$ constant gap open) | Lems. 2–6; Props. 2–3; Thms. 17–21; Cor. 2 |
+| **P3** | Three-tier separation ($A_{\mathrm{CF}} \le \alpha_{\mathrm{ball}} \le \alpha_{\mathrm{SL}}$), windowed packing, & lifting | **Solved** (minor DNA $n=6$ gap remains) | Thms. 10–16, 22–23; Tables 1, 3 |
+| **P4** | Homopolymer-constrained Levenshtein capacity & $q$-ary syndrome barriers | **Solved** (classical $q \ge 3$ constant gap open) | Lems. 2–6; Props. 2–3; Thms. 17–21, 24; Cor. 2 |
 | **P5** | Classical binary $n^t$ vs. $n^{2t}$ multi-deletion gap (LP & SDP limits) | **Scoped & Certified** through $n=10$ (classical open) | Prop. 4; Table 2 |
 | **P6** | Real-world audits of Hawkins `freebarcodes` & `DNABarcodes`-style sets | **Solved** | §6–§7; Table 4 |
 
@@ -66,18 +66,18 @@ Verified directly against the open-access full text of Clarke & Ferreira (*SAIEE
 Let $A_{\mathrm{CF}}(n) = \max\{|C| : d_L \ge 4t+1\}$, $\alpha_{\mathrm{ball}}(n) = \max\{|C| : \mathcal{B}_t\text{-disjoint}\}$, and $\alpha_{\mathrm{SL}}(n) = \max\{|C| : d_{\mathrm{SL}} \ge 2t+1\}$, so $A_{\mathrm{CF}} \le \alpha_{\mathrm{ball}} \le \alpha_{\mathrm{SL}}$.
 
 - **Ten certified strict optimal separations (Theorem 22):**
-  - **Unconstrained binary separations at both $t=1$ and $t=2$:** At $q=2, n=10, t=1$, $\alpha_{\mathrm{ball}} = 26 < 27 \le \alpha_{\mathrm{SL}} \le 43$ (pinning $n=10$ as the minimal unconstrained binary $t=1$ separation length, certified via C99 Tomita MCS `bbmc_certify_n10.c` + audited GPU RDS + stdlib codebook check); at $q=2, n=12, t=2$, $\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$ (plus three constrained binary separations: $(2,9,1,h\le 3)$ [$10<11$], $(2,12,1,h\le 2)$ [$14<15$], and $(2,13,2,h\le 2)$ [$2<3$]).
+  - **Unconstrained binary separations at both $t=1$ and $t=2$:** At $q=2, n=10, t=1$, **all three tiers are certified exact**: $A_{\mathrm{CF}} = 8 < \alpha_{\mathrm{ball}} = 26 < \alpha_{\mathrm{SL}} = 27$ ($3.25\times$ over $A_{\mathrm{CF}}$, pinning $n=10$ as the minimal unconstrained binary $t=1$ separation length, double-certified via independent C99 Tomita MCS certifiers); at $q=2, n=12, t=2$, $\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$ (plus three constrained binary separations: $(2,9,1,h\le 3)$ [$10<11$], $(2,12,1,h\le 2)$ [$14<15$], and $(2,13,2,h\le 2)$ [$2<3$]).
   - **Exact DNA optima:** At $q=4, n=5, t=1$, unconstrained $4 < 16 < 17$ (all three certified exact! $4.00\times$ gain over $A_{\mathrm{CF}}$); $h \le 2$: $4 < 13 < 15$; $h \le 2$ with GC 40–60%: $4 < 12 < 13$. At $q=4, n=6, t=1$, exact double-certified $A_{\mathrm{CF}} = 8$ for both unconstrained and $h \le 2$, with Schrijver $\vartheta'$ SDP UBs giving $44 \le \alpha_{\mathrm{ball}} \le 62$ ($\ge 5.500\times$) unconstrained and $37 \le \alpha_{\mathrm{ball}} \le 54$ ($\ge 4.625\times$) for $h \le 2$.
   - **Ternary optima:** $(3,6,1)$ unconstrained ($4 < 15 < 16$) and $(3,8,1), h\le 1$ ($3 < 11 < 13$).
 - **Windowed sphere-packing limits (Theorems 13–14):**
   - Exact closed-form $|\mathcal{B}_1(w)|$ with uniform mean $3(q-1)n - 2q + 3q\cdot q^{-n}$.
   - Exact $t=1$ windowed LP limit $1/(3(q-1))$ ($3\times$ sharper than classical 1-edit/1-indel, proving a strict capacity penalty $\limsup \alpha_{\mathrm{ball}}(2,n,1)/A_1^{\mathrm{edit}}(2,n) \le 2/3 < 1$).
   - General-$t$ exact windowed LP limit $1/c_t(q)$ plus constrained $S_q(n,h)$ windowed upper bounds (exact $h=1$ limit $(q-1)/((q-2)(3q-4))$; DNA $(4,2)$ constant $0.1265$, $2.80\times$ tighter than $C^*_{4,2}$).
-- **Unconstrained & constrained lifting + unbounded separation (Theorems 11–12 & 15–16):**
-  - Sharp constant-suffix lifting over $\Sigma_q^n$ ($s_t = 1^t 0^{t+1}$, length $2t+1$) and over *every* $S_q(n,h)$ with $(q,h)\ne(2,1)$ and $t \ge 1$ (sharp length $2t+1$ via $\{\mathsf{A},\mathsf{C}\}^t\{\mathsf{G},\mathsf{T}\}^{t+1}$ for DNA $q \ge 4, h \ge 1$; $L = 6t$ and dyadic $O(t)$ lifts for $q=3,h=1$ and $q=2,h\ge 2$).
+- **Unconstrained & constrained lifting, guard classifications, + unbounded separation (Theorems 11–12, 15–16, & 23):**
+  - Sharp constant-suffix lifting over $\Sigma_q^n$ ($s_t = 1^t 0^{t+1}$ and dual $s'_t = 1^{t+1}0^t$, length $2t+1$) and over *every* $S_q(n,h)$ with $(q,h)\ne(2,1)$ and $t \ge 1$ (sharp length $2t+1$ via $\{\mathsf{A},\mathsf{C}\}^t\{\mathsf{G},\mathsf{T}\}^{t+1}$ for DNA $q \ge 4, h \ge 1$; $L = 6t$ and dyadic $O(t)$ lifts for $q=3,h=1$ and $q=2,h\ge 2$), plus **exact universal constant-guard classifications** (Theorem 23: $N_1(q) = q^2(q-1) \iff g_1 \ne g_3$ at $t=1$, machine-checked in `GuardsAndBarriers.lean`, sharpening ternary $(3,1,1)$ to $L=3$ via `012`; and $N_2(q) = q(q-1)(q^3-2q^2-2q+6)$ at $t=2$, uncovering $24$ non-disjoint `abcbd` DNA guards).
   - Proves capacity equivalence $\alpha_{\mathrm{ball}} = \Theta(\alpha_{\mathrm{SL}}) = \Theta(A_t^{\mathrm{edit}})$ and unconditional separation $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega(\ln n) \to \infty$ both unconstrained and over $S_q(n,h)$.
   - Explicit $2\times$-sharper adaptive 2-bit binary VT code ($\ge \lceil 2^n/(8(n-2))\rceil$, zero boundary loss in $S_2(n,h)$ for $h\ge 2$, attaining exact optima $6, 10$ at $n=9,11$) and DNA $q=4$ counterpart.
-- **Remaining minor open items:** Exact $\alpha_{\mathrm{SL}}(2,10,1) \in [27, 43]$; exact $\alpha_{\mathrm{ball}}(4,6,1)$ ($[44, 62]$ unc., $[37, 54]$ $h\le 2$).
+- **Remaining minor open item:** Exact $\alpha_{\mathrm{ball}}(4,6,1)$ ($[44, 62]$ unc., $[37, 54]$ $h\le 2$).
 
 ---
 
@@ -91,7 +91,7 @@ Let $A_{\mathrm{CF}}(n) = \max\{|C| : d_L \ge 4t+1\}$, $\alpha_{\mathrm{ball}}(n
   - $2\times$ binary constrained VT improvement ($1.382\times$ gap at $h=2$, $1.110\times$ at $h=3$, $1.043\times$ at $h=4$).
   - Exact Parry safe-substitution mean $\mu_{\mathrm{sub}}(q,h)$, explicit constrained $t$-deletion and $t$-edit GV lower bounds, and local triangle sparsity + Shearer (1983) proving $A_t^{\mathrm{del}}(S_q(n,h)) \ge A_t^{\mathrm{edit}}(S_q(n,h)) = \Omega_{q,h,t}(|S_q(n,h)|\ln n / n^{2t})$.
   - Preservation of $t!\,(C^*_{4,h})^t$ on balanced GC windows.
-  - Audits of Tenengolts (`max/avg = 1.0014`) and Nguyen–Cai–Siegel (2024) Differential VT (`max/avg = 1.000073` at $q=4,h=2,n=12$) confirm that $qn$-coset partitions remain at $1/q$; Remark 3 proves the $q \ge 3$ sum-class partition barrier ($\ge qn$ classes for any $(\sum x_i \bmod q, g(x))$ syndrome), triple-certifies $A_3(2..5)=3,5,11,24$ & $A_4(2..4)=4,8,24$, and establishes chromatic separations ($12 \le \chi(G_3(5)) \le 15$); beating $1/q$ toward $1/(q-1)$ asymptotically remains open even unconstrained ($h = \infty$).
+  - Audits of Tenengolts (`max/avg = 1.0014`) and Nguyen–Cai–Siegel (2024) Differential VT (`max/avg = 1.000073` at $q=4,h=2,n=12$) confirm that $qn$-coset partitions remain at $1/q$; Remark 3 proves the $q \ge 3$ sum-class partition barrier ($\ge qn$ classes for any $(\sum x_i \bmod q, g(x))$ syndrome, formalized in `GuardsAndBarriers.lean`), triple-certifies $A_3(2..5)=3,5,11,24$, $A_4(2..4)=4,8,24$, and $A_3(6) \in [57, 61]$ (with $A_3(7)\in[134,153]$, $A_4(5)\in[65,69]$, $A_4(6)\in[204,231]$), and tightens chromatic / fractional-chromatic separations ($12 \le \chi(G_3(5)) \le 13$, $\chi_f(G_3(5)) < 12$), while **Theorem 24** establishes exact abelian-group thresholds $|G|_{\min}(2k,n) = (n+1)k^n$ (DNA $(n+1)2^n$) and $|G|_{\min}(3,n) = 2^{n+1}-1$ (base $\lceil q/2 \rceil \ge 2$) for position-linear deletion syndromes plus two-part step-comparison codomain barriers; beating $1/q$ toward $1/(q-1)$ asymptotically remains open even unconstrained ($h = \infty$).
 
 ---
 

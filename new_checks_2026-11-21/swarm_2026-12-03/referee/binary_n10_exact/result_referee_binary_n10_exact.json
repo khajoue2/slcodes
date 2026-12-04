@@ -1,0 +1,216 @@
+{
+  "referee_track": "binary_n10_exact",
+  "audited_directory": "new_checks_2026-11-21/swarm_2026-12-03/binary_n10_exact",
+  "verdict": "ACCEPT",
+  "verdict_note": "ACCEPT (all mathematical proofs, exact C99/Python certifications, FNV-1a graph hashes, symmetries, and JSON checkpoint values are 100% sound and independently re-certified from scratch; note 1 minor prose-only typo in REPORT.md line 53 where A_CF_8 min d_SL is stated as 5 instead of true 3, and 1 literature citation note equating A_CF(2,n,1) with classical E_2(n,5) in Flack & Houghten 2008).",
+  "problem": {
+    "q": 2,
+    "n": 10,
+    "t": 1,
+    "ambient_size": 1024,
+    "pairs_checked": 523776,
+    "channels": {
+      "CF": "isolated Levenshtein d_L(u, v) >= 5 (conflict iff d_L <= 4)",
+      "ball": "fixed-window B_1(u) cap B_1(v) = empty",
+      "SL": "sequence-Levenshtein d_SL(u, v) >= 3 (conflict iff d_SL <= 2)"
+    }
+  },
+  "certified_flagship_optima": {
+    "A_CF_2_10_1": {
+      "value": 8,
+      "status": "CERTIFIED",
+      "lower_bound": 8,
+      "upper_bound": 8,
+      "gap": 0,
+      "referee_python_zero_sym_mcs_nodes": 40394,
+      "referee_python_elapsed_seconds": 0.863,
+      "referee_c99_zero_sym_mcs_nodes": 40394,
+      "referee_c99_elapsed_seconds": 0.0451,
+      "published_literature_match": "Matches E_2(10, 5) = 8 in S. Houghten Optimal Binary Edit-Metric Codes / R. Flack & S. Houghten, Congressus Numerantium 190:97-108 (2008)"
+    },
+    "alpha_ball_2_10_1": {
+      "value": 26,
+      "status": "CERTIFIED",
+      "lower_bound": 26,
+      "upper_bound": 26,
+      "gap": 0,
+      "gain_over_A_CF": 3.25
+    },
+    "alpha_SL_2_10_1": {
+      "value": 27,
+      "status": "CERTIFIED",
+      "lower_bound": 27,
+      "upper_bound": 27,
+      "gap": 0,
+      "prior_interval_closed": "[27, 43] -> 27",
+      "every_optimal_27_code_has_silent_window_collisions": true
+    }
+  },
+  "independent_c99_T28_recertification": {
+    "method": {
+      "solver_file": "referee_mcs_sl_n10.c",
+      "compiler": "/usr/bin/gcc -std=c99 -Wall -Wextra -Werror -O3 -mpopcnt -march=native -pthread",
+      "algorithm": "Independent pure Tomita MCS clique-cover + single-swap recoloring + verified S_2 bit-complement half-split (|C cap H_0| >= 14), ZERO dyadic subcube tables, ZERO shared code with sl_n10_certify.c",
+      "threads": 8
+    },
+    "status": "CERTIFIED",
+    "T_tested": 28,
+    "need0": 14,
+    "alpha_H0_certified_zero_sym": 16,
+    "alpha_H0_nodes": 5498251,
+    "alpha_H1_certified_zero_sym": 16,
+    "alpha_H1_nodes": 5498251,
+    "depth2_jobs": 25315,
+    "exists_28": false,
+    "certified_upper_bound": 27,
+    "total_nodes": 446202729,
+    "elapsed_seconds_graph_build": 0.066,
+    "elapsed_seconds_halves": 11.481,
+    "elapsed_seconds_search": 235.959,
+    "elapsed_seconds_total": 247.507,
+    "T29_runtime_clique_assertion_check": {
+      "T_tested": 29,
+      "need0": 15,
+      "assert_cliques_enabled": true,
+      "invalid_cliques": 0,
+      "exists_29": false,
+      "total_nodes": 61085388,
+      "elapsed_seconds_search": 38.244
+    },
+    "positive_controls": {
+      "random_subgraph_fuzz_trials": 250,
+      "disagreements_vs_bruteforce": 0,
+      "planted_27_code_in_280v_finds_27": true,
+      "planted_27_code_nodes_27": 434,
+      "planted_27_code_in_280v_rejects_28": true,
+      "planted_27_code_nodes_28": 2503
+    }
+  },
+  "independent_graph_and_symmetry_audit_n10": {
+    "pairs_checked_raw_textbook_dp": 523776,
+    "asymmetry_errors_dl_or_dsl": 0,
+    "slcodes_lib_pair_mismatches": 0,
+    "slcode_py_pair_mismatches": 0,
+    "slcodes_lib_b1_ball_mismatches": 0,
+    "thm2_b2_vs_dsl_le_2_mismatches": 0,
+    "edges": {
+      "CF": 327469,
+      "ball": 106137,
+      "SL": 102523,
+      "silent_window_only_ball_minus_SL": 3614,
+      "cf_excess_over_ball": 221332
+    },
+    "fnv1a_64": {
+      "CF": "0707d922cd33f32b",
+      "ball": "47dd53096b0e167e",
+      "SL": "d3bbd9dbc8b8c78a"
+    },
+    "automorphisms": {
+      "bit_complement_0x3ff": {"CF": true, "ball": true, "SL": true},
+      "string_reversal": {"CF": true, "ball": false, "SL": false},
+      "msb_flip_0x200_full_SL": false,
+      "H0_and_H1_induced_isomorphic_to_G_SL_2_9_1": true
+    }
+  },
+  "small_n_and_edge_case_certifications": {
+    "n1_to_5_t1": {
+      "1": {"A_CF": 1, "alpha_ball": 1, "alpha_SL": 1},
+      "2": {"A_CF": 1, "alpha_ball": 1, "alpha_SL": 1},
+      "3": {"A_CF": 1, "alpha_ball": 2, "alpha_SL": 2},
+      "4": {"A_CF": 1, "alpha_ball": 2, "alpha_SL": 2},
+      "5": {"A_CF": 2, "alpha_ball": 3, "alpha_SL": 3}
+    },
+    "n6_to_9_t1": {
+      "6": {"A_CF": 2, "alpha_SL": 4, "py_acf_nodes": 5, "py_asl_nodes": 17, "c_asl_nodes": 17},
+      "7": {"A_CF": 2, "alpha_SL": 6, "py_acf_nodes": 33, "py_asl_nodes": 102, "c_asl_nodes": 102},
+      "8": {"A_CF": 4, "alpha_SL": 10, "py_acf_nodes": 54, "py_asl_nodes": 3074, "c_asl_nodes": 3074},
+      "9": {"A_CF": 5, "alpha_SL": 16, "py_acf_nodes": 1019, "py_s2_asl_nodes": 119173, "c_zero_sym_asl_nodes": 5498251}
+    },
+    "constrained_n10_t1": {
+      "h_le_1": {"ambient": 2, "A_CF": 1, "alpha_ball": 1, "alpha_SL": 1},
+      "h_le_2": {"ambient": 178, "A_CF": 3, "alpha_ball": 7, "alpha_SL": 7},
+      "h_le_3": {"ambient": 548, "A_CF": 5}
+    }
+  },
+  "codebook_and_rigidity_verifications": {
+    "A_CF_8": {
+      "valid_dL_ge_5": true,
+      "size": 8,
+      "unique_words": 8,
+      "min_d_L": 5,
+      "min_d_SL": 3,
+      "min_d_H": 5,
+      "window_collisions": 0,
+      "fullread_collisions": 0,
+      "codebook": [
+        "0000001011",
+        "0011111111",
+        "0101100110",
+        "0110000000",
+        "1000011100",
+        "1001100001",
+        "1110010111",
+        "1111111000"
+      ]
+    },
+    "alpha_SL_27_primary": {
+      "valid_dSL_ge_3": true,
+      "size": 27,
+      "unique_words": 27,
+      "min_d_SL": 3,
+      "min_d_L": 3,
+      "min_d_H": 3,
+      "fullread_collisions": 0,
+      "silent_window_collision_pairs": 3,
+      "one_for_one_swap_neighbors": 0,
+      "two_for_two_swap_neighbors": 0,
+      "three_for_three_swap_neighbors": 0,
+      "codebook": [
+        "0000101110",
+        "0000110000",
+        "0001000110",
+        "0001111111",
+        "0010110101",
+        "0011001000",
+        "0011001111",
+        "0011111001",
+        "0100001111",
+        "0100111001",
+        "0101010000",
+        "0110000100",
+        "0111011101",
+        "1000000000",
+        "1000111010",
+        "1001001001",
+        "1010001010",
+        "1010101111",
+        "1011110110",
+        "1100000110",
+        "1100110111",
+        "1101111000",
+        "1110011000",
+        "1110101001",
+        "1111000000",
+        "1111001011",
+        "1111111111"
+      ]
+    }
+  },
+  "discrepancies_and_notes": [
+    {
+      "severity": "minor_prose_typo",
+      "location": "REPORT.md:53",
+      "detail": "REPORT.md line 53 states `min d_SL = 5` for the optimal 8-word A_CF(2,10,1) codebook; the true value is `min d_SL = 3` (attained e.g. by u=0011111111 and v=1111111000, since d_L(u, v[:8]) = d_L(0011111111, 11111110) = 3). Meanwhile min d_L = 5, min d_H = 5, and 0 B_1 collisions hold, and result_binary_n10_exact.json is unaffected."
+    },
+    {
+      "severity": "literature_baseline_note",
+      "location": "Task A (A_CF(2, n, 1) = E_2(n, 5))",
+      "detail": "A_CF(2, n, 1) (d_L >= 5 on {0,1}^n) equals the classical optimal binary edit-metric code size E_2(n, 5) = 2, 2, 4, 5, 8 for n=6..10 compiled by S. Houghten (Brock Univ.; R. Flack & S. Houghten, Congressus Numerantium 190:97-108, 2008). Cite as a reproduced classical baseline in slcodes.tex; alpha_ball(2,10,1) = 26, alpha_SL(2,10,1) = 27, and the exact three-tier separation 8 < 26 < 27 are genuinely novel."
+    },
+    {
+      "severity": "inactive_cli_edge_case",
+      "location": "sl_n10_certify.c:1768-1825",
+      "detail": "Root job generation expands directly to s0 = 2 in H_0 without checking Case A at s0 = 0 or s0 = 1. Because need0 = ceil(T/2) >= 2 for every T >= 3, this is 100% exact for all T >= 3 (including T=27..30); only manual CLI calls with --T 1 or --T 2 could miss a code with |C cap H_0| = 1."
+    }
+  ]
+}

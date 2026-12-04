@@ -26,6 +26,7 @@ project_files/pass2.stdout.txt
 *.ilean
 *.c
 !new_checks_2026-11-21/swarm_2026-12-01/referee/binary_n10/*.c
+!new_checks_2026-11-21/swarm_2026-12-03/**/*.c
 *.trace
 
 # Local reference papers (keep out of public repo; keep project_files/slcodes.pdf tracked)

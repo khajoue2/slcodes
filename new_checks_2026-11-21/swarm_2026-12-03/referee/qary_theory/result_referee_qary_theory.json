@@ -1,0 +1,203 @@
+{
+  "ALL_CORE_PROOFS_AND_CERTIFICATES_VERIFIED": true,
+  "pillar1_lemma1_lemma2_thm1": {
+    "status": "PASS",
+    "lemma1_tuples_checked": 4766,
+    "lemma2_regimes_q2_7_n1_6": 36,
+    "T_n_q_counts": {
+      "q2_n1": 2,
+      "q2_n2": 3,
+      "q2_n3": 4,
+      "q2_n4": 5,
+      "q2_n5": 6,
+      "q2_n6": 7,
+      "q3_n1": 3,
+      "q3_n2": 7,
+      "q3_n3": 15,
+      "q3_n4": 31,
+      "q3_n5": 63,
+      "q3_n6": 127,
+      "q4_n1": 4,
+      "q4_n2": 12,
+      "q4_n3": 32,
+      "q4_n4": 80,
+      "q4_n5": 192,
+      "q4_n6": 448,
+      "q5_n1": 5,
+      "q5_n2": 19,
+      "q5_n3": 65,
+      "q5_n4": 211,
+      "q5_n5": 665,
+      "q5_n6": 2059,
+      "q6_n1": 6,
+      "q6_n2": 27,
+      "q6_n3": 108,
+      "q6_n4": 405,
+      "q6_n5": 1458,
+      "q6_n6": 5103,
+      "q7_n1": 7,
+      "q7_n2": 37,
+      "q7_n3": 175,
+      "q7_n4": 781,
+      "q7_n5": 3367,
+      "q7_n6": 14197
+    },
+    "thm1_ordered_pairs_checked": 6824
+  },
+  "pillar1_quotient_vt_and_moduli": {
+    "status": "PASS",
+    "quotient_vt_15_pairs_plus_boundaries": 26,
+    "quotient_vt_words_tested": 4923,
+    "quotient_vt_deletions_decoded": 17569,
+    "certified_cyclic_M_min": {
+      "q2_n2": 3,
+      "q2_n3": 4,
+      "q2_n4": 5,
+      "q2_n5": 6,
+      "q2_n6": 7,
+      "q3_n2": 7,
+      "q3_n3": 15,
+      "q3_n4": 31,
+      "q3_n5": 63,
+      "q4_n2": 13,
+      "q4_n3": 36,
+      "q4_n4": 100,
+      "q5_n2": 19,
+      "q5_n3": 65,
+      "q6_n2": 30,
+      "q6_n3": 114
+    }
+  },
+  "pillar1_step_barrier_and_f1": {
+    "status": "PASS",
+    "klein4_4_2_nonempty_classes": 7,
+    "f1_certified_min_orders": {
+      "q3_n2": 6,
+      "q3_n3": 9,
+      "q3_n4": 12,
+      "q3_n5": 15,
+      "q4_n2": 7
+    }
+  },
+  "pillar3_track2_certificates_and_table4_audit": {
+    "status": "PASS_CORE_CERTIFICATES_WITH_TABLE4_BASELINE_ERRORS_FLAGGED",
+    "coloring_13_valid": true,
+    "chi_f_closed_form_lb": "892/81",
+    "chi_f_ub": "432708685/36670849",
+    "verified_codebooks": {
+      "3_4_exact_11": 11,
+      "4_4_exact_24": 24,
+      "3_5_exact_24": 24,
+      "3_6_best_57": 57,
+      "4_5_best_65": 65,
+      "3_7_best_134": 134,
+      "4_6_best_204": 204
+    },
+    "verified_clique_lps": {
+      "3_4": "45/4",
+      "4_4": "24",
+      "3_5": "174/7",
+      "3_6": "364914/5831",
+      "4_5": "3400/49"
+    },
+    "table4_baseline_discrepancies": [
+      {
+        "q": 3,
+        "n": 4,
+        "field": "ins_lp_and_UB",
+        "reported_ins_lp": "35/3",
+        "reported_new_ub": 11,
+        "ground_truth_nu_star": "12",
+        "ground_truth_floor_ub": 12
+      },
+      {
+        "q": 3,
+        "n": 6,
+        "field": "maxT",
+        "reported_in_qary_theory": 45,
+        "ground_truth": 46
+      },
+      {
+        "q": 3,
+        "n": 7,
+        "field": "maxT",
+        "reported_in_qary_theory": 108,
+        "ground_truth": 105
+      },
+      {
+        "q": 3,
+        "n": 7,
+        "field": "ins_lp_and_UB",
+        "reported_ins_lp": "157.8825",
+        "reported_new_ub": 157,
+        "ground_truth_nu_star": "15029450980671/97849382272",
+        "ground_truth_floor_ub": 153
+      },
+      {
+        "q": 4,
+        "n": 6,
+        "field": "ins_lp_and_UB",
+        "reported_ins_lp": "79332/335",
+        "reported_new_ub": 236,
+        "ground_truth_nu_star": "597394/2575",
+        "ground_truth_floor_ub": 231
+      }
+    ]
+  },
+  "standalone_c99_certifications": {
+    "referee_a36_pure_simplicial_690v": {
+      "nv_total": 729,
+      "nv_rem_simplicial": 690,
+      "rem_orbits": 66,
+      "dual_L": 3444,
+      "dual_sum_Wy": 216576,
+      "target_refuted": 62,
+      "certified_A3_6_le_61": true,
+      "nodes": 26336430,
+      "time_sec": 61.304
+    },
+    "referee_a36_simplicial_plus_d1_dominance_672v": {
+      "nv_total": 729,
+      "nv_rem_simplicial": 690,
+      "nv_rem_dominance": 672,
+      "rem_orbits": 64,
+      "dual_L": 3444,
+      "dual_sum_Wy": 216576,
+      "target_refuted": 62,
+      "certified_A3_6_le_61": true,
+      "nodes": 25076097,
+      "time_sec": 32.528
+    },
+    "g3_5_unreduced_243v_mwis_for_11835_1069": {
+      "sum_v": 118350,
+      "exact_mwis": 10690,
+      "certified_chi_f_lb": "11835/1069",
+      "nodes": 64445089,
+      "time_sec": 26.407
+    },
+    "cyclic_M_min_4_5_c99_recheck": {
+      "q": 4,
+      "n": 5,
+      "refuted_range": [
+        192,
+        257
+      ],
+      "M_min_cyclic": 258,
+      "witness": [
+        1,
+        37,
+        78,
+        8,
+        88
+      ],
+      "time_sec": 358.636
+    }
+  },
+  "timings_sec": {
+    "lemma1_lemma2_thm1": 0.07,
+    "quotient_vt_and_moduli": 1.956,
+    "step_barrier_and_f1": 0.177,
+    "track2_and_table4_audit": 0.222,
+    "total": 2.426
+  }
+}

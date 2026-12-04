@@ -391,11 +391,7 @@ def check_json_table_parity(tex_path: Path) -> dict:
     qcases = {(c["q"], c["n"]): c for c in qgap["cases"]}
     qlps = {(l["q"], l["n"]): l for l in qgap["lp"]}
     assert qcases[(3, 5)]["A_exact"] == 24 and qcases[(4, 4)]["A_exact"] == 24
-    assert_in_tex("swarm:qgap:q3_n6_lb", str(qcases[(3, 6)]["A_lower_best_found"]))
-    assert_in_tex("swarm:qgap:q3_n7_lb", str(qcases[(3, 7)]["A_lower_best_found"]))
     assert_in_tex("swarm:qgap:q3_n7_ub", str(qlps[(3, 7)]["floor_nu_star"]))
-    assert_in_tex("swarm:qgap:q4_n5_lb", str(qcases[(4, 5)]["A_lower_best_found"]))
-    assert_in_tex("swarm:qgap:q4_n6_lb", str(qcases[(4, 6)]["A_lower_best_found"]))
     assert_in_tex("swarm:qgap:q4_n6_ub", str(qlps[(4, 6)]["floor_nu_star"]))
 
     d16 = json.loads((ROOT / "results/design_candidates_2026-12-01/summary_window_n16.json").read_text(encoding="utf-8"))
@@ -404,6 +400,51 @@ def check_json_table_parity(tex_path: Path) -> dict:
     v2_full = json.loads((ROOT / "results/whitelist_audits_gpu/10x_v2_full/summary_report.json").read_text(encoding="utf-8"))
     assert_in_tex("src:10x_v2_full:total", str(v2_full["source"]["loaded_count"]))
     assert_in_tex("src:10x_v2_full:silent_pct", f"{v2_full['channel_audit_summary']['tier_summary']['silent_window_only']['affected_pct']:.2f}")
+
+    # 12. Dec 3-4, 2026 Refereed Theory Swarm (guards, binary_n10_exact, qary_theory, GuardsAndBarriers.lean)
+    swarm03 = CHECKS / "swarm_2026-12-03"
+    guards_cp = json.loads((swarm03 / "guards/result_guard_characterization.json").read_text(encoding="utf-8"))
+    guards_ref = json.loads((swarm03 / "referee/guards/result_referee_guards.json").read_text(encoding="utf-8"))
+    assert guards_cp["ALL_OK"] is True and guards_ref["ALL_REFEREE_CHECKS_PASS"] is True
+    assert_in_tex("swarm03:guards:t1_q4", str(guards_cp["t1_characterization"]["by_alphabet_q"]["4"]["L3_exact_universal_count_q2_qminus1"]))
+    assert_in_tex("swarm03:guards:t2_q2", str(guards_cp["t2_characterization"]["exact_L5_counts_by_q"]["2"]["exact_universal_L5_guards"]))
+    assert_in_tex("swarm03:guards:t2_q3", str(guards_cp["t2_characterization"]["exact_L5_counts_by_q"]["3"]["exact_universal_L5_guards"]))
+    assert_in_tex("swarm03:guards:t2_q4", str(guards_cp["t2_characterization"]["exact_L5_counts_by_q"]["4"]["exact_universal_L5_guards"]))
+    assert_in_tex("swarm03:guards:t2_q4_abcbd", str(guards_cp["t2_characterization"]["exact_L5_counts_by_q"]["4"]["extra_abcbd_non_disjoint_count"]))
+    assert_in_tex("swarm03:guards:t2_q4_h1", str(guards_cp["t2_characterization"]["exact_L5_counts_by_q"]["4"]["h_le_1_valid_count"]))
+
+    b10_ex = json.loads((swarm03 / "binary_n10_exact/result_binary_n10_exact.json").read_text(encoding="utf-8"))
+    b10_ex_ref = json.loads((swarm03 / "referee/binary_n10_exact/result_referee_binary_n10_exact.json").read_text(encoding="utf-8"))
+    assert b10_ex["status"] == "CERTIFIED" and b10_ex_ref["verdict"] == "ACCEPT"
+    assert b10_ex["A_CF"]["upper_bound"] == 8 and b10_ex["alpha_SL"]["upper_bound"] == 27
+    assert b10_ex_ref["independent_c99_T28_recertification"]["certified_upper_bound"] == 27
+    assert_in_tex("swarm03:bin10:A_CF", str(b10_ex["A_CF"]["upper_bound"]))
+    assert_in_tex("swarm03:bin10:cf_edges", str(b10_ex["problem"]["conflict_edges"]["CF"]))
+    assert_in_tex("swarm03:bin10:sl_opt", str(b10_ex["alpha_SL"]["upper_bound"]))
+    assert_in_tex("swarm03:bin10:sl_nodes_primary", str(b10_ex["alpha_SL"]["upper_bound_certifications"]["primary_T28_dyadic_mcs"]["total_nodes_deterministic"]))
+    assert_in_tex("swarm03:bin10:sl_nodes_referee", str(b10_ex_ref["independent_c99_T28_recertification"]["total_nodes"]))
+
+    qt = json.loads((swarm03 / "qary_theory/result_qary_theory.json").read_text(encoding="utf-8"))
+    qt_ref = json.loads((swarm03 / "referee/qary_theory/result_referee_qary_theory.json").read_text(encoding="utf-8"))
+    assert qt_ref["ALL_CORE_PROOFS_AND_CERTIFICATES_VERIFIED"] is True
+    qt_map = {(r["q"], r["n"]): r for r in qt["track2_exact_computation"]["small_n_optima_summary"]}
+    assert_in_tex("swarm03:qary:q3_n6_lb", str(qt_map[(3, 6)]["new_lb"]))
+    assert_in_tex("swarm03:qary:q3_n6_ub", str(qt_map[(3, 6)]["new_ub"]))
+    assert_in_tex("swarm03:qary:q3_n7_lb", str(qt_map[(3, 7)]["new_lb"]))
+    assert_in_tex("swarm03:qary:q4_n5_lb", str(qt_map[(4, 5)]["new_lb"]))
+    assert_in_tex("swarm03:qary:q4_n6_lb", str(qt_map[(4, 6)]["new_lb"]))
+    assert_in_tex("swarm03:qary:a36_clq_nodes", str(qt["track2_exact_computation"]["double_certification_A3_6_le_61"]["solver_2"]["nodes"]))
+    chi35 = qt["track2_exact_computation"]["chromatic_G3_5"]
+    chif35 = chi35["fractional_chromatic_certificates"]
+    assert_in_tex("swarm03:qary:chi_ub", str(chi35["upper_bound"]))
+    assert_in_tex("swarm03:qary:chif_lb_num", chif35["c99_strengthened_lb_fraction"].split("/")[0])
+    assert_in_tex("swarm03:qary:chif_ub_num", chif35["ub_exact_fraction"].split("/")[0])
+    t1_mod = {(r["q"], r["n"]): r for r in qt["track1_linear_syndromes"]["t1_exhaustive_table"]}
+    assert_in_tex("swarm03:qary:M44_cyc", str(t1_mod[(4, 4)]["M_min_cyclic"]))
+    assert_in_tex("swarm03:qary:M45_cyc", str(t1_mod[(4, 5)]["M_min_cyclic"]))
+
+    lean_ref = json.loads((swarm03 / "referee/lean/result_referee_lean.json").read_text(encoding="utf-8"))
+    assert lean_ref["ALL_OK"] is True and (ROOT / "lean_proofs/GuardsAndBarriers.lean").exists()
 
     failed = [c for c in checks if not c["ok"]]
     return {

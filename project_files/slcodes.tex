@@ -18,7 +18,7 @@
 \title{safeMux: Uncovering and Repairing Silent Fixed-Window\\
 Barcode Collisions in Sequencing Whitelists}
 \author{Farzaneh Khajouei\thanks{Data Sciences Platform, Broad Institute of MIT and Harvard.
-Working draft of December 3, 2026 (revised from the August 9 and November 22, 2026 drafts).
+Working draft of December 4, 2026 (revised from the August 9, November 22, and December 3, 2026 drafts).
 Verification status of every claim is tabulated in Section~\ref{sec:claims};
 self-contained verification scripts and JSON checkpoints accompany the manuscript in
 \texttt{project\_files/}, \texttt{new\_checks\_2026-11-21/}, and \texttt{src/}.}}
@@ -80,8 +80,11 @@ packing, proving a strict capacity penalty $\limsup \alpha_{\mathrm{ball}}(2,n,1
 and constrained $S_q(n,h)$ windowed upper bounds (exact $h{=}1$ limit
 $(q{-}1)/((q{-}2)(3q{-}4))$ and DNA $(4,2)$ constant $0.1265$, $2.80\times$
 tighter than single-indel $C^*_{4,2}$). On the constructive side, we prove
-constant-suffix lifting both unconstrained ($s_t = 1^t 0^{t+1}$, sharp length
-$2t{+}1$) and over \emph{every} homopolymer-constrained space $S_q(n,h)$ with
+constant-suffix lifting both unconstrained ($s_t = 1^t 0^{t+1}$ and dual
+$s'_t = 1^{t+1} 0^t$, sharp length $2t{+}1$, together with exact general-$q$
+necessary-and-sufficient constant-guard classifications $N_1(q) = q^2(q{-}1)$
+at $t{=}1$ and $N_2(q) = q(q{-}1)(q^3 - 2q^2 - 2q + 6)$ at $t{=}2$) and over
+\emph{every} homopolymer-constrained space $S_q(n,h)$ with
 $(q,h)\ne(2,1)$ and all $t \ge 1$ (sharp length $2t{+}1$ via alternating
 $\{\mathsf{A},\mathsf{C}\}^t\{\mathsf{G},\mathsf{T}\}^{t+1}$ for DNA $q \ge 4,
 h \ge 1$, plus $L{=}6t$ and dyadic $O(t)$ suffixes for $q{=}3,h{=}1$ and $q{=}2,h\ge 2$),
@@ -96,8 +99,10 @@ and its DNA $q{=}4$ counterpart.
 Fourth, parallel orbit-reduced branch-and-bound with independent
 zero-recoloring double-certification proves strict three-tier separation at the
 \emph{exact optimum itself} across binary, ternary, and DNA alphabets---resolving
-the unconstrained binary separation problem at $q{=}2, n{=}10, t{=}1$
-($\alpha_{\mathrm{ball}} = 26 < 27 \le \alpha_{\mathrm{SL}} \le 43$, pinning
+the unconstrained binary separation problem at $q{=}2, n{=}10, t{=}1$ with all
+three tiers certified exact ($A_{\mathrm{CF}} = 8 < \alpha_{\mathrm{ball}} = 26
+< \alpha_{\mathrm{SL}} = 27$, exact $3.25\times$ over $A_{\mathrm{CF}}$ and
+closing $[27, 43]$ to $27$, pinning
 $n{=}10$ as the minimal separation length for $t{=}1$), refuting the
 unconstrained binary coincidence conjecture at $q{=}2, n{=}12, t{=}2$
 ($\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$, plus three constrained
@@ -129,7 +134,10 @@ Levenshtein~1966), together with explicit constrained Gilbert--Varshamov and
 local-sparsity Shearer lower bounds $\Omega_{q,h,t}(|S_q(n,h)|\ln n / n^{2t})$,
 a $2\times$ binary Varshamov--Tenengolts single-indel improvement ($1.382\times$
 at $q{=}2, h{=}2$), an audit of Differential VT coset uniformity
-($\max/\mathrm{avg} = 1.000073$ at $q{=}4, h{=}2, n{=}12$), balanced GC window
+($\max/\mathrm{avg} = 1.000073$ at $q{=}4, h{=}2, n{=}12$), exact abelian-group
+size thresholds $|G|_{\min}(2k,n) = (n{+}1)k^n$ and $|G|_{\min}(3,n) = 2^{n+1}{-}1$
+(asymptotic base $\lceil q/2 \rceil \ge 2$) for position-linear $q$-ary
+deletion syndromes, balanced GC window
 preservation, and general-$t$ constrained LP dominance. For classical binary
 $t{=}2$ deletion codes ($n{=}6\text{--}10$), we dual-certify all $8$ baseline
 LPs and $\mathrm{OPT}(10,2) = 16$ on disk and compute full-$N{\times}N$
@@ -234,7 +242,9 @@ alphabet-independent 3-way collision DP (Theorem~\ref{thm:dpexact}); a
 $t$-symbol prefix-padding criterion establishing $1 \le \alpha_{\mathrm{SL}}/\alpha_{\mathrm{ball}} \le q^t$
 (Theorem~\ref{thm:prefix-pad}); sharp length-$(2t+1)$ constant-suffix lifting
 proving $\alpha_{\mathrm{ball}} = \Theta_{q,t}(\alpha_{\mathrm{SL}}) =
-\Theta_{q,t}(A_t^{\mathrm{edit}})$ (Theorem~\ref{thm:suffix-lift}); and
+\Theta_{q,t}(A_t^{\mathrm{edit}})$ (Theorem~\ref{thm:suffix-lift}) and exact
+$t{=}1, 2$ universal constant-guard classifications
+(Theorem~\ref{thm:guard-char}, Section~\ref{sec:guard-abelian}); and
 unbounded separation $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Omega_{q,t}(\ln n)$
 (Theorem~\ref{thm:asymp-sep}). Section~\ref{sec:windowed-bounds} then
 establishes exact windowed Levenshtein sphere-packing limits---an exact
@@ -253,8 +263,9 @@ Orbit-reduced branch-and-bound with independent zero-recoloring verification
 certifies ten strict optimal separations $A_{\mathrm{CF}} < \alpha_{\mathrm{ball}}
 < \alpha_{\mathrm{SL}}$ across binary, ternary, and DNA regimes
 (Theorem~\ref{thm:separation}): resolving the unconstrained binary $t{=}1$
-separation at $q{=}2, n{=}10$ ($\alpha_{\mathrm{ball}} = 26 < 27 \le
-\alpha_{\mathrm{SL}} \le 43$, pinning $n_{\min}^{\mathrm{sep}}(2,1) = 10$),
+separation at $q{=}2, n{=}10$ with all three tiers certified exact
+($A_{\mathrm{CF}} = 8 < \alpha_{\mathrm{ball}} = 26 < \alpha_{\mathrm{SL}} = 27$,
+closing $[27, 43]$ to $27$ and pinning $n_{\min}^{\mathrm{sep}}(2,1) = 10$),
 refuting the unconstrained binary coincidence conjecture at $q{=}2, n{=}12, t{=}2$
 ($7 < 8$, plus three constrained binary separations), double-certifying all
 three tiers exact at $q{=}4, n{=}5, t{=}1$ unconstrained ($4 < 16 < 17$, exact
@@ -281,7 +292,9 @@ elementary non-asymptotic bound for $h \ge 2$ (Theorem~\ref{thm:safe-elem}),
 the exact $t{=}1$ fractional-matching LP limit $C^*_{q,h} = (q-1-p_h)^{-1}$
 (Theorem~\ref{thm:safe-asymp}) with $2\times$ binary VT lower bound
 (Theorem~\ref{thm:tenengolts}) and Differential VT coset audit
-(Remark~\ref{rem:vt-cosets}), the sharp distance-$3$ safe $t$-deletion ball
+(Remark~\ref{rem:vt-cosets}, paired with the sum-class barrier in
+Remark~\ref{rem:qary-gap} and exact abelian linear-syndrome thresholds in
+Theorem~\ref{thm:abelian-barrier}), the sharp distance-$3$ safe $t$-deletion ball
 lower bound (Lemma~\ref{lem:safe-tdel}), the exact general-$t$ LP limit
 $t!\,(C^*_{q,h})^t$ (Theorem~\ref{thm:tdel-lp-limit}), explicit constrained
 Gilbert--Varshamov and local-sparsity Shearer lower bounds
@@ -1230,7 +1243,12 @@ $t=1$ checks (\texttt{src/verify\_design\_rules.py},
 confirm $0$ colliding pairs across all $\SL \ge 3$ prefixes at $m=3,4,5$
 ($n=m+1$) and $0/4$ length-$1$, $0/16$ length-$2$, and $48/64$ length-$3$
 constant guards $\{g_1 g_2 g_3 : g_1 \ne g_3\}$ valid through $m=6$ ($24/64$
-also $h=1$-safe as in Theorem~\ref{thm:constr-lift}).
+also $h=1$-safe as in Theorem~\ref{thm:constr-lift}); Theorem~\ref{thm:guard-char}
+(Section~\ref{sec:guard-abelian}, machine-checked at $t=1$ in
+\texttt{lean\_proofs/GuardsAndBarriers.lean}) upgrades this to an exact
+general-$(q,m)$ necessary-and-sufficient theorem ($N_1(q) = q^2(q-1)$ at $t=1$,
+plus dual $s'_t = 1^{t+1}0^t$ lifting for all $t \ge 1$ and the exact $t=2$
+length-$5$ polynomial $N_2(q) = q(q-1)(q^3 - 2q^2 - 2q + 6)$).
 
 Appending a single constant synchronization buffer of length $2t+1$ (independent
 of $n$, with no pattern avoidance required on codewords) lifts \emph{every}
@@ -2187,35 +2205,53 @@ separations below (Remark~\ref{rem:qary-gap}).
 \begin{remark}[$q$-ary single-deletion sum-class barrier, exact small-$n$ optima, and chromatic separation]
 \label{rem:qary-gap}
 For unconstrained $q \ge 3$, $t = 1$ (with results audited in
-\texttt{new\_checks\_2026-11-21/swarm\_2026-12-01/qary\_gap/REPORT.md} and
-\texttt{referee/qary\_gap/REFEREE\_REPORT.md}):
-(i)~\emph{Sum-class partition barrier:} For all $q \ge 3, n \ge 2$ and every
+\texttt{new\_checks\_2026-11-21/swarm\_2026-12-01/qary\_gap/REPORT.md},
+\texttt{referee/qary\_gap/REFEREE\_REPORT.md}, and
+\texttt{swarm\_2026-12-03/qary\_theory/REPORT.md}):
+(i)~\emph{Sum-class and abelian linear-syndrome barriers:} For all $q \ge 3, n \ge 2$ and every
 $a \in \mathbb{Z}_q$, the sum class $A_a := \{x \in \Sig_q^n : \sum_i x_i \equiv
 a \pmod q\}$ contains a deletion clique $I_1(y) \cap A_a$ of size~$n$ (take
 $y = 0^{n-1}$ for $a \ne 0$ and $y = 10^{n-2}$ for $a = 0$, inserting
-$c \equiv a - \sum y_i \pmod q$). Hence any syndrome of the form $f(x) =
+$c \equiv a - \sum y_i \pmod q$; machine-checked in
+\texttt{lean\_proofs/GuardsAndBarriers.lean}). Hence any syndrome of the form $f(x) =
 (\sum_i x_i \bmod q, g(x))$ requires $\ge qn$ code classes (average size
 $\le q^n/(qn)$); combined with~\cite{nguyencaisiegel2024} (Lemma~2, where
 $\mathrm{Syn}(\mathrm{Diff}(x)) \equiv \sum x_i \pmod q$), this explains
 structurally why both Tenengolts~\cite{tenengolts1984} and Differential VT
 partitions are trapped at $\ge qn$ classes (note~\cite{nozaki2020}, Thm.~2 and
 Cor.~2 prove every Tenengolts coset has size $\le \frac{q^n}{qn}(1 + O(nq^{-n/2}))$,
-with $T_{0,n/2}$ matching Nozaki's largest coset at even $n$).
-(ii)~\emph{Triple-certified exact $q \ge 3$ optima:} Pure-stdlib B\&B (cross-checked
-across three independent formulations) certifies $A_3(2..5) = 3, 5, 11, 24$ and
-$A_4(2..4) = 4, 8, 24$ (answering Kulkarni and Kiyavash~\cite{kulkarni2013},
-p.~5127 at small~$n$ and beating the largest Tenengolts/D-VT cosets by
-$1.20\times\text{--}1.50\times$), alongside verified maximal lower bounds and
-exact rational orbit-LP~\cite{fazeli2015} bounds (upgrading~\cite{kulkarni2013},
-Table~I) $A_3(6) \in [56, 62]$, $A_3(7) \in [132, 153]$, $A_4(5) \in [64, 69]$,
-and $A_4(6) \in [202, 231]$ (individual sum classes also beat $\max T$, e.g.\
-$19 > 17$ at $(3,5)$).
-(iii)~\emph{Chromatic separation:} For $n=2, q \ge 2$, $\chi(G_q(2)) = 2q$
+with $T_{0,n/2}$ matching Nozaki's largest coset at even $n$), while
+Theorem~\ref{thm:abelian-barrier} (Section~\ref{sec:guard-abelian}) proves that
+replacing the two-part step split by a single position-linear congruence
+$\sum_i x_i w_i \in G$ over \emph{any} finite abelian group~\cite{constantin1979,abdelghaffar1998}
+incurs an unconditional exponential group-size barrier $|G|_{\min}(q,n) =
+\Theta(n^{\mathbf{1}[q\text{ even}]}\lceil q/2\rceil^n) \gg qn$ for all $q \ge 3$.
+(ii)~\emph{Triple-certified exact $q \ge 3$ optima and tightened bounds:} Pure-stdlib
+and C99 B\&B (cross-checked across three independent formulations, using the
+$q$-ary simplicial constant-word identity $A_q(n) = q + \alpha(G_q(n)[\Sig_q^n
+\setminus \bigcup_c I_1(c^{n-1})])$ extending~\cite{sloane2002}) certifies
+$A_3(2..5) = 3, 5, 11, 24$ and $A_4(2..4) = 4, 8, 24$ (answering Kulkarni and
+Kiyavash~\cite{kulkarni2013}, p.~5127 at small~$n$ and beating the largest
+Tenengolts/D-VT cosets by $1.20\times\text{--}1.50\times$), triple-certifies
+$A_3(6) \le 61$ (refuting~$62$ in $4{,}794{,}070$ Clique-LP B\&B nodes,
+$26{,}368{,}531$ packing-LP B\&B nodes, and $25{,}076{,}097$ independent referee
+nodes), and combines $(1,2)$-swap tabu codebooks with exact rational
+orbit-LP~\cite{fazeli2015} and full-clique orbit-LP bounds (upgrading~\cite{kulkarni2013},
+Table~I and closing $(3,4)$ to $45/4 \implies 11$ and $(4,4)$ to $24$ with zero
+B\&B) to give $A_3(6) \in [57, 61]$ (vs.\ earlier $[56, 62]$),
+$A_3(7) \in [134, 153]$ (vs.\ $132$), $A_4(5) \in [65, 69]$ (vs.\ $64$), and
+$A_4(6) \in [204, 231]$ (vs.\ $202$; individual sum classes also beat $\max T$,
+e.g.\ $19 > 17$ at $(3,5)$).
+(iii)~\emph{Chromatic and fractional chromatic separation:} For $n=2, q \ge 2$, $\chi(G_q(2)) = 2q$
 (odd~$q$) and $2q{-}1$ (even~$q$); exhaustive coloring proves $\chi(G_q(n)) < qn$
 at $(3,3){:}7, (3,4){:}10, (4,2){:}7, (4,3){:}11$ and strict $\chi > \omega$
-separation at $(5,2)$, $(3,4)$, $(4,3)$, and $(3,5)$ ($12 \le \chi(G_3(5)) \le 15$,
-contrasting with Cullina, Kulkarni, and Kiyavash's~\cite{cullina2012} binary
-$\chi = \omega = n+1$ theorem; note $\omega(G_3(2)) = 6 > 5$). For mixed-indel
+separation at $(5,2)$, $(3,4)$, $(4,3)$, and $(3,5)$, where an explicit verified
+$13$-coloring and exact rational fractional-chromatic certificates tighten
+$12 \le \chi(G_3(5)) \le 13$ (down from $15$) with
+$11 = \omega(G_3(5)) < \frac{892}{81} \le \frac{11835}{1069} \le \chi_f(G_3(5))
+\le \frac{432708685}{36670849} < 12$ (contrasting with Cullina, Kulkarni, and
+Kiyavash's~\cite{cullina2012} binary $\chi = \chi_f = \omega = n+1$ theorem;
+note $\omega(G_3(2)) = 6 > 5$). For mixed-indel
 bounds and deletion weight enumerators see~\cite{cullina2014,bibak2019}.
 \end{remark}
 
@@ -2602,16 +2638,29 @@ our earlier draft:
 \begin{enumerate}
 \item \emph{Unconstrained binary $t{=}1$ ($q{=}2, n{=}10, t{=}1$, $|S|{=}1{,}024$)
 and $t{=}2$ ($q{=}2, n{=}12, t{=}2$, $|S|{=}4{,}096$):}
-At $q{=}2, n{=}10, t{=}1$, double-independent exact certification proves
-$\alpha_{\mathrm{ball}}(2,10,1) = 26 < 27 \le \alpha_{\mathrm{SL}}(2,10,1)
-\le 43$: an independent pure-C99 Tomita MCS clique-cover certifier
+At $q{=}2, n{=}10, t{=}1$, double-independent exact certification proves all
+three tiers exact:
+$A_{\mathrm{CF}}(2,10,1) = 8 < \alpha_{\mathrm{ball}}(2,10,1) = 26 <
+\alpha_{\mathrm{SL}}(2,10,1) = 27$ (exact $3.25\times$ gain over
+$A_{\mathrm{CF}} = 8$, double-certified in $54{,}552$ zero-symmetry Python
+plain-BnB nodes and $40{,}394$ C99 MCS nodes over $327{,}469$ CF conflict edges,
+reproducing classical $E_2(6..10, 5) = 2,2,4,5,8$~\cite{flack2008}): for
+$\ball_1$, an independent pure-C99 Tomita MCS clique-cover certifier
 (\texttt{bbmc\_certify\_n10.c}, $120{,}143{,}445$ nodes, $116.5$~s) and an
 audited exhaustive RDS search (\texttt{gpu\_ball\_T27.json},
-$262{,}875{,}330{,}447$ nodes) both refute size~$27$ for $\ball_1$, while a
-verified $27$-word SL code (\texttt{gpu\_sl\_T27.json}) contains $3$ silent
-fixed-window collisions (e.g.\ $\mathsf{0000101110}/\mathsf{0100001111} \to
-\mathsf{0100010111}$), and $S_2$-orbit clique-LP duals tighten earlier LP+cut
-bounds ($41.4676 \to 39.8250$ for ball, $59.0349 \to 43.8213$ for SL). Since
+$262{,}875{,}330{,}447$ nodes) both refute size~$27$; for $\SL$, two independent
+zero-shared-code C99 Tomita MCS certifiers using verified $S_2$ bit-complement
+half-splitting ($\alpha_{\mathrm{SL}}(H_0) = \alpha_{\mathrm{SL}}(H_1) = 16$,
+cutting earlier LP+cut bounds $41.4676 \to 39.8250$ for ball and $59.0349 \to
+43.8213$ [$\le 43$] to $\le 32$ before search) both refute size~$28$ across all
+$25{,}315$ depth-$2$ jobs (\texttt{sl\_n10\_certify.c}, $446{,}162{,}397$ nodes
+in $287.6$~s; independent \texttt{referee\_mcs\_sl\_n10.c}, $446{,}202{,}729$
+nodes in $236.0$~s), pinning $\alpha_{\mathrm{SL}}(2,10,1) = 27$. Consequently,
+\emph{every} optimal $27$-word $\SL \ge 3$ code in $\{0,1\}^{10}$ suffers silent
+fixed-window collisions (\texttt{gpu\_sl\_T27.json} has $3$ colliding pairs,
+e.g.\ $\mathsf{0000101110}/\mathsf{0100001111} \to \mathsf{0100010111}$, and
+exhibits extreme combinatorial rigidity with $0$ $(1,1)$-, $(2,2)$-, and
+$(3,3)$-swap neighbors in $G_{\mathrm{SL}}(2,10,1)$). Since
 both tiers coincide for $n \le 9$, $n{=}10$ is the exact minimal separation
 length for unconstrained binary $t{=}1$. At $q{=}2, n{=}12, t{=}2$,
 $\alpha_{\mathrm{ball}} = 7 < \alpha_{\mathrm{SL}} = 8$ (double-certified
@@ -2718,7 +2767,7 @@ $n$ & $t$ & $\nu^*$ (cert.) & $\mathrm{OPT}$ & $\nu^*/\mathrm{OPT}$ & Lov\'asz $
 higher-length bounds ($t \in \{1,2\}$, from \texttt{result\_optima.json},
 \texttt{result\_deep\_bounds.json}, \texttt{result\_open\_problems.json},
 \texttt{result\_sl\_n5\_exact.json}, \texttt{result\_referee\_binary\_n10.json},
-and \texttt{result\_referee\_ball\_n6.json}).
+\texttt{result\_binary\_n10\_exact.json}, and \texttt{result\_referee\_ball\_n6.json}).
 Every entry without $\dagger$ is certified exact; $\dagger$ marks verified
 best-found lower bounds paired with certified clique-LP or Schrijver
 $\vartheta'$ SDP upper bounds in brackets.
@@ -2739,7 +2788,7 @@ $q{=}4, n{=}6, t{=}1$, $h \le 2$ & 3{,}276 & --- & --- & 8 & $37^{\dagger}\;[54]
 $q{=}4, n{=}6, t{=}1$, unconstrained & 4{,}096 & --- & --- & 8 & $44^{\dagger}\;[62]$ & --- \\
 \textbf{$q{=}3, n{=}6, t{=}1$, unconstrained} & \textbf{729} & \textbf{87{,}021} & \textbf{83{,}502} & \textbf{4} & \textbf{15} & \textbf{16} \\
 \textbf{$q{=}3, n{=}8, t{=}1$, $h \le 1$} & \textbf{384} & \textbf{27{,}723} & \textbf{25{,}431} & \textbf{3} & \textbf{11} & \textbf{13} \\
-\textbf{$q{=}2, n{=}10, t{=}1$, unconstrained} & \textbf{1{,}024} & \textbf{106{,}137} & \textbf{102{,}523} & --- & \textbf{26} & $\mathbf{27^{\dagger}\;[43]}$ \\
+\textbf{$q{=}2, n{=}10, t{=}1$, unconstrained} & \textbf{1{,}024} & \textbf{106{,}137} & \textbf{102{,}523} & \textbf{8} & \textbf{26} & \textbf{27} \\
 \textbf{$q{=}2, n{=}12, t{=}2$, unconstrained} & \textbf{4{,}096} & \textbf{6{,}209{,}932} & \textbf{6{,}106{,}266} & --- & \textbf{7} & \textbf{8} \\
 \textbf{$q{=}2, n{=}9, t{=}1$, $h \le 3$} & \textbf{298} & \textbf{19{,}157} & \textbf{18{,}509} & --- & \textbf{10} & \textbf{11} \\
 \textbf{$q{=}2, n{=}12, t{=}1$, $h \le 2$} & \textbf{466} & \textbf{35{,}653} & \textbf{33{,}639} & --- & \textbf{14} & \textbf{15} \\
@@ -2838,6 +2887,260 @@ $n{=}10, t{=}2$ & \texttt{lex} / \texttt{rand} greedy & 32 / 25 & 496 / 300 & 47
 \end{tabular}
 \end{table}
 
+\subsection{Exact constant-guard classification and abelian deletion-syndrome thresholds}
+\label{sec:guard-abelian}
+
+We close this section with two structural classifications motivated directly by
+Section~\ref{sec:asymptotics} and Section~\ref{sec:constrained}: first, the
+complete general-$q$ characterization of constant terminal guards at $t \in \{1,2\}$
+together with general-$t$ dual disjoint-subalphabet lifting
+(\texttt{swarm\_2026-12-03/guards/}); second, exact minimum abelian-group size
+thresholds for position-linear $q$-ary deletion syndromes and two-part step
+barriers (\texttt{swarm\_2026-12-03/qary\_theory/}).
+
+\begin{theorem}[Dual disjoint-subalphabet lifting and exact $t{=}1, 2$ constant-guard classifications]
+\label{thm:guard-char}
+Fix $q \ge 2$. Call $g \in \Sig_q^L$ ($L \ge 1$) a \emph{universal $t$-edit
+constant terminal guard over $\Sig_q$} if $\lev(x,y) \ge 2t{+}1 \implies
+\ball_t(x \cdot g) \cap \ball_t(y \cdot g) = \emptyset$ for all $m \ge 1$ and
+all $x, y \in \Sig_q^m$.
+\begin{enumerate}
+\item \emph{($t{=}1$ diagnostic collapse and general-$t$ dual disjoint-alphabet lifting)}
+For all $q \ge 1, m \ge 0, L \ge 1$, $g \in \Sig_q^L$, and $x, y \in \Sig_q^m$,
+$d_{\mathrm{box},1}(x \cdot g, y \cdot g) = \SL(x \cdot g, y \cdot g)$
+identically (whereas at $t{=}2$, $g = \mathsf{00001}$ with $x = \mathsf{00011},
+y = \mathsf{11102} \in \Sig_3^5$ has $\lev(x,y) = \SL(x\cdot g, y\cdot g) = 5$
+yet $d_{\mathrm{box},2}(x\cdot g, y\cdot g) = 4$ and window collision
+$\mathsf{0101102000}$). Moreover, for any $t \ge 1$ and $L \ge 2t{+}1$, defining
+$\mathcal{I}_{L,t} := \{(p,q') \in \mathbb{Z}^2 : L{-}t \le q' \le p \le L\}
+\cup \{(L,q') : L{-}2t \le q' \le L\}$, if $\lev(g[:q'], g[m':p]) \ge
+\min(m', 2t{+}1{-}m')$ for all $(p,q') \in \mathcal{I}_{L,t}$ and $1 \le m' \le
+\min(p, 2t)$, then $\lev(x,y) \ge 2t{+}1 \implies \dbox(x\cdot g, y\cdot g) \ge
+2t{+}1 \implies \ball_t(x\cdot g)\cap\ball_t(y\cdot g) = \emptyset$ for all
+$m \ge 1$. In particular, for disjoint $\Sig_1 \cap \Sig_2 = \emptyset$,
+\emph{both} $(|B_1|,|B_2|) = (t, t{+}1)$ ($s_t = 1^t 0^{t+1}$) and the dual split
+$(|B_1|,|B_2|) = (t{+}1, t)$ ($s'_t = 1^{t+1} 0^t$) yield universal $t$-edit
+guards $B_1 \cdot B_2 \in \Sig_q^{2t+1}$.
+\item \emph{(Complete $t{=}1$ characterization and $S_q(m{+}3, h)$ boundary law)}
+For $1 \le m \le 2$, $\lev(x,y) \le 2$ is vacuous. Every $g \in \Sig_q^1$,
+every $g \in \Sig_q^2$, and every palindromic $g_1 g_2 g_1 \in \Sig_q^3$ fails
+for \emph{all} $m \ge 3$ ($m_0 = 3$ minimal) on $(x_m, y_m) = (a^{m-1}b,
+a^{m-3}bba)$ ($\lev = 3$). Conversely, $g = g_1 g_2 g_3 \in \Sig_q^3$ is a
+universal $1$-edit guard if and only if $g_1 \ne g_3$ (giving universal
+$d_{\mathrm{box},1}(x\cdot g, y\cdot g) \ge 3$ and exact count
+$N_1(q) = q^2(q{-}1)$: $4/8$ at $q{=}2$, $18/27$ at $q{=}3$, $48/64$ at $q{=}4$,
+combining $q(q{-}1)^2$ guards with $g_1 \notin \{g_2,g_3\}$ and $q(q{-}1)$
+guards of type $aab$). Over $S_q(m{+}3, h)$ ($(q,h)\ne(2,1), m \ge 1$), no
+constant guard works without boundary filtering when $m \ge h$, while for
+$g_1 \ne g_3$, $x \cdot g \in S_q(m{+}3, h) \iff \mathrm{maxrun}(g) \le h \land
+r_{\mathrm{tail}}(x, g_1) + r_{\mathrm{lead}}(g) \le h$ (at $h{=}1, q \ge 3$,
+the $q(q{-}1)(q{-}2)$ pairwise-distinct $abc$ guards sharpen ternary
+$(q,h,t)=(3,1,1)$ from $L{=}6$ in Theorem~\ref{thm:constr-lift} down to sharp
+$L{=}3$ via $\mathsf{012}$ under $x_m \ne g_1$, retaining $\ge \frac{q-1}{q}|C_0|$).
+\item \emph{(Complete $t{=}2$ characterization for $L \le 5$)}
+Every guard $g \in \Sig_q^L$ with $1 \le L \le 4$ fails at $m_0 = 5$. At
+$L = 5 = 2t{+}1$, $g = g_1 g_2 g_3 g_4 g_5 \in \Sig_q^5$ is a universal $2$-edit
+guard $\iff$ $\lev(x,y) \ge 5 \Rightarrow d_{\mathrm{box},2}(x\cdot g, y\cdot g)
+\ge 5$ ($\forall m \ge 1$) $\iff$ $g$ satisfies the part~(1) self-shift
+inequality at $(5,2)$ $\iff$
+\[
+  \text{(C1)}\; g_1 \notin \{g_4,g_5\},\quad
+  \text{(C2)}\; g_2 \ne g_5,\quad
+  \text{(C3)}\; \bigl(g_2 = g_4 \Rightarrow g_3 \notin \{g_1,g_5\}\bigr),\quad
+  \text{(C4)}\; \neg(g_2 = g_3 = g_4),
+\]
+giving exact count $N_2(q) = q(q{-}1)(q^3 - 2q^2 - 2q + 6)$ ($17/52$ canonical
+$S_q$-orbits): $4/32$ at $q{=}2$ ($\{\mathsf{00011},\mathsf{00111},\mathsf{11000},
+\mathsf{11100}\}$), $54/243$ at $q{=}3$ ($0$ in $S_3(5,1)$, confirming sharpness
+of $L{=}6$ at $t{=}2$), and $360/1024$ at $q{=}4$ ($336$ from $2{\mid}3 \cup 3{\mid}2$
+disjoint splits plus $24$ non-disjoint-split $abcbd$ guards such as
+$\mathsf{ACGCT}$, raising $h{=}1$ DNA guards from $48$ to $72/1024$). Every
+invalid $L{=}5$ guard fails at $m_0 = 5$ except binary $\{\mathsf{01011},
+\mathsf{10100}\}$, which passes exhaustively at $m{=}5$ and fails at $m_0 = 6$
+($\mathsf{000110}/\mathsf{111001} \to \mathsf{01011001010}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Set $u := x\cdot g, v := y\cdot g$ of length $n = m + L \ge 1$. In
+$d_{\mathrm{box},1}(u,v)$, entries $D[n{-}1,n], D[n,n{-}1], D[n,n]$ are $\ge
+\SL(u,v)$ directly, while exact right-cancellation of $g[:L{-}1]$ gives
+$D[n{-}1,n{-}1] = \lev(x\cdot g[:L{-}1], y\cdot g[:L{-}1]) = \lev(x,y) = D[n,n]
+\ge \SL(u,v)$, proving $d_{\mathrm{box},1}(u,v) = \SL(u,v)$ (at $t{=}2$,
+$D[9,8] = \lev(\mathsf{000110000},\mathsf{11102000}) = 4$ witnesses off-diagonal
+non-cancellation). For general $t \ge 1$ and $L \ge 2t{+}1$, assume WLOG $i \ge j$
+by symmetry of $(x,i)\leftrightarrow(y,j)$; if $i=n$ and $j < n{-}2t$, length
+difference gives $D[i,j] \ge 2t{+}1$, while remaining box/SL entries map to
+$(p,q') = (i{-}m, j{-}m) \in \mathcal{I}_{L,t}$. Splitting an optimal edit path
+for $(x\cdot g[:p], y\cdot g[:q'])$ at row~$m$ visits $(m, j^*)$ with cost
+$e_1 + e_2$: if $j^* = m$, $e_1 = \lev(x,y) \ge 2t{+}1$; if $j^* = m + d$
+($1 \le d \le q'$), $e_1 \ge \max(d, 2t{+}1{-}d)$ and $e_2 = \lev(g[:p], g[d:q'])
+\ge (p{-}q') + d \ge d$, giving $e_1 + e_2 \ge 2t{+}1$; if $j^* = m - m'$
+($1 \le m' \le m$), $e_1 \ge \max(m', 2t{+}1{-}m')$, which suffices immediately
+if $m' \ge 2t{+}1$, yields $e_2 \ge (m'{+}q') - p \ge t{+}2$ (hence $e_1 + e_2
+\ge 2t{+}4$) if $p < m' \le 2t$ (as $p < 2t < L$ forces $q' \ge L{-}t \ge t{+}1$),
+and for $1 \le m' \le \min(p,2t)$ splits $(g[:p], y[m{-}m':m]\cdot g[:q'])$ at
+column~$m'$ via $(c^*, m')$ to give $e_2 \ge |c^* - m'| + \lev(g[c^*:p], g[:q'])
+\ge \lev(g[m':p], g[c^*:p]) + \lev(g[c^*:p], g[:q']) \ge \lev(g[:q'], g[m':p])
+\ge \min(m', 2t{+}1{-}m')$, so $e_1 + e_2 \ge 2t{+}1$ (codifying the row-$k$
+reduction of Theorem~\ref{thm:constr-lift}). Now let $s = B_1 \cdot B_2$ over
+$\Sig_1 \cap \Sig_2 = \emptyset$, $U := s[:q']$, $W := s[m':p]$; any common
+subsequence matches within $\Sig_1$ or $\Sig_2$, so $\ell := \mathrm{LCS}(U,W)
+\le \min(\#_1 U, \#_1 W) + \min(\#_2 U, \#_2 W)$, $\lev(U,W) \ge \max(|U|,|W|) -
+\ell$, and $\min(m', 2t{+}1{-}m') \le t$. For $(|B_1|,|B_2|) = (t, t{+}1)$: if
+$q' \ge t{+}1$, $\ell \le (t{-}m') + (q'{-}t) = q'{-}m'$ ($m' \le t$) or
+$\ell \le q'{-}t$ ($m' \ge t{+}1$), giving $|U| - \ell \ge \min(m', t)$; if
+$q' \le t$ ($p = 2t{+}1$), $\ell \le t{-}m'$ ($m' \le t$) or $\ell = 0$
+($m' \ge t{+}1$), giving $|W| - \ell \ge \min(t{+}1, 2t{+}1{-}m') \ge \min(m',
+2t{+}1{-}m')$. For the dual split $(|B_1|,|B_2|) = (t{+}1, t)$: if $q' \ge t{+}1$,
+$\ell \le (t{+}1{-}m') + (q'{-}t{-}1) = q'{-}m'$ ($m' \le t{+}1$) or $\ell \le
+q'{-}t{-}1$ ($m' \ge t{+}2$), giving $|U| - \ell \ge \min(m', t{+}1) \ge
+\min(m', 2t{+}1{-}m')$; if $q' \le t$ ($p = 2t{+}1$), $\ell \le t{+}1{-}m'$
+($m' \le t{+}1$) or $\ell = 0$ ($m' \ge t{+}2$), giving $|W| - \ell \ge
+\min(t, 2t{+}1{-}m') \ge \min(m', 2t{+}1{-}m')$.
+
+(2) Let $a := g_1$, and let $b := g_2$ if $L \ge 2$ and $g_2 \ne a$, else pick
+any $b \in \Sig_q \setminus \{a\}$. For $m \ge 3$, $x_m = a^{m-3}\cdot aab$ and
+$y_m = a^{m-3}\cdot bba$ satisfy $\lev(x_m, y_m) = \lev(aab, bba) = 3$ (matching
+any $a$ or $b$ leaves two unmatched letters on one side and one on the other).
+For $g = a^L$ ($L \in \{1,2,3\}$), deleting $a$ from $x_m a^L$ with context $a$
+and substituting the first $b \to a$ in $y_m a^L$ both give $p_m = a^{m-2}ba^{L+1}$;
+for $g = ab$ ($a \ne b$), inserting $b$ after $a^{m-3}$ in $x_m ab$ (truncating
+trailing $b$) and deleting $b$ from $y_m ab$ with context $a$ both give
+$a^{m-3}baaba$; for $g = aba$ ($a \ne b$, contrasting with continuous bitstream
+markers~\cite{sellers1962}), inserting $b$ after $a^{m-3}$ in $x_m aba$ and
+deleting $b$ from $y_m aba$ with context $b$ both give $a^{m-3}baabab$.
+Conversely, if $g = g_1 g_2 g_3$ has $g_1 \ne g_3$, either $g_2 \ne g_1$
+($\{g_1\} \cap \{g_2,g_3\} = \emptyset$, split $(1,2)$) or $g_2 = g_1$
+($\{g_1\} \cap \{g_3\} = \emptyset$, split $(2,1)$), so part~(1) applies
+(machine-checked in \texttt{lean\_proofs/GuardsAndBarriers.lean}), giving
+$N_1(q) = q \cdot q \cdot (q{-}1)$. For $S_q(m{+}3, h)$, when $m \ge h$ an
+alternating prefix ending in $b \ne g_1$ followed by $g_1^h$ lies in $S_q(m,h)$
+while appending $g$ creates $g_1^{h+1}$; for general $m \ge 1$, the only merged
+run across $x \cdot g$ has length $r_{\mathrm{tail}}(x, g_1) + r_{\mathrm{lead}}(g)$,
+and for $r_{\mathrm{lead}}(g) = 1$ permuting $g_1$ to minimize $|\{x \in C_0 :
+r_{\mathrm{tail}}(x,g_1)=h\}|$ retains $\ge \frac{q-1}{q}|C_0|$ ($100\%$ if $m < h$).
+
+(3) At $(L,t) = (5,2)$, $\tau(m') := \min(m', 5{-}m') \in \{1,2\}$ holds by
+length difference whenever $|q' - p + m'| \ge \tau(m')$; checking the remaining
+triples gives: $(5,1,3) \iff g_1 \notin \{g_4,g_5\}$ (C1, subsuming $m' \in \{1,4\}$);
+$(5,2,3) \iff g_1 \ne g_4 \land g_2 \ne g_5$ (C2, as equal-length-$2$ strings
+have $\lev \le 1 \iff d_H \le 1$); $(5,3,3)$ and $(5,2,2)$ under (C1)--(C2)
+reduce to $\neg(g_2 = g_4 \land g_3 = g_5)$ and $\neg(g_1 = g_3 \land g_2 = g_4)$,
+which is (C3); $(4,3,2)$ under (C1),(C3) reduces to $\neg(g_2 = g_3 = g_4)$ (C4);
+and $(5,3,2), (5,4,2)$ are implied by (C1)--(C4). Counting valid $g \in \Sig_q^5$
+gives $q(q{-}1)(q{-}2)(q{-}3)$ when $g_2 = g_4$ (the single $abcbd$ orbit
+$\mathsf{01213}$), plus $q^2(q{-}1)^2$ ($g_2 = g_1 \ne g_4$) and
+$q^2(q{-}1)(q{-}2)^2$ ($g_2 \notin \{g_1,g_4\}$) when $g_2 \ne g_4$, summing to
+$N_2(q) = q(q{-}1)(q^3 - 2q^2 - 2q + 6)$. Conversely, every string $g \in \Sig_q^L$
+maps under $S_q$ to a restricted-growth pattern $r(g)$ over $\Sig_k$ ($k \le L$),
+and any $\ball_2$-colliding witness $(x_0, y_0, p_0)$ over $\Sig_{\max(2,k)}^{m_0}$
+($\lev(x_0,y_0)=5$) embeds into $\Sig_q^{m_0}$ and left-pads by $g_1^{m-m_0}$ to
+all $m \ge m_0$: all $23$ canonical patterns for $L \le 4$ and all $35$
+canonical $L{=}5$ patterns violating (C1)--(C4) are refuted explicitly by seven
+symbolic payload templates (verified in \texttt{result\_guard\_characterization.json}
+and \texttt{referee/guards/}: $34/35$ at $m_0 = 5$, and $\mathsf{01011}$ at
+$m_0 = 6$ for $q{=}2$ and $m_0 = 5$ for $q \ge 3$).
+\end{proof}
+
+\begin{theorem}[Exact abelian-group thresholds and step-comparison barriers for $q$-ary deletion syndromes]
+\label{thm:abelian-barrier}
+For $q \ge 2$ and $n \ge 1$, set $L_q := \lfloor(q{-}1)/2\rfloor$, $U_q :=
+\lceil(q{-}1)/2\rceil$, and define the ordered-spread set
+$T_n^{(q)} := \{u = (u_0,\dots,u_{n-1}) \in \Sig_q^n : \forall\, 0 \le s < t < n,\;
+-L_q \le u_s - u_t \le U_q\}$.
+\begin{enumerate}
+\item \emph{(Universal ordered-spread lower bound)}
+$|T_n^{(2k)}| = (n{+}1)k^n$ for even $q = 2k$, and $|T_n^{(2k+1)}| =
+(k{+}1)^{n+1} - k^{n+1}$ for odd $q = 2k{+}1$. For every finite abelian group $G$
+and weight tuple $(w_1,\dots,w_n) \in G^n$ whose level sets of $S(x) =
+\sum_{i=1}^n x_i w_i$~\cite{constantin1979,abdelghaffar1998} are single-deletion
+codes on $\Sig_q^n$, the map $\Phi(u) := u_0 w_1 + \sum_{t=1}^{n-1} u_t(w_{t+1} -
+w_t)$ injects $T_n^{(q)}$ into $G$, so $|G| \ge |T_n^{(q)}|$.
+\item \emph{(Quotient-VT abelian construction and exact $|G|_{\min}$)}
+Put $d := \lceil q/2 \rceil$ and $G := \mathbb{Z}_d^{n-1} \times \mathbb{Z}_{d(n+1)}$
+of order $(n{+}1)\lceil q/2\rceil^n$ with $w_1 := (0^{n-1}, 1)$ and $w_i :=
+(e_{i-1}, i)$ ($2 \le i \le n$). Every level set of $S(x) = \sum_{i=1}^n x_i w_i$
+is a single-deletion code on $\Sig_q^n$. Hence the minimum valid abelian group
+order $|G|_{\min}(q,n)$ satisfies: (a)~$|G|_{\min}(2k, n) = (n{+}1)k^n$ with
+zero gap for \emph{all} even $q = 2k \ge 2$ and $n \ge 1$ (giving DNA
+$|G|_{\min}(4,n) = (n{+}1)2^n = 12, 32, 80, 192$ at $n{=}2..5$, strictly smaller
+than cyclic $M_{\min}(4,n) = 13, 36, 100, 258$ via non-cyclic $2$-torsion and
+strictly beating Le and Nguyen's~\cite{lenguyen2016} cyclic Helberg modulus
+$(3^{n+1}{-}1)/2 = \Theta(3^n)$ in exponential base); (b)~$|G|_{\min}(3,n) =
+M_{\min}(3,n) = 2^{n+1}{-}1$ for all $n \ge 1$ ($w_i = 2^i{-}1$); and
+(c)~$\lim_{n\to\infty} |G|_{\min}(q,n)^{1/n} = \lceil q/2 \rceil \ge 2$ for every
+$q \ge 3$ (contrasting with non-linear bit-plane codes~\cite{sima2020,cai2021,song2022}).
+\item \emph{(Two-part step-comparison codomain barrier)}
+For $q \ge 3, n \ge 2$, $\star \in \{\ge, <, \le, >, \ne, =\}$, and
+$\sigma_\star(a,b) := \mathbf{1}[b \star a]$, suppose $S(x) = (g_0(x),
+\sum_{i=1}^{n-1} \sigma_\star(x_i, x_{i+1}) w_i) \in \mathcal{A} \times G$ defines
+single-deletion codes on $\Sig_q^n$. Then $|\mathcal{A}| = 1$ is impossible for
+all~$\star$; coordinate-symmetric $g_0$ fails for all finite $(\mathcal{A},G)$
+when $\star \in \{\ne, =\}$; and for $\star \in \{\ge, <, \le, >\}$,
+$|\mathcal{A}| \ge q$ holds for \emph{arbitrary} $g_0$, while coordinate-symmetric
+$g_0$ also forces $|G| \ge n$ and hence product codomain cardinality
+$|\mathcal{A} \times G| = |\mathcal{A}| \cdot |G| \ge qn$ (sharp at $(q,n)=(4,2)$,
+where $g_0(x_1,x_2) = x_1 \oplus x_2 \in \mathbb{Z}_2^2$ and $S_2 =
+\mathbf{1}[x_2 \ge x_1] \in \mathbb{Z}_2$ has $|\mathcal{A}\times G| = 8$ yet
+$|\mathrm{Im}(S)| = 7 = \chi(G_4(2))$; similarly, the general adjacent-pair
+lookup family $F_1$ achieves $|G|_{\min}(F_1) = 7 < 8$ over $\mathbb{Z}_7$ at
+$(4,2)$ while reverting to $qn$ across $(3,2..6)$ and $(4,3)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $q = 2k{+}1$ ($L_q = U_q = k$), $u \in T_n^{(2k+1)} \iff \max_t u_t -
+\min_t u_t \le k \iff u \in \bigcup_{m=0}^k I_m^n$ where $I_m := \{m,\dots,m{+}k\}$;
+since $I_m^n \cap \bigcup_{j<m} I_j^n = I_m^n \cap I_{m-1}^n$, $|T_n^{(2k+1)}| =
+(k{+}1)^n + \sum_{m=1}^k ((k{+}1)^n - k^n) = (k{+}1)^{n+1} - k^{n+1}$. For
+$q = 2k$ ($L_q = k{-}1, U_q = k$), writing $u_t = k b_t + r_t$ ($b_t \in \{0,1\},
+r_t \in \{0,\dots,k{-}1\}$), $-(k{-}1) \le u_s - u_t \le k$ ($s < t$) forbids
+$(b_s,b_t) = (0,1)$ when $r_s \le r_t$ and forbids $(b_s,b_t) = (1,0)$ when
+$r_s > r_t$; sorting $\{0,\dots,n{-}1\}$ by strict lexicographic order on
+$(r_t, t)$ makes $b$ valid iff $b$ is weakly decreasing along that order ($n{+}1$
+choices per $r \in \Sig_k^n$), giving $(n{+}1)k^n$. Now let $u \ne v \in T_n^{(q)}$
+($n \ge 2$; $n{=}1$ is immediate since $\eps \in D_1((u_0))\cap D_1((v_0))$),
+$d_t := u_t - v_t$, $M_+ := \max_t d_t = d_a$, and $M_- := \min_t d_t = d_b$.
+Whether $a \le b$ or $b < a$, the definition of $T_n^{(q)}$ gives $M_+ - M_- =
+(u_a - u_b) + (v_b - v_a) \le U_q + L_q = q - 1$. Setting $c := \max(0, -M_-)
+\in \Sig_q$ and $z_t := c + d_t \in \Sig_q$, the words $x := (z_0, z_1,\dots,
+z_{n-1})$ and $x' := (z_1,\dots,z_{n-1}, c)$ share $(z_1,\dots,z_{n-1}) \in
+D_1(x) \cap D_1(x')$ and satisfy $x \ne x'$ (else $z_t \equiv c \implies d_t \equiv
+0$). Telescoping $c(w_1 - w_n + \sum_{t=1}^{n-1}(w_{t+1}-w_t)) = 0_G$ gives
+$0_G \ne S(x) - S(x') = d_0 w_1 + \sum_{t=1}^{n-1} d_t(w_{t+1}-w_t) = \Phi(u) -
+\Phi(v)$.
+
+(2) Write $x_i = d b_i + r_i$ with $r_i = x_i \bmod d \in \{0,\dots,d{-}1\}$ and
+$b_i = \lfloor x_i/d \rfloor \in \{0,1\}$ (as $x_i \le q{-}1 \le 2d{-}1$), and
+write $S(x) = (s_2,\dots,s_n, s_{\mathrm{VT}})$. From $S(x)$ alone, $r_i = s_i$
+for $i \ge 2$, and reducing $s_{\mathrm{VT}} \equiv \sum_{i=1}^n i x_i \pmod d$
+recovers $r_1 = (s_{\mathrm{VT}} - \sum_{i=2}^n i s_i) \bmod d$. Given
+$y \in D_1(x)$ (deleting index $j^*$), $\beta := (\lfloor y_1/d \rfloor,\dots,
+\lfloor y_{n-1}/d \rfloor) \in D_1(b)$ and $\Delta := (s_{\mathrm{VT}} -
+\sum_{i=1}^n i r_i) \bmod d(n{+}1)$ satisfies $\Delta/d \equiv \sum_{i=1}^n i b_i
+\pmod{n{+}1}$, uniquely recovering $b \in \{0,1\}^n$ by Levenshtein's binary VT
+theorem~\cite{levenshtein1966} and hence $x = d b + r$. Parts~(2a) and~(2c)
+follow from part~(1). For~(2b) ($q{=}3, w_i = 2^i{-}1$), if $x \ne x' \in \Sig_3^n$
+are insertions of $a$ at $j$ and $b$ at $m$ ($j \le m$) into $y \in \Sig_3^{n-1}$,
+$\Delta := \sum_i x_i w_i - \sum_i x'_i w_i = a(2^j{-}1) - b(2^m{-}1) +
+\sum_{t=j}^{m-1} y_t 2^t$ satisfies $|\Delta| \le 2^{n+1}{-}2 < 2^{n+1}{-}1$;
+if $\Delta = 0$ with $j < m$, $\Delta \equiv b{-}a \equiv 0 \pmod{2^j}$ forces
+$b = a$ (the boundary $j{=}1, \{a,b\}=\{0,2\}$ gives $|\Delta| \ge 2$), whence
+$\sum_{t=j}^{m-1}(y_t - a)2^t = 0$ forces $y_t \equiv a$ (for $a{=}1$, the top
+index $s$ with $y_s \ne 1$ has $2^s > \sum_{t<s} 2^t$), contradicting $x \ne x'$.
+
+(3) If $|\mathcal{A}| = 1$, $0^{n-1}1$ and $0^{n-1}2$ (or $(q{-}1)^{n-1}0$ and
+$(q{-}1)^{n-1}1$ for $\le, >$) share a deletion and identical step vectors. For
+$\star \in \{\ge, <\}$, $S_2$ is constant on the $q$-clique $W_{\mathrm{end}} :=
+\{0^{n-1}c : c \in \Sig_q\}$ (use $\{(q{-}1)^{n-1}c\}$ for $\le, >$), forcing
+$|\mathcal{A}| \ge q$; if $g_0$ is symmetric, $g_0$ is constant on the $n$-clique
+$P_n := \{0^{p-1}10^{n-p} : 1 \le p \le n\}$ (all sharing $0^{n-1}$), forcing
+$|G| \ge n$ and $|\mathcal{A}\times G| \ge qn$. Finally, for symmetric $g_0$ and
+$\star \in \{\ne, =\}$, $120^{n-2}$ and $210^{n-2}$ share $20^{n-2}$, have equal
+$g_0$, and share identical step vectors $(1, 1, 0^{n-3})$ (or complements).
+\end{proof}
+
 \section{Discussion, open problems, and claim inventory}
 \label{sec:claims}
 
@@ -2870,7 +3173,8 @@ circularized heuristic for random Drop-seq barcodes rather than a single
 min-$\SL$ window (Theorem~\ref{thm:prefix-pad}), and Cai et al.~\cite{cai2021}
 used an internal payload-dependent $2$-symbol separator under isolated
 variable-length reads rather than a universal terminal constant guard
-(Theorems~\ref{thm:suffix-lift} and~\ref{thm:constr-lift}). For isolated
+(Theorems~\ref{thm:suffix-lift}, \ref{thm:constr-lift}, and~\ref{thm:guard-char};
+see also Sellers~\cite{sellers1962} for continuous bitstream markers). For isolated
 multi-edit and burst-deletion channels studied in DNA data storage, Schoeny et
 al.~\cite{schoeny2017} use fractional-transversal LPs and binary
 run-length-limited VT pigeonhole bounds (for growing run limit $f(n) =
@@ -2889,8 +3193,11 @@ saving encoder redundancy, while Remark~\ref{rem:vt-cosets} and
 Remark~\ref{rem:qary-gap} show why both Tenengolts and Differential VT remain
 trapped at $\ge qn$ cosets ($1/q$ density) alongside Nozaki's~\cite{nozaki2020}
 coset-cardinality bound, Kulkarni and Kiyavash's~\cite{kulkarni2013} LP table,
-and Cullina, Kulkarni, and Kiyavash's~\cite{cullina2012} binary coloring
-baseline. For classical binary multi-deletion relaxations, our
+Cullina, Kulkarni, and Kiyavash's~\cite{cullina2012} binary coloring
+baseline, and Theorem~\ref{thm:abelian-barrier}'s exact $(n{+}1)\lceil q/2\rceil^n$
+abelian-group threshold for position-linear deletion syndromes (improving on
+Le and Nguyen's~\cite{lenguyen2016} cyclic $\Theta((q{-}1)^n)$ Helberg bound and
+complementing non-linear bit-plane constructions~\cite{sima2020,cai2021,song2022}). For classical binary multi-deletion relaxations, our
 full-$N{\times}N$ Cholesky-certified evaluation of Lov\'asz
 $\vartheta$~\cite{lovasz1979} and Schrijver $\vartheta'$~\cite{schrijver1979}
 on $G_2(\{0,1\}^n)$ ($n{=}6\text{--}10$, Table~\ref{tab:binary}) quantifies
@@ -2909,17 +3216,19 @@ t \ge 1$ (Theorems~\ref{thm:prefix-pad}--\ref{thm:asymp-sep},
 adaptive VT codes (Theorem~\ref{thm:adapt-vt}), exact $q=4, n=5, t=1$ optima
 across all three tiers ($4 < 16 < 17$) and exact $A_{\mathrm{CF}}(4,6,1)=8$
 (Table~\ref{tab:threetier}), unconstrained binary separations at both
-$q=2, n=10, t=1$ ($26 < [27, 43]$) and $q=2, n=12, t=2$ ($7 < 8$,
-Theorem~\ref{thm:separation}), the exact general-$t$ constrained $t$-deletion LP
+$q=2, n=10, t=1$ ($8 < 26 < 27$, all three certified exact) and $q=2, n=12, t=2$ ($7 < 8$,
+Theorem~\ref{thm:separation}), exact $t=1, 2$ constant-guard classifications and
+exact abelian linear-syndrome thresholds
+(Theorems~\ref{thm:guard-char}--\ref{thm:abelian-barrier}), the exact general-$t$ constrained $t$-deletion LP
 limit $t!\,(C^*_{q,h})^t$ and constrained GV/Shearer lower bounds
 (Theorems~\ref{thm:safe-asymp}, \ref{thm:tdel-lp-limit},
 \ref{thm:constr-gv-shearer}), the $2\times$ binary VT improvement
 (Theorem~\ref{thm:tenengolts}), and the Lov\'asz $\vartheta$/Schrijver
 $\vartheta'$ SDP evaluation on $G_2(\{0,1\}^n)$ for $n=6\text{--}10$
 (Table~\ref{tab:binary}). Remaining open problems:
-(i)~certifying exact $\alpha_{\mathrm{SL}}(2,10,1) \in [27, 43]$ and exact
+(i)~certifying exact
 $\alpha_{\mathrm{ball}}(4,6,1)$ ($[44, 62]$ unconstrained; $[37, 54]$ for
-$h \le 2$) and higher $n$;
+$h \le 2$) and higher $n$ (now that $q=2, n=10, t=1$ is closed at $8 < 26 < 27$);
 (ii)~closing the remaining $1/q$ vs.\ $C^*_{q,h}$ single-indel constant gap
 ($1.415\times$ at $q=4, h=2$) for $q \ge 3$ beyond Tenengolts and Differential
 VT cosets (Remarks~\ref{rem:vt-cosets} and~\ref{rem:qary-gap}---which reduces as
@@ -2937,12 +3246,13 @@ Every claim in this manuscript is synchronized 1-to-1 with
 \texttt{CERTIFIED} (zero-gap exact solver, full-hypergraph dual LP, or
 full-$N{\times}N$ Cholesky SDP certificate),
 \texttt{BEST-FOUND} (feasible lower bound), \texttt{CONJECTURE}, and
-\texttt{TODO} (now \textbf{zero} open \texttt{TODO} items). Seven standalone
+\texttt{TODO} (now \textbf{zero} open \texttt{TODO} items). Eight standalone
 pure Lean~4.36.0 Core modules in \texttt{lean\_proofs/}
 (\texttt{WindowedChannel.lean}, \texttt{EditDistance.lean},
 \texttt{CounterexampleAndTightness.lean}, \texttt{Necessity.lean},
-\texttt{ConstrainedIndels.lean}, \texttt{ChannelCriteria.lean}, and
-\texttt{LiftingAndSafeDel.lean}) compile cleanly with zero \texttt{sorry} and
+\texttt{ConstrainedIndels.lean}, \texttt{ChannelCriteria.lean},
+\texttt{LiftingAndSafeDel.lean}, and \texttt{GuardsAndBarriers.lean}---$7{,}517$
+lines, $330$ theorems and lemmas) compile cleanly with zero \texttt{sorry} and
 only standard Lean axioms, machine-checking Theorem~\ref{thm:ball},
 Theorem~\ref{thm:readball-id}, the full $3$-way equivalence of
 Theorem~\ref{thm:fullread} and Corollary~\ref{cor:bb-decoder},
@@ -2954,8 +3264,13 @@ Theorem~\ref{thm:3t1} ($\SL \ge 3t{+}1$ sufficiency), Theorem~\ref{thm:dpbox}
 ($\dbox$ sufficiency and dominance), Theorem~\ref{thm:dpexact}(2) ($\delta_{\mathrm{win}}$
 split at $t{=}2$), Theorem~\ref{thm:prefix-pad}(1), Theorem~\ref{thm:suffix-lift}(1)
 and Theorem~\ref{thm:constr-lift}(1) ($L{=}2t{+}1$ disjoint-alphabet suffix
-lifting), Lemmas~\ref{lem:ballsize}--\ref{lem:merge}, and
-Theorem~\ref{thm:safe-elem} ($r_{\mathrm{safe}}(x) \ge \lceil n/(h{+}2)\rceil$).
+lifting), Theorem~\ref{thm:adapt-vt}(2)--(4) (universal $h \ge 2$ homopolymer
+preservation, DNA bit-channel reduction, sharpness witnesses, and finite coset
+checks), Lemmas~\ref{lem:ballsize}--\ref{lem:merge},
+Theorem~\ref{thm:safe-elem} ($r_{\mathrm{safe}}(x) \ge \lceil n/(h{+}2)\rceil$),
+Remark~\ref{rem:qary-gap}(i) ($\ge qn$ sum-class partition barrier), and
+Theorem~\ref{thm:guard-char}(1)--(2) (dual $(t{+}1,t)$ disjoint-alphabet lifting
+and the complete $g_1 \ne g_3$ length-$3$ guard equivalence).
 
 \begin{center}
 \footnotesize
@@ -2977,16 +3292,18 @@ Thm.~\ref{thm:asymp-sep} (Thm.~H: $\alpha_{\mathrm{ball}}/A_{\mathrm{CF}} = \Ome
 Thm.~\ref{thm:b1-exact} (Thms.~W.1--W.2: exact $|\ball_1|$; $1/(3(q{-}1))$ LP; $\le 2/3$) & \texttt{PROVED} & all $q \ge 2, n \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
 Thm.~\ref{thm:bt-packing} (Thms.~W.3--W.4: exact $1/c_t(q)$ LP; $S_q(n,h)$ UBs) & \texttt{PROVED} & $(q,h)\ne(2,1)$, fixed $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
 Thm.~\ref{thm:constr-lift} (Thms.~W.5--W.6: $S_q(n,h)$ lifting \& $\Omega(\ln n)$ sep.) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:windowed-bounds}; \texttt{LiftingAndSafeDel.lean} \\
-Thm.~\ref{thm:adapt-vt} (Thm.~W.7/Prop.~W.8: $2\times$ adapt.\ 2-bit \& DNA VT) & \texttt{PROVED} & $n \ge 3$ ($h \ge 2$ zero-loss) & \S\ref{sec:windowed-bounds}; \texttt{result\_windowed\_bounds.json} \\
+Thm.~\ref{thm:adapt-vt} (Thm.~W.7/Prop.~W.8: $2\times$ adapt.\ 2-bit \& DNA VT) & \texttt{PROVED} & $n \ge 3$ ($h \ge 2$ zero-loss) & \S\ref{sec:windowed-bounds}; \texttt{GuardsAndBarriers.lean} \\
 Lem.~\ref{lem:ballsize}--\ref{lem:h1-binom}, Prop.~\ref{prop:spectral-bug} (runs, gap, degrees) & \texttt{PROVED} & all $q,h,n$ & \S\ref{sec:constrained}; \texttt{ConstrainedIndels.lean} \\
-Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets}--\ref{rem:qary-gap} & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{LiftingAndSafeDel.lean}; \texttt{result\_qary\_gap.json} \\
+Thm.~\ref{thm:safe-elem}--\ref{thm:tenengolts}, Cor.~\ref{cor:theta}, Rem.~\ref{rem:vt-cosets}--\ref{rem:qary-gap} & \texttt{PROVED} & $(q,h)\ne(2,1)$ ($n{\le}12$ D-VT) & \S\ref{sec:constrained}; \texttt{GuardsAndBarriers.lean}; \texttt{result\_qary\_theory.json} \\
 Lem.~\ref{lem:safe-tdel}, Thm.~\ref{thm:tdel-lp-limit}, Prop.~\ref{prop:t-ge-2-gc} ($d{=}3$ LB; exact $t!(C^*_{q,h})^t$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Thm.~\ref{thm:constr-gv-shearer} (constrained GV via $\mu_{\mathrm{sub}}$ \& Shearer $\Omega(\ln n)$) & \texttt{PROVED} & $(q,h)\ne(2,1)$, all $t \ge 1$ & \S\ref{sec:constrained}; \texttt{result\_levenshtein\_extensions.json} \\
 Prop.~\ref{prop:lp} (LP dominance, constrained, all $t$) & \texttt{PROVED} & $1 \le t \le n$, all $S$ & \S\ref{sec:lp} \\
-Thm.~\ref{thm:separation} (10 certified $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ gaps, incl.\ bin.\ $t{=}1,2$) & \texttt{CERTIFIED} & $q \in \{2,3,4\}, t \in \{1,2\}$ & \texttt{result\_optima.json}; \texttt{result\_referee\_binary\_n10.json} \\
+Thm.~\ref{thm:separation} (10 certified $\alpha_{\mathrm{ball}} < \alpha_{\mathrm{SL}}$ gaps; $(2,10,1)$ $8{<}26{<}27$) & \texttt{CERTIFIED} & $q \in \{2,3,4\}, t \in \{1,2\}$ & \texttt{result\_optima.json}; \texttt{result\_binary\_n10\_exact.json} \\
+Thm.~\ref{thm:guard-char} (dual $(t{+}1,t)$ lift; exact $N_1(q), N_2(q)$ guards) & \texttt{PROVED} & all $q \ge 2, t \in \{1,2\}$ (+ all $t$) & \S\ref{sec:guard-abelian}; \texttt{GuardsAndBarriers.lean}; \texttt{result\_guard\_characterization.json} \\
+Thm.~\ref{thm:abelian-barrier} (exact $|G|_{\min}(2k,n), |G|_{\min}(3,n)$ \& step barrier) & \texttt{PROVED} & all $q \ge 2, n \ge 1$ & \S\ref{sec:guard-abelian}; \texttt{result\_qary\_theory.json} \\
 Table~\ref{tab:binary} ($8$ binary LPs $\nu^*$, $\mathrm{OPT}$, \& Cholesky SDP $\vartheta, \vartheta'$) & \texttt{CERTIFIED} & $t{=}1,n{\le}8$; $t{=}2,n{\le}10$ & \texttt{result\_deep\_bounds.json}; \texttt{result\_open\_problems.json} \\
-Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}5$ $\alpha_{\mathrm{SL}}{=}17$; $n{=}6$ $A_{\mathrm{CF}}{=}8$, $\vartheta'{\le}62,54$; $q{\ge}3$ small-$n$) & \texttt{CERTIFIED} & $q{\in}\{2,3,4\}, t{=}1$ & \texttt{result\_sl\_n5\_exact.json}; \texttt{result\_referee\_ball\_n6.json}; \texttt{result\_qary\_gap.json} \\
-Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}6$ $\alpha_{\mathrm{ball}}{\ge}44,37$; $q{=}2,n{=}10$ $\alpha_{\mathrm{SL}}{\ge}27$) & \texttt{BEST-FOUND} & $q{\in}\{2,4\}, t{=}1, n{\in}\{6..10\}$ & \texttt{result\_ball\_n6.json}; \texttt{result\_binary\_n10\_t1.json} \\
+Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}5$ $4{<}16{<}17$; $(2,10,1)$ $8{<}26{<}27$; $A_3(6){\le}61$) & \texttt{CERTIFIED} & $q{\in}\{2,3,4\}, t{=}1$ & \texttt{result\_sl\_n5\_exact.json}; \texttt{result\_binary\_n10\_exact.json}; \texttt{result\_qary\_theory.json} \\
+Tables~\ref{tab:threetier},~\ref{tab:quaternary} ($n{=}6$ $\alpha_{\mathrm{ball}}{\ge}44,37$; $q{\ge}3$ small-$n$ LBs) & \texttt{BEST-FOUND} & $q{\in}\{3,4\}, t{=}1, n{\in}\{5..7\}$ & \texttt{result\_ball\_n6.json}; \texttt{result\_qary\_theory.json} \\
 Falsification ladder \& design rules ($n{=}3\text{--}7$, $1.79\text{M}$ $16$-mers) & \texttt{VERIFIED} & $q{=}4,t{=}1$ & \texttt{result\_optima.json}; \texttt{design\_rule\_checks.json} \\
 Table~\ref{tab:audits} empirical greedy $\SL$ \& 7 assay whitelist audits & \texttt{VERIFIED} & 52 sets + 7 assays (10x full v2) & \texttt{result\_audits.json}; \texttt{src/whitelist\_cli.py} \\
 Hawkins published \texttt{freebarcodes} audit ($42$ lists, $0$ coll.) & \texttt{VERIFIED} & 38 exact ($1.78{\times}10^9$ pairs) + 4 samp. & \texttt{audit\_hawkins\_published.py}; \texttt{result\_hawkins\_audit.json} \\
@@ -3012,11 +3329,13 @@ JSON checkpoints (\texttt{result\_channel\_theorems.json},
 \texttt{result\_hawkins\_audit.json}).
 Legacy archive scripts reside in \texttt{project\_files/}; the commercial
 assay whitelist auditor, design-rule verifiers, and candidate generators reside
-in \texttt{src/} (\texttt{whitelist\_cli.py}, \texttt{verify\_design\_rules.py},
+in \texttt{src/} (\texttt{safemux.py} / \texttt{whitelist\_cli.py}, \texttt{verify\_design\_rules.py},
 \texttt{design\_capacity\_gpu.py}); the refereed exact $\alpha_{\mathrm{SL}}(4,5,1)$,
-$\alpha_{\mathrm{ball}}(2,10,1)$, Schrijver $\vartheta'(4,6,1)$, and $q$-ary
-single-deletion solvers and independent referee certificates reside in
-\texttt{new\_checks\_2026-11-21/swarm\_2026-12-01/}; and all binary
+$A_{\mathrm{CF}}(2,10,1) < \alpha_{\mathrm{ball}}(2,10,1) < \alpha_{\mathrm{SL}}(2,10,1)$,
+Schrijver $\vartheta'(4,6,1)$, constant-guard classifications, and $q$-ary
+single-deletion solvers, abelian syndrome verifiers, and independent referee
+certificates reside in \path{new_checks_2026-11-21/swarm_2026-12-01/} and
+\path{new_checks_2026-11-21/swarm_2026-12-03/}; and all binary
 Table~\ref{tab:binary} fractional LP values $\nu^*$, integer optima
 (including $\mathrm{OPT}(10,2)=16$), and full-$N{\times}N$ Cholesky SDP bounds
 ($\vartheta, \vartheta'$) are fully self-contained and dual-certified on disk in
@@ -3150,6 +3469,24 @@ Trans.\ Inf.\ Theory}, 68(11):7165--7173, Nov.\ 2022
 \bibitem{haemers1979} W.~Haemers, ``On some problems of Lov\'asz concerning the
 Shannon capacity of a graph,'' \emph{IEEE Trans.\ Inf.\ Theory},
 25(2):231--232, Mar.\ 1979 (\texttt{DOI:10.1109/TIT.1979.1056027}).
+\bibitem{flack2008} R.~Flack and S.~Houghten, ``Optimal binary edit-metric
+codes,'' \emph{Congr.\ Numer.}, 190:97--108, 2008.
+\bibitem{sellers1962} F.~F. Sellers,~Jr., ``Bit loss and gain correction code,''
+\emph{IRE Trans.\ Inf.\ Theory}, IT-8(1):35--38, Jan.\ 1962.
+\bibitem{constantin1979} S.~D. Constantin and T.~R.~N. Rao, ``On the theory of
+binary asymmetric error correcting codes,'' \emph{Inf.\ Control},
+40(1):20--36, Jan.\ 1979.
+\bibitem{abdelghaffar1998} K.~A.~S. Abdel-Ghaffar and H.~C. Ferreira,
+``Systematic encoding of the Varshamov--Tenengolts codes and the
+Constantin--Rao codes,'' \emph{IEEE Trans.\ Inf.\ Theory}, 44(1):340--345,
+Jan.\ 1998.
+\bibitem{lenguyen2016} T.~A. Le and H.~D. Nguyen, ``New multiple
+insertion/deletion correcting codes for non-binary alphabets,'' \emph{IEEE
+Trans.\ Inf.\ Theory}, 62(5):2682--2693, May 2016
+(\texttt{DOI:10.1109/TIT.2016.2541139}).
+\bibitem{sima2020} J.~Sima, R.~Gabrys, and J.~Bruck, ``Optimal codes for the
+$q$-ary deletion channel,'' in \emph{Proc.\ IEEE Int.\ Symp.\ Inf.\ Theory
+(ISIT)}, pp.~740--745, June 2020.
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,322 @@
+{
+  "problem": {
+    "q": 2,
+    "n": 10,
+    "t": 1,
+    "ambient_size": 1024,
+    "pairs_total": 523776,
+    "constraint": "none",
+    "channels": {
+      "CF": "conservative isolated Levenshtein threshold d_L(u, v) >= 4t + 1 = 5 (conflict iff d_L <= 4)",
+      "ball": "exact fixed-window channel B_1(u) cap B_1(v) = empty",
+      "SL": "sequence-Levenshtein d_SL(u, v) >= 2t + 1 = 3 (conflict iff d_SL <= 2)"
+    },
+    "conflict_edges": {
+      "CF": 327469,
+      "ball": 106137,
+      "SL": 102523,
+      "silent_window_only_pairs_ball_minus_SL": 3614,
+      "conservative_excess_pairs_CF_minus_ball": 221332
+    },
+    "graph_fnv1a_64bit": {
+      "CF": "0707d922cd33f32b",
+      "ball": "47dd53096b0e167e",
+      "SL": "d3bbd9dbc8b8c78a"
+    },
+    "symmetries_verified_on_exact_1024x1024_bitset": {
+      "bit_complement_S2_x_xor_1023": {
+        "CF": true,
+        "ball": true,
+        "SL": true
+      },
+      "string_reversal": {
+        "CF": true,
+        "ball": false,
+        "SL": false,
+        "used_on_SL_or_ball": false
+      },
+      "msb_flip_x_xor_512_full_graph": {
+        "SL": false,
+        "H0_to_H1_induced_isomorphism": true,
+        "H0_and_H1_isomorphic_to_G_SL_2_9_1": true
+      }
+    }
+  },
+  "status": "CERTIFIED",
+  "flagship_three_tier_hierarchy": "A_CF(2,10,1) = 8 < alpha_ball(2,10,1) = 26 < alpha_SL(2,10,1) = 27",
+  "ball_over_CF_gain_factor": 3.25,
+  "open_problem_i_binary_n10_resolved": true,
+  "A_CF": {
+    "status": "CERTIFIED",
+    "lower_bound": 8,
+    "upper_bound": 8,
+    "gap": 0,
+    "elapsed_seconds": 0.0446,
+    "method": {
+      "primary": "Pure Python 3.12 stdlib zero-recoloring, zero-symmetry plain greedy clique-cover bitset branch-and-bound (verify_binary_n10_exact.py:plain_bnb_mis)",
+      "secondary_independent": "C99 zero-symmetry Tomita MCS bitset branch-and-bound with single-swap recoloring (sl_n10_certify.c:solve_generic_mis)",
+      "symmetry_used": "none (0 symmetries assumed in either solver)"
+    },
+    "double_certification": {
+      "python_plain_zero_recolor_bnb": {
+        "optimum": 8,
+        "nodes": 54552,
+        "elapsed_seconds": 0.743
+      },
+      "c99_tomita_mcs_bbmc": {
+        "optimum": 8,
+        "nodes": 40394,
+        "elapsed_seconds": 0.0446
+      }
+    },
+    "codebook": [
+      "0000001011",
+      "0011111111",
+      "0101100110",
+      "0110000000",
+      "1000011100",
+      "1001100001",
+      "1110010111",
+      "1111111000"
+    ]
+  },
+  "alpha_ball": {
+    "status": "CERTIFIED",
+    "lower_bound": 26,
+    "upper_bound": 26,
+    "gap": 0,
+    "elapsed_seconds": 116.512,
+    "method": {
+      "primary": "Referee CPU Tomita MCS clique-cover + single-swap recoloring + S_2 half-split (new_checks_2026-11-21/swarm_2026-12-01/referee/binary_n10/bbmc_certify_n10.c)",
+      "secondary_independent": "Audited exhaustive GPU Russian-Doll Search (gpu_ball_T27.json, 262,875,330,447 nodes)",
+      "symmetry_used": "bit-complement S_2 only"
+    },
+    "codebook": [
+      "0000000000",
+      "0000000111",
+      "0000111010",
+      "0001100010",
+      "0001111111",
+      "0010001100",
+      "0011010111",
+      "0011110000",
+      "0100001010",
+      "0100110110",
+      "0101001111",
+      "0101010000",
+      "0111001001",
+      "0111111010",
+      "1000100100",
+      "1001011110",
+      "1001110011",
+      "1011001010",
+      "1100000110",
+      "1100110000",
+      "1101010101",
+      "1110000000",
+      "1110001111",
+      "1111011100",
+      "1111100010",
+      "1111111111"
+    ]
+  },
+  "alpha_SL": {
+    "status": "CERTIFIED",
+    "lower_bound": 27,
+    "upper_bound": 27,
+    "gap": 0,
+    "prior_upper_bound": 43,
+    "elapsed_seconds": 299.28,
+    "method": {
+      "name": "sl_n10_certify.c — Self-certified Dyadic Subcube Capacity Tree + Tomita MCS Clique-Cover with Single-Swap Recoloring + Verified S_2 Bit-Complement Half-Split",
+      "symmetry_used": "bit-complement S_2 involution (x -> x xor 1023) ONLY; string reversal verified FALSE and never used",
+      "half_split_reduction": "Since S_2 swaps H0 = 0{0,1}^9 and H1 = 1{0,1}^9, any code C of size T = 28 has max(|C cap H0|, |C cap H1|) >= ceil(28/2) = 14, so WLOG |C cap H0| >= 14. Self-certified alpha(H0) = alpha(H1) = 16 already cuts naive UB 43 to 32 before search.",
+      "threads": 6
+    },
+    "upper_bound_certifications": {
+      "primary_T28_dyadic_mcs": {
+        "solver": "sl_n10_certify.c (--T 28 --threads 6 --order 0)",
+        "T_tested": 28,
+        "need0": 14,
+        "exists_code_of_size_28": false,
+        "complete": true,
+        "certified_upper_bound": 27,
+        "total_nodes_deterministic": 446162397,
+        "depth2_jobs": 25315,
+        "subcube_self_cert_nodes": 13480,
+        "alpha_H0_17_refutation_nodes": 5403626,
+        "alpha_H1_17_refutation_nodes": 5402852,
+        "sec_setup": 0.054,
+        "sec_alpha_halves": 11.659,
+        "sec_search": 287.566,
+        "sec_total": 299.28
+      },
+      "secondary_T28_pure_tomita_mcs": {
+        "solver": "Pure Tomita MCS + S_2 Half-Split without dyadic subcube pruning (depth-1 job split, 4 threads)",
+        "T_tested": 28,
+        "need0": 14,
+        "exists_code_of_size_28": false,
+        "complete": true,
+        "certified_upper_bound": 27,
+        "total_nodes": 446205887,
+        "sec_search": 339.904,
+        "sec_total": 351.385
+      },
+      "intermediate_ladder_with_runtime_clique_assertions": [
+        {
+          "T_tested": 30,
+          "need0": 15,
+          "order_mode": 0,
+          "verify_cliques_assertions": true,
+          "exists": false,
+          "nodes": 60923873,
+          "sec_search": 65.938
+        },
+        {
+          "T_tested": 29,
+          "need0": 15,
+          "order_mode": 0,
+          "verify_cliques_assertions": false,
+          "exists": false,
+          "nodes": 61085390,
+          "sec_search": 57.61
+        },
+        {
+          "T_tested": 29,
+          "need0": 15,
+          "order_mode": 1,
+          "verify_cliques_assertions": true,
+          "exists": false,
+          "nodes": 73495230,
+          "sec_search": 84.755
+        }
+      ],
+      "positive_controls": {
+        "fuzz_random_subgraphs_24_to_30v": 200,
+        "fuzz_disagreements_vs_bruteforce": 0,
+        "hidden_27_code_in_260v_found_27": true,
+        "hidden_27_code_nodes_find_27": 498,
+        "hidden_27_code_rejects_28": true,
+        "hidden_27_code_nodes_reject_28": 837,
+        "verify_cliques_and_bijection_assertions": true
+      }
+    },
+    "heuristic_ils_audit": {
+      "method": "Multi-restart Tabu + (1,2)-swap Iterated Local Search (sl_n10_certify.c --ils)",
+      "runs": [
+        {"threads": 4, "elapsed_sec": 10.002, "total_iters": 18654272, "best_size_found": 26, "silent_ball_collisions": 6},
+        {"threads": 4, "elapsed_sec": 15.0, "total_iters": 25651200, "best_size_found": 26, "silent_ball_collisions": 6}
+      ],
+      "rigidity_of_optimal_27_code": {
+        "one_for_one_swap_neighbors_in_G_SL": 0,
+        "two_for_two_swap_neighbors_in_G_SL": 0,
+        "explanation": "Every 25- or 26-word subset of the optimal 27-word code admits NO alternative 1-word or 2-word completion in {0,1}^10, explaining why multi-million-step local search plateaus at 26."
+      }
+    },
+    "silent_window_collision_analysis": {
+      "every_optimal_27_code_has_silent_collisions": true,
+      "proof": "Since alpha_ball(2,10,1) = 26 is certified exact, NO 27-element subset of {0,1}^10 has pairwise disjoint fixed-window balls B_1. Hence every optimal 27-word d_SL >= 3 code has >= 1 silent fixed-window B_1 collision.",
+      "primary_codebook_silent_ball_collisions": 3,
+      "primary_codebook_colliding_pairs": [
+        {"u": "0000101110", "v": "0100001111", "d_SL": 3, "d_L": 3, "d_H": 3, "num_shared_windows": 1, "example_window": "0100010111"},
+        {"u": "0011001000", "v": "1001001001", "d_SL": 3, "d_L": 3, "d_H": 3, "num_shared_windows": 1, "example_window": "1001100100"},
+        {"u": "1110011000", "v": "1110101001", "d_SL": 3, "d_L": 3, "d_H": 3, "num_shared_windows": 2, "example_window": "1110010100"}
+      ]
+    },
+    "codebook": [
+      "0000101110",
+      "0000110000",
+      "0001000110",
+      "0001111111",
+      "0010110101",
+      "0011001000",
+      "0011001111",
+      "0011111001",
+      "0100001111",
+      "0100111001",
+      "0101010000",
+      "0110000100",
+      "0111011101",
+      "1000000000",
+      "1000111010",
+      "1001001001",
+      "1010001010",
+      "1010101111",
+      "1011110110",
+      "1100000110",
+      "1100110111",
+      "1101111000",
+      "1110011000",
+      "1110101001",
+      "1111000000",
+      "1111001011",
+      "1111111111"
+    ],
+    "additional_optimal_codebooks": [
+      {
+        "name": "bit_complement_image_with_14_in_H0",
+        "h0_count": 14,
+        "h1_count": 13,
+        "silent_ball_collisions": 3,
+        "codebook": [
+          "0000000000",
+          "0000110100",
+          "0000111111",
+          "0001010110",
+          "0001100111",
+          "0010000111",
+          "0011001000",
+          "0011111001",
+          "0100001001",
+          "0101010000",
+          "0101110101",
+          "0110110110",
+          "0111000101",
+          "0111111111",
+          "1000100010",
+          "1001111011",
+          "1010101111",
+          "1011000110",
+          "1011110000",
+          "1100000110",
+          "1100110000",
+          "1100110111",
+          "1101001010",
+          "1110000000",
+          "1110111001",
+          "1111001111",
+          "1111010001"
+        ]
+      }
+    ]
+  },
+  "small_n_and_constrained_controls": {
+    "unconstrained_q2_t1_n6_to_10": [
+      {"n": 6, "N": 64, "cf_edges": 1941, "ball_edges": 1413, "sl_edges": 1409, "A_CF": 2, "alpha_ball": 4, "alpha_SL": 4, "py_acf_nodes": 5, "c_acf_nodes": 5, "c_sl_nodes": 17},
+      {"n": 7, "N": 128, "cf_edges": 7416, "ball_edges": 4557, "sl_edges": 4513, "A_CF": 2, "alpha_ball": 6, "alpha_SL": 6, "py_acf_nodes": 33, "c_acf_nodes": 33, "c_sl_nodes": 102},
+      {"n": 8, "N": 256, "cf_edges": 27307, "ball_edges": 13731, "sl_edges": 13483, "A_CF": 4, "alpha_ball": 10, "alpha_SL": 10, "py_acf_nodes": 55, "c_acf_nodes": 54, "c_sl_nodes": 3074},
+      {"n": 9, "N": 512, "cf_edges": 96561, "ball_edges": 39073, "sl_edges": 38041, "A_CF": 5, "alpha_ball": 16, "alpha_SL": 16, "py_acf_nodes": 1286, "c_acf_nodes": 1019, "c_sl_nodes": 5498251},
+      {"n": 10, "N": 1024, "cf_edges": 327469, "ball_edges": 106137, "sl_edges": 102523, "A_CF": 8, "alpha_ball": 26, "alpha_SL": 27, "py_acf_nodes": 54552, "c_acf_nodes": 40394, "c_sl_T28_nodes": 446162397}
+    ],
+    "constrained_q2_n10_t1": [
+      {
+        "max_h": 2,
+        "ambient_size": 178,
+        "A_CF": 3,
+        "alpha_ball": 7,
+        "alpha_SL": 7,
+        "py_acf_nodes": 35,
+        "c_acf_nodes": 35,
+        "A_CF_codebook": ["0010101010", "0100110011", "1101101100"]
+      },
+      {
+        "max_h": 3,
+        "ambient_size": 548,
+        "A_CF": 5,
+        "py_acf_nodes": 1711,
+        "c_acf_nodes": 1383,
+        "A_CF_codebook": ["0001000111", "0011101100", "0100111001", "1101001000", "1110110111"]
+      }
+    ]
+  }
+}
